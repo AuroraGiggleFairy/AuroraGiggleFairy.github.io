@@ -1,0 +1,10 @@
+<AGF-2ShowStabilityOption>
+
+
+
+	<!-- 1. WINDOW GROUP INGAMEMENU. ADD WINDOWSHOWSTABILITY. -->
+	<append xpath="/xui/window_group[@name='ingameMenu']">
+		<window name="windowShowStability"/>
+	</append>
+
+</AGF-2ShowStabilityOption>

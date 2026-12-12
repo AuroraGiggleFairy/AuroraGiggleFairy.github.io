@@ -1,0 +1,303 @@
+﻿Log file open, 05/11/26 01:05:56
+LogInit: Using libcurl 7.55.1
+LogInit:  - built for x86_64-pc-win32
+LogInit:  - supports SSL with OpenSSL/1.0.2u
+LogInit:  - supports HTTP deflate (compression) using libz 1.2.8
+LogInit:  - other features:
+LogInit:      CURL_VERSION_SSL
+LogInit:      CURL_VERSION_LIBZ
+LogInit:      CURL_VERSION_IPV6
+LogInit:      CURL_VERSION_ASYNCHDNS
+LogInit:      CURL_VERSION_LARGEFILE
+LogInit:      CURL_VERSION_IDN
+LogInit:  CurlRequestOptions (configurable via config and command line):
+LogInit:  - bVerifyPeer = true  - Libcurl will verify peer certificate
+LogInit:  - bUseHttpProxy = false  - Libcurl will NOT use HTTP proxy
+LogInit:  - bDontReuseConnections = false  - Libcurl will reuse connections
+LogInit:  - CertBundlePath = nullptr  - Libcurl will use whatever was configured at build time.
+LogOnline:Warning: OSS: No Id specified for Login, one will be generated.
+LogInit: WinSock: version 1.1 (2.2), MaxSocks=32767, MaxUdp=65467
+LogOnline:Display: OSS: Logging in user "AGF-Top-44F000D94BD8CE792A083F8B003F5CE1-DefaultInstance".
+LogTemp: Using NVIDIAGfeSDKPlugin version 1.0.0
+LogModManager: Starting mod devkit init module.
+LogModManager: Installing ModPlatformFile.
+LogInit: Build: ue415-dw-osl-CL-1891197.0
+LogInit: Engine Version: 4.15.3-1891197+ue415-dw-osl
+LogInit: Compatible Engine Version: 4.15.0-1891197+ue415-dw-osl
+LogInit: Net CL: 1891197
+LogDevObjectVersion: Number of dev versions registered: 14
+LogDevObjectVersion:   Dev-Blueprints (B0D832E4-1F89-4F0D-ACCF-7EB736FD4AA2): 8
+LogDevObjectVersion:   Dev-Build (E1C64328-A22C-4D53-A36C-8E866417BD8C): 0
+LogDevObjectVersion:   Dev-Core (375EC13C-06E4-48FB-B500-84F0262A717E): 2
+LogDevObjectVersion:   Dev-Editor (E4B068ED-F494-42E9-A231-DA0B2E46BB41): 15
+LogDevObjectVersion:   Dev-Framework (CFFC743F-43B0-4480-9391-14DF171D2073): 23
+LogDevObjectVersion:   Dev-Mobile (B02B49B5-BB20-44E9-A304-32B752E40360): 0
+LogDevObjectVersion:   Dev-Networking (A4E4105C-59A1-49B5-A7C5-40C4547EDFEE): 0
+LogDevObjectVersion:   Dev-Online (39C831C9-5AE6-47DC-9A44-9C173E1C8E7C): 0
+LogDevObjectVersion:   Dev-Physics (78F01B33-EBEA-4F98-B9B4-84EACCB95AA2): 0
+LogDevObjectVersion:   Dev-Platform (6631380F-2D4D-43E0-8009-CF276956A95A): 0
+LogDevObjectVersion:   Dev-Rendering (12F88B9F-8875-4AFC-A67C-D90C383ABD29): 12
+LogDevObjectVersion:   Dev-Sequencer (7B5AE74C-D270-4C10-A958-57980B212A5A): 3
+LogDevObjectVersion:   Dev-VR (D7296918-1DD6-4BDD-9DE2-64A83CC13884): 0
+LogDevObjectVersion:   Dev-LoadTimes (C2A15278-BFE7-4AFE-6C17-90FF531DF755): 1
+LogInit: Compiled (64-bit): Mar 26 2026 19:59:22
+LogInit: Compiled with Visual C++: 19.00.24215.01
+LogInit: Build Configuration: Development
+LogInit: Branch Name: ue415-dw-osl
+LogInit: Command line: "C:/ConanDevKit/ConanExilesDevKit/Games/ConanSandbox/ConanSandbox.uproject" -installed -ModDevKit -run=cookmod targetplatform=WindowsNoEditor -iterate -compressed -stdout -unattended -fileopenlog -abslog="C:/Users/rft30/AppData/Local/ConanSandbox/Saved//Mods/Logs/AGF_StorageSizePlus.txt"
+LogInit: Base directory: C:/ConanDevKit/ConanExilesDevKit/Engine/Binaries/Win64/
+LogInit: Installed Engine Build: 1
+LogInit: Nativized: No
+LogInit: Presizing for max 10000000 objects, including 0 objects not considered by GC, pre-allocating 0 bytes for permanent pool.
+LogInit: Object subsystem initialized
+[2026.05.11-05.05.56:648][  0]LogInit: Applying CVar settings loaded from the selected device profile: [Windows]
+[2026.05.11-05.05.56:659][  0]LogInit: Setting Device Profile CVar: [[r.DynamicRes.FrameTimeBudget:33.3 -> 33.3]]
+[2026.05.11-05.05.56:660][  0]LogInit: Computer: AGF-TOP
+[2026.05.11-05.05.56:660][  0]LogInit: User: rft30
+[2026.05.11-05.05.56:660][  0]LogInit: CPU Page size=65536, Cores=24
+[2026.05.11-05.05.56:660][  0]LogInit: High frequency timer resolution =10.000000 MHz
+[2026.05.11-05.05.56:660][  0]LogMemory: Memory total: Physical=63.7GB (64GB approx)
+[2026.05.11-05.05.56:660][  0]LogMemory: Platform Memory Stats for Windows
+[2026.05.11-05.05.56:660][  0]LogMemory: Process Physical Memory: 101.43 MB used, 101.43 MB peak
+[2026.05.11-05.05.56:660][  0]LogMemory: Process Virtual Memory: 94.71 MB used, 94.71 MB peak
+[2026.05.11-05.05.56:660][  0]LogMemory: Physical Memory: 39232.81 MB used,  26031.42 MB free, 65264.23 MB total
+[2026.05.11-05.05.56:660][  0]LogMemory: Virtual Memory: 4672.14 MB used,  26031.42 MB free, 134217728.00 MB total
+[2026.05.11-05.05.56:914][  0]LogTextLocalizationManager: No specific translations for ('en-US') exist, so ('en') translations will be used.
+[2026.05.11-05.05.57:373][  0]LogShaderCompilers: Guid format shader working directory is 4 characters bigger than the processId version (C:/Users/rft30/AppData/Local/ConanSandbox/Intermediate/Shaders/WorkingDirectory/82344/).
+[2026.05.11-05.05.57:373][  0]LogShaderCompilers: Cleaned the shader compiler working directory 'C:/Users/rft30/AppData/Local/Temp/UnrealShaderWorkingDir/A41CBF2B4A768A9D6C18A3AF06A032CF/'.
+[2026.05.11-05.05.58:361][  0]LogTemp:Display: Loaded TP AllDesktopTargetPlatform
+[2026.05.11-05.05.58:462][  0]LogTemp:Display: Loaded TP MacClientTargetPlatform
+[2026.05.11-05.05.58:564][  0]LogTemp:Display: Loaded TP MacNoEditorTargetPlatform
+[2026.05.11-05.05.58:668][  0]LogTemp:Display: Loaded TP MacServerTargetPlatform
+[2026.05.11-05.05.58:779][  0]LogTemp:Display: Loaded TP MacTargetPlatform
+[2026.05.11-05.05.58:882][  0]LogTemp:Display: Loaded TP WindowsClientTargetPlatform
+[2026.05.11-05.05.58:992][  0]LogTemp:Display: Loaded TP WindowsNoEditorTargetPlatform
+[2026.05.11-05.05.59:092][  0]LogTemp:Display: Loaded TP WindowsServerTargetPlatform
+[2026.05.11-05.05.59:191][  0]LogTemp:Display: Loaded TP WindowsTargetPlatform
+[2026.05.11-05.05.59:292][  0]LogTemp:Display: Loaded TP AndroidTargetPlatform
+[2026.05.11-05.05.59:397][  0]LogTemp:Display: Loaded TP Android_ASTCTargetPlatform
+[2026.05.11-05.05.59:503][  0]LogTemp:Display: Loaded TP Android_ATCTargetPlatform
+[2026.05.11-05.05.59:608][  0]LogTemp:Display: Loaded TP Android_DXTTargetPlatform
+[2026.05.11-05.05.59:712][  0]LogTemp:Display: Loaded TP Android_ETC1TargetPlatform
+[2026.05.11-05.05.59:817][  0]LogTemp:Display: Loaded TP Android_ETC2TargetPlatform
+[2026.05.11-05.06.00:036][  0]LogTemp:Display: Loaded TP Android_MultiTargetPlatform
+[2026.05.11-05.06.00:036][  0]LogTemp:Display: Loaded TP Android_PVRTCTargetPlatform
+[2026.05.11-05.06.00:134][  0]LogTemp:Display: Failed to get target platform HTML5TargetPlatform
+[2026.05.11-05.06.00:323][  0]LogTemp:Display: Loaded TP IOSTargetPlatform
+[2026.05.11-05.06.00:403][  0]LogTemp:Display: Loaded TP TVOSTargetPlatform
+[2026.05.11-05.06.00:516][  0]LogTemp:Display: Loaded TP LinuxClientTargetPlatform
+[2026.05.11-05.06.00:623][  0]LogTemp:Display: Loaded TP LinuxNoEditorTargetPlatform
+[2026.05.11-05.06.00:739][  0]LogTemp:Display: Loaded TP LinuxServerTargetPlatform
+[2026.05.11-05.06.00:851][  0]LogTemp:Display: Loaded TP LinuxTargetPlatform
+[2026.05.11-05.06.00:851][  0]LogTargetPlatformManager:Display: Building Assets For WindowsNoEditor
+[2026.05.11-05.06.01:884][  0]LogShaderCompilers:Warning: Cannot use SNDBS Shader Compiler as it is not installed on this machine.
+[2026.05.11-05.06.01:884][  0]LogShaderCompilers:Display: Using Local Shader Compiler.
+[2026.05.11-05.06.01:896][  0]GraniteRenderLog: Using embedded Granite SDK in 'C:/ConanDevKit/ConanExilesDevKit/Engine/Source/ThirdParty/GraniteSDK'
+[2026.05.11-05.06.02:564][  0]LogDerivedDataCache:Display: Max Cache Size: 512 MB
+[2026.05.11-05.06.02:613][  0]LogDerivedDataCache: Loaded boot cache 0.05s 58MB C:/Users/rft30/AppData/Local/UnrealEngine/4.15/DerivedDataCache/Boot.ddc.
+[2026.05.11-05.06.02:613][  0]LogDerivedDataCache:Display: Loaded Boot cache: C:/Users/rft30/AppData/Local/UnrealEngine/4.15/DerivedDataCache/Boot.ddc
+[2026.05.11-05.06.02:613][  0]LogDerivedDataCache: FDerivedDataBackendGraph:  Pak pak cache file ../../../Games/ConanSandbox/DerivedDataCache/DDC.ddp not found, will not use a pak cache.
+[2026.05.11-05.06.02:613][  0]LogDerivedDataCache: Unable to find inner node Pak for hierarchical cache Hierarchy.
+[2026.05.11-05.06.02:768][  0]LogDerivedDataCache:Display: Pak cache opened for reading ../../../Games/ConanSandbox/DerivedDataCache/Compressed.ddp.
+[2026.05.11-05.06.02:768][  0]LogDerivedDataCache: FDerivedDataBackendGraph:  EnginePak pak cache file ../../../Engine/DerivedDataCache/Compressed.ddp not found, will not use a pak cache.
+[2026.05.11-05.06.02:768][  0]LogDerivedDataCache: Unable to find inner node EnginePak for hierarchical cache Hierarchy.
+[2026.05.11-05.06.02:781][  0]LogDerivedDataCache: Using Local data cache path C:/Users/rft30/AppData/Local/UnrealEngine/Common/DerivedDataCache: Writable
+[2026.05.11-05.06.02:961][  0]LogConsoleManager:Warning: Console object named 'dp.Override.Restore' already exists but is being registered again, but we weren't expected it to be! (FConsoleManager::AddConsoleObject)
+[2026.05.11-05.06.03:272][  0]LogMeshUtilities: Using QuadricMeshReduction for automatic static mesh reduction
+[2026.05.11-05.06.03:375][  0]LogSimplygon: Simplygon DLL not present - disabling.
+[2026.05.11-05.06.03:482][  0]LogMeshUtilities: Using SimplygonSwarm for distributed automatic mesh merging
+[2026.05.11-05.06.03:482][  0]LogMeshUtilities: No automatic skeletal mesh reduction module available
+[2026.05.11-05.06.03:482][  0]LogMeshUtilities: No automatic mesh merging module available
+[2026.05.11-05.06.04:251][  0]LogNetVersion: GetLocalNetworkVersion: CL: 1891197, ProjectName: conansandbox, ProjectVersion: , EngineNetworkVersion: 2, GameNetworkVersion: 0, NetworkChecksum: 4291281655
+[2026.05.11-05.06.04:486][  0]Network: Info Created UDreamworldHandlerComponentFactory @         cbcb2200
+[2026.05.11-05.06.04:605][  0]LogDreamworld:Display: Dreamworld project: ConanSandbox
+[2026.05.11-05.06.04:605][  0]LogDreamworld:Display: Dreamworld configuration: ConanSandbox.Client.VS2015.Release.Win64
+[2026.05.11-05.06.04:605][  0]LogDreamworld:Display: Dreamworld platform: x64
+[2026.05.11-05.06.04:605][  0]LogDreamworld:Display: Dreamworld revision: 1891197
+[2026.05.11-05.06.04:605][  0]LogDreamworld:Display: Dreamworld snapshot: 44838
+[2026.05.11-05.06.04:605][  0]LogDreamworld:Display: Dreamworld branch: exiles-stable
+[2026.05.11-05.06.04:605][  0]LogSilentEventsWorker:Warning: Failed move operation on SilentEvents log when attempting upload.
+[2026.05.11-05.06.04:605][  0]LogDreamworld:Display: Platform (.ini): <unknown>
+[2026.05.11-05.06.04:605][  0]LogDreamworld:Display: Platform: Windows
+[2026.05.11-05.06.04:605][  0]LogDreamworld:Display: .ini sub-platform prefix: WindowsSteam
+[2026.05.11-05.06.04:605][  0]Persistence:Warning: Warning Code: Game database compression is not available on this platform: Platform does not have database compression.
+[2026.05.11-05.06.04:671][  0]LogAssetRegistry: FAssetRegistry took 0.0001 seconds to start up
+[2026.05.11-05.06.04:709][  0]LogPackageLocalizationCache: Processed 6 localized package path(s) for 2 prioritized culture(s) in 0.037737 seconds
+[2026.05.11-05.06.08:423][  0]LogMaterial: Uniform references updated for custom material expression Custom.
+[2026.05.11-05.06.09:132][  0]LogStats: UGameplayTagsManager::ConstructGameplayTagTree: Construct from data asset -  0.002 s
+[2026.05.11-05.06.09:133][  0]LogStats: UGameplayTagsManager::ConstructGameplayTagTree: GameplayTagTreeChangedEvent.Broadcast -  0.000 s
+[2026.05.11-05.06.09:607][  0]LogMaterial: Uniform references updated for custom material expression Custom.
+[2026.05.11-05.06.09:619][  0]LogMaterial: Uniform references updated for custom material expression TemporalAA SampleID.
+[2026.05.11-05.06.09:928][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeVisit'
+[2026.05.11-05.06.09:928][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeVisit': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeVisit'
+[2026.05.11-05.06.09:928][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeVisit'
+[2026.05.11-05.06.09:928][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeVisit': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeVisit'
+[2026.05.11-05.06.09:928][  0]LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengeVisit.DT_BattlePassChallengeVisit'
+[2026.05.11-05.06.09:928][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeKill'
+[2026.05.11-05.06.09:928][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeKill': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeKill'
+[2026.05.11-05.06.09:928][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeKill'
+[2026.05.11-05.06.09:928][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeKill': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeKill'
+[2026.05.11-05.06.09:928][  0]LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengeKill.DT_BattlePassChallengeKill'
+[2026.05.11-05.06.09:928][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeBuff'
+[2026.05.11-05.06.09:928][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeBuff': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeBuff'
+[2026.05.11-05.06.09:928][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeBuff'
+[2026.05.11-05.06.09:928][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeBuff': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeBuff'
+[2026.05.11-05.06.09:928][  0]LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengeBuff.DT_BattlePassChallengeBuff'
+[2026.05.11-05.06.09:928][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeItem'
+[2026.05.11-05.06.09:928][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeItem': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeItem'
+[2026.05.11-05.06.09:929][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeItem'
+[2026.05.11-05.06.09:929][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeItem': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeItem'
+[2026.05.11-05.06.09:929][  0]LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengeItem.DT_BattlePassChallengeItem'
+[2026.05.11-05.06.09:929][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeHarvest'
+[2026.05.11-05.06.09:929][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeHarvest': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeHarvest'
+[2026.05.11-05.06.09:929][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeHarvest'
+[2026.05.11-05.06.09:929][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeHarvest': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeHarvest'
+[2026.05.11-05.06.09:929][  0]LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengeHarvest.DT_BattlePassChallengeHarvest'
+[2026.05.11-05.06.09:929][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeCraft'
+[2026.05.11-05.06.09:929][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeCraft': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeCraft'
+[2026.05.11-05.06.09:929][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeCraft'
+[2026.05.11-05.06.09:929][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeCraft': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeCraft'
+[2026.05.11-05.06.09:929][  0]LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengeCraft.DT_BattlePassChallengeCraft'
+[2026.05.11-05.06.09:929][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeEvent'
+[2026.05.11-05.06.09:929][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeEvent': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeEvent'
+[2026.05.11-05.06.09:929][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeEvent'
+[2026.05.11-05.06.09:929][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeEvent': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeEvent'
+[2026.05.11-05.06.09:929][  0]LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengeEvent.DT_BattlePassChallengeEvent'
+[2026.05.11-05.06.09:929][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeBounty'
+[2026.05.11-05.06.09:929][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeBounty': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeBounty'
+[2026.05.11-05.06.09:929][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeBounty'
+[2026.05.11-05.06.09:929][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeBounty': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeBounty'
+[2026.05.11-05.06.09:929][  0]LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengeBounty.DT_BattlePassChallengeBounty'
+[2026.05.11-05.06.09:930][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeRitual'
+[2026.05.11-05.06.09:930][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeRitual': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeRitual'
+[2026.05.11-05.06.09:930][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeRitual'
+[2026.05.11-05.06.09:930][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeRitual': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeRitual'
+[2026.05.11-05.06.09:930][  0]LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengeRitual.DT_BattlePassChallengeRitual'
+[2026.05.11-05.06.09:930][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeEmblem'
+[2026.05.11-05.06.09:930][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeEmblem': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeEmblem'
+[2026.05.11-05.06.09:930][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeEmblem'
+[2026.05.11-05.06.09:930][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeEmblem': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeEmblem'
+[2026.05.11-05.06.09:930][  0]LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengeEmblem.DT_BattlePassChallengeEmblem'
+[2026.05.11-05.06.09:930][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeCoffer'
+[2026.05.11-05.06.09:930][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeCoffer': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeCoffer'
+[2026.05.11-05.06.09:930][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeCoffer'
+[2026.05.11-05.06.09:930][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeCoffer': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeCoffer'
+[2026.05.11-05.06.09:930][  0]LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengeCoffer.DT_BattlePassChallengeCoffer'
+[2026.05.11-05.06.09:930][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengePurge'
+[2026.05.11-05.06.09:930][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengePurge': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengePurge'
+[2026.05.11-05.06.09:930][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengePurge'
+[2026.05.11-05.06.09:930][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengePurge': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengePurge'
+[2026.05.11-05.06.09:930][  0]LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengePurge.DT_BattlePassChallengePurge'
+[2026.05.11-05.06.09:931][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengePlaceable'
+[2026.05.11-05.06.09:932][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengePlaceable': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengePlaceable'
+[2026.05.11-05.06.09:932][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengePlaceable'
+[2026.05.11-05.06.09:932][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengePlaceable': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengePlaceable'
+[2026.05.11-05.06.09:932][  0]LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengePlaceable.DT_BattlePassChallengePlaceable'
+[2026.05.11-05.06.09:932][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeRescue'
+[2026.05.11-05.06.09:932][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeRescue': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeRescue'
+[2026.05.11-05.06.09:932][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeRescue'
+[2026.05.11-05.06.09:932][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeRescue': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeRescue'
+[2026.05.11-05.06.09:932][  0]LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengeRescue.DT_BattlePassChallengeRescue'
+[2026.05.11-05.06.09:932][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengePatron'
+[2026.05.11-05.06.09:932][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengePatron': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengePatron'
+[2026.05.11-05.06.09:932][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengePatron'
+[2026.05.11-05.06.09:932][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengePatron': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengePatron'
+[2026.05.11-05.06.09:932][  0]LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengePatron.DT_BattlePassChallengePatron'
+[2026.05.11-05.06.09:964][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/UI/W_DataCollectionPolicyAcceptanceSettings'
+[2026.05.11-05.06.09:964][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/UI/W_DataCollectionPolicyAcceptanceSettings': Can't find file '/Game/DLC/Special/UI/W_DataCollectionPolicyAcceptanceSettings'
+[2026.05.11-05.06.09:964][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/UI/W_DataCollectionPolicyAcceptanceSettings'
+[2026.05.11-05.06.09:964][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/UI/W_DataCollectionPolicyAcceptanceSettings': Can't find file '/Game/DLC/Special/UI/W_DataCollectionPolicyAcceptanceSettings'
+[2026.05.11-05.06.09:964][  0]LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/UI/W_DataCollectionPolicyAcceptanceSettings.W_DataCollectionPolicyAcceptanceSettings_C'
+[2026.05.11-05.06.09:964][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/UI/W_AccountSettings'
+[2026.05.11-05.06.09:964][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/UI/W_AccountSettings': Can't find file '/Game/DLC/Special/UI/W_AccountSettings'
+[2026.05.11-05.06.09:964][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/UI/W_AccountSettings'
+[2026.05.11-05.06.09:964][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/UI/W_AccountSettings': Can't find file '/Game/DLC/Special/UI/W_AccountSettings'
+[2026.05.11-05.06.09:964][  0]LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/UI/W_AccountSettings.W_AccountSettings_C'
+[2026.05.11-05.06.10:028][  0]LogGameplayTags:Warning: Invalid GameplayTag Item.Iron found while loading property /Script/ConanSandbox.ItemTableRow:GameplayTags.
+[2026.05.11-05.06.10:028][  0]LogGameplayTags:Warning: Invalid GameplayTag Item.Iron found while loading property /Script/ConanSandbox.ItemTableRow:GameplayTags.
+[2026.05.11-05.06.10:038][  0]LogGameplayTags:Warning: Invalid GameplayTag Item.Sorcery. Tome found while loading property /Script/ConanSandbox.ItemTableRow:GameplayTags.
+[2026.05.11-05.06.10:284][  0]LogGameplayTags:Warning: Invalid GameplayTag Culture.BlackCorsairs found while loading property /Script/ConanSandbox.ItemTableRow:GameplayTags.
+[2026.05.11-05.06.10:284][  0]LogGameplayTags:Warning: Invalid GameplayTag Culture.BlackCorsairs found while loading property /Script/ConanSandbox.ItemTableRow:GameplayTags.
+[2026.05.11-05.06.10:285][  0]LogGameplayTags:Warning: Invalid GameplayTag Culture.BlackCorsairs found while loading property /Script/ConanSandbox.ItemTableRow:GameplayTags.
+[2026.05.11-05.06.10:285][  0]LogGameplayTags:Warning: Invalid GameplayTag Culture.BlackCorsairs found while loading property /Script/ConanSandbox.ItemTableRow:GameplayTags.
+[2026.05.11-05.06.10:285][  0]LogGameplayTags:Warning: Invalid GameplayTag Culture.BlackCorsairs found while loading property /Script/ConanSandbox.ItemTableRow:GameplayTags.
+[2026.05.11-05.06.10:285][  0]LogGameplayTags:Warning: Invalid GameplayTag Culture.BlackCorsairs found while loading property /Script/ConanSandbox.ItemTableRow:GameplayTags.
+[2026.05.11-05.06.10:285][  0]LogGameplayTags:Warning: Invalid GameplayTag Culture.BlackCorsairs found while loading property /Script/ConanSandbox.ItemTableRow:GameplayTags.
+[2026.05.11-05.06.10:596][  0]LogLinker:Warning: Can't find file '/Game/Items/DT_GameItemVersionData'
+[2026.05.11-05.06.10:596][  0]LogUObjectGlobals:Warning: Failed to load '/Game/Items/DT_GameItemVersionData': Can't find file '/Game/Items/DT_GameItemVersionData'
+[2026.05.11-05.06.10:596][  0]LogLinker:Warning: Can't find file '/Game/Items/DT_GameItemVersionData'
+[2026.05.11-05.06.10:596][  0]LogUObjectGlobals:Warning: Failed to load '/Game/Items/DT_GameItemVersionData': Can't find file '/Game/Items/DT_GameItemVersionData'
+[2026.05.11-05.06.10:596][  0]LogUObjectGlobals:Warning: Failed to find object 'Object /Game/Items/DT_GameItemVersionData.DT_GameItemVersionData'
+[2026.05.11-05.06.10:607][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/RewardsTable'
+[2026.05.11-05.06.10:607][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/RewardsTable': Can't find file '/Game/DLC/Special/RewardsTable'
+[2026.05.11-05.06.10:607][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/RewardsTable'
+[2026.05.11-05.06.10:607][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/RewardsTable': Can't find file '/Game/DLC/Special/RewardsTable'
+[2026.05.11-05.06.10:607][  0]LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/RewardsTable.RewardsTable'
+[2026.05.11-05.06.10:614][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/BattlePass/BattlePassChallengesTable'
+[2026.05.11-05.06.10:614][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/BattlePass/BattlePassChallengesTable': Can't find file '/Game/DLC/Special/BattlePass/BattlePassChallengesTable'
+[2026.05.11-05.06.10:615][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/BattlePass/BattlePassChallengesTable'
+[2026.05.11-05.06.10:615][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/BattlePass/BattlePassChallengesTable': Can't find file '/Game/DLC/Special/BattlePass/BattlePassChallengesTable'
+[2026.05.11-05.06.10:615][  0]LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/BattlePass/BattlePassChallengesTable.BattlePassChallengesTable'
+[2026.05.11-05.06.10:618][  0]LogGameplayTags:Warning: Invalid GameplayTag Building.CastleCeiling found while loading property /Script/ConanSandbox.GameplayTagsOrderTableRow:Tag.
+[2026.05.11-05.06.10:618][  0]LogGameplayTags:Warning: Invalid GameplayTag Building.CastleWall found while loading property /Script/ConanSandbox.GameplayTagsOrderTableRow:Tag.
+[2026.05.11-05.06.11:173][  0]LogGameplayTags:Warning: Invalid GameplayTag Resource.Head found while loading property /Script/GameplayTags.GameplayTagQuery:TagDictionary.
+[2026.05.11-05.06.11:670][  0]UserSettings:Display: User's IP Country Code is --
+[2026.05.11-05.06.12:480][  0]SourceControl: Info Source control is disabled
+[2026.05.11-05.06.12:540][  0]SourceControl: Info Source control is disabled
+[2026.05.11-05.06.12:644][  0]SourceControl: Info Source control is disabled
+[2026.05.11-05.06.12:749][  0]SourceControl: Info Source control is disabled
+[2026.05.11-05.06.12:957][  0]LogVSAccessor:Display: Unable to create Visual Studio setup instance: 800401f0
+[2026.05.11-05.06.12:957][  0]LogVSAccessor:Display: Unable to create Visual Studio setup instance: 800401f0
+[2026.05.11-05.06.12:957][  0]LogVSAccessor:Display: Unable to create Visual Studio setup instance: 800401f0
+[2026.05.11-05.06.14:382][  0]LogCollectionManager: Loaded 0 collections in 0.001019 seconds
+[2026.05.11-05.06.14:406][  0]LogFileCache: Scanning file cache for directory 'C:/Users/rft30/AppData/Local/ConanSandbox/Saved/Collections/' took 0.01s
+[2026.05.11-05.06.14:406][  0]LogFileCache: Scanning file cache for directory 'C:/ConanDevKit/ConanExilesDevKit/Games/ConanSandbox/Content/Developers/rft30/Collections/' took 0.01s
+[2026.05.11-05.06.14:406][  0]LogDirectoryWatcher:Warning: Failed to begin reading directory changes for C:/ConanDevKit/ConanExilesDevKit/Games/ConanSandbox/Content/Developers/rft30/Collections/. Error: The system cannot find the path specified. (0x00000003)
+[2026.05.11-05.06.14:417][  0]LogFileCache: Scanning file cache for directory 'C:/ConanDevKit/ConanExilesDevKit/Games/ConanSandbox/Content/Collections/' took 0.01s
+[2026.05.11-05.06.14:417][  0]LogDirectoryWatcher:Warning: Failed to begin reading directory changes for C:/ConanDevKit/ConanExilesDevKit/Games/ConanSandbox/Content/Collections/. Error: The system cannot find the file specified. (0x00000002)
+[2026.05.11-05.06.14:417][  0]LogCollectionManager: Rebuilt the object cache for 0 collections in 0.000001 seconds (found 0 objects)
+[2026.05.11-05.06.14:417][  0]LogCollectionManager: Fixed up redirectors for 0 collections in 0.000010 seconds (updated 0 objects)
+[2026.05.11-05.06.15:295][  0]LogOnline:Display: STEAM: Loading Steam SDK 1.57
+[2026.05.11-05.06.15:627][  0]LogHoudiniEngine: Starting the Houdini Engine module.
+[2026.05.11-05.06.15:627][  0]LogHoudiniEngine: Failed locating or loading libHAPIL.dll
+[2026.05.11-05.06.15:865][  0]LogAnsel: Tried to load ../../../Engine/Plugins/Runtime/Nvidia/Ansel/Binaries/ThirdParty/AnselSDK64.dll : success=1
+[2026.05.11-05.06.16:663][  0]LogModManager: Starting mod devkit main module.
+[2026.05.11-05.06.16:664][  0]LogModManager: ModDevKit Debug Mode = false.
+[2026.05.11-05.06.16:802][  0]LogModManager: Not setting up mod runtime, not running as game/server.
+[2026.05.11-05.06.16:812][  0]LogStats: UGameplayTagsManager::ConstructGameplayTagTree: Construct from data asset -  0.003 s
+[2026.05.11-05.06.16:812][  0]LogStats: UGameplayTagsManager::ConstructGameplayTagTree: GameplayTagTreeChangedEvent.Broadcast -  0.000 s
+[2026.05.11-05.06.17:170][  0]VivoxCore: FVivoxCoreModule::StartupModule
+[2026.05.11-05.06.17:183][  0]VivoxCore: Loaded Library (../../../Games/ConanSandbox/Plugins/VivoxCoreUE4Plugin/Source/ThirdParty/VivoxCoreLibrary/Windows/vivoxsdk/x64/Release/ortp.dll)
+[2026.05.11-05.06.17:213][  0]VivoxCore: Loaded Library (../../../Games/ConanSandbox/Plugins/VivoxCoreUE4Plugin/Source/ThirdParty/VivoxCoreLibrary/Windows/vivoxsdk/x64/Release/vivoxsdk.dll)
+[2026.05.11-05.06.17:222][  0]LogUObjectArray: 75899 objects as part of root set at end of initial load.
+[2026.05.11-05.06.17:222][  0]LogUObjectAllocator: 17531112 out of 0 bytes used by permanent object pool.
+[2026.05.11-05.06.17:222][  0]LogUObjectArray: CloseDisregardForGC: 0/0 objects in disregard for GC pool
+[2026.05.11-05.06.17:231][  0]LogInit: Executing Class /Script/DWModDevKit.CookModCommandlet
+[2026.05.11-05.06.17:232][  0]LogInit: Initializing Editor Engine...
+[2026.05.11-05.06.17:232][  0]LogEngine: Initializing Engine...
+[2026.05.11-05.06.17:580][  0]LogAIModule: Creating AISystem for world Untitled
+[2026.05.11-05.06.17:624][  0]LogDerivedDataCache: Saved boot cache 0.04s 58MB C:/Users/rft30/AppData/Local/UnrealEngine/4.15/DerivedDataCache/Boot.ddc.
+[2026.05.11-05.06.17:631][  0]LogInit: Texture streaming: Disabled
+[2026.05.11-05.06.17:846][  0]LogInit: Initializing Editor Engine Completed
+[2026.05.11-05.06.19:599][  0]LogHoudiniEngineEditor: Starting the Houdini Engine Editor module.
+[2026.05.11-05.06.19:600][  0]LogCook:Warning: Unable to read previous cook inisettings for platform WindowsNoEditor invalidating cook
+[2026.05.11-05.06.19:600][  0]LogCook:Warning: Cook invalidated for platform WindowsNoEditor ini settings don't match from last cook, clearing all cooked content
+[2026.05.11-05.06.19:600][  0]LogCook:Warning: Clearing platform cooked data for WindowsNoEditor.
+[2026.05.11-05.06.29:794][  0]LogFileServer:Warning: Unreal Network File Server starting up...
+[2026.05.11-05.06.29:799][  0]LogInit: WinSock: I am AGF-Top (192.168.0.161:0)
+[2026.05.11-05.06.29:810][  0]LogFileServer:Display: Unreal Network File Server is ready for client connections on 0.0.0.0:55562!
+[2026.05.11-05.07.32:809][  0]LogNavMesh: dtNavMesh allocations: dtMeshTile (176) x m_maxTiles (50000) = 8800000 bytes, lut: dtMeshTile* (8) x m_tileLutSize (16384) = 131072 bytes
+[2026.05.11-05.07.36:662][  0]LogAnimationCompression: Building Anim DDC data for AnimSequence /Game/Characters/humans/animations/movement/male/normal/A_normal_transition_3rd_idle_to_run_fwd_M.A_normal_transition_3rd_idle_to_run_fwd_M
+[2026.05.11-05.07.36:922][  0]LogAnimationCompression: Building Anim DDC data for AnimSequence /Game/Characters/humans/animations/combat/2h_bow/A_combat_2h_bow_aim_additive_head_down90.A_combat_2h_bow_aim_additive_head_down90
+[2026.05.11-05.07.37:543][  0]LogAnimationCompression: Building Anim DDC data for AnimSequence /Game/Characters/humans/animations/movement/male/normal/A_normal_additive_3rd_lean_R.A_normal_additive_3rd_lean_R
+[2026.05.11-05.07.41:998][  0]LogK2Compiler:Warning: ValidateVariableNames name ScrollIntoView (used in /Game/UI/MainMenu/Settings/W_ServerSettingsPresets.W_ServerSettingsPresets) is already taken by /Script/ConanSandbox.RootWidget:ScrollIntoView
+[2026.05.11-05.08.35:920][  0]LogNavMesh: dtNavMesh allocations: dtMeshTile (176) x m_maxTiles (50000) = 8800000 bytes, lut: dtMeshTile* (8) x m_tileLutSize (16384) = 131072 bytes
+[2026.05.11-05.08.39:380][  0]LogMeshUtilities: (Simplygon) Saved DDC data into SourceModels (Grass05)
+[2026.05.11-05.08.40:451][  0]LogMaterial: Missing cached shader map for material M_MiasmaSmoke, compiling. 
+[2026.05.11-05.08.40:452][  0]LogTemp:Display: Added material ShaderMap 0x000002439FC92400 with Material 0x000002439FCA9A80 to ShaderMapsBeingCompiled
+[2026.05.11-05.08.40:487][  0]LogTemp:Display: Kicking off shader compilation for M_MiasmaSmoke, GameThreadShaderMap 0x000002439FC92400
+[2026.05.11-05.08.40:512][  0]LogTemp:Display: Added shader map 0x000002439FC92400 from material 0x000002439FCA8580
+[2026.05.11-05.08.40:513][  0]LogTemp:Display: Found existing compiling shader for material M_MiasmaSmoke, linking to other GameThreadShaderMap 0x000002439FC92400
+[2026.05.11-05.08.40:827][  0]LogMaterial: Missing cached shader map for material M_Conan_Legacy_Material_weapon_2K_rebuilt, compiling. 
+[2026.05.11-05.08.40:830][  0]LogTemp:Display: Added material ShaderMap 0x00000243A1C85000 with Material 0x00000243A1B9CD00 to ShaderMapsBeingCompiled
+[2026.05.11-05.08.40:961][  0]LogTemp:Display: Kicking off shader compilation for M_Conan_Legacy_Material_weapon_2K_rebuilt, GameThreadShaderMap 0x00000243A1C85000

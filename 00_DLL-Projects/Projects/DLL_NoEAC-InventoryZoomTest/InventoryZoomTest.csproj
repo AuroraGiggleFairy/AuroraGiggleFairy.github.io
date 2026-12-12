@@ -41,5 +41,6 @@
     <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(GameModDir)" SkipUnchangedFiles="false" Condition="Exists('$(SevenDaysToDieDir)\Mods')" />
     <Copy SourceFiles="$(MSBuildProjectDirectory)\Config\XUi_InGame\windows.xml" DestinationFolder="$(GameModDir)\Config\XUi_InGame" SkipUnchangedFiles="false" Condition="Exists('$(SevenDaysToDieDir)\Mods')" />
     <Copy SourceFiles="$(MSBuildProjectDirectory)\Config\Localization.csv" DestinationFolder="$(GameModDir)\Config" SkipUnchangedFiles="false" Condition="Exists('$(SevenDaysToDieDir)\Mods')" />
+    <Copy SourceFiles="$(MSBuildProjectDirectory)\ModInfo.xml" DestinationFolder="$(GameModDir)" SkipUnchangedFiles="false" Condition="Exists('$(SevenDaysToDieDir)\Mods')" />
   </Target>
 </Project>

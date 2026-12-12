@@ -1,0 +1,44 @@
+<AGF-DronesPlus>
+
+
+
+	<!-- 1. DIALOG JUNKDRONE. ADD RESPONSE_ENTRY, RESPONSE. -->
+	<insertAfter xpath="/dialogs/dialog[@id='junkDrone']/statement[@id='start']/response_entry[@id='sentry']">
+		<response_entry id="dock" />
+		<response_entry id="undock" />
+		<response_entry id="silent_on" />
+		<response_entry id="silent_off" />
+	</insertAfter>
+
+	<insertBefore xpath="/dialogs/dialog[@id='junkDrone']/statement[@id='start']/response_entry[@id='done']">
+		<response_entry id="rename" />
+		<response_entry id="take" />
+	</insertBefore>
+
+	<append xpath="/dialogs/dialog[@id='junkDrone']">
+		<response id="dock" text="dialog_drone_command_dock">
+			<requirement type="DroneState" value="NotDocked" requirementtype="Hide" />
+			<action type="Trader" id="drone_command_dock" />
+		</response>
+		<response id="undock" text="dialog_drone_command_undock">
+			<requirement type="DroneState" value="Docked" requirementtype="Hide" />
+			<action type="Trader" id="drone_command_undock" />
+		</response>
+		<response id="silent_on" text="dialog_drone_silent_on">
+			<requirement type="DroneState" value="QuietOff" requirementtype="Hide" />
+			<action type="Trader" id="drone_silent_on" />
+		</response>
+		<response id="silent_off" text="dialog_drone_silent_off">
+			<requirement type="DroneState" value="QuietOn" requirementtype="Hide" />
+			<action type="Trader" id="drone_silent_off" />
+		</response>
+		<response id="rename" text="dialog_drone_command_rename">
+			<action type="Trader" id="drone_command_rename" />
+		</response>
+		<response id="take" text="lblContextActionTake">
+			<requirement type="DroneState" value="CanTake" requirementtype="Hide" />
+			<action type="Trader" id="drone_command_take" />
+		</response>
+	</append>
+
+</AGF-DronesPlus>

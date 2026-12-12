@@ -97,24 +97,26 @@ namespace ModSync
 					return true;
 				}
 
-				// A different game version needs a different download, not a mod sync.
-				if (!__instance.compatVersion.EqualsMinor(Constants.cVersionInformation))
-				{
-					ModSyncCommon.Warn("Server runs " + __instance.compatVersion.LongStringNoBuild
-						+ " but this game is " + Constants.cVersionInformation.LongStringNoBuild
-						+ ". Mod sync cannot fix a version mismatch.");
-					return true;
-				}
-
 				// EAC servers cannot load the DLL mods this is built for.
 				if (__instance.serverUseEAC)
 				{
 					return true;
 				}
 
+				bool gameMismatch = !__instance.compatVersion.EqualsMinor(Constants.cVersionInformation);
 				if (!ServerRunsModSync(mappings))
 				{
-					ModSyncCommon.Info("Server does not run ModSync. Joining normally.");
+					if (gameMismatch)
+					{
+						ModSyncCommon.Warn("Server runs " + __instance.compatVersion.LongStringNoBuild
+							+ " but this game is " + Constants.cVersionInformation.LongStringNoBuild
+							+ ". This server does not run ModSync.");
+					}
+					else
+					{
+						ModSyncCommon.Info("Server does not run ModSync. Joining normally.");
+					}
+
 					return true;
 				}
 
@@ -126,6 +128,15 @@ namespace ModSync
 				}
 
 				ModSyncClient.Begin();
+				if (gameMismatch)
+				{
+					ModSyncClient.NoteGameMismatch(
+						(int)__instance.compatVersion.ReleaseType,
+						__instance.compatVersion.Major,
+						__instance.compatVersion.Minor,
+						__instance.compatVersion.LongStringNoBuild);
+				}
+
 				return false;
 			}
 			catch (Exception ex)

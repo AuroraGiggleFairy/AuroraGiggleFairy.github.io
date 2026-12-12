@@ -1,0 +1,24 @@
+<AGFVanillaPlus-SmeltingPlus>
+
+
+
+	<!-- 1. STYLE WORKSTATION.RESERVE.NAME. CHANGE WIDTH. -->
+	<set xpath="/styles/style[@name='workstation.reserve.name']/style_entry[@name='width']/@value">64</set>
+
+
+
+	<!-- 2. STYLE WORKSTATION.RESERVE.WEIGHT. CHANGE WIDTH. -->
+	<set xpath="/styles/style[@name='workstation.reserve.weight']/style_entry[@name='width']/@value">63</set>
+
+
+
+	<!-- 3. NEW STYLE. WORKSTATION.AGF. -->
+	<append xpath="/styles">
+		<style name="workstation.agf" type="label">
+			<style_entry name="depth" value="2"/>
+			<style_entry name="height" value="24"/>
+			<style_entry name="width" value="7"/>
+		</style>
+	</append>
+
+</AGFVanillaPlus-SmeltingPlus>

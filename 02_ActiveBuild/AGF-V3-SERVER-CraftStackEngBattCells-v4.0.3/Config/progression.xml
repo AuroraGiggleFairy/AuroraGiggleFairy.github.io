@@ -1,0 +1,49 @@
+<AGFVanillaPlus-CraftStackEngBattCells>
+
+
+
+	<!-- 1. REMOVES CAR BATTERY AS ITS OWN DISPLAY LINE. -->
+	<remove xpath="/progression/crafting_skills/crafting_skill[@name='craftingElectrician']/display_entry[@icon='carBattery']"/>
+
+
+
+	<!-- 2. ADDS CAR BATTERY WITHIN THE BATTERY BANK DISPLAY. -->
+	<append xpath="/progression/crafting_skills/crafting_skill[@name='craftingElectrician']/display_entry[@icon='batterybank']/unlock_entry/@item">,carBattery</append>
+
+
+
+	<!-- 3. REMOVES OLD LEVELING AND TIERS OF CARBATTERY. -->
+	<remove xpath="/progression/crafting_skills/crafting_skill[@name='craftingElectrician']/effect_group/passive_effect[@name='CraftingTier']"/>
+
+	<remove xpath="/progression/crafting_skills/crafting_skill[@name='craftingElectrician']/effect_group/passive_effect[@tags='carBattery']"/>
+
+
+
+	<!-- 4. ADDS CAR BATTERY TO THE LEVEL 55 ITEMS. -->
+
+
+
+	<!-- 5. CURRENTLY MY ALL DOORS SETS THIS AND NOW ADDS THE CAR BATTERY. -->
+	<append xpath="/progression/crafting_skills/crafting_skill[@name='craftingElectrician']/effect_group/passive_effect[@level='55,100']/@tags">,carBattery</append>
+
+
+
+	<!-- 6. ADDS ENGINE TO LEVEL 45 ITEMS. -->
+	<append xpath="/progression/crafting_skills/crafting_skill[@name='craftingElectrician']/display_entry[@icon='motionsensor']/unlock_entry/@item">,smallEngine</append>
+
+	<append xpath="/progression/crafting_skills/crafting_skill[@name='craftingElectrician']/effect_group/passive_effect[@level='45,100']/@tags">,smallEngine</append>
+
+
+
+	<!-- 7. ADDS SOLAR BANKS AND SOLAR CELLS AT ELECTRICIAN 100. -->
+	<insertafter xpath="/progression/crafting_skills/crafting_skill[@name='craftingElectrician']/display_entry[@icon='batterybank']">
+		<display_entry icon="solarbank" name_key="electricianAGF" has_quality="false" unlock_level="100" >
+			<unlock_entry item="solarbank,solarCell" unlock_tier="1" />
+		</display_entry>
+	</insertafter>
+
+	<append xpath="/progression/crafting_skills/crafting_skill[@name='craftingElectrician']/effect_group">
+		<passive_effect name="RecipeTagUnlocked" operation="base_set" level="100" value="1" tags="solarbank,solarCell"/>
+	</append>
+
+</AGFVanillaPlus-CraftStackEngBattCells>

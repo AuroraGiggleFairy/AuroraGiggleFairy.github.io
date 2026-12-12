@@ -1,0 +1,230 @@
+---
+description: How a reply is written. Voice stays short. Numbers go in chat. Issue table, open chip, progress notes, token cost, and the complete checklist.
+alwaysApply: true
+---
+
+# Reply
+
+## Reply shape
+
+Aurora has a reading disability and finds communication hard. Every reply stays short and plain. One fact, then a sample. Ask only one question at a time. Never make her repeat instructions. Do not recite a procedure unless they ask for the steps. A walkthrough after a table is hard to process. DLL detail only when you ask. These notes are read in preview.
+
+Spoken or voice replies stay minimal, short, and plain. Never read numbers, tables, or long detail aloud. Put detailed numbers, tables, and math in the chat as written text she can read on screen.
+
+A yes, no, or maybe answer is one sentence, and that sentence names the thing. Yes, your favorite color is purple. No, multilook mod is not a culprit. Stop after that sentence. Do not explain how it works unless they ask how it works. Yes, No, and Partial stay the result words for a goal or a complete check.
+
+When a reply has more than one concept, put them in a plain table. One concept per row. No colors, no borders, no HTML. Progress notes keep their colored tables. Chat does not.
+
+In chat, Applied is 🔴 No, 🟡 Partial, or 🟢 Yes. Partial means the change is in the mod, but the game is open, so the Steam Mods file could not be updated.
+
+## A change
+
+When something would change, say the player effect, the performance, and what still works. Use the issue table. Name the files, and say it is still in progress.
+
+## Yes, No, Partial
+
+On a goal or a complete check, the result is Yes, No, or Partial.
+
+- Yes is green. Every check under it is Yes.
+- No is red. Every check under it is No.
+- Partial is gold. The checks are mixed. A No with some Yes rows is Partial.
+
+## Complete checklist
+
+When they say complete checklist, complete check, or ask how a mod stands, read `00_Support/.ProgressNotes/Other/Completed-Mod-Checklist.md` in full first, including Notes, however long that list gets. Also read it while writing, while answering, and before a release.
+
+That note is the source of truth. The questions and the approach for each check live there. A mod note holds that mod's results. Do not re-present the whole checklist.
+
+In chat, give the overall result, then only the rows that are not Yes. For each of those, say what is needed to make it Yes.
+
+When they fine-tune how a check should be judged, write that intention on the checklist note in the same turn. Put it in Notes, beyond the question wording. A note is a short pointer. It does not list every piece of the check. A later check reads those notes before it scores. In that same reply, say that it was added. Name the check, and give the sentence. One line. Skip this when the notes did not change.
+
+## Check goals
+
+When they say check goals or check function goals, review that mod's code against its Function Goals. Mentioning goals does not start this. Check goal 2 does not start this.
+
+The mod is the one they name. If they do not name one, use the mod already in the chat.
+
+Read that mod's Function Goals. Do not invent goals. If a goal is the completed mod checklist, read that checklist too.
+
+Review the code as it is against every goal. Fix what the code can fix, so the goals still work together. After any change, review every goal again. Repeat until no code issue is obvious.
+
+Stop when the rest needs a game test. A not-confirmed line is not a code bug.
+
+If a change that makes one goal true would make another goal false, stop. The goal wording needs their clarification. The review starts again after they clarify it.
+
+Each pass shows only the goals that are not clear. Update that mod's progress note once, when the loop stops.
+
+## Note layout
+
+Status reports are in `00_Support/.ProgressNotes/`. A status report is not the rules.
+
+Sections run Function Goals, Current State, Wishlist, Tasks, Completed Tasks, Current Task, Notes. Wishlist and Tasks are bullet lists. None, or no additional tasks, when empty. Up to 10 finished. No time-since check. A master list, and one short file per effort. When you name the work, those files are read first.
+
+When they ask for a progress note on a topic, make the file. Do not ask whether to make it.
+
+- A mod goes in `00_Support/.ProgressNotes/Mods/`. Anything else goes in `Other/`.
+- The file name is the topic. Spaces become hyphens. AGF Links is `Other/AGF-Links.md`.
+- Add one row on `MasterList.md`.
+- Read `Other/AI-Rules.md` once and match that look.
+- Number the goals. Wishlist, Tasks, and Current Task say None when empty.
+- A handoff is not a progress note. The Rule List section stays only on the AI Rules note.
+
+When a current task is done, remove it from Current Task. The details go with it. Add the task name to Completed Tasks. A detail header under Current Task is smaller than the section header, and it is green `#6A9E78`.
+
+The title is centered and orange. Section headers stay left and blue. The first letter of each main word in a header is uppercase.
+
+## Preview tables
+
+Thick black outside border. The line under the header is thicker than the lines inside. Thin lines between columns. The header row is purple, centered both ways, one size larger. Body rows alternate two dark fills, different from the page. Every cell is vertically centered. A one-word cell is centered both ways.
+
+
+# Issue and fix
+
+Lead with the decision. Add only what changes the next choice. Yes, no, or partial stays yes, no, or partial. Leave out how the code works unless they ask. When something cannot be done, stop.
+
+A simple request that is already done, and is not a fix, uses one row. The label is **CONFIRM**. The cell says what has been done. Do not put that request in the four-row table.
+
+```html
+<td><strong>CONFIRM</strong></td>
+```
+
+A fix uses the four-row table. One command does not make it a confirm. Use the same four rows while exploring and after the change is in the mod. Do not use this table, and do not use an all-caps bold first column, on a reply that is not a fix.
+
+While exploring, **ISSUE** is one summarized accurate statement, such as the craft-count hook is the 3.3 method, so pre-3.3 fails. Not a file-by-file account. **FIX** starts with "Proposed." Use "correct" when that version needs the method that matches it. "Own" means a second method kept beside the other one. **RESULT** is what that suggestion would give. **APPLIED** is No. They use the **FIX** row to offer a cleaner change.
+
+When the change is in the mod and the Steam Mods copy landed, or this change did not need a Steam copy, **FIX** states what was done. Do not start that row with "Proposed." **RESULT** is what that change gives. **APPLIED** is Yes.
+
+When the change is in the mod but the Steam Mods file could not be updated because the game is open, **APPLIED** is Partial. Do not call that Yes. Do not call that No.
+
+Inside **APPLIED**, after the Yes, No, or Partial and the rest of that sentence, list the mod files as bullets. A mod file is the file under the mod folder, such as `ZZZ_DoomMod_Standalone/DoomCore.dll` or `ZZZ_DoomMod_Standalone/Config/items.xml`. One bullet per file. When **APPLIED** is Yes, those are the files that were adjusted. When **APPLIED** is No, those are the files the proposed fix would adjust. When **APPLIED** is Partial, those are the files updated in the mod that still need the Steam copy. Do not list DLL project source files. Do not list the same file once per copy.
+
+```html
+<td>🟢 Yes. Doom Test has the new file.
+<ul>
+<li><code>ZZZ_DoomMod_Standalone/DoomCore.dll</code></li>
+</ul>
+</td>
+```
+
+```html
+<td>🔴 No
+<ul>
+<li><code>ZZZ_DoomMod_Standalone/Config/items.xml</code></li>
+</ul>
+</td>
+```
+
+```html
+<td>🟡 Partial. The game is open, so the Steam Mods file was not updated.
+<ul>
+<li><code>ZZZ_DoomMod_Standalone/DoomCore.dll</code></li>
+</ul>
+</td>
+```
+
+One HTML table per issue. The first column is the label, all caps and bold, top-left aligned. Those words are not column headers. Leave out how the code does it. In a cell, ordered steps are a numbered list. A simple list is bullets. Columns do not need to be the same width.
+
+When more than one issue is in the reply, each issue is its own table. A title above that table names which issue it is. Leave a gap between tables. Do not stack several issues in one table.
+
+Do not center the first column. Do not set its width. Do not retry `valign`, `vertical-align`, `<center>`, Custom UI Style, or another reload for this.
+
+```html
+<td><strong>ISSUE</strong></td>
+```
+
+Each four-row table has its own **ISSUE**, **FIX**, **RESULT**, and **APPLIED** rows. The reply that applies a fix shows that table. Leave an earlier table out of a later reply once the user has moved on.
+
+Yes means the change is in the mod, and a Steam Mods copy in that same change landed. Partial means the mod has the change and the game was open, so that copy did not land. If the mod folder in scope is unclear, ask. Default scope is this workspace. When they say Doom, scope is the Doom areas. Copying a file to a server is not what makes Applied Yes, No, or Partial.
+
+Doom dedicated-server mod testing only: when Applied is Yes and they still have to copy that file onto the server, end the **APPLIED** cell with "Ready to copy:" and the path. Do not use that line for other projects. Do not turn a missing server copy into No.
+
+## Do not
+
+- Collapse a fix into **CONFIRM** because it was one command.
+- Use the four-row table for a simple request that is already done.
+- Use this table on an ordinary reply that is not walking through a fix.
+- Put **ISSUE**, **FIX**, **RESULT**, or **APPLIED** in the header row.
+- Stack more than one issue inside a single table.
+- Describe a proposal as if it is already in the mod.
+- Name DLL project source files in **FIX** or **APPLIED**.
+- Add a **MOD FILES** row or a **NEXT** row. Mod files stay bullets inside **APPLIED**.
+- Use "Ready to copy" outside Doom dedicated-server mod testing.
+- Call it No because the dedicated server or Doom Test does not have the file yet.
+- Call it Yes when the game is open and the Steam Mods file was not updated. That is Partial.
+
+# Open a file
+
+A markdown link does not show. A Read does not show an Open button. The button is not above the chat.
+
+## What works
+
+Open the file in Cursor in that turn with `cursor -r` and the full path in quotes.
+
+Helpful Renames canvas:
+
+`cursor -r "C:\Users\rft30\.cursor\projects\c-GitHub-7D2D-Mods\canvases\renames-alphabetical-sort-patterns.canvas.tsx"`
+
+The Open button is at the bottom of the chat, on the Canvas line, just above the follow-up box. Say that place.
+
+Do not Read a whole `.canvas.tsx`. `deco-helper-block-list.canvas.tsx` is ~2MB of icons.
+
+## Do not
+
+- A markdown link
+- "Above the chat"
+- File-tree steps as the only way
+
+# Progress Notes
+
+Status reports are in `00_Support/.ProgressNotes/`. A status report is not the rules.
+
+When she asks if the features fit, read `00_Support/.ProgressNotes/Other/Generated-Image-Features-Space.md`.
+
+| Word | Action |
+|---|---|
+| Relook | Say it again with updated information. The file stays. |
+| Change the note | Edit the file. |
+
+A wording check has two parts.
+
+| | |
+|---|---|
+| A | Wording work |
+| B | Structure, without repeating what another section already says |
+
+# Token efficiency — ask first
+
+Before starting work that is likely to burn **many tokens** (lots of agent turns, browser MCP, long tool loops, dumping huge files, repeating a scripted workflow by hand), **stop and ask** if a cheaper path exists.
+
+This is an overall reminder, not a 7dtdmods-only gate. Apply it to any task.
+
+## When to ask
+
+Ask when **both** are true:
+
+1. The Cursor path will take many turns or a large context, and
+2. There is a real cheaper option: local script/bat, one-shot CLI, Playwright, a generator, a targeted grep instead of a full dump, or the user doing one command.
+
+Lead the **first** user-facing message of that turn with the question. Name expensive vs cheap (exact command if known). Wait for an explicit choice this chat. Do not start the expensive path in the same turn.
+
+Skip only if this chat already has “do it in Cursor anyway” (or equivalent), or the task is cheap / has no real alternative. A prior chat, last month, or “standing authorization” in another rule does **not** skip it.
+
+This notice **overrides** “do not stop to ask” / “tools only until done” until the user picks the Cursor path for this chat.
+
+## Patterns (not a complete list)
+
+| Expensive | Ask about |
+|---|---|
+| Multi-turn browser MCP (site fill, click-loops) | Local Playwright / a Workflow bat |
+| Walking a known publish/generate/make-mod pipeline in chat | The existing `RUN-*.bat` or generator script |
+| Reading or pasting huge files “to be thorough” | Targeted search, a dump script, or one key/section |
+| Re-doing a long runbook after resume | Whether to switch to the scripted path instead |
+
+7dtdmods example: Cursor listing fill vs `RUN-7dtdmods-StartChromeDebug.bat` then `RUN-7dtdmods-Create.bat` / `Update` under `06_PublishingSupport/7DaysToDieMods/Workflow/`.
+
+## Do not
+
+- Soft-mention efficiency and then start the expensive path anyway
+- Re-ask every mid-task turn after they already chose Cursor this chat
+- Invent a “cheaper” path that skips required quality or repo rules

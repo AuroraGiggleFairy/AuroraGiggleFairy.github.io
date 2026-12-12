@@ -1,6 +1,7 @@
 using System;
 using System.Reflection;
 
+// Reads the game version once, so Sorting Cart uses the right code path.
 namespace SortingCart
 {
 	internal static class GameVersion

@@ -1,5 +1,6 @@
 using UnityEngine;
 
+// Screamer Alert on-screen alert window.
 public class XUiC_ScreamerAlerts : XUiController
 {
     public static XUiC_ScreamerAlerts Instance;

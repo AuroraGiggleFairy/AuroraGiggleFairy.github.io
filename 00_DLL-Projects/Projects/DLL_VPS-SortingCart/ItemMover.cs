@@ -1,3 +1,4 @@
+// Moves like items between bags, carts and chests.
 namespace SortingCart
 {
 	internal static class ItemMover
@@ -12,25 +13,51 @@ namespace SortingCart
 			int moved = 0;
 			for (int s = 0; s < source.Items.Length; s++)
 			{
-				if (ItemStack.Empty.Equals(source.Items[s]) || source.IsSlotLocked(s))
+				ItemStack slot = source.Items[s];
+				if (slot == null || slot.IsEmpty() || source.IsSlotLocked(s))
 				{
 					continue;
 				}
 
-				moved += MoveStack(source.Items, s, dest, likeItemsOnly, () => source.UpdateSlot(s, source.Items[s]));
-			}
+				ItemValue want = StackAccess.Value(slot);
+				int have = StackAccess.Count(slot);
+				if (want == null || want.type < 1 || have < 1)
+				{
+					continue;
+				}
 
-			if (moved > 0)
-			{
-				source.SetModified();
-				dest.SetModified();
-				SortDest(dest);
+				if (likeItemsOnly && CountType(dest, want.type) <= 0)
+				{
+					continue;
+				}
+
+				int destBefore = CountType(dest, want.type);
+				int placed = PlaceIntoDest(dest, want, have);
+				int gained = CountType(dest, want.type) - destBefore;
+				if (gained < 1)
+				{
+					continue;
+				}
+
+				if (gained > placed)
+				{
+					gained = placed;
+				}
+
+				if (gained > have)
+				{
+					gained = have;
+				}
+
+				int remain = have - gained;
+				source.SetItemSilent(s, remain <= 0 ? ItemStack.Empty : new ItemStack(want.Clone(), remain));
+				moved += gained;
 			}
 
 			return moved;
 		}
 
-		public static int MoveLikeItemsFromBag(Bag bag, StorageBox dest, bool likeItemsOnly)
+		public static int MoveLikeItemsFromBag(Bag bag, StorageBox dest, bool likeItemsOnly, bool[] skip = null)
 		{
 			if (bag == null || dest?.Items == null)
 			{
@@ -46,28 +73,108 @@ namespace SortingCart
 			int moved = 0;
 			for (int s = 0; s < slots.Length; s++)
 			{
-				if (ItemStack.Empty.Equals(slots[s]) || StorageUtil.IsBagSlotLocked(bag, s))
+				if (skip != null && s < skip.Length && skip[s])
 				{
 					continue;
 				}
 
-				int before = StackAccess.Count(slots[s]);
-				MoveStack(slots, s, dest, likeItemsOnly, null);
-				int after = ItemStack.Empty.Equals(slots[s]) ? 0 : StackAccess.Count(slots[s]);
-				if (after != before)
+				ItemStack slot = slots[s];
+				if (slot == null || slot.IsEmpty() || StorageUtil.IsBagSlotLocked(bag, s))
 				{
-					BagAccess.SetSlot(bag, s, after == 0 ? ItemStack.Empty : slots[s]);
-					moved += before - after;
+					continue;
 				}
-			}
 
-			if (moved > 0)
-			{
-				dest.SetModified();
-				SortDest(dest);
+				ItemValue want = StackAccess.Value(slot);
+				int have = StackAccess.Count(slot);
+				if (want == null || want.type < 1 || have < 1)
+				{
+					continue;
+				}
+
+				if (likeItemsOnly && CountType(dest, want.type) <= 0)
+				{
+					continue;
+				}
+
+				int destBefore = CountType(dest, want.type);
+				int placed = PlaceIntoDest(dest, want, have);
+				int gained = CountType(dest, want.type) - destBefore;
+				if (gained < 1)
+				{
+					continue;
+				}
+
+				if (gained > placed)
+				{
+					gained = placed;
+				}
+
+				if (gained > have)
+				{
+					gained = have;
+				}
+
+				int remain = have - gained;
+				BagAccess.SetSlot(bag, s, remain <= 0 ? ItemStack.Empty : new ItemStack(want.Clone(), remain));
+				moved += gained;
 			}
 
 			return moved;
+		}
+
+		public static int TakeLikeItemsFromBagOnly(Bag bag, System.Collections.Generic.IList<StorageBox> dests)
+		{
+			_ = bag;
+			_ = dests;
+			return 0;
+		}
+
+		private static int LikeItemRoom(StorageBox dest, ItemValue want)
+		{
+			if (dest?.Items == null || want == null)
+			{
+				return 0;
+			}
+
+			int type = want.type;
+			int max = want.ItemClass?.Stacknumber != null ? want.ItemClass.Stacknumber.Value : 1;
+			if (max < 1)
+			{
+				max = 1;
+			}
+
+			bool found = false;
+			int room = 0;
+			int empty = 0;
+			for (int i = 0; i < dest.Items.Length; i++)
+			{
+				if (dest.IsSlotLocked(i))
+				{
+					continue;
+				}
+
+				ItemStack stack = dest.Items[i];
+				if (stack == null || stack.IsEmpty())
+				{
+					empty++;
+					continue;
+				}
+
+				ItemValue destValue = StackAccess.Value(stack);
+				if (!SameKind(destValue, want))
+				{
+					continue;
+				}
+
+				found = true;
+				int space = max - StackAccess.Count(stack);
+				if (space > 0)
+				{
+					room += space;
+				}
+			}
+
+			return found ? room + empty * max : 0;
 		}
 
 		public static int MoveLikeItemsFromBagToBag(Bag source, Bag dest, bool likeItemsOnly)
@@ -78,17 +185,53 @@ namespace SortingCart
 			}
 
 			ItemStack[] sourceSlots = BagAccess.GetSlots(source);
-			ItemStack[] destSlots = BagAccess.GetSlots(dest);
-			if (sourceSlots == null || destSlots == null)
+			if (sourceSlots == null)
 			{
 				return 0;
 			}
 
-			int moved = MoveLikeItemsToBagSlots(sourceSlots, source, destSlots, BagAccess.LockedSlots(dest), likeItemsOnly);
-			if (moved > 0)
+			int moved = 0;
+			for (int s = 0; s < sourceSlots.Length; s++)
 			{
-				BagAccess.SetSlots(dest, destSlots);
-				SortBag(dest);
+				ItemStack slot = sourceSlots[s];
+				if (slot == null || slot.IsEmpty() || StorageUtil.IsBagSlotLocked(source, s))
+				{
+					continue;
+				}
+
+				ItemValue want = StackAccess.Value(slot);
+				int have = StackAccess.Count(slot);
+				if (want == null || want.type < 1 || have < 1)
+				{
+					continue;
+				}
+
+				if (likeItemsOnly && CountTypeBag(dest, want.type) <= 0)
+				{
+					continue;
+				}
+
+				int destBefore = CountTypeBag(dest, want.type);
+				int placed = PlaceIntoBag(dest, want, have);
+				int gained = CountTypeBag(dest, want.type) - destBefore;
+				if (gained < 1)
+				{
+					continue;
+				}
+
+				if (gained > placed)
+				{
+					gained = placed;
+				}
+
+				if (gained > have)
+				{
+					gained = have;
+				}
+
+				int remain = have - gained;
+				BagAccess.SetSlot(source, s, remain <= 0 ? ItemStack.Empty : new ItemStack(want.Clone(), remain));
+				moved += gained;
 			}
 
 			return moved;
@@ -99,14 +242,14 @@ namespace SortingCart
 			int moved = 0;
 			for (int s = 0; s < sourceSlots.Length; s++)
 			{
-				if (ItemStack.Empty.Equals(sourceSlots[s]) || StorageUtil.IsBagSlotLocked(source, s))
+				if (sourceSlots[s] == null || sourceSlots[s].IsEmpty() || StorageUtil.IsBagSlotLocked(source, s))
 				{
 					continue;
 				}
 
 				int before = StackAccess.Count(sourceSlots[s]);
 				MoveStackToArray(sourceSlots, s, destItems, destLocks, likeItemsOnly);
-				int after = ItemStack.Empty.Equals(sourceSlots[s]) ? 0 : StackAccess.Count(sourceSlots[s]);
+				int after = sourceSlots[s] == null || sourceSlots[s].IsEmpty() ? 0 : StackAccess.Count(sourceSlots[s]);
 				if (after != before)
 				{
 					BagAccess.SetSlot(source, s, after == 0 ? ItemStack.Empty : sourceSlots[s]);
@@ -127,7 +270,7 @@ namespace SortingCart
 			int moved = 0;
 			for (int s = 0; s < source.Items.Length; s++)
 			{
-				if (ItemStack.Empty.Equals(source.Items[s]) || source.IsSlotLocked(s))
+				if (source.Items[s] == null || source.Items[s].IsEmpty() || source.IsSlotLocked(s))
 				{
 					continue;
 				}
@@ -162,7 +305,7 @@ namespace SortingCart
 				}
 
 				ItemValue destValue = StackAccess.Value(dest.Items[t]);
-				if (destValue == null || stackValue == null || destValue.ItemClass != stackValue.ItemClass)
+				if (!SameKind(destValue, stackValue))
 				{
 					continue;
 				}
@@ -216,7 +359,7 @@ namespace SortingCart
 				}
 
 				ItemValue destValue = StackAccess.Value(destItems[t]);
-				if (destValue == null || stackValue == null || destValue.ItemClass != stackValue.ItemClass)
+				if (!SameKind(destValue, stackValue))
 				{
 					continue;
 				}
@@ -263,6 +406,273 @@ namespace SortingCart
 			}
 
 			return start - StackAccess.Count(stack);
+		}
+
+		public static int MoveLikeItemsToBag(StorageBox source, Bag dest, bool likeItemsOnly)
+		{
+			if (source?.Items == null || dest == null)
+			{
+				return 0;
+			}
+
+			int moved = 0;
+			for (int s = 0; s < source.Items.Length; s++)
+			{
+				ItemStack slot = source.Items[s];
+				if (slot == null || slot.IsEmpty() || source.IsSlotLocked(s))
+				{
+					continue;
+				}
+
+				ItemValue want = StackAccess.Value(slot);
+				int have = StackAccess.Count(slot);
+				if (want == null || want.type < 1 || have < 1)
+				{
+					continue;
+				}
+
+				if (likeItemsOnly && CountTypeBag(dest, want.type) <= 0)
+				{
+					continue;
+				}
+
+				int destBefore = CountTypeBag(dest, want.type);
+				int placed = PlaceIntoBag(dest, want, have);
+				int gained = CountTypeBag(dest, want.type) - destBefore;
+				if (gained < 1)
+				{
+					continue;
+				}
+
+				if (gained > placed)
+				{
+					gained = placed;
+				}
+
+				if (gained > have)
+				{
+					gained = have;
+				}
+
+				int remain = have - gained;
+				source.UpdateSlot(s, remain <= 0 ? ItemStack.Empty : new ItemStack(want.Clone(), remain));
+				moved += gained;
+			}
+
+			if (moved > 0)
+			{
+				source.SetModified();
+			}
+
+			return moved;
+		}
+
+		private static int CountTypeBag(Bag dest, int type)
+		{
+			ItemStack[] slots = BagAccess.GetSlots(dest);
+			if (slots == null || type < 1)
+			{
+				return 0;
+			}
+
+			int count = 0;
+			for (int i = 0; i < slots.Length; i++)
+			{
+				if (StorageUtil.IsBagSlotLocked(dest, i))
+				{
+					continue;
+				}
+
+				ItemStack stack = slots[i];
+				if (stack == null || stack.IsEmpty())
+				{
+					continue;
+				}
+
+				ItemValue value = StackAccess.Value(stack);
+				if (value != null && value.type == type)
+				{
+					count += StackAccess.Count(stack);
+				}
+			}
+
+			return count;
+		}
+
+		private static int PlaceIntoBag(Bag dest, ItemValue want, int count)
+		{
+			ItemStack[] slots = BagAccess.GetSlots(dest);
+			if (slots == null)
+			{
+				return 0;
+			}
+
+			int left = count;
+			int max = MaxStack(want);
+			for (int t = 0; t < slots.Length && left > 0; t++)
+			{
+				if (StorageUtil.IsBagSlotLocked(dest, t))
+				{
+					continue;
+				}
+
+				ItemStack slot = slots[t];
+				if (slot == null || slot.IsEmpty())
+				{
+					continue;
+				}
+
+				ItemValue destValue = StackAccess.Value(slot);
+				if (destValue == null || destValue.type != want.type)
+				{
+					continue;
+				}
+
+				int space = max - StackAccess.Count(slot);
+				if (space <= 0)
+				{
+					continue;
+				}
+
+				int take = left < space ? left : space;
+				BagAccess.SetSlot(dest, t, new ItemStack(destValue.Clone(), StackAccess.Count(slot) + take));
+				left -= take;
+			}
+
+			for (int t = 0; t < slots.Length && left > 0; t++)
+			{
+				if (StorageUtil.IsBagSlotLocked(dest, t))
+				{
+					continue;
+				}
+
+				ItemStack slot = slots[t];
+				if (slot != null && !slot.IsEmpty())
+				{
+					continue;
+				}
+
+				int take = left < max ? left : max;
+				BagAccess.SetSlot(dest, t, new ItemStack(want.Clone(), take));
+				left -= take;
+			}
+
+			return count - left;
+		}
+
+		private static int CountType(StorageBox dest, int type)
+		{
+			if (dest?.Items == null || type < 1)
+			{
+				return 0;
+			}
+
+			int count = 0;
+			for (int i = 0; i < dest.Items.Length; i++)
+			{
+				ItemStack stack = dest.Items[i];
+				if (stack == null || stack.IsEmpty())
+				{
+					continue;
+				}
+
+				ItemValue value = StackAccess.Value(stack);
+				if (value != null && value.type == type)
+				{
+					count += StackAccess.Count(stack);
+				}
+			}
+
+			return count;
+		}
+
+		private static int PlaceIntoDest(StorageBox dest, ItemValue want, int count)
+		{
+			int left = count;
+			int max = MaxStack(want);
+			for (int t = 0; t < dest.Items.Length && left > 0; t++)
+			{
+				if (dest.IsSlotLocked(t))
+				{
+					continue;
+				}
+
+				ItemStack slot = dest.Items[t];
+				if (slot == null || slot.IsEmpty())
+				{
+					continue;
+				}
+
+				ItemValue destValue = StackAccess.Value(slot);
+				if (destValue == null || destValue.type != want.type)
+				{
+					continue;
+				}
+
+				int space = max - StackAccess.Count(slot);
+				if (space <= 0)
+				{
+					continue;
+				}
+
+				int take = left < space ? left : space;
+				dest.SetItemSilent(t, new ItemStack(destValue.Clone(), StackAccess.Count(slot) + take));
+				left -= take;
+			}
+
+			for (int t = 0; t < dest.Items.Length && left > 0; t++)
+			{
+				if (dest.IsSlotLocked(t))
+				{
+					continue;
+				}
+
+				ItemStack slot = dest.Items[t];
+				if (slot != null && !slot.IsEmpty())
+				{
+					continue;
+				}
+
+				int take = left < max ? left : max;
+				dest.SetItemSilent(t, new ItemStack(want.Clone(), take));
+				left -= take;
+			}
+
+			return count - left;
+		}
+
+		private static int MaxStack(ItemValue want)
+		{
+			ItemClass itemClass = want?.ItemClass;
+			if (itemClass == null && want != null && want.type > 0)
+			{
+				itemClass = ItemClass.GetForId(want.type);
+			}
+
+			int max = 1;
+			if (itemClass != null)
+			{
+				if (itemClass.Stacknumber != null && itemClass.Stacknumber.Value > 0)
+				{
+					max = itemClass.Stacknumber.Value;
+				}
+				else if (itemClass.MaxCount > 0)
+				{
+					max = itemClass.MaxCount;
+				}
+			}
+
+			return max < 1 ? 1 : max;
+		}
+
+		private static bool SameKind(ItemValue a, ItemValue b)
+		{
+			if (a == null || b == null || a.type < 1 || b.type < 1)
+			{
+				return false;
+			}
+
+			return a.type == b.type;
 		}
 
 		private static bool IsLocked(PackedBoolArray locks, int index)

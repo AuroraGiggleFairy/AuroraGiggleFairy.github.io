@@ -1,6 +1,7 @@
 using System;
 using HarmonyLib;
 
+// Loot Timer Holds entry point: applies the Harmony patches when the game starts.
 namespace LootTimerHolds
 {
     public class ModAPI : IModApi

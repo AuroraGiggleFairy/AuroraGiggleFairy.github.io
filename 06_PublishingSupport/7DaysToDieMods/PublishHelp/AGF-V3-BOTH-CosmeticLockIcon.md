@@ -1,6 +1,6 @@
-# AGF-V3-BOTH-CosmeticLockIcon v3.1.3
+# AGF-V3-BOTH-CosmeticLockIcon v3.2.0
 ### 7DaysToDieMods Details
-Generated: 2026-10-12  05:52 PM
+Generated: 2026-12-12  02:13 PM
 
 Description is for **Import**, not Edit paste.
 
@@ -22,7 +22,7 @@ AGF - Cosmetic Lock Icon - V3
 ## 2) Summary
 
 ```text
-Shows a scrap icon on armor pieces whose cosmetics are still locked.
+Shows a scrap icon on armor whose cosmetics are locked.
 ```
 
 ---
@@ -47,6 +47,12 @@ Server / client / both:
 Server & Client Side
 ```
 
+Mod category (from the helper file, informational):
+
+```text
+BOTH
+```
+
 ---
 
 ## 4) Description
@@ -57,14 +63,14 @@ Server & Client Side
 
 <h1><span style="color:#8DB580">AGF - V3 - BOTH - CosmeticLockIcon</span></h1>
 
-Shows a scrap icon on armor pieces whose cosmetics are still locked.
+Shows a scrap icon on armor whose cosmetics are locked.
 
 <span style="color:#5F5980">──────────────────────────────────────────────────────────────</span>
 
 <h2><span style="color:#8DB580">Mod Scope</span></h2>
 
 <ul>
-<li><span style="color:#DDCDFA"><strong>7d2d Version:</strong></span> 3</li>
+<li><span style="color:#DDCDFA"><strong>7d2d Version:</strong></span> 3.5</li>
 <li><span style="color:#DDCDFA"><strong>Languages Supported:</strong></span> All 13 game-supported languages.</li>
 <li><span style="color:#DDCDFA"><strong>Mod Type:</strong></span> Server/Client-Side (EAC Off)
 <ul>
@@ -73,7 +79,7 @@ Shows a scrap icon on armor pieces whose cosmetics are still locked.
 <li>Also works in singleplayer.</li>
 </ul></li>
 <li><span style="color:#DDCDFA"><strong>Safe to install on existing game:</strong></span> Yes (Safe)</li>
-<li><span style="color:#DDCDFA"><strong>Safe to remove from existing game:</strong></span> Unknown</li>
+<li><span style="color:#DDCDFA"><strong>Safe to remove from existing game:</strong></span> Yes (Safe)</li>
 <li><span style="color:#DDCDFA"><strong>Dependencies:</strong></span>
 <ul>
 <li><span style="color:#DDCDFA"><strong>MOD 1:</strong></span> 0_TFP_Harmony (built-in game mod)
@@ -89,7 +95,7 @@ Shows a scrap icon on armor pieces whose cosmetics are still locked.
 <h2><span style="color:#8DB580">Features</span></h2>
 
 <ul>
-<li>Shows a scrap icon on armor pieces whose cosmetics are still locked.</li>
+<li>Shows a scrap icon on armor whose cosmetics are locked.</li>
 </ul>
 
 <span style="color:#5F5980">──────────────────────────────────────────────────────────────</span>
@@ -252,13 +258,15 @@ Upload these:
 Version:
 
 ```text
-3.1.3
+3.2.0
 ```
 
 Text field (plain text only — do not copy a code fence; that becomes a code block on the site).
 The site joins a single Enter into one line. Keep the blank line between entries:
 
-Mod name overhaul.
+Removed function for 7d2d version 3.4 and earlier.
+
+Updated to work with 3.5
 
 ---
 
@@ -277,7 +285,7 @@ AGF - V3 - BOTH - CosmeticLockIcon
 Description (same as Nexus file description: summary, blank line, Mod Type):
 
 ```text
-Shows a scrap icon on armor pieces whose cosmetics are still locked.
+Shows a scrap icon on armor whose cosmetics are locked.
 
 Mod Type: Server/Client-Side (EAC Off): EAC off is required, the host and all joining players must install it, and it also works in singleplayer.
 ```
@@ -285,7 +293,7 @@ Mod Type: Server/Client-Side (EAC Off): EAC off is required, the host and all jo
 Version of Mod:
 
 ```text
-3.1.3
+3.2.0
 ```
 
 ---

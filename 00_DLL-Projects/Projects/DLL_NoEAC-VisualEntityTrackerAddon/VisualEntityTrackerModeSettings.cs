@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
 
+// Visual Entity Tracker modes and the server default mode.
 namespace VisualEntityTrackerAddon
 {
     public enum VisualEntityTrackerMode
@@ -57,6 +58,18 @@ namespace VisualEntityTrackerAddon
                 }
 
                 return defaultMode;
+            }
+        }
+
+        // Reads a player's saved mode. Returns false when they never chose one.
+        public static bool TryGetModeForEntityId(int entityId, out VisualEntityTrackerMode mode)
+        {
+            lock (Sync)
+            {
+                EnsureLoaded();
+                mode = serverDefaultMode;
+                string key = GetPlayerKeyFromEntityId(entityId);
+                return !string.IsNullOrEmpty(key) && ModesByPlayer.TryGetValue(key, out mode);
             }
         }
 
@@ -278,6 +291,21 @@ namespace VisualEntityTrackerAddon
                 if (player == null)
                 {
                     return null;
+                }
+
+                object playerData = GetMemberValue(player, "PersistentPlayerData");
+                if (playerData != null)
+                {
+                    object primaryId = GetMemberValue(playerData, "PrimaryId")
+                        ?? GetMemberValue(playerData, "NativeId");
+                    if (primaryId != null)
+                    {
+                        string primaryKey = primaryId.ToString();
+                        if (!string.IsNullOrEmpty(primaryKey))
+                        {
+                            return primaryKey;
+                        }
+                    }
                 }
 
                 object pui = GetMemberValue(player, "PersistentPlayerInfo")

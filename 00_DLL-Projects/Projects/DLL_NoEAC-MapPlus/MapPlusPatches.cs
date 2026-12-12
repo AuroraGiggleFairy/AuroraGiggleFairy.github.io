@@ -1,8 +1,10 @@
 using HarmonyLib;
 using UnityEngine;
 
+// Map Plus patches: tracks visited places and shows extra map hover info.
 namespace MapPlus
 {
+	// Records a place as visited when the player enters it.
 	[HarmonyPatch(typeof(EntityPlayer), "onNewPrefabEntered")]
 	public static class Patch_EntityPlayer_onNewPrefabEntered
 	{
@@ -23,6 +25,7 @@ namespace MapPlus
 		}
 	}
 
+	// Updates the location display with Map Plus info.
 	[HarmonyPatch(typeof(XUiC_Location), nameof(XUiC_Location.Update))]
 	public static class Patch_XUiC_Location_Update
 	{
@@ -48,6 +51,7 @@ namespace MapPlus
 		}
 	}
 
+	// Updates the map hover info while the mouse is over the map.
 	[HarmonyPatch(typeof(XUiC_MapArea), nameof(XUiC_MapArea.Update))]
 	public static class Patch_XUiC_MapArea_Update
 	{
@@ -76,6 +80,7 @@ namespace MapPlus
 		}
 	}
 
+	// Clears map hover info when the map closes.
 	[HarmonyPatch(typeof(XUiController), nameof(XUiController.OnClose))]
 	public static class Patch_XUiController_OnClose
 	{
@@ -94,6 +99,7 @@ namespace MapPlus
 		}
 	}
 
+	// Answers the Map Plus bindings in the map stats panel.
 	[HarmonyPatch(typeof(XUiC_MapStats), "GetBindingValueInternal")]
 	public static class Patch_XUiC_MapStats_GetBindingValueInternal
 	{
@@ -109,6 +115,7 @@ namespace MapPlus
 		}
 	}
 
+	// Answers the Map Plus bindings on the map area.
 	[HarmonyPatch(typeof(XUiController), "GetBindingValueInternal")]
 	public static class Patch_XUiController_GetBindingValueInternal
 	{
@@ -129,6 +136,7 @@ namespace MapPlus
 		}
 	}
 
+	// Saves visited places when the player's data is saved.
 	[HarmonyPatch(typeof(GameManager), "SaveLocalPlayerData")]
 	public static class Patch_GameManager_SaveLocalPlayerData
 	{
@@ -144,6 +152,7 @@ namespace MapPlus
 		}
 	}
 
+	// Saves visited places when the world is saved.
 	[HarmonyPatch(typeof(GameManager), "SaveWorld")]
 	public static class Patch_GameManager_SaveWorld
 	{

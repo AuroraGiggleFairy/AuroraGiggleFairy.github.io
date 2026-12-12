@@ -1,0 +1,25 @@
+<configs>
+  <!-- Not craftable: found only, at a low chance, in the end-of-POI reward chests
+       (reinforced chests T1-T3 and hardened chests T4-T5). Those groups are count="all", so the entry is
+       rolled on its own with force_prob and never displaces the chest's normal loot. -->
+  <append xpath="/lootcontainers/lootprobtemplates">
+    <lootprobtemplate name="auroraGiggleFairyRare">
+      <loot level="1,999999" prob=".02"/>
+    </lootprobtemplate>
+  </append>
+  <append xpath="/lootcontainers/lootgroup[@name='groupReinforcedChestT1']">
+    <item name="decoAuroraGiggleFairy" count="1" loot_prob_template="auroraGiggleFairyRare" force_prob="true"/>
+  </append>
+  <append xpath="/lootcontainers/lootgroup[@name='groupReinforcedChestT2']">
+    <item name="decoAuroraGiggleFairy" count="1" loot_prob_template="auroraGiggleFairyRare" force_prob="true"/>
+  </append>
+  <append xpath="/lootcontainers/lootgroup[@name='groupReinforcedChestT3']">
+    <item name="decoAuroraGiggleFairy" count="1" loot_prob_template="auroraGiggleFairyRare" force_prob="true"/>
+  </append>
+  <append xpath="/lootcontainers/lootgroup[@name='groupHardenedChestT4']">
+    <item name="decoAuroraGiggleFairy" count="1" loot_prob_template="auroraGiggleFairyRare" force_prob="true"/>
+  </append>
+  <append xpath="/lootcontainers/lootgroup[@name='groupHardenedChestT5']">
+    <item name="decoAuroraGiggleFairy" count="1" loot_prob_template="auroraGiggleFairyRare" force_prob="true"/>
+  </append>
+</configs>

@@ -1,0 +1,24 @@
+<AGFVanillaPlus-FloraHarvester>
+
+
+
+	<!-- 1. NEW MATERIAL. MRESOURCEYUCCAFIBERSAGF. -->
+	<append xpath="/materials">
+		<material id="MresourceYuccaFibersAGF">
+			<property name="damage_category" value="metal"/>
+			<property name="surface_category" value="metal"/>
+			<property name="forge_category" value="plants"/>
+			<property name="Experience" value=".5"/>
+		</material>
+	</append>
+
+
+
+	<!-- 2. MATERIAL SURFACE_CATEGORY. ADD VALUE FLORAHARVESTORTAG, IGNOREDAMAGEFROMTAG. -->
+	<append xpath="/materials/material[not(property[@name='surface_category' and @value='plant']) and property[@name='IgnoreDamageFromTag']]/property[@name='IgnoreDamageFromTag']/@value">,floraHarvestorTag</append>
+
+	<append xpath="/materials/material[not(property[@name='surface_category' and @value='plant']) and not(property[@name='IgnoreDamageFromTag'])]">
+		<property name="IgnoreDamageFromTag" value="floraHarvestorTag"/>
+	</append>
+
+</AGFVanillaPlus-FloraHarvester>

@@ -2,6 +2,7 @@ using System;
 using System.Reflection;
 using HarmonyLib;
 
+// Party Group Plus entry point: loads settings and applies the Harmony patches.
 namespace PartyGroupPlus
 {
 	public class ModAPI : IModApi
@@ -28,6 +29,11 @@ namespace PartyGroupPlus
 						if (entityId < 0 && data.ClientInfo != null)
 						{
 							entityId = data.ClientInfo.entityId;
+						}
+
+						if (entityId >= 0)
+						{
+							PartyGroupPlusColorStore.ServerRestoreOnSpawn(entityId);
 						}
 
 						EntityPlayerLocal local = GameManager.Instance?.World?.GetPrimaryPlayer();

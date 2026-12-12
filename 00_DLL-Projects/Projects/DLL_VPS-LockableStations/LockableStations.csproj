@@ -11,9 +11,10 @@
     <OutputPath>.\</OutputPath>
   </PropertyGroup>
   <PropertyGroup>
-    <DraftModDir>$(MSBuildProjectDirectory)\..\..\..\01_Draft\AGF-VPS-LockableStations-v0.0.1</DraftModDir>
-    <ActiveBuildDir>$(MSBuildProjectDirectory)\..\..\..\02_ActiveBuild\AGF-VPS-LockableStations-v0.0.1</ActiveBuildDir>
-    <GameModDir>$(SevenDaysToDieDir)\Mods\AGF-VPS-LockableStations-v0.0.1</GameModDir>
+    <DraftModDir>$(MSBuildProjectDirectory)\..\..\..\01_Draft\AGF-V3-SERVER-LockableStations-v1.2.3</DraftModDir>
+    <ActiveBuildDir>$(MSBuildProjectDirectory)\..\..\..\02_ActiveBuild\AGF-V3-SERVER-LockableStations-v1.2.3</ActiveBuildDir>
+    <GameModDir>$(SevenDaysToDieDir)\Mods\AGF-V3-SERVER-LockableStations-v1.2.3</GameModDir>
+    <TestServerModDir>C:\Program Files (x86)\Steam\steamapps\common\7 Days to Die - AGF Test Server\Mods\AGF-V3-SERVER-LockableStations-v1.2.3</TestServerModDir>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)' == 'Release'">
     <Optimize>true</Optimize>
@@ -51,5 +52,6 @@
     <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(DraftModDir)" SkipUnchangedFiles="false" Condition="Exists('$(DraftModDir)')" />
     <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ActiveBuildDir)" SkipUnchangedFiles="false" Condition="Exists('$(ActiveBuildDir)')" />
     <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(GameModDir)" SkipUnchangedFiles="false" Condition="Exists('$(GameModDir)')" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(TestServerModDir)" SkipUnchangedFiles="false" Condition="Exists('$(TestServerModDir)')" />
   </Target>
 </Project>

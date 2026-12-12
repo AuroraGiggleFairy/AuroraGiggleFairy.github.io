@@ -1,0 +1,24 @@
+{
+	"name": "AGF Increased Base Storage Capacity",
+	"description": "\"AGF Increased Base Storage Capacity\" raises base container sizes while keeping clear progression between storage tiers.\r\n\r\n- Small containers were increased from 24 to 36.\r\n- Medium containers were increased from 30/36 to 60.\r\n- Large containers were increased from 42/48 to 96.\r\n- Large Crate was increased from 54 to 120.\r\n- Treasure coffers were increased from 102 to 240.\r\n- Vault capacity was increased from 300 to 600.\r\n\r\nDesign note:\r\nThis mod edits base container values for selected storage items. It does not use a global storage multiplier, so it is generally compatible with multiplier-based storage mods.\r\n\r\n(Last Edited 06/18/2026)",
+	"changeNote": "Corrected that ONLY the storage sizes are modified from this mod. My bad.",
+	"author": "AuroraGiggleFairy",
+	"authorUrl": "",
+	"versionMajor": 1,
+	"versionMinor": 0,
+	"versionBuild": 3,
+	"bRequiresLoadOnStartup": false,
+	"steamPublishedFileId": "",
+	"steamTestLivePublishedFileId": "",
+	"steamWorkshopFileIds":
+	{
+		"mainClient": "3724750795",
+		"publicBetaClient": "3724752761"
+	},
+	"steamVisibility": 0,
+	"folderName": "AGF_IncreasedBaseStorageCapacity",
+	"devkitRevisionNumber": 1002,
+	"devkitSnapshotId": 0,
+	"fileSize": 0,
+	"minimumVersion": "Enhanced"
+}

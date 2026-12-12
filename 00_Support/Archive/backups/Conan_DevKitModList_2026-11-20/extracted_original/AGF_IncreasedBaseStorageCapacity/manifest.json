@@ -1,0 +1,24 @@
+{
+  "<xxh128>": {
+    "AGF_IncreasedBaseStorageCapacity-Windows.pak": "02708ffe4dea363bb21bc850c0b7e303",
+    "AGF_IncreasedBaseStorageCapacity-Windows.utoc": "b83a9e68084fdf47c77b1bf7522b06e6",
+    "AGF_IncreasedBaseStorageCapacity-Windows.ucas": "cec385b0c1d284afe944908f707fe67c",
+    "AGF_IncreasedBaseStorageCapacity-WindowsServer.pak": "5a911a22c650f5f59a47b08451a0218d",
+    "AGF_IncreasedBaseStorageCapacity-WindowsServer.utoc": "d7b2c1cef1d81899bbb180277bfa027b",
+    "AGF_IncreasedBaseStorageCapacity-WindowsServer.ucas": "b03516327e3f5378785f280ab98022a3",
+    "AGF_IncreasedBaseStorageCapacity-LinuxServer.pak": "f1f913bdedea13cbb0865c799e82016a",
+    "AGF_IncreasedBaseStorageCapacity-LinuxServer.utoc": "8c72f7fcaa1d0677d0da0180354cb810",
+    "AGF_IncreasedBaseStorageCapacity-LinuxServer.ucas": "61f4eea4712cdbf94b91801b7331b42c",
+    "modinfo.json": "bdbfa5f7b2f76a86761908ea56c24d1c"
+  },
+  "AGF_IncreasedBaseStorageCapacity-Windows.pak": "6c72c63302ff755bb9ae0db955db3ab8",
+  "AGF_IncreasedBaseStorageCapacity-Windows.utoc": "149cba74b19c471c2e35e8b66b2d4021",
+  "AGF_IncreasedBaseStorageCapacity-Windows.ucas": "b55578105193f65337da9531747381c7",
+  "AGF_IncreasedBaseStorageCapacity-WindowsServer.pak": "dbcf3fe61fb370e3bb09cbb024754369",
+  "AGF_IncreasedBaseStorageCapacity-WindowsServer.utoc": "32d5385c630e8b9897f7be705dd4521b",
+  "AGF_IncreasedBaseStorageCapacity-WindowsServer.ucas": "623d156ec363566b8ad280be431be3a7",
+  "AGF_IncreasedBaseStorageCapacity-LinuxServer.pak": "59b2db0999ad1537f56ab3e7a6037454",
+  "AGF_IncreasedBaseStorageCapacity-LinuxServer.utoc": "b968a17e36d32f4077b5bbb34798afbc",
+  "AGF_IncreasedBaseStorageCapacity-LinuxServer.ucas": "120ee26a31850278df24204ffd9e3089",
+  "modinfo.json": "b413f3a8a6cd7e263b3a5cb5a70f833e"
+}

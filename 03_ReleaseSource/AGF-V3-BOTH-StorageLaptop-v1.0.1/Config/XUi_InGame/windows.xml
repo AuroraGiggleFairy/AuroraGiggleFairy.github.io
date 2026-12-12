@@ -1,0 +1,127 @@
+<AGF-StorageLaptop>
+
+
+
+	<!-- 1. NEW WINDOW. WINDOWSTORAGELAPTOP. -->
+	<append xpath="/windows">
+		<window name="windowStorageLaptop" width="492" height="754" panel="Left" cursor_area="true">
+			<rect name="header" height="43" depth="1">
+				<headerbg />
+				<sprite depth="2" name="windowIcon" style="icon32px" pos="4,-5" sprite="ui_game_symbol_computer" />
+				<label style="header.name" pos="42,-6" width="310" text_key="cntStorageLaptop" />
+				<label depth="3" name="storageCount" pos="366,-14" width="84" height="26" font_size="26" justify="right" support_bb_code="true" text="[DECEA3]0/0" tooltip_key="agfStorageLaptopStorageCount" />
+				<sprite depth="3" name="storageCountIcon" style="icon30px" pos="454,-8" sprite="ui_game_symbol_backpack" tooltip_key="agfStorageLaptopStorageCount" />
+			</rect>
+			<rect name="content" pos="0,-43" width="492" height="711" depth="1">
+				<rect depth="2" name="categorySelector" width="492" height="47" pos="0,0">
+					<sprite depth="1" name="categoryFill" sprite="menu_empty3px" pos="0,0" width="492" height="47" color="96,96,96,245" type="sliced" fillcenter="true" />
+					<sprite depth="30" name="categoryBorder" sprite="menu_empty3px" pos="0,0" width="492" height="47" color="0,0,0,255" type="sliced" fillcenter="false" globalopacitymod="0" />
+					<button name="catAll" depth="4" style="icon30px, press, hover" pos="28,-22" sprite="ui_game_symbol_shopping_cart" pivot="center" tooltip_key="lblAll" />
+					<button name="catReading" depth="4" style="icon30px, press, hover" pos="71,-22" sprite="ui_game_symbol_book" pivot="center" tooltip_key="lblCategoryReading" />
+					<button name="catResources" depth="4" style="icon30px, press, hover" pos="114,-22" sprite="ui_game_symbol_resource" pivot="center" tooltip_key="lblCategoryResources" />
+					<button name="catAmmoWeapons" depth="4" style="icon30px, press, hover" pos="157,-22" sprite="ui_game_symbol_knife" pivot="center" tooltip_key="lblCategoryAmmoWeapons" />
+					<button name="catTools" depth="4" style="icon30px, press, hover" pos="200,-22" sprite="ui_game_symbol_tool" pivot="center" tooltip_key="lblCategoryToolsTraps" />
+					<button name="catScience" depth="4" style="icon30px, press, hover" pos="243,-22" sprite="ui_game_symbol_science" pivot="center" tooltip_key="lblCategoryScience" />
+					<button name="catMods" depth="4" style="icon30px, press, hover" pos="286,-22" sprite="ui_game_symbol_assemble" pivot="center" tooltip_key="lblCategoryMods" />
+					<button name="catFood" depth="4" style="icon30px, press, hover" pos="329,-22" sprite="ui_game_symbol_fork" pivot="center" tooltip_key="lblCategoryFoodCooking" />
+					<button name="catDecor" depth="4" style="icon30px, press, hover" pos="372,-22" sprite="ui_game_symbol_chair" pivot="center" tooltip_key="lblCategoryDecorMisc" />
+					<button name="catMedical" depth="4" style="icon30px, press, hover" pos="415,-22" sprite="ui_game_symbol_medical" pivot="center" tooltip_key="lblCategoryMedicine" />
+					<button name="catArmor" depth="4" style="icon30px, press, hover" pos="458,-22" sprite="ui_game_symbol_armor_iron" pivot="center" tooltip_key="lblCategoryArmor" />
+				</rect>
+				<rect depth="3" name="searchControls" width="492" height="47" pos="0,-44">
+					<sprite depth="1" name="searchFill" sprite="menu_empty3px" pos="0,0" width="492" height="47" color="64,64,64,255" type="sliced" fillcenter="true" />
+					<sprite depth="30" name="searchBorder" sprite="menu_empty3px" pos="0,0" width="492" height="47" color="0,0,0,255" type="sliced" fillcenter="false" globalopacitymod="0" />
+					<sprite depth="5" name="searchIcon" style="icon30px" pos="28,-22" pivot="center" sprite="ui_game_symbol_search" />
+					<textfield name="searchInput" depth="6" pos="53,-7" width="259" height="30" backgroundcolor="0,0,0,255" justify="left" search_field="true" clear_button="true" close_group_on_tab="true" virtual_keyboard_prompt="vkPromptSearchTerm" />
+					<rect name="pager" pos="332,-6" width="148" height="32">
+						<button depth="4" name="pageDown" style="icon30px, press" width="16" height="16" pos="16,-16" sprite="ui3_symbol_arrow" flip="Horizontally" pivot="center" sound="[paging_click]" />
+						<rect depth="8" pos="32,0" width="84" height="32">
+							<sprite depth="8" name="background" color="[black]" type="sliced" globalopacitymod="0" />
+							<sprite depth="9" name="border" color="64,64,64,255" type="sliced" fillcenter="false" globalopacitymod="0" />
+							<label depth="10" name="pageLabel" pos="42,-17" width="84" height="28" font_size="28" pivot="center" justify="center" text="1/1" />
+						</rect>
+						<button depth="4" name="pageUp" style="icon30px, press" width="16" height="16" pos="132,-16" sprite="ui3_symbol_arrow" pivot="center" sound="[paging_click]" />
+					</rect>
+				</rect>
+				<rect name="tableHeader" pos="0,-88" width="492" height="44">
+					<sprite depth="1" name="headerFill" sprite="menu_empty3px" pos="0,0" width="492" height="44" color="128,128,128,245" type="sliced" fillcenter="true" />
+					<sprite depth="30" name="headerBorder" sprite="menu_empty3px" pos="0,0" width="492" height="44" color="0,0,0,255" type="sliced" fillcenter="false" globalopacitymod="0" />
+					<sprite depth="30" name="qualityRuleLeft" pos="331,-3" width="3" height="38" color="0,0,0,255" globalopacitymod="0" />
+					<sprite depth="30" name="qualityRuleRight" pos="412,-3" width="3" height="38" color="0,0,0,255" globalopacitymod="0" />
+					<label depth="4" pos="16,-8" width="310" height="28" text_key="agfStorageLaptopSortName" />
+					<label depth="4" pos="335,-9" width="76" height="26" font_size="26" justify="center" overflow="shrinkcontent" text_key="agfStorageLaptopSortQuality" />
+					<label depth="4" pos="419,-9" width="66" height="26" font_size="26" justify="center" overflow="shrinkcontent" text_key="agfStorageLaptopAmount" />
+				</rect>
+				<rect name="list" pos="0,-129" width="492" height="582" on_scroll="true">
+					<sprite depth="1" name="listFill" pos="0,0" width="492" height="582" color="28,28,28,255" type="sliced" sprite="menu_empty3px" fillcenter="true" />
+					<sprite depth="30" name="listBorder" pos="0,0" width="492" height="582" sprite="menu_empty3px" color="0,0,0,255" type="sliced" fillcenter="false" globalopacitymod="0" />
+					<grid name="rows" rows="12" cols="1" pos="3,-3" cell_width="486" cell_height="48" repeat_content="true" arrangement="vertical">
+						<rect name="row" width="486" height="48" controller="StorageLaptop.StorageLaptopRow, StorageLaptop" on_scroll="true">
+							<sprite depth="1" name="background" color="40,40,40,255" type="sliced" sprite="menu_empty" fillcenter="true" width="486" height="48" on_press="true" on_hover="true" on_scroll="true" globalopacity="false" />
+							<sprite depth="4" name="icon" pos="27,-24" width="38" height="38" pivot="center" atlas="ItemIconAtlas" foregroundlayer="true" />
+							<sprite depth="8" name="typeIcon" pos="8,-2" width="12" height="12" foregroundlayer="true" visible="false" />
+							<label depth="4" name="itemName" pos="54,-25" width="240" height="40" font_size="28" justify="left" pivot="left" overflow="shrinkcontent" max_line_count="1" />
+							<label depth="4" name="chestName" pos="54,-29" width="240" height="16" font_size="16" justify="left" color="176,176,176" visible="false" />
+							<sprite depth="5" name="lockIcon" pos="298,-13" width="22" height="22" sprite="ui_game_symbol_lock" visible="false" />
+							<label depth="4" name="itemQuality" pos="332,-7" width="76" height="28" font_size="28" justify="center" overflow="shrinkcontent" color="230,230,230" />
+							<sprite depth="5" name="durabilityBg" pos="345,-37" width="50" height="6" sprite="menu_empty3px" color="100,0,0,255" type="sliced" visible="false" />
+							<sprite depth="6" name="durabilityFill" pos="345,-37" width="50" height="6" sprite="menu_empty3px" color="40,180,60,255" type="filled" fill="1" visible="false" />
+							<label depth="4" name="itemCount" pos="416,-9" width="66" height="30" font_size="28" justify="center" overflow="shrinkcontent" />
+						</rect>
+					</grid>
+				</rect>
+				<label name="emptyLabel" depth="6" pos="246,-420" width="400" height="40" font_size="24" justify="center" pivot="center" color="176,176,176" text_key="agfStorageLaptopEmpty" />
+			</rect>
+			<rect name="hudTakeCount" width="149" height="26" visible="false">
+				<button depth="4" name="hudCountMin" style="icon22px, press" pos="14,-13" width="22" height="22" sprite="ui_game_symbol_arrow_max" flip="Horizontally" pivot="center" sound="[paging_click]" />
+				<button depth="4" name="hudCountDown" style="icon22px, press, held" pos="40,-13" width="22" height="22" sprite="ui_game_symbol_arrow_left" pivot="center" sound="[paging_click]" />
+				<textfield name="hudTakeAmount" depth="4" pos="55,-2" width="40" height="22" justify="center" character_limit="4" validation="integer" virtual_keyboard_prompt="vkPromptCount" />
+				<button depth="4" name="hudCountUp" style="icon22px, press, held" pos="109,-13" width="22" height="22" sprite="ui_game_symbol_arrow_right" pivot="center" sound="[paging_click]" />
+				<button depth="4" name="hudCountMax" style="icon22px, press" pos="135,-13" width="22" height="22" sprite="ui_game_symbol_arrow_max" pivot="center" sound="[paging_click]" />
+			</rect>
+			<rect name="laptopUseStack" pos="-300,0" width="10" height="10" controller="ItemStack" visible="false">
+				<sprite depth="1" name="itemIcon" width="10" height="10" />
+			</rect>
+		</window>
+	</append>
+
+
+
+	<!-- 2. HUDPLUS COLUMN CARD. 20PX FROM THE PLATE EDGE TO THE HEADER AND THE LIST. -->
+	<conditional>
+		<if cond="mod_loaded('AGF-1HUDPlus')">
+			<set xpath="/windows/window[@name='windowStorageLaptop']/@width">512</set>
+			<set xpath="/windows/window[@name='windowStorageLaptop']/@height">797</set>
+			<setattribute xpath="/windows/window[@name='windowStorageLaptop']/rect[@name='header']" name="pos">0,-20</setattribute>
+			<setattribute xpath="/windows/window[@name='windowStorageLaptop']/rect[@name='header']" name="width">492</setattribute>
+			<set xpath="/windows/window[@name='windowStorageLaptop']/rect[@name='content']/@pos">0,-66</set>
+			<prepend xpath="/windows/window[@name='windowStorageLaptop']">
+				<sprite depth="-1" name="columnCardEdge" sprite="ui_game_header_fill" type="sliced" color="0,0,0,255" globalopacity="false" pos="-20,0" width="532" height="797" />
+				<sprite depth="0" name="columnCard" sprite="ui_game_header_fill" type="sliced" color="62,76,50,255" globalopacity="false" pos="-16,-4" width="524" height="789" />
+			</prepend>
+		</if>
+	</conditional>
+
+	<append xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']">
+		<rect name="laptopTransfer" pos="150,0" width="453" height="270" visible="false">
+			<sprite depth="30" name="transferFrame" width="453" height="270" sprite="menu_empty" type="sliced" fillcenter="true" color="0,0,0,255" globalopacity="false" globalopacitymod="0" />
+			<sprite depth="31" name="transferFill" pos="3,-3" width="447" height="264" sprite="menu_empty" type="sliced" fillcenter="true" color="56,56,56,255" globalopacity="false" globalopacitymod="0" />
+			<rect name="transferControls" pos="54,-47" width="346" height="176">
+				<simplebutton name="takeMin" depth="32" foregroundlayer="true" pos="0,0" width="32" height="32" font_size="16" caption="&lt;&lt;" sprite="ui_game_header_fill" defaultcolor="70,70,70" hovercolor="96,96,96" />
+				<simplebutton name="takeDown" depth="32" foregroundlayer="true" pos="36,0" width="32" height="32" font_size="18" caption="&lt;" sprite="ui_game_header_fill" defaultcolor="70,70,70" hovercolor="96,96,96" />
+				<textfield name="takeAmountInput" depth="32" pos="72,0" width="52" height="32" character_limit="6" validation="integer" backgroundcolor="0,0,0,255" />
+				<rect name="takeScale" pos="130,0" width="142" height="32">
+					<sprite depth="32" name="takeTrack" pos="0,-12" width="142" height="8" color="16,16,16,255" type="sliced" sprite="menu_empty" fillcenter="true" on_press="true" globalopacity="false" globalopacitymod="0" />
+					<sprite depth="33" name="takeThumb" pos="0,-6" width="16" height="20" pivot="topleft" color="210,210,210,255" type="sliced" sprite="menu_empty" fillcenter="true" on_press="true" on_drag="true" globalopacity="false" globalopacitymod="0" />
+				</rect>
+				<simplebutton name="takeUp" depth="32" foregroundlayer="true" pos="278,0" width="32" height="32" font_size="18" caption="&gt;" sprite="ui_game_header_fill" defaultcolor="70,70,70" hovercolor="96,96,96" />
+				<simplebutton name="takeMax" depth="32" foregroundlayer="true" pos="314,0" width="32" height="32" font_size="16" caption="&gt;&gt;" sprite="ui_game_header_fill" defaultcolor="70,70,70" hovercolor="96,96,96" />
+				<simplebutton name="transferCancel" depth="32" foregroundlayer="true" pos="71,-48" width="96" height="32" font_size="22" caption_key="agfStorageLaptopCancel" sprite="ui_game_header_fill" defaultcolor="70,70,70" hovercolor="96,96,96" />
+				<simplebutton name="transferTake" depth="32" foregroundlayer="true" pos="179,-48" width="96" height="32" font_size="22" caption_key="agfStorageLaptopTake" sprite="ui_game_header_fill" defaultcolor="70,70,70" hovercolor="96,96,96" />
+				<simplebutton name="transferTakeAll" depth="32" foregroundlayer="true" pos="0,-144" width="167" height="32" font_size="22" caption_key="btnTakeAll" sprite="ui_game_header_fill" defaultcolor="70,70,70" hovercolor="96,96,96" />
+				<simplebutton name="transferTakeAllButOne" depth="32" foregroundlayer="true" pos="179,-144" width="167" height="32" font_size="22" caption_key="agfStorageLaptopTakeAllButOne" sprite="ui_game_header_fill" defaultcolor="70,70,70" hovercolor="96,96,96" />
+			</rect>
+		</rect>
+	</append>
+
+</AGF-StorageLaptop>

@@ -1,5 +1,6 @@
 using HarmonyLib;
 
+// Destroy Biome Badge Fix entry point: applies the patches that keep clothing slots safe when a biome badge is destroyed.
 namespace AGFProjects.DestroyBiomeBadgeFix
 {
 	public class ModAPI : IModApi

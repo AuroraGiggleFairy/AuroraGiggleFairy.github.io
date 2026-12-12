@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+// Smelt Timer Option mode bar: lets the player switch how the smelt timer is shown.
 public class XUiC_SmeltTimerModeBar : XUiController
 {
 	private static readonly HashSet<int> ShiftedWindows = new HashSet<int>();

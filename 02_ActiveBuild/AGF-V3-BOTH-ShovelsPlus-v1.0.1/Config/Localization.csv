@@ -1,0 +1,7 @@
+Key,File,Type,UsedInMainMenu,NoTranslate,KeepLoaded,english,Context / Alternate Text,german,spanish,french,italian,japanese,koreana,polish,brazilian,russian,turkish,schinese,tchinese
+xuiLevelerModeDig,,,,,,"Digging",,"Graben","Excavar","Creuser","Scavare","掘削","굴착","Kopanie","Escavar","Копание","Kazı","挖掘","挖掘"
+xuiLevelerModeFlattenSmooth,,,,,,"Flatten / Smooth",,"Einebnen / Glätten","Aplanar / Suavizar","Aplanir / Lisser","Spiana / Leviga","整地 / 平滑","평탄화 / 매끄럽게","Wyrównaj / Wygładź","Nivelar / Suavizar","Выровнять / Сгладить","Düzleştir / Yumuşat","平整 / 平滑","平整 / 平滑"
+xuiLevelerModeFlush,,,,,,"Fill Gap / Unfill",,"Lücke füllen / Leeren","Rellenar hueco / Vaciar","Combler / Vider","Riempi varco / Svuota","隙間を埋める / 戻す","틈 메우기 / 비우기","Wypełnij szczelinę / Opróżnij","Preencher vão / Desfazer","Заполнить зазор / Убрать","Boşluğu Doldur / Boşalt","填缝 / 取消","填縫 / 取消"
+xuiLevelerModeClear,,,,,,"Clean / Litter",,"Reinigen / Vermüllen","Limpiar / Ensuciar","Nettoyer / Salir","Pulisci / Sporca","清掃 / 散らす","청소 / 흩뿌리기","Czyść / Śmieci","Limpar / Sujar","Очистить / Насорить","Temizle / Çöp","清理 / 乱扔","清理 / 亂扔"
+xuiLevelerFlatten,,,,,,"Flatten Terrain",,"Gelände glätten","Aplanar terreno","Aplatir le terrain","Spiana terreno","地形を平らにする","지형 평탄화","Wyrównaj teren","Nivelar Terreno","Выровнять ландшафт","Araziyi Düzleştir","平整地形","平整地形"
+xuiLevelerSmooth,,,,,,"Smooth Terrain",,"Gelände abrunden","Suavizar terreno","Lisser le terrain","Leviga terreno","地形を滑らかにする","지형 매끄럽게","Wygładź teren","Suavizar Terreno","Сгладить ландшафт","Araziyi Yumuşat","平滑地形","平滑地形"

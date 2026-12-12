@@ -1,22 +1,23 @@
 ﻿# ModSync Generator settings.
 # Fill in the three lines under SERVER, then double-click GENERATE.bat.
-# Send the one .bat file from Output\ to your players. Nothing else.
+# Send the one folder from Output\ . It holds the four player files.
 
 
 # --- SERVER (required) ---
 
-SERVER_NAME=MandaServer
-SERVER_IP=104.192.227.20
-SERVER_PORT=26920
+SERVER_NAME=Sector Automated
+SERVER_IP=74.63.236.202
+SERVER_PORT=41301
 
 
 # --- OPTIONAL ---
 
-CLIENT_BAT_NAME=MandaServer
-COPY_FOLDER_NAME=7 Days to Die - MandaServer
+CLIENT_BAT_NAME=Sector Automated
+COPY_FOLDER_NAME=7 Days to Die - Sector Automated
 EAC=off
-PACK_URL=https://1drv.ms/u/c/332f582c35c328d9/IQCe4x2wUW3iRJvdPZdWgqvRAePW49fx_C1vDSLbiaeVayA?e=iyAltK
+PACK_URL=
 MOD_SOURCE=
+SEND_LOG=off
 
 
 
@@ -32,8 +33,9 @@ MOD_SOURCE=
 # The game port, not the web or FTP port. Example: 41341
 
 # CLIENT_BAT_NAME
-# Name of the generated file, without .bat. Leave blank to get
-# ModSync.<ServerName>. Example: ModSync.DoomTest
+# Name of the output folder, and the shared name inside the four files.
+# Leave blank to get ModSync plus the server name, with spaces and symbols removed.
+# Example: Sector Automated becomes a folder of Windows.Sector Automated.bat and the three .sh files.
 
 # COPY_FOLDER_NAME
 # Folder name used when a player lets ModSync make a copy of their game just
@@ -60,6 +62,12 @@ MOD_SOURCE=
 # Folder holding the built ModSync mod, the one with ModSync.dll in it.
 # Leave blank to use a ModSync folder sitting beside this generator,
 # or the newest ModSync mod in 01_Draft that already contains ModSync.dll.
+
+# SEND_LOG
+# on = pack AGF Send Log to Admin into the player .bat so testers can
+# send a Player.log from the pause menu. Put the same mod on the server.
+# off or blank = do not pack it. Default is off.
+# SEND_LOG_SOURCE= optional folder if it is not the newest SendLog2Admin in 01_Draft.
 
 
 # --- NOTES ---

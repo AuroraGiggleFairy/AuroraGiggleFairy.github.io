@@ -1,0 +1,16 @@
+<AGF-Backpack120>
+
+	<!-- Effects that remove the slowdown. Vanilla is 96. -->
+	<set xpath="/buffs/buff[@name='god']/effect_group/passive_effect[@name='CarryCapacity']/@value">120</set>
+	<set xpath="/buffs/buff[@name='buffChickenNuggets']/effect_group/passive_effect[@name='CarryCapacity']/@value">120</set>
+	<set xpath="/buffs/buff[@name='buffDrugSteroids']/effect_group/passive_effect[@name='CarryCapacity']/@value">120</set>
+	<set xpath="/buffs/buff[@name='twitch_buffPackMule']/effect_group/passive_effect[@name='CarryCapacity']/@value">120</set>
+
+	<!-- Twitch Encumbered sets free slots low. Vanilla is 22. 22 x 1.25 = 27.5, rounded to 28. -->
+	<set xpath="/buffs/buff[@name='twitch_buffEncumbered']/effect_group/passive_effect[@name='CarryCapacity']/@value">28</set>
+
+	<!-- Slowdown per slot over the limit. Vanilla is 0.011 (0.011 x 64 slots = 70% slower when full). -->
+	<!-- Slots over the limit are 120 - 40 = 80 (vanilla 96 - 32 = 64), so 0.0088 per slot keeps full at 70%. -->
+	<set xpath="/buffs/buff[@name='buffEncumberedInv']/effect_group/triggered_effect[@operation='multiply']/@value">0.0088</set>
+
+</AGF-Backpack120>

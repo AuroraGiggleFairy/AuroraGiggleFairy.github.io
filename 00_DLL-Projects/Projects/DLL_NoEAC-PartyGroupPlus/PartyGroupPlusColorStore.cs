@@ -3,12 +3,15 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 
+// Stores and syncs each player's party color, so no two members share one.
 namespace PartyGroupPlus
 {
 	public static class PartyGroupPlusColorStore
 	{
 		static readonly Dictionary<int, int> EntityToColor = new Dictionary<int, int>();
+		static readonly Dictionary<string, int> SavedColors = new Dictionary<string, int>(StringComparer.Ordinal);
 		static int PreferredColor = -1;
+		static bool SavedColorsLoaded;
 
 		public static event Action Changed;
 
@@ -32,12 +35,18 @@ namespace PartyGroupPlus
 		{
 			LoadPreference();
 			EntityPlayerLocal local = GameManager.Instance?.World?.GetPrimaryPlayer();
-			if (local == null || TryGet(local.entityId, out _))
+			if (local == null)
 			{
 				return;
 			}
 
-			RequestPick(PreferredColor >= 0 ? PreferredColor : 0);
+			int color = PreferredColor >= 0 ? PreferredColor : 0;
+			if (TryGet(local.entityId, out int stored) && stored == color)
+			{
+				return;
+			}
+
+			RequestPick(color);
 		}
 
 		public static bool TryGet(int entityId, out int colorIndex)
@@ -160,11 +169,19 @@ namespace PartyGroupPlus
 				return;
 			}
 
+			LoadSavedColors();
 			int chosen = 0;
+			string key = PlayerKey(player);
 			if (TryGet(player.entityId, out int existing)
 				&& !IsTakenInParty(player.Party, existing, player.entityId))
 			{
 				chosen = existing;
+			}
+			else if (!string.IsNullOrEmpty(key)
+				&& SavedColors.TryGetValue(key, out int saved)
+				&& !IsTakenInParty(player.Party, saved, player.entityId))
+			{
+				chosen = saved;
 			}
 			else
 			{
@@ -172,6 +189,7 @@ namespace PartyGroupPlus
 			}
 
 			EntityToColor[player.entityId] = chosen;
+			RememberPlayerColor(player, chosen);
 			ApplyToPlayer(player);
 			BroadcastSync(player.entityId, chosen);
 			Changed?.Invoke();
@@ -207,6 +225,7 @@ namespace PartyGroupPlus
 			}
 
 			EntityToColor[entityId] = colorIndex;
+			RememberPlayerColor(player, colorIndex);
 			ApplyToPlayer(player);
 			BroadcastSync(entityId, colorIndex);
 			Changed?.Invoke();
@@ -215,18 +234,65 @@ namespace PartyGroupPlus
 		public static void ApplyLoadedPreference(int entityId)
 		{
 			LoadPreference();
-			if (PreferredColor < 0)
+			int color = PreferredColor >= 0 ? PreferredColor : 0;
+			if (IsServer)
+			{
+				ServerTryClaim(entityId, color);
+				return;
+			}
+
+			RequestPick(color);
+		}
+
+		public static void ServerRestoreOnSpawn(int entityId)
+		{
+			if (!IsServer || entityId < 0)
 			{
 				return;
 			}
 
-			if (IsServer)
+			EntityPlayer player = GameManager.Instance?.World?.GetEntity(entityId) as EntityPlayer;
+			if (player == null)
+			{
+				return;
+			}
+
+			LoadSavedColors();
+			int color;
+			if (TryGet(entityId, out color))
+			{
+				RememberPlayerColor(player, color);
+				ApplyToPlayer(player);
+				BroadcastSync(entityId, color);
+				return;
+			}
+
+			string key = PlayerKey(player);
+			if (!string.IsNullOrEmpty(key) && SavedColors.TryGetValue(key, out color))
+			{
+				if (player.Party != null && IsTakenInParty(player.Party, color, entityId))
+				{
+					ServerAssignDefault(player);
+					return;
+				}
+
+				ServerTryClaim(entityId, color);
+				return;
+			}
+
+			if (PreferredColor >= 0 && player is EntityPlayerLocal)
 			{
 				ServerTryClaim(entityId, PreferredColor);
 				return;
 			}
 
-			RequestPick(PreferredColor);
+			if (player.Party != null)
+			{
+				ServerAssignDefault(player);
+				return;
+			}
+
+			ServerTryClaim(entityId, 0);
 		}
 
 		public static void ServerSendPartySync(EntityPlayer player)
@@ -431,6 +497,145 @@ namespace PartyGroupPlus
 			}
 
 			return Path.Combine(dir, "BeyondPartySize8Color.txt");
+		}
+
+		static void RememberPlayerColor(EntityPlayer player, int colorIndex)
+		{
+			string key = PlayerKey(player);
+			if (string.IsNullOrEmpty(key))
+			{
+				return;
+			}
+
+			LoadSavedColors();
+			if (SavedColors.TryGetValue(key, out int existing) && existing == colorIndex)
+			{
+				return;
+			}
+
+			SavedColors[key] = colorIndex;
+			SaveSavedColors();
+		}
+
+		static string PlayerKey(EntityPlayer player)
+		{
+			if (player == null)
+			{
+				return null;
+			}
+
+			try
+			{
+				PersistentPlayerData data = GameManager.Instance?.persistentPlayers?.GetPlayerDataFromEntityID(player.entityId);
+				string id = data != null && data.PrimaryId != null ? data.PrimaryId.CombinedString : null;
+				if (!string.IsNullOrEmpty(id))
+				{
+					return id;
+				}
+			}
+			catch
+			{
+			}
+
+			string name = player.PlayerDisplayName;
+			return string.IsNullOrEmpty(name) ? null : "name:" + name;
+		}
+
+		static void LoadSavedColors()
+		{
+			if (SavedColorsLoaded)
+			{
+				return;
+			}
+
+			string path = SavedColorsPath();
+			if (string.IsNullOrEmpty(path))
+			{
+				return;
+			}
+
+			SavedColorsLoaded = true;
+			SavedColors.Clear();
+			try
+			{
+				if (!File.Exists(path))
+				{
+					return;
+				}
+
+				string[] lines = File.ReadAllLines(path);
+				for (int i = 0; i < lines.Length; i++)
+				{
+					string line = lines[i] != null ? lines[i].Trim() : string.Empty;
+					if (line.Length == 0)
+					{
+						continue;
+					}
+
+					int tab = line.LastIndexOf('\t');
+					if (tab <= 0 || tab >= line.Length - 1)
+					{
+						continue;
+					}
+
+					int parsed;
+					if (int.TryParse(line.Substring(tab + 1).Trim(), out parsed)
+						&& parsed >= 0 && parsed < PartyGroupPlusPalette.Count)
+					{
+						SavedColors[line.Substring(0, tab)] = parsed;
+					}
+				}
+			}
+			catch
+			{
+			}
+		}
+
+		static void SaveSavedColors()
+		{
+			try
+			{
+				string path = SavedColorsPath();
+				if (string.IsNullOrEmpty(path))
+				{
+					return;
+				}
+
+				string dir = Path.GetDirectoryName(path);
+				if (!string.IsNullOrEmpty(dir) && !Directory.Exists(dir))
+				{
+					Directory.CreateDirectory(dir);
+				}
+
+				List<string> lines = new List<string>(SavedColors.Count);
+				foreach (KeyValuePair<string, int> pair in SavedColors)
+				{
+					lines.Add(pair.Key + "\t" + pair.Value);
+				}
+
+				File.WriteAllLines(path, lines.ToArray());
+			}
+			catch
+			{
+			}
+		}
+
+		static string SavedColorsPath()
+		{
+			try
+			{
+				string dir = GameIO.GetSaveGameDir();
+				if (string.IsNullOrEmpty(dir))
+				{
+					return null;
+				}
+
+				return Path.Combine(dir, "PartyGroupPlusColors.txt");
+			}
+			catch
+			{
+				return null;
+			}
 		}
 	}
 }

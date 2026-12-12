@@ -10,8 +10,6 @@ public class Patch_RecipeEntry_RefreshItemInfoWindow
         var craftingInfoWindow = __instance.windowGroup?.Controller as XUiC_CraftingInfoWindow;
         if (craftingInfoWindow != null)
         {
-            // Log window type and recipe name for debug
-            UnityEngine.Debug.Log($"[CosmeticLockIcon] Patch_RecipeEntry_RefreshItemInfoWindow: window type={craftingInfoWindow.GetType().Name}, recipe={(recipe != null ? recipe.GetName() : "null")}");
             craftingInfoWindow.SetRecipe(__instance);
         }
     }

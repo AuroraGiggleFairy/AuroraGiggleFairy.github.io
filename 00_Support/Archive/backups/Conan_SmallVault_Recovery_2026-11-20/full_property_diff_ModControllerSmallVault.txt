@@ -1,0 +1,201 @@
+DefaultSceneRoot_GEN_VARIABLE <imp:SceneComponent> . bVisualizeComponent
+   EDITOR(8:18): true
+   FINISHED:     null
+Default__ModControllerSmallVault_C <exp:ModControllerSmallVault_C> . ActorLabel
+   EDITOR(8:18): "ItemTable-1"
+   FINISHED:     null
+Default__ModControllerSmallVault_C <exp:ModControllerSmallVault_C> . RootComponent
+   EDITOR(8:18): "exp:Sprite"
+   FINISHED:     null
+Default__ModControllerSmallVault_C <exp:ModControllerSmallVault_C> . SpriteComponent
+   EDITOR(8:18): "exp:Sprite"
+   FINISHED:     null
+EventGraph <imp:EdGraph> . GraphGuid
+   EDITOR(8:18): "{AF0CF1D9-45F2-3E02-73E9-1B93B071CAF2}"
+   FINISHED:     null
+EventGraph <imp:EdGraph> . Nodes
+   EDITOR(8:18): ["exp:K2Node_Event_0", "exp:K2Node_Event_1"]
+   FINISHED:     null
+EventGraph <imp:EdGraph> . Schema
+   EDITOR(8:18): "imp:EdGraphSchema_K2"
+   FINISHED:     null
+EventGraph <imp:EdGraph> . bAllowDeletion
+   EDITOR(8:18): false
+   FINISHED:     null
+K2Node_CallFunction_0 <imp:K2Node_CallFunction> . FunctionReference
+   EDITOR(8:18): {"MemberName": "MergeDataTables", "bSelfContext": true}
+   FINISHED:     null
+K2Node_CallFunction_0 <imp:K2Node_CallFunction> . NodeGuid
+   EDITOR(8:18): "{FB869BF8-4F6E-A7C3-259F-40B575EE0C9E}"
+   FINISHED:     null
+K2Node_CallFunction_0 <imp:K2Node_CallFunction> . NodePosX
+   EDITOR(8:18): -80
+   FINISHED:     null
+K2Node_CallFunction_0 <imp:K2Node_CallFunction> . NodePosY
+   EDITOR(8:18): 32
+   FINISHED:     null
+K2Node_CallFunction_1 <imp:K2Node_CallFunction> . FunctionReference
+   EDITOR(8:18): {"MemberName": "MergeDataTables", "bSelfContext": true}
+   FINISHED:     null
+K2Node_CallFunction_1 <imp:K2Node_CallFunction> . NodeGuid
+   EDITOR(8:18): "{341C5BC9-4F76-FB93-8669-4BB989AC3CBA}"
+   FINISHED:     null
+K2Node_CallFunction_1 <imp:K2Node_CallFunction> . NodePosX
+   EDITOR(8:18): 160
+   FINISHED:     null
+K2Node_CallFunction_1 <imp:K2Node_CallFunction> . NodePosY
+   EDITOR(8:18): 32
+   FINISHED:     null
+K2Node_CallFunction_2 <imp:K2Node_CallFunction> . FunctionReference
+   EDITOR(8:18): {"MemberName": "MergeDataTables", "bSelfContext": true}
+   FINISHED:     null
+K2Node_CallFunction_2 <imp:K2Node_CallFunction> . NodeGuid
+   EDITOR(8:18): "{0D144B8A-4623-E718-C23A-79A3C597A2A4}"
+   FINISHED:     null
+K2Node_CallFunction_2 <imp:K2Node_CallFunction> . NodePosX
+   EDITOR(8:18): 640
+   FINISHED:     null
+K2Node_CallFunction_2 <imp:K2Node_CallFunction> . NodePosY
+   EDITOR(8:18): 32
+   FINISHED:     null
+K2Node_CallFunction_3 <imp:K2Node_CallFunction> . FunctionReference
+   EDITOR(8:18): {"MemberName": "MergeDataTables", "bSelfContext": true}
+   FINISHED:     null
+K2Node_CallFunction_3 <imp:K2Node_CallFunction> . NodeGuid
+   EDITOR(8:18): "{08BEE42A-4C2D-A267-920B-5B9CB045A1CD}"
+   FINISHED:     null
+K2Node_CallFunction_3 <imp:K2Node_CallFunction> . NodePosX
+   EDITOR(8:18): 400
+   FINISHED:     null
+K2Node_CallFunction_3 <imp:K2Node_CallFunction> . NodePosY
+   EDITOR(8:18): 32
+   FINISHED:     null
+K2Node_Event_0 <imp:K2Node_Event> . EnabledState
+   EDITOR(8:18): "ENodeEnabledState::Disabled"
+   FINISHED:     null
+K2Node_Event_0 <imp:K2Node_Event> . EventReference
+   EDITOR(8:18): {"MemberParent": "imp:Actor", "MemberName": "ReceiveBeginPlay"}
+   FINISHED:     null
+K2Node_Event_0 <imp:K2Node_Event> . NodeComment
+   EDITOR(8:18): "This node is disabled and will not be called.\nDrag off pins to build functionality."
+   FINISHED:     null
+K2Node_Event_0 <imp:K2Node_Event> . NodeGuid
+   EDITOR(8:18): "{89F5780A-47F4-6DEB-42BD-678339AD8A85}"
+   FINISHED:     null
+K2Node_Event_0 <imp:K2Node_Event> . bCommentBubblePinned
+   EDITOR(8:18): true
+   FINISHED:     null
+K2Node_Event_0 <imp:K2Node_Event> . bCommentBubbleVisible
+   EDITOR(8:18): true
+   FINISHED:     null
+K2Node_Event_0 <imp:K2Node_Event> . bOverrideFunction
+   EDITOR(8:18): true
+   FINISHED:     null
+K2Node_Event_1 <imp:K2Node_Event> . EnabledState
+   EDITOR(8:18): "ENodeEnabledState::Disabled"
+   FINISHED:     null
+K2Node_Event_1 <imp:K2Node_Event> . EventReference
+   EDITOR(8:18): {"MemberParent": "imp:Actor", "MemberName": "ReceiveTick"}
+   FINISHED:     null
+K2Node_Event_1 <imp:K2Node_Event> . NodeComment
+   EDITOR(8:18): "This node is disabled and will not be called.\nDrag off pins to build functionality."
+   FINISHED:     null
+K2Node_Event_1 <imp:K2Node_Event> . NodeGuid
+   EDITOR(8:18): "{CD8CE299-46A6-6E36-D2B1-AAA5CF1A1EAE}"
+   FINISHED:     null
+K2Node_Event_1 <imp:K2Node_Event> . NodePosY
+   EDITOR(8:18): 200
+   FINISHED:     null
+K2Node_Event_1 <imp:K2Node_Event> . bCommentBubblePinned
+   EDITOR(8:18): true
+   FINISHED:     null
+K2Node_Event_1 <imp:K2Node_Event> . bCommentBubbleVisible
+   EDITOR(8:18): true
+   FINISHED:     null
+K2Node_Event_1 <imp:K2Node_Event> . bOverrideFunction
+   EDITOR(8:18): true
+   FINISHED:     null
+K2Node_FunctionEntry_0 <imp:K2Node_FunctionEntry> . NodeGuid
+   EDITOR(8:18): "{218C6DB0-448A-7980-13C4-538F5EDD3137}"
+   FINISHED:     null
+K2Node_FunctionEntry_0 <imp:K2Node_FunctionEntry> . SignatureClass
+   EDITOR(8:18): "imp:Actor"
+   FINISHED:     null
+K2Node_FunctionEntry_0 <imp:K2Node_FunctionEntry> . SignatureName
+   EDITOR(8:18): "UserConstructionScript"
+   FINISHED:     null
+K2Node_FunctionEntry_1 <imp:K2Node_FunctionEntry> . NodeGuid
+   EDITOR(8:18): "{FE922696-46A5-C57D-2540-2E89D67DDFD8}"
+   FINISHED:     null
+K2Node_FunctionEntry_1 <imp:K2Node_FunctionEntry> . NodePosX
+   EDITOR(8:18): -304
+   FINISHED:     null
+K2Node_FunctionEntry_1 <imp:K2Node_FunctionEntry> . NodePosY
+   EDITOR(8:18): -48
+   FINISHED:     null
+K2Node_FunctionEntry_1 <imp:K2Node_FunctionEntry> . SignatureClass
+   EDITOR(8:18): "imp:Actor"
+   FINISHED:     null
+K2Node_FunctionEntry_1 <imp:K2Node_FunctionEntry> . SignatureName
+   EDITOR(8:18): "ModDataTableOperations"
+   FINISHED:     null
+ModControllerSmallVault <imp:Blueprint> . BlueprintGuid
+   EDITOR(8:18): "{1EB05A4C-497F-4320-C624-B28F789E5FFD}"
+   FINISHED:     null
+ModControllerSmallVault <imp:Blueprint> . BlueprintSystemVersion
+   EDITOR(8:18): 2
+   FINISHED:     null
+ModControllerSmallVault <imp:Blueprint> . FunctionGraphs
+   EDITOR(8:18): ["exp:UserConstructionScript", "exp:ModDataTableOperations"]
+   FINISHED:     null
+ModControllerSmallVault <imp:Blueprint> . GeneratedClass
+   EDITOR(8:18): "exp:ModControllerSmallVault_C"
+   FINISHED:     null
+ModControllerSmallVault <imp:Blueprint> . LastEditedDocuments
+   EDITOR(8:18): [{"EditedObject": "exp:UserConstructionScript", "SavedViewOffset": {"X": 0.0, "Y": 0.0}, "SavedZoomAmount": 1.0}, {"EditedObject": "exp:EventGraph", "SavedViewOffset": {"X": 0.0, "Y": 0.0}, "SavedZoomAmount": 1.0}, {"EditedObject": "exp:ModDataTableOperations", "SavedViewOffset": {"X": -330.68762207
+   FINISHED:     null
+ModControllerSmallVault <imp:Blueprint> . ParentClass
+   EDITOR(8:18): "imp:ModController"
+   FINISHED:     null
+ModControllerSmallVault <imp:Blueprint> . SimpleConstructionScript
+   EDITOR(8:18): "exp:SimpleConstructionScript_0"
+   FINISHED:     null
+ModControllerSmallVault <imp:Blueprint> . ThumbnailInfo
+   EDITOR(8:18): "exp:SceneThumbnailInfo_0"
+   FINISHED:     null
+ModControllerSmallVault <imp:Blueprint> . UbergraphPages
+   EDITOR(8:18): ["exp:EventGraph"]
+   FINISHED:     null
+ModControllerSmallVault <imp:Blueprint> . bLegacyGeneratedClassIsAuthoritative
+   EDITOR(8:18): true
+   FINISHED:     null
+ModControllerSmallVault <imp:Blueprint> . bLegacyNeedToPurgeSkelRefs
+   EDITOR(8:18): false
+   FINISHED:     null
+ModDataTableOperations <imp:EdGraph> . GraphGuid
+   EDITOR(8:18): "{71397159-43F4-94E1-F4FF-338BE29F0DF3}"
+   FINISHED:     null
+ModDataTableOperations <imp:EdGraph> . Nodes
+   EDITOR(8:18): ["exp:K2Node_FunctionEntry_1", "exp:K2Node_CallFunction_0", "exp:K2Node_CallFunction_1", "exp:K2Node_CallFunction_3", "exp:K2Node_CallFunction_2"]
+   FINISHED:     null
+ModDataTableOperations <imp:EdGraph> . Schema
+   EDITOR(8:18): "imp:EdGraphSchema_K2"
+   FINISHED:     null
+ModDataTableOperations <imp:EdGraph> . bAllowDeletion
+   EDITOR(8:18): false
+   FINISHED:     null
+SCS_Node_0 <imp:SCS_Node> . CategoryName
+   EDITOR(8:18): "Default"
+   FINISHED:     null
+UserConstructionScript <imp:EdGraph> . GraphGuid
+   EDITOR(8:18): "{5BF7C32F-4C2E-8AAF-B9F2-3CA58ED43970}"
+   FINISHED:     null
+UserConstructionScript <imp:EdGraph> . Nodes
+   EDITOR(8:18): ["exp:K2Node_FunctionEntry_0"]
+   FINISHED:     null
+UserConstructionScript <imp:EdGraph> . Schema
+   EDITOR(8:18): "imp:EdGraphSchema_K2"
+   FINISHED:     null
+UserConstructionScript <imp:EdGraph> . bAllowDeletion
+   EDITOR(8:18): false
+   FINISHED:     null

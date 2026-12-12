@@ -1,0 +1,10 @@
+Setting,Value,Description
+Enabled,1,Master toggle for the mod logic.
+ApplyToPlayerInventoryOnly,1,Restrict lock rules to player inventory.
+AllowManualMoveInOutLockedSlots,1,Manual drag and drop remains allowed.
+BlockAutoFillEmptyLockedSlots,1,Prevent auto-placement into empty locked slots.
+AllowAutoMergeIntoOccupiedLockedSlots,1,Permit matching stack merges into occupied locked slots.
+IgnoreLockedSlotsForCraftingPull,1,Crafting ingredient search skips locked slots.
+IgnoreLockedSlotsForQuickStack,1,Quick stack routines skip locked slots.
+IgnoreLockedSlotsForAutoSort,1,Sort logic bypasses locked slot indices.
+PersistLockStatePerCharacter,1,Save locked slot map with character data.

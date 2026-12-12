@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xml>
+	<Name value="AGF-V1-ToolImprovements"/>
+	<DisplayName value="AGF Tool Improvements"/>
+	<Version value="2.0.0"/>
+	<Description value="Hammer upgrades slightly faster, ratchet salvage slightly faster, impace drill slightly more. Chainsaws butcher harvest 70% like axes."/>
+	<Author value="AuroraGiggleFairy (AGF)"/>
+	<Website value="https://auroragigglefairy.github.io/"/>
+</xml>

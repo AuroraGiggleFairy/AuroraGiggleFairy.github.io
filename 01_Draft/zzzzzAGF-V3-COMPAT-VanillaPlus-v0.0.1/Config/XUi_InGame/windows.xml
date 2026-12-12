@@ -1,0 +1,136 @@
+<AGF-VanillaPlus>
+
+	<!-- HUD removes the vanilla item panel, so Vanilla Plus's first windows
+	     xpath misses and can abort the rest of that file. The Plus station
+	     windows never get created. When the file does finish, its later sets
+	     resize the HUD backpack and inspect panels. This file loads after both. -->
+	<conditional>
+		<if cond="mod_loaded('VanillaPlus') and mod_loaded('AGF-1HUDPlus') and xpath('/windows/window[@name=&quot;USNwindowForgeInput&quot;]') = null">
+
+			<append xpath="/windows">
+				<window name="USNwindowForgeInput" width="228" height="279" panel="Right"
+					controller="WorkstationMaterialInputWindow" materials_accepted="iron,brass,lead,glass,stone,clay" valid_materials_color="[green]" invalid_materials_color="[red]" cursor_area="true">
+					<rect style="header.panel">
+						<headerbg />
+						<sprite style="header.icon" sprite="ui_game_symbol_forge"/>
+						<label style="header.name.shrink" text="SMELTING" text_key="xuiSmelting"/>
+					</rect>
+					<sprite depth="2" name="backgroundMain" sprite="menu_empty3px" pos="0,-46" height="228" color="[black]" type="sliced" fillcenter="false"/>
+					<rect name="content" depth="1" pos="0,-46" height="228">
+						<grid depth="7" rows="3" cols="1" pos="3,-3" cell_width="75" cell_height="75" controller="WorkstationMaterialInputGrid" repeat_content="true">
+							<item_stack name="0"/>
+						</grid>
+					</rect>
+					<rect name="content2" depth="0" pos="78,-49" width="147" height="223">
+						<sprite depth="1" color="[mediumGrey]" type="sliced"/>
+						<grid rows="6" cols="1" pos="3,-3" cell_width="147" cell_height="36" repeat_content="true">
+							<forge_material name="0"/>
+						</grid>
+					</rect>
+				</window>
+
+				<window name="USNwindowToolsBarrel" width="228" height="196" panel="Right" cursor_area="true">
+					<rect style="header.panel">
+						<headerbg />
+						<sprite style="header.icon" sprite="ui_game_symbol_cookware"/>
+						<label style="header.name.shrink" text="TOOLS" text_key="xuiTools"/>
+					</rect>
+					<rect name="content" depth="0" pos="0,-46" height="150" disablefallthrough="true">
+						<grid name="inventory" depth="1" rows="2" cols="3" pos="3,-3" cell_width="75" cell_height="75" controller="WorkstationToolGrid" repeat_content="true" required_tools="toolCookingPot,toolCookingGrill,toolBeaker,USNtoolBarrelPot,USNtoolBarrelGrill,USNtoolBarrelBeaker" required_tools_only="true">
+							<item_stack controller="RequiredItemStack" name="0"/>
+						</grid>
+					</rect>
+				</window>
+
+				<window name="USNwindowToolsOven" width="228" height="121" panel="Right" cursor_area="true">
+					<rect style="header.panel">
+						<headerbg />
+						<sprite style="header.icon" sprite="ui_game_symbol_cookware"/>
+						<label style="header.name.shrink" text="TOOLS" text_key="xuiTools"/>
+					</rect>
+					<rect name="content" depth="0" pos="0,-46" height="75" disablefallthrough="true">
+						<grid name="inventory" depth="1" rows="1" cols="2" pos="3,-3" cell_width="75" cell_height="75" controller="WorkstationToolGrid" repeat_content="true" required_tools="USNtoolOvenPot,USNtoolOvenGrill" required_tools_only="true">
+							<item_stack controller="RequiredItemStack" name="0"/>
+						</grid>
+					</rect>
+				</window>
+
+				<window name="USNwindowToolsMeds" width="303" height="121" panel="Right" cursor_area="true">
+					<rect style="header.panel">
+						<headerbg />
+						<sprite style="header.icon" sprite="ui_game_symbol_medical"/>
+						<label style="header.name.shrink" text="TOOLS" text_key="xuiTools"/>
+					</rect>
+					<rect name="content" depth="0" pos="0,-46" height="75" disablefallthrough="true">
+						<grid name="inventory" depth="1" rows="1" cols="3" pos="3,-3" cell_width="75" cell_height="75" controller="WorkstationToolGrid" repeat_content="true" required_tools="USNtoolMedWipes,USNtoolMedVat,USNtoolMedBeaker" required_tools_only="true">
+							<item_stack controller="RequiredItemStack" name="0"/>
+						</grid>
+					</rect>
+				</window>
+
+				<window name="USNwindowMedHeader" controller="WindowNonPagingHeader" style="nonpaging.window" pos="-260,-9" size="520,43">
+					<sprite style="paging.window.background.border" size="520,43"/>
+					<sprite style="nonpaging.window.background" size="514,37"/>
+					<sprite style="nonpaging.window.name.background" size="460,38" pos="260,-21"/>
+					<sprite style="nonpaging.window.name.foreground" size="400,38" pos="260,-21"/>
+					<label style="nonpaging.window.name" pos="260,-22"/>
+				</window>
+			</append>
+
+		</if>
+	</conditional>
+
+	<conditional>
+		<if cond="mod_loaded('VanillaPlus') and mod_loaded('AGF-1HUDPlus')">
+
+			<set xpath="/windows/window[@name='windowBackpack']/@width">874</set>
+			<set xpath="/windows/window[@name='windowBackpack']/rect[@name='content']/scrollview/grid[@name='inventory']/@cols">6</set>
+			<set xpath="/windows/window[@name='windowBackpack']/rect[@name='content']/scrollview/grid[@name='inventory']/@rows">32</set>
+			<set xpath="/windows/window[@name='windowBackpack']/rect[@name='content']/scrollview/grid[@name='inventory']/@cell_width">64</set>
+			<set xpath="/windows/window[@name='windowBackpack']/rect[@name='content']/scrollview/grid[@name='inventory']/@cell_height">64</set>
+			<set xpath="/windows/window[@name='windowBackpack']/rect[@name='content']/scrollview/grid[@name='inventory']/item_stackAGF/@cell_size">64</set>
+
+			<set xpath="/windows/window[@name='windowCraftingQueue']/rect[@controller='CraftingQueue']/@pos">11,0</set>
+			<set xpath="/windows/window[@name='windowCraftingQueue']/rect[@controller='CraftingQueue']/grid[@name='queue']/@cols">5</set>
+			<set xpath="/windows/window[@name='windowCraftingQueue']/rect[@controller='CraftingQueue']/grid[@name='queue']/@pos">3,-13</set>
+
+			<set xpath="//window[@name='craftingInfoPanel']/@width">397</set>
+			<set xpath="//window[@name='craftingInfoPanel']//rect[@name='requiredToolOverlay']/@pos">0,-182</set>
+			<set xpath="//window[@name='craftingInfoPanel']//rect[@name='ingredients']/@width">396</set>
+			<set xpath="//window[@name='craftingInfoPanel']//rect[@name='ingredients']/grid/@width">396</set>
+			<set xpath="//window[@name='craftingInfoPanel']//rect[@name='ingredients']/grid/@cell_width">131</set>
+			<set xpath="//window[@name='craftingInfoPanel']//rect[@name='unlockedBy']/@width">396</set>
+			<set xpath="//window[@name='craftingInfoPanel']//rect[@name='unlockedBy']/grid/@width">396</set>
+			<set xpath="//window[@name='craftingInfoPanel']//rect[@name='unlockedBy']/grid/@cell_width">396</set>
+
+			<set xpath="//window[@name='itemInfoPanel']/@width">397</set>
+			<set xpath="//window[@name='itemInfoPanel']//rect[@name='searchControls']/@width">8</set>
+			<set xpath="//window[@name='itemInfoPanel']//sprite[@name='costIcon']/@pos">360,-8</set>
+
+			<set xpath="//window[@name='emptyInfoPanel']/@width">397</set>
+			<set xpath="//window[@name='emptyInfoPanel']//label[@name='descriptionText']/@width">365</set>
+
+			<set xpath="//window[@name='buffInfoPanel']/@width">397</set>
+			<set xpath="//window[@name='buffInfoPanel']//rect[@name='description']/@width">397</set>
+
+			<set xpath="/windows/window[@name='windowSkillList']//rect[@name='categoryHeader']//grid[@name='categories']/@cols">9</set>
+			<set xpath="/windows/window[@name='windowSkillList']//rect[@name='categoryHeader']//textfield[@name='searchInput']/@width">100</set>
+			<set xpath="//window[@name='windowCraftingList']//grid[@name='categories']/@cols">10</set>
+			<set xpath="//window[@name='windowCraftingList']//grid[@name='categories']/@cell_width">39</set>
+
+		</if>
+	</conditional>
+
+	<conditional>
+		<if cond="mod_loaded('VanillaPlus') and mod_loaded('AGF-1HUDPlus') and xpath('/windows/window[@name=&quot;windowSkillList&quot;]//rect[@name=&quot;categoryHeader&quot;]/rect[@pos=&quot;394,0&quot;]') != null">
+			<set xpath="/windows/window[@name='windowSkillList']//rect[@name='categoryHeader']/rect[@pos='394,0']/@pos">415,0</set>
+		</if>
+	</conditional>
+
+	<conditional>
+		<if cond="mod_loaded('VanillaPlus') and mod_loaded('AGF-1HUDPlus') and xpath('/windows/window[@name=&quot;emptyInfoPanel&quot;]//label[@name=&quot;vanillaPlusBrand&quot;]') != null">
+			<remove xpath="/windows/window[@name='emptyInfoPanel']//label[@name='vanillaPlusBrand']"/>
+		</if>
+	</conditional>
+
+</AGF-VanillaPlus>

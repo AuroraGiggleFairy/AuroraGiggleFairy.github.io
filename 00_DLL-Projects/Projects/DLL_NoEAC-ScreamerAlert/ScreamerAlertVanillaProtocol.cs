@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+// Screamer Alert messages for clients, with what each one has seen.
 public static class ScreamerAlertVanillaProtocol
 {
     public const int Version = 2;

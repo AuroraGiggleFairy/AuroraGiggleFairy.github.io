@@ -1,0 +1,10 @@
+<AGFVanillaPlus-CraftVitamins>
+
+
+
+	<!-- 1. ITEM DRUGVITAMINS. ADD UNLOCKEDBY. -->
+	<append xpath="/items/item[@name='drugVitamins']">
+		<property name="UnlockedBy" value="craftingMedical"/>
+	</append>
+
+</AGFVanillaPlus-CraftVitamins>

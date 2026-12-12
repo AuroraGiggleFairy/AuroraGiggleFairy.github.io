@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xml>
+	<Name value="AGF-V1-VP-CompactTrees"/>
+	<DisplayName value="AGF Compact Trees"/>
+	<Version value="2.0.1"/>
+	<Description value="Craft a x5 tree seed that grows into a tree that has the stats of 5 trees in one."/>
+	<Author value="AuroraGiggleFairy (AGF)"/>
+	<Website value="https://auroragigglefairy.github.io/"/>
+</xml>

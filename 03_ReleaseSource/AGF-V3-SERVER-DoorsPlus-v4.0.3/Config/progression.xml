@@ -1,0 +1,12 @@
+<AGFVanillaPlus-DoorsPlus>
+
+
+
+	<!-- 1. MAKING THE NEW POWERED DOORS' RECIPE UNLOCK AS INTENDED WITH CRAFTING ELECTRICIAN. -->
+	<append xpath="/progression/crafting_skills/crafting_skill[@name='craftingElectrician']/effect_group">
+		<passive_effect name="RecipeTagUnlocked" operation="base_set" level="55,100" value="1" tags="miscpoweredDoorVariantHelperAGF"/>
+	</append>
+
+	<append xpath="/progression/crafting_skills/crafting_skill[@name='craftingElectrician']/display_entry[@icon='batterybank']/unlock_entry/@item">,miscpoweredDoorVariantHelperAGF</append>
+
+</AGFVanillaPlus-DoorsPlus>

@@ -336,26 +336,16 @@ public class XUiC_EnhancedScreamerAlertOptions : XUiController
             return;
         }
 
-        if (manager.IsServer)
-        {
-            bool countAvailable = DetermineServerCountAvailability(localPlayer.entityId);
-            ServerCountCapabilityKnown = true;
-            ServerCountCapabilityAvailable = countAvailable;
-            pendingRefresh = true;
-            MarkAllDirty();
-            return;
-        }
-
-        SendModeCommand(localPlayer.entityId, null);
+        DetermineServerCountAvailability(localPlayer.entityId);
+        pendingRefresh = true;
+        MarkAllDirty();
     }
 
-    private static void SendModeCommand(int entityId, ScreamerAlertMode? mode)
+    private static void SendModeCommand(int entityId, ScreamerAlertMode mode)
     {
-        string token = !mode.HasValue
-            ? "status"
-            : mode.Value == ScreamerAlertMode.Off
-                ? "off"
-                : mode.Value == ScreamerAlertMode.OnWithNumbers ? "count" : "on";
+        string token = mode == ScreamerAlertMode.Off
+            ? "off"
+            : mode == ScreamerAlertMode.OnWithNumbers ? "count" : "on";
 
         GameManager.Instance?.ChatMessageServer(null, EChatType.Global, entityId, "/agfsa " + token, null, EMessageSender.SenderIdAsPlayer);
     }
@@ -406,6 +396,38 @@ public class XUiC_EnhancedScreamerAlertOptions : XUiController
         }
 
         return mode;
+    }
+
+    public static void ApplyFromVideoMenu(ScreamerAlertMode mode)
+    {
+        for (int i = LiveControllers.Count - 1; i >= 0; i--)
+        {
+            XUiC_EnhancedScreamerAlertOptions controller = LiveControllers[i];
+            if (controller == null)
+            {
+                LiveControllers.RemoveAt(i);
+                continue;
+            }
+
+            controller.SetModeAndRefresh(mode);
+            return;
+        }
+
+        EntityPlayer localPlayer = GameManager.Instance?.World?.GetPrimaryPlayer();
+        ConnectionManager manager = SingletonMonoBehaviour<ConnectionManager>.Instance;
+        if (localPlayer == null || manager == null)
+        {
+            ScreamerAlertModeSettings.SetModeForLocalPlayer(mode);
+            return;
+        }
+
+        if (!manager.IsServer)
+        {
+            SendModeCommand(localPlayer.entityId, mode);
+            return;
+        }
+
+        ScreamerAlertModeSettings.SetModeForLocalPlayer(mode);
     }
 
     private static bool DetectLocalEnhancedAgf()

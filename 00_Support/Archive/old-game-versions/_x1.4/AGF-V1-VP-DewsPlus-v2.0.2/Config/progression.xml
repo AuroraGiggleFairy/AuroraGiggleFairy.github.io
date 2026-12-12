@@ -1,0 +1,11 @@
+<AGFVanillaPlus-DewsPlus>
+
+
+<!--making sure the progression works with the new 2x2-->
+<append xpath="/progression/crafting_skills/crafting_skill[@name='craftingWorkstations']/effect_group">
+	<passive_effect name="RecipeTagUnlocked" operation="base_set" level="2,100" value="1" tags="cntDewCollectorAGF,cntDewCollectorAGFx5"/>
+</append>
+
+<set xpath="/progression/crafting_skills/crafting_skill[@name='craftingWorkstations']/display_entry/unlock_entry[@item='cntDewCollector']/@item">cntDewCollectorAGF,cntDewCollectorAGFx5</set>
+
+</AGFVanillaPlus-DewsPlus>

@@ -8,6 +8,7 @@ using System.Reflection;
 using HarmonyLib;
 using UnityEngine;
 
+// Audio Options Plus: extra volume sliders, and the patches that apply them to game sounds.
 namespace AudioOptionsPlus;
 
 internal static class AudioOptionsPlusConfig
@@ -2868,6 +2869,7 @@ internal static class AudioOptionsPlusRuntime
     }
 }
 
+// Applies the player's volume settings when a sound starts playing.
 [HarmonyPatch(typeof(AudioSource), nameof(AudioSource.Play), new Type[] { })]
 internal static class Patch_AudioSource_Play
 {
@@ -2877,6 +2879,7 @@ internal static class Patch_AudioSource_Play
     }
 }
 
+// Applies volume settings to sounds that play after a sample delay.
 [HarmonyPatch(typeof(AudioSource), nameof(AudioSource.Play), new[] { typeof(ulong) })]
 internal static class Patch_AudioSource_PlayDelayedSamples
 {
@@ -2886,6 +2889,7 @@ internal static class Patch_AudioSource_PlayDelayedSamples
     }
 }
 
+// Applies volume settings to sounds that play after a time delay.
 [HarmonyPatch(typeof(AudioSource), nameof(AudioSource.PlayDelayed), new[] { typeof(float) })]
 internal static class Patch_AudioSource_PlayDelayedSeconds
 {
@@ -2895,6 +2899,7 @@ internal static class Patch_AudioSource_PlayDelayedSeconds
     }
 }
 
+// Scales one-shot sounds by the player's settings.
 [HarmonyPatch(typeof(AudioSource), nameof(AudioSource.PlayOneShot), new[] { typeof(AudioClip), typeof(float) })]
 internal static class Patch_AudioSource_PlayOneShot
 {
@@ -2904,6 +2909,7 @@ internal static class Patch_AudioSource_PlayOneShot
     }
 }
 
+// Applies volume settings to one-shot sounds without a set volume.
 [HarmonyPatch(typeof(AudioSource), nameof(AudioSource.PlayOneShot), new[] { typeof(AudioClip) })]
 internal static class Patch_AudioSource_PlayOneShot_NoScale
 {
@@ -2936,6 +2942,7 @@ internal static class Patch_AudioSource_PlayOneShot_NoScale
     }
 }
 
+// Scales sounds played at a world point by the player's settings.
 [HarmonyPatch(typeof(AudioSource), nameof(AudioSource.PlayClipAtPoint), new[] { typeof(AudioClip), typeof(Vector3), typeof(float) })]
 internal static class Patch_AudioSource_PlayClipAtPoint
 {
@@ -2945,6 +2952,7 @@ internal static class Patch_AudioSource_PlayClipAtPoint
     }
 }
 
+// Applies volume settings to sounds played on an entity.
 [HarmonyPatch(typeof(Audio.Manager), nameof(Audio.Manager.Play), new[] { typeof(Entity), typeof(string), typeof(float), typeof(bool) })]
 internal static class Patch_Audio_Manager_Play_Entity
 {
@@ -2968,6 +2976,7 @@ internal static class Patch_Audio_Manager_Play_Entity
     }
 }
 
+// Applies volume settings to sounds played at a position.
 [HarmonyPatch(typeof(Audio.Manager), nameof(Audio.Manager.Play), new[] { typeof(Vector3), typeof(string), typeof(int), typeof(bool), typeof(float) })]
 internal static class Patch_Audio_Manager_Play_Position
 {
@@ -3003,6 +3012,7 @@ internal static class Patch_Audio_Manager_Play_Position
     }
 }
 
+// Applies volume settings to sound sequences on an entity.
 [HarmonyPatch(typeof(Audio.Manager), nameof(Audio.Manager.PlaySequence), new[] { typeof(Entity), typeof(string) })]
 internal static class Patch_Audio_Manager_PlaySequence
 {
@@ -3025,6 +3035,7 @@ internal static class Patch_Audio_Manager_PlaySequence
     }
 }
 
+// Applies volume settings to sounds played inside the player's head.
 [HarmonyPatch(typeof(Audio.Manager), nameof(Audio.Manager.PlayInsidePlayerHead), new[] { typeof(string), typeof(int) })]
 internal static class Patch_Audio_Manager_PlayInsidePlayerHead_Begin_AudioOptionsPlus
 {
@@ -3047,6 +3058,7 @@ internal static class Patch_Audio_Manager_PlayInsidePlayerHead_Begin_AudioOption
     }
 }
 
+// Applies volume settings to in-head sounds with extra options.
 [HarmonyPatch(typeof(Audio.Manager), nameof(Audio.Manager.PlayInsidePlayerHead), new[] { typeof(string), typeof(int), typeof(float), typeof(bool), typeof(bool) })]
 internal static class Patch_Audio_Manager_PlayInsidePlayerHead_AudioOptionsPlus
 {
@@ -3069,6 +3081,7 @@ internal static class Patch_Audio_Manager_PlayInsidePlayerHead_AudioOptionsPlus
     }
 }
 
+// Applies volume settings to sounds that clean themselves up after playing.
 [HarmonyPatch(typeof(Audio.PlayAndCleanup), MethodType.Constructor, new[] { typeof(GameObject), typeof(AudioSource), typeof(float), typeof(float), typeof(bool), typeof(bool), typeof(string) })]
 internal static class Patch_PlayAndCleanup_Ctor_AudioOptionsPlus
 {
@@ -3078,6 +3091,7 @@ internal static class Patch_PlayAndCleanup_Ctor_AudioOptionsPlus
     }
 }
 
+// Applies volume settings when an audio clip is loaded.
 [HarmonyPatch(typeof(Audio.Manager), nameof(Audio.Manager.LoadAudio), new[] { typeof(bool), typeof(float), typeof(string), typeof(string) })]
 internal static class Patch_Audio_Manager_LoadAudio
 {
@@ -3092,6 +3106,7 @@ internal static class Patch_Audio_Manager_LoadAudio
     }
 }
 
+// Applies volume settings to repair tool sounds while held.
 [HarmonyPatch(typeof(ItemActionRepair), nameof(ItemActionRepair.OnHoldingUpdate), new[] { typeof(ItemActionData) })]
 internal static class Patch_ItemActionRepair_OnHoldingUpdate
 {
@@ -3111,6 +3126,7 @@ internal static class Patch_ItemActionRepair_OnHoldingUpdate
     }
 }
 
+// Applies volume settings to repair tool sounds when used.
 [HarmonyPatch(typeof(ItemActionRepair), nameof(ItemActionRepair.ExecuteAction), new[] { typeof(ItemActionData), typeof(bool) })]
 internal static class Patch_ItemActionRepair_ExecuteAction
 {
@@ -3130,6 +3146,7 @@ internal static class Patch_ItemActionRepair_ExecuteAction
     }
 }
 
+// Keeps volume settings applied each audio frame, since the game can reset them.
 [HarmonyPatch(typeof(Audio.Manager), nameof(Audio.Manager.FrameUpdate), new Type[] { })]
 internal static class Patch_Audio_Manager_FrameUpdate
 {
@@ -3139,6 +3156,7 @@ internal static class Patch_Audio_Manager_FrameUpdate
     }
 }
 
+// Reapplies volume settings after the game changes a sound's volume.
 [HarmonyPatch(typeof(Audio.Handle), nameof(Audio.Handle.SetVolume), new[] { typeof(float) })]
 internal static class Patch_Audio_Handle_SetVolume
 {
@@ -3148,6 +3166,7 @@ internal static class Patch_Audio_Handle_SetVolume
     }
 }
 
+// Applies the rain volume setting when rain gets louder.
 [HarmonyPatch(typeof(EnvironmentAudioManager), "IncrementRainVolumes")]
 internal static class Patch_EnvironmentAudioManager_IncrementRainVolumes_AudioOptionsPlus
 {
@@ -3157,6 +3176,7 @@ internal static class Patch_EnvironmentAudioManager_IncrementRainVolumes_AudioOp
     }
 }
 
+// Applies environment volume settings when an ambient sound plays.
 [HarmonyPatch(typeof(AudioObject), nameof(AudioObject.Play))]
 internal static class Patch_AudioObject_Play_AudioOptionsPlus
 {
@@ -3166,6 +3186,7 @@ internal static class Patch_AudioObject_Play_AudioOptionsPlus
     }
 }
 
+// Reapplies environment volume settings after an ambient sound value changes.
 [HarmonyPatch(typeof(AudioObject), nameof(AudioObject.SetValue))]
 internal static class Patch_AudioObject_SetValue_AudioOptionsPlus
 {
@@ -3175,6 +3196,7 @@ internal static class Patch_AudioObject_SetValue_AudioOptionsPlus
     }
 }
 
+// Reapplies environment volume settings after an ambient sound volume changes.
 [HarmonyPatch(typeof(AudioObject), nameof(AudioObject.SetVolume))]
 internal static class Patch_AudioObject_SetVolume_AudioOptionsPlus
 {
@@ -3184,6 +3206,7 @@ internal static class Patch_AudioObject_SetVolume_AudioOptionsPlus
     }
 }
 
+// Keeps environment volume settings applied while ambient sounds update.
 [HarmonyPatch(typeof(AudioObject), nameof(AudioObject.Update))]
 internal static class Patch_AudioObject_Update_AudioOptionsPlus
 {
@@ -3299,6 +3322,7 @@ internal static class AudioOptionsPlusUiTrace
     }
 }
 
+// Saves Audio Options Plus settings with the options screen.
 [HarmonyPatch(typeof(XUiC_OptionsDialogBase), "saveChanges")]
 internal static class Patch_OptionsDialogBase_SaveChanges_AudioOptionsPlus
 {
@@ -3321,6 +3345,7 @@ internal static class Patch_OptionsDialogBase_SaveChanges_AudioOptionsPlus
     }
 }
 
+// Discards unsaved Audio Options Plus changes with the options screen.
 [HarmonyPatch(typeof(XUiC_OptionsDialogBase), "discardChanges")]
 internal static class Patch_OptionsDialogBase_DiscardChanges_AudioOptionsPlus
 {
@@ -3341,6 +3366,7 @@ internal static class Patch_OptionsDialogBase_DiscardChanges_AudioOptionsPlus
     }
 }
 
+// Starts an Audio Options Plus settings session when the audio options open.
 [HarmonyPatch(typeof(XUiC_OptionsDialogBase), "OnOpen")]
 internal static class Patch_OptionsDialogBase_OnOpen_AudioOptionsPlus
 {
@@ -3355,6 +3381,7 @@ internal static class Patch_OptionsDialogBase_OnOpen_AudioOptionsPlus
     }
 }
 
+// Ends the Audio Options Plus settings session when the options close.
 [HarmonyPatch(typeof(XUiC_OptionsDialogBase), "OnClose")]
 internal static class Patch_OptionsDialogBase_OnClose_AudioOptionsPlus
 {
@@ -3369,6 +3396,7 @@ internal static class Patch_OptionsDialogBase_OnClose_AudioOptionsPlus
     }
 }
 
+// Resets Audio Options Plus sliders when the player resets options to defaults.
 [HarmonyPatch(typeof(XUiC_OptionsDialogBase), "resetToDefaults")]
 internal static class Patch_OptionsDialogBase_ResetToDefaults_AudioOptionsPlus
 {
@@ -3390,6 +3418,7 @@ internal static class Patch_OptionsDialogBase_ResetToDefaults_AudioOptionsPlus
     }
 }
 
+// Tells the options screen about unsaved Audio Options Plus changes, so Apply lights up.
 [HarmonyPatch(typeof(XUiC_OptionsDialogBase), "updateUnsavedState")]
 internal static class Patch_OptionsDialogBase_UpdateUnsavedState_AudioOptionsPlus
 {
@@ -3399,6 +3428,7 @@ internal static class Patch_OptionsDialogBase_UpdateUnsavedState_AudioOptionsPlu
     }
 }
 
+// Tracks Audio Options Plus changes when an option is changed.
 [HarmonyPatch(typeof(XUiC_OptionsDialogBase), "Event_SettingChanged")]
 internal static class Patch_OptionsDialogBase_EventSettingChanged_AudioOptionsPlus
 {
@@ -3415,6 +3445,7 @@ internal static class Patch_OptionsDialogBase_EventSettingChanged_AudioOptionsPl
     }
 }
 
+// Adds the Audio Options Plus custom controls to the audio options screen.
 [HarmonyPatch(typeof(XUiC_OptionsAudio), "Init")]
 internal static class Patch_XUiC_OptionsAudio_Init_AudioOptionsPlusCustom
 {
@@ -3597,6 +3628,7 @@ internal static class Patch_XUiC_OptionsAudio_Init_AudioOptionsPlusCustom
     }
 }
 
+// Binds the Audio Options Plus custom controls when the audio options open.
 [HarmonyPatch(typeof(XUiC_OptionsAudio), "OnOpen")]
 internal static class Patch_XUiC_OptionsAudio_OnOpen_AudioOptionsPlusCustom
 {
@@ -3607,6 +3639,7 @@ internal static class Patch_XUiC_OptionsAudio_OnOpen_AudioOptionsPlusCustom
     }
 }
 
+// Applies pending Audio Options Plus UI changes while the audio options are open.
 [HarmonyPatch(typeof(XUiC_OptionsDialogBase), "Update")]
 internal static class Patch_OptionsDialogBase_Update_AudioOptionsPlus
 {
@@ -3641,6 +3674,7 @@ internal static class Patch_OptionsDialogBase_Update_AudioOptionsPlus
     }
 }
 
+// Marks the options as changed when a custom Audio Options Plus entry changes.
 [HarmonyPatch(typeof(XUiC_OptionEntryCustom), "SelectionChanged")]
 internal static class Patch_XUiC_OptionEntryCustom_SelectionChanged_AudioOptionsPlus
 {

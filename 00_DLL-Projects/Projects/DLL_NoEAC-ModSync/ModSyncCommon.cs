@@ -157,6 +157,16 @@ namespace ModSync
 
 		public const string ModFolderPrefix = "AGF-ModSync";
 
+		/// <summary>
+		/// A ModSync install. The folder is not always named AGF-ModSync; the mod-name
+		/// overhaul put it under names such as AGF-V3-ADMIN-ModSync and AGF-NoEAC-ModSync.
+		/// </summary>
+		public static bool IsModSyncFolder(string folderName)
+		{
+			return !string.IsNullOrEmpty(folderName)
+				&& folderName.IndexOf("ModSync", StringComparison.OrdinalIgnoreCase) >= 0;
+		}
+
 		/// <summary>Bytes per NetPackage payload. Kept well under the MTU fragmentation limit.</summary>
 		public const int ChunkSize = 16384;
 
@@ -178,7 +188,7 @@ namespace ModSync
 
 		public static void Error(string msg)
 		{
-			Log.Error(LogPrefix + msg);
+			UnityEngine.Debug.LogError(LogPrefix + msg);
 		}
 
 		public static string GameDir
@@ -290,9 +300,150 @@ namespace ModSync
 			}
 		}
 
+		/// <summary>ModSync's own files, next to the exe, out of the install root.</summary>
+		public static string DataDir
+		{
+			get { return Path.Combine(GameDir, "ModSync"); }
+		}
+
 		public static string StagingDir
 		{
-			get { return Path.Combine(GameDir, "ModSync-Staging"); }
+			get { return Path.Combine(DataDir, "ModSync-Staging"); }
+		}
+
+		public static string HashesPath
+		{
+			get { return Path.Combine(DataDir, "ModSync-Hashes.txt"); }
+		}
+
+		public static string ServerHashesPath
+		{
+			get { return Path.Combine(DataDir, "ModSync-ServerHashes.txt"); }
+		}
+
+		public static string AttemptsPath
+		{
+			get { return Path.Combine(DataDir, "ModSync-Attempts.txt"); }
+		}
+
+		/// <summary>
+		/// Older copies wrote these beside the exe. Move the ones worth keeping into
+		/// <see cref="DataDir"/> and delete leftover helper files.
+		/// </summary>
+		public static void AdoptOldFiles()
+		{
+			try
+			{
+				string root = GameDir;
+				string home = DataDir;
+				Directory.CreateDirectory(home);
+
+				string[] keep =
+				{
+					"ModSync-Hashes.txt",
+					"ModSync-ServerHashes.txt",
+					"ModSync-Attempts.txt",
+					"ModSync-Managed.txt",
+					"ModSync-Backup.txt",
+					"ModSync-Pack.txt"
+				};
+				for (int i = 0; i < keep.Length; i++)
+				{
+					MoveLooseFile(root, home, keep[i]);
+				}
+
+				MoveLooseDir(root, home, "ModSync-Staging");
+				MoveLooseDir(root, home, "ModSync-Removed");
+				DeleteLooseHelpers(root);
+			}
+			catch (Exception ex)
+			{
+				Warn("Could not move old ModSync files into the ModSync folder: " + ex.Message);
+			}
+		}
+
+		private static void MoveLooseFile(string root, string home, string name)
+		{
+			string src = Path.Combine(root, name);
+			if (!File.Exists(src))
+			{
+				return;
+			}
+
+			string dest = Path.Combine(home, name);
+			if (File.Exists(dest))
+			{
+				File.Delete(src);
+				return;
+			}
+
+			File.Move(src, dest);
+		}
+
+		private static void MoveLooseDir(string root, string home, string name)
+		{
+			string src = Path.Combine(root, name);
+			if (!Directory.Exists(src))
+			{
+				return;
+			}
+
+			string dest = Path.Combine(home, name);
+			if (!Directory.Exists(dest))
+			{
+				Directory.Move(src, dest);
+				return;
+			}
+
+			string[] children = Directory.GetFileSystemEntries(src);
+			for (int i = 0; i < children.Length; i++)
+			{
+				string child = children[i];
+				string target = Path.Combine(dest, Path.GetFileName(child));
+				if (File.Exists(target) || Directory.Exists(target))
+				{
+					continue;
+				}
+
+				if (Directory.Exists(child))
+				{
+					Directory.Move(child, target);
+				}
+				else
+				{
+					File.Move(child, target);
+				}
+			}
+
+			try
+			{
+				Directory.Delete(src, true);
+			}
+			catch (Exception)
+			{
+			}
+		}
+
+		private static void DeleteLooseHelpers(string root)
+		{
+			string[] files = Directory.GetFiles(root);
+			for (int i = 0; i < files.Length; i++)
+			{
+				string name = Path.GetFileName(files[i]);
+				if (name.StartsWith("ModSync-Apply", StringComparison.OrdinalIgnoreCase)
+					|| name.StartsWith("ModSync-Lock", StringComparison.OrdinalIgnoreCase)
+					|| name.Equals("ModSync-Remove.txt", StringComparison.OrdinalIgnoreCase)
+					|| name.Equals("ModSync-Replace.txt", StringComparison.OrdinalIgnoreCase))
+				{
+					try
+					{
+						File.Delete(files[i]);
+					}
+					catch (Exception)
+					{
+					}
+				}
+			}
 		}
 
 		/// <summary>Folder name of this mod, so a mirror pass never deletes the syncer itself.</summary>
@@ -494,6 +645,14 @@ namespace ModSync
 
 		public static byte[] SerializeManifest(List<ManifestEntry> entries)
 		{
+			return SerializeManifest(entries, null);
+		}
+
+		/// <summary>
+		/// Ignore lines use two fields, so an older client skips them and still reads the file list.
+		/// </summary>
+		public static byte[] SerializeManifest(List<ManifestEntry> entries, List<string> ignore)
+		{
 			StringBuilder sb = new StringBuilder();
 			sb.Append("MODSYNC1\n");
 			for (int i = 0; i < entries.Count; i++)
@@ -501,7 +660,130 @@ namespace ModSync
 				ManifestEntry e = entries[i];
 				sb.Append(e.RelPath).Append('\t').Append(e.Size).Append('\t').Append(e.Hash).Append('\n');
 			}
+
+			if (ignore != null)
+			{
+				for (int i = 0; i < ignore.Count; i++)
+				{
+					sb.Append("IGNORE\t").Append(ignore[i]).Append('\n');
+				}
+			}
+
 			return Gzip(Encoding.UTF8.GetBytes(sb.ToString()));
+		}
+
+		public static List<string> ReadIgnorePaths(byte[] packed)
+		{
+			List<string> found = new List<string>();
+			string text = Encoding.UTF8.GetString(Gunzip(packed));
+			string[] lines = text.Split('\n');
+			for (int i = 0; i < lines.Length; i++)
+			{
+				string line = lines[i];
+				if (line.Length < 8 || !line.StartsWith("IGNORE\t", StringComparison.Ordinal))
+				{
+					continue;
+				}
+
+				string path = line.Substring(7).Trim();
+				if (path.Length > 0)
+				{
+					found.Add(path);
+				}
+			}
+
+			return found;
+		}
+
+		/// <summary>
+		/// An admin path starts with Mods/. The stored form is relative to that folder,
+		/// with forward slashes, so it matches a manifest path.
+		/// </summary>
+		public static string NormalizeIgnorePath(string raw, out string error)
+		{
+			error = null;
+			string path = (raw ?? "").Trim().Replace('\\', '/');
+			while (path.StartsWith("/", StringComparison.Ordinal))
+			{
+				path = path.Substring(1);
+			}
+
+			if (path.Length >= 5 && path.StartsWith("Mods/", StringComparison.OrdinalIgnoreCase))
+			{
+				path = path.Substring(5);
+			}
+			else
+			{
+				error = "start the path with Mods/";
+				return null;
+			}
+
+			path = path.Trim('/');
+			if (path.Length == 0)
+			{
+				error = "name a file or folder under Mods/";
+				return null;
+			}
+
+			string[] bits = path.Split('/');
+			for (int i = 0; i < bits.Length; i++)
+			{
+				if (bits[i].Length == 0 || bits[i] == "." || bits[i] == "..")
+				{
+					error = "start the path with Mods/";
+					return null;
+				}
+			}
+
+			return path;
+		}
+
+		public static bool IsIgnoredPath(string relPath, List<string> rules)
+		{
+			if (rules == null || rules.Count == 0 || string.IsNullOrEmpty(relPath))
+			{
+				return false;
+			}
+
+			string rel = relPath.Replace('\\', '/').Trim('/');
+			for (int i = 0; i < rules.Count; i++)
+			{
+				string rule = rules[i];
+				if (rule.Length == 0)
+				{
+					continue;
+				}
+
+				if (rel.Equals(rule, StringComparison.OrdinalIgnoreCase)
+					|| rel.StartsWith(rule + "/", StringComparison.OrdinalIgnoreCase))
+				{
+					return true;
+				}
+			}
+
+			return false;
+		}
+
+		/// <summary>True when an ignore path is this mod folder, or something inside it.</summary>
+		public static bool IgnoreKeepsFolder(string folderName, List<string> rules)
+		{
+			if (rules == null || rules.Count == 0 || string.IsNullOrEmpty(folderName))
+			{
+				return false;
+			}
+
+			string folder = folderName.Replace('\\', '/').Trim('/');
+			for (int i = 0; i < rules.Count; i++)
+			{
+				string rule = rules[i];
+				if (rule.Equals(folder, StringComparison.OrdinalIgnoreCase)
+					|| rule.StartsWith(folder + "/", StringComparison.OrdinalIgnoreCase))
+				{
+					return true;
+				}
+			}
+
+			return false;
 		}
 
 		public static List<ManifestEntry> DeserializeManifest(byte[] packed)

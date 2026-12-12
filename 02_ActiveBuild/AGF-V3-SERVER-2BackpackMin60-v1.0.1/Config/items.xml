@@ -1,0 +1,23 @@
+<AGF-2BackpackMin60>
+
+
+
+	<!-- 1. BACKPACK192 IS INSTALLED: LOAD NOTHING. BACKPACK192 SETS ITS OWN BACKPACK ADDS. -->
+	<conditional>
+		<if cond="mod_loaded('AGF-2Backpack192') or mod_loaded('AGF-2Backpack120')">
+		</if>
+		<else>
+			<!-- Adds retuned so quality 1-6 still climb, and large quality 6 is 96. -->
+			<!-- Small totals: 62, 64, 66, 68, 70, 72 -->
+			<set xpath="/items/item[@name='backpackSmall']/effect_group/passive_effect[@name='BagSize']/@value">2,4,6,8,10,12</set>
+			<set xpath="/items/item[@name='backpackSmall']/effect_group/display_value[@name='dSlotCount']/@value">2,4,6,8,10,12</set>
+			<!-- Medium totals: 74, 76, 78, 80, 82, 84 -->
+			<set xpath="/items/item[@name='backpackMedium']/effect_group/passive_effect[@name='BagSize']/@value">14,16,18,20,22,24</set>
+			<set xpath="/items/item[@name='backpackMedium']/effect_group/display_value[@name='dSlotCount']/@value">14,16,18,20,22,24</set>
+			<!-- Large totals: 86, 88, 90, 92, 94, 96 -->
+			<set xpath="/items/item[@name='backpackLarge']/effect_group/passive_effect[@name='BagSize']/@value">26,28,30,32,34,36</set>
+			<set xpath="/items/item[@name='backpackLarge']/effect_group/display_value[@name='dSlotCount']/@value">26,28,30,32,34,36</set>
+		</else>
+	</conditional>
+
+</AGF-2BackpackMin60>

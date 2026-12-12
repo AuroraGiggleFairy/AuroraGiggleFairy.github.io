@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 
+// Server side paying for crafts from nearby storage, with refunds if a craft is not finished.
 namespace QuartermasterCrafting
 {
 	internal sealed class PendingTake
@@ -12,9 +13,40 @@ namespace QuartermasterCrafting
 	{
 		private static readonly object Gate = new object();
 		private static readonly Dictionary<int, PendingTake> Pending = new Dictionary<int, PendingTake>();
+		private static readonly Dictionary<int, Watch> Watches = new Dictionary<int, Watch>();
 		private static int nextToken = 1;
 
-		public static Recipe Find(string name, string area)
+		private struct Watch
+		{
+			public Vector3i Origin;
+			public bool Station;
+			public int RequestId;
+		}
+
+		public static void Remember(EntityPlayer player, Vector3i origin, bool station, int requestId)
+		{
+			if (player == null)
+			{
+				return;
+			}
+
+			if (!station)
+			{
+				origin = Storage.PlayerOrigin(player);
+			}
+
+			lock (Gate)
+			{
+				Watches[player.entityId] = new Watch
+				{
+					Origin = origin,
+					Station = station,
+					RequestId = requestId
+				};
+			}
+		}
+
+		public static Recipe Find(string name, string area, Dictionary<int, int> shownPer = null)
 		{
 			if (string.IsNullOrEmpty(name))
 			{
@@ -27,7 +59,10 @@ namespace QuartermasterCrafting
 				return null;
 			}
 
-			Recipe fallback = null;
+			Recipe nameFallback = null;
+			Recipe areaFallback = null;
+			Recipe shownMatch = null;
+			int areaMatches = 0;
 			string wanted = area ?? "";
 			for (int i = 0; i < all.Count; i++)
 			{
@@ -37,25 +72,74 @@ namespace QuartermasterCrafting
 					continue;
 				}
 
-				if (fallback == null)
+				if (nameFallback == null)
 				{
-					fallback = recipe;
+					nameFallback = recipe;
 				}
 
 				string craftArea = recipe.craftingArea ?? "";
-				if (craftArea == wanted)
+				if (craftArea != wanted)
 				{
-					return recipe;
+					continue;
+				}
+
+				areaMatches++;
+				if (areaFallback == null)
+				{
+					areaFallback = recipe;
+				}
+
+				if (shownMatch == null && ShownMatches(recipe, shownPer))
+				{
+					shownMatch = recipe;
 				}
 			}
 
-			return fallback;
+			if (shownMatch != null)
+			{
+				return shownMatch;
+			}
+
+			if (areaMatches > 1)
+			{
+				return null;
+			}
+
+			return areaFallback ?? nameFallback;
 		}
 
-		public static void Query(EntityPlayer player, string name, string area, int count, Vector3i origin, bool station, List<Line> lines)
+		private static bool ShownMatches(Recipe recipe, Dictionary<int, int> shownPer)
+		{
+			if (shownPer == null || shownPer.Count == 0 || recipe?.ingredients == null || recipe.ingredients.Count == 0)
+			{
+				return false;
+			}
+
+			int real = 0;
+			for (int i = 0; i < recipe.ingredients.Count; i++)
+			{
+				ItemValue item = StackAccess.Value(recipe.ingredients[i]);
+				int type = StackAccess.TypeId(item);
+				if (type == 0)
+				{
+					continue;
+				}
+
+				if (!shownPer.ContainsKey(type))
+				{
+					return false;
+				}
+
+				real++;
+			}
+
+			return real > 0 && real == shownPer.Count;
+		}
+
+		public static void Query(EntityPlayer player, string name, string area, int count, Vector3i origin, bool station, List<Line> lines, int tier, Dictionary<int, int> shownPer = null)
 		{
 			lines.Clear();
-			Recipe recipe = Find(name, area);
+			Recipe recipe = Find(name, area, shownPer);
 			if (player == null || recipe == null || RecipeLines.LeaveVanilla(recipe))
 			{
 				return;
@@ -71,7 +155,16 @@ namespace QuartermasterCrafting
 				origin = Storage.PlayerOrigin(player);
 			}
 
-			Storage.Fill(player, origin, station, recipe, Clamp(count), lines, false);
+			if (station)
+			{
+				TileEntityWorkstation bench = GameManager.Instance?.World?.GetTileEntity(origin) as TileEntityWorkstation;
+				if (RecipeLines.IsMaterialStation(bench))
+				{
+					return;
+				}
+			}
+
+			Storage.Fill(player, origin, station, recipe, Clamp(count), lines, false, tier, null, shownPer);
 		}
 
 		public static void Pool(EntityPlayer player, Vector3i origin, bool station, List<Line> lines)
@@ -99,7 +192,7 @@ namespace QuartermasterCrafting
 			}
 		}
 
-		public static byte Pay(EntityPlayer player, string name, string area, int count, Vector3i origin, bool station, List<Line> lines, out int token)
+		public static byte Pay(EntityPlayer player, string name, string area, int count, Vector3i origin, bool station, List<Line> lines, out int token, int tier, Dictionary<int, int> heldOverride = null, Dictionary<int, int> shownPer = null)
 		{
 			token = 0;
 			lines.Clear();
@@ -110,12 +203,13 @@ namespace QuartermasterCrafting
 
 			lock (Gate)
 			{
-				if (Pending.ContainsKey(player.entityId))
+				if (Pending.TryGetValue(player.entityId, out PendingTake leftover))
 				{
-					return PayCode.Bad;
+					Pending.Remove(player.entityId);
+					Storage.Refund(GameManager.Instance?.World, leftover.Undos);
 				}
 
-				Recipe recipe = Find(name, area);
+				Recipe recipe = Find(name, area, shownPer);
 				if (recipe == null || RecipeLines.LeaveVanilla(recipe))
 				{
 					return PayCode.Bad;
@@ -132,8 +226,17 @@ namespace QuartermasterCrafting
 				}
 
 				count = Clamp(count);
+				if (station)
+				{
+					TileEntityWorkstation bench = GameManager.Instance?.World?.GetTileEntity(origin) as TileEntityWorkstation;
+					if (RecipeLines.IsMaterialStation(bench))
+					{
+						return PayCode.Bad;
+					}
+				}
+
 				List<Storage.Chest> closed = Storage.Fresh(player, origin, false);
-				Storage.FillFrom(player, origin, station, recipe, count, lines, closed);
+				Storage.FillFrom(player, origin, station, recipe, count, lines, closed, tier, heldOverride, shownPer);
 				if (lines.Count == 0)
 				{
 					return PayCode.Bad;
@@ -151,10 +254,11 @@ namespace QuartermasterCrafting
 				}
 
 				var undos = new List<Undo>();
-				if (!Storage.TakeFrom(closed, lines, undos))
+				if (!Storage.TakeFrom(Storage.WithoutOpenStation(closed, origin, station), lines, undos))
 				{
 					Storage.NoteOpen(player, origin, lines);
-					return Storage.ShortReason(lines);
+					byte reason = Storage.ShortReason(lines);
+					return reason == PayCode.Paid ? PayCode.Missing : reason;
 				}
 
 				token = nextToken++;
@@ -181,6 +285,23 @@ namespace QuartermasterCrafting
 				{
 					Pending.Remove(entityId);
 				}
+			}
+		}
+
+		public static void RefundAny(int entityId)
+		{
+			PendingTake pending = null;
+			lock (Gate)
+			{
+				if (Pending.TryGetValue(entityId, out pending))
+				{
+					Pending.Remove(entityId);
+				}
+			}
+
+			if (pending != null)
+			{
+				Storage.Refund(GameManager.Instance?.World, pending.Undos);
 			}
 		}
 

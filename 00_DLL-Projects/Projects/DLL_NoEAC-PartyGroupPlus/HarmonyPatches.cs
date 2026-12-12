@@ -3,8 +3,10 @@ using System.Reflection.Emit;
 using HarmonyLib;
 using UnityEngine;
 
+// Party Group Plus core patches: bigger parties, XP sharing and the party list.
 namespace PartyGroupPlus
 {
+	// Says a party is never full, so parties can grow past the vanilla limit.
 	[HarmonyPatch(typeof(Party), nameof(Party.IsFull))]
 	public static class Patch_Party_IsFull
 	{
@@ -15,6 +17,7 @@ namespace PartyGroupPlus
 		}
 	}
 
+	// Removes the vanilla party size cap when adding a player.
 	[HarmonyPatch(typeof(Party), nameof(Party.AddPlayer))]
 	public static class Patch_Party_AddPlayer
 	{
@@ -40,6 +43,7 @@ namespace PartyGroupPlus
 		}
 	}
 
+	// Splits kill XP with nearby party members using the mod's own rule.
 	[HarmonyPatch(typeof(Party), nameof(Party.GetPartyXP))]
 	public static class Patch_Party_GetPartyXP
 	{
@@ -50,6 +54,7 @@ namespace PartyGroupPlus
 		}
 	}
 
+	// Handles shared kill XP on the server with the mod's rule.
 	[HarmonyPatch(typeof(GameManager), nameof(GameManager.SharedKillServer))]
 	public static class Patch_GameManager_SharedKillServer
 	{
@@ -117,6 +122,7 @@ namespace PartyGroupPlus
 		}
 	}
 
+	// Fills the party list with the mod's sorted order.
 	[HarmonyPatch(typeof(XUiC_PartyEntryList), nameof(XUiC_PartyEntryList.RefreshPartyList))]
 	public static class Patch_PartyEntryList_Refresh
 	{
@@ -127,6 +133,7 @@ namespace PartyGroupPlus
 		}
 	}
 
+	// Re-sorts the party window now and then, so the order stays current.
 	[HarmonyPatch(typeof(XUiC_PartyWindow), nameof(XUiC_PartyWindow.Update))]
 	public static class Patch_PartyWindow_SlowResort
 	{
@@ -136,6 +143,7 @@ namespace PartyGroupPlus
 		}
 	}
 
+	// Answers the party count binding, so the window shows the full party size.
 	[HarmonyPatch(typeof(XUiC_PartyWindow), "GetBindingValueInternal")]
 	public static class Patch_PartyWindow_PartyCount
 	{

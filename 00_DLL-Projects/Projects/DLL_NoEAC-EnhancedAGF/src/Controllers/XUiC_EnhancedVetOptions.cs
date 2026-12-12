@@ -37,6 +37,7 @@ public class XUiC_EnhancedVetOptions : XUiController
         }
 
         pendingRefresh = false;
+        cachedOn = TrackerMode.SavedOn();
         RefreshBindingsSelfAndChildren();
         ApplySelectedState();
     }
@@ -132,18 +133,7 @@ public class XUiC_EnhancedVetOptions : XUiController
         cachedOn = on;
         RefreshBindingsSelfAndChildren();
         ApplySelectedState();
-        SendModeCommand(on ? "on" : "off");
-    }
-
-    private static void SendModeCommand(string token)
-    {
-        EntityPlayer localPlayer = GameManager.Instance?.World?.GetPrimaryPlayer();
-        if (localPlayer == null || localPlayer.entityId < 0)
-        {
-            return;
-        }
-
-        GameManager.Instance?.ChatMessageServer(null, EChatType.Global, localPlayer.entityId, "/agfet " + token + " quiet", null, EMessageSender.SenderIdAsPlayer);
+        TrackerMode.Set(on);
     }
 
     private void ApplySelectedState()

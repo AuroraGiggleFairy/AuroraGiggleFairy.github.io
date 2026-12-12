@@ -1,0 +1,15 @@
+<AGF-FiveCraftSlots>
+
+
+
+	<!-- 1. NO RECIPE_STACK CHANGES. THE VANILLA CELL TEMPLATE ALREADY MATCHES THE 75PX QUEUE CELLS. -->
+	<conditional>
+		<if cond="mod_loaded('AGF-1HUDPlus') or mod_loaded('AGF-HUDPlus-1Main')">
+			<!-- HUD PLUS IS INSTALLED. BLANK ON PURPOSE. HUD PLUS HOLDS ITS OWN FIVE-SLOT LAYOUT, GATED ON mod_loaded('AGF-FiveCraftSlots'). -->
+		</if>
+		<else>
+			<!-- VANILLA: NO CELL TEMPLATE CHANGES. THE QUEUE GRID IN windows.xml USES THE EXISTING recipe_stack TEMPLATE. -->
+		</else>
+	</conditional>
+
+</AGF-FiveCraftSlots>

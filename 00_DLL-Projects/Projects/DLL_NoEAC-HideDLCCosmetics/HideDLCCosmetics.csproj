@@ -41,8 +41,8 @@
     </Reference>
   </ItemGroup>
   <PropertyGroup>
-    <ActiveBuildDir>$(MSBuildProjectDirectory)\..\..\..\02_ActiveBuild\AGF-NoEAC-HideDLCCosmetics-v1.0.0</ActiveBuildDir>
-    <GameModDir>C:\Program Files (x86)\Steam\steamapps\common\7 Days To Die\Mods\AGF-NoEAC-HideDLCCosmetics-v1.0.0</GameModDir>
+    <ActiveBuildDir>$(MSBuildProjectDirectory)\..\..\..\02_ActiveBuild\AGF-V3-CLIENT-HideDLCCosmetics-v1.1.1</ActiveBuildDir>
+    <GameModDir>C:\Program Files (x86)\Steam\steamapps\common\7 Days To Die\Mods\AGF-V3-CLIENT-HideDLCCosmetics-v1.1.1</GameModDir>
   </PropertyGroup>
   <Target Name="CopyToModFolders" AfterTargets="Build">
     <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ActiveBuildDir)" SkipUnchangedFiles="true" Condition="Exists('$(ActiveBuildDir)')" />

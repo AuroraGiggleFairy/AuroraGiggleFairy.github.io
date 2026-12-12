@@ -1,6 +1,7 @@
 using HarmonyLib;
 using UnityEngine;
 
+// Smelt Timer Option: shows the total smelt time on the forge input grid.
 [HarmonyPatch(typeof(XUiC_WorkstationMaterialInputGrid), nameof(XUiC_WorkstationMaterialInputGrid.Update))]
 public static class Patch_WorkstationMaterialInputGrid_Update_SmeltTimerTotal
 {

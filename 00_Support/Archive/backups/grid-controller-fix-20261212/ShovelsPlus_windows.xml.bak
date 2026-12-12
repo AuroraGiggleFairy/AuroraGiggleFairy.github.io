@@ -1,0 +1,31 @@
+<AGF-ShovelsPlus>
+
+
+
+	<!-- 1. IF AGF-1HUDPLUS LOADED, ELSE. ADD WINDOW HUDRIGHTSTATBARS SHOVELSTATUSVANILLA. -->
+	<conditional>
+		<if cond="mod_loaded('AGF-1HUDPlus')">
+		</if>
+		<else>
+			<append xpath="/windows/window[@name='HUDRightStatBars']">
+				<rect name="shovelStatusVanilla" pos="-181,55" width="171" height="36" disableautobackground="true" controller="HUDStatBar" visible="{shovelStatusVisible}">
+					<sprite depth="20" color="0,0,0,255" type="sliced"/>
+					<sprite depth="21" pos="3,-3" width="165" height="30" color="36,36,36,255" type="sliced"/>
+					<label depth="22" pos="127,-18" width="119" height="26" font_size="22" justify="right" pivot="right" overflow="shrinkcontent" color="[white]" text="{shovelStatusText}"/>
+					<sprite depth="22" atlas="{shovelStatusAtlas}" sprite="{shovelStatusIcon}" color="{shovelStatusColor}" size="22,22" pos="141,-7" foregroundlayer="true"/>
+				</rect>
+			</append>
+			<conditional>
+				<if cond="mod_loaded('AGF-EnhancedAGF') == false and mod_loaded('AGF-RepairToolsPlus')">
+					<set xpath="/windows/window[@name='HUDRightStatBars']/grid[@pos='-194,55']/@pos">-194,{# repairDepthVisible ? 185 : (shovelStatusVisible ? 105 : 55) #}</set>
+					<set xpath="/windows/window[@name='HUDRightStatBars']/rect[@controller='CollectedItemList']/@pos">-90,{# repairDepthVisible ? 162 : (shovelStatusVisible ? 82 : 32) #}</set>
+				</if>
+				<if cond="mod_loaded('AGF-EnhancedAGF') == false and mod_loaded('AGF-RepairToolsPlus') == false">
+					<set xpath="/windows/window[@name='HUDRightStatBars']/grid[@pos='-194,55']/@pos">-194,{# shovelStatusVisible ? 105 : 55 #}</set>
+					<set xpath="/windows/window[@name='HUDRightStatBars']/rect[@controller='CollectedItemList']/@pos">-90,{# shovelStatusVisible ? 82 : 32 #}</set>
+				</if>
+			</conditional>
+		</else>
+	</conditional>
+
+</AGF-ShovelsPlus>

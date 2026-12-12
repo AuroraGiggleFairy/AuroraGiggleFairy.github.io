@@ -1,0 +1,49 @@
+<AGFVanillaPlus-RenamesAlphabeticalSort>
+
+
+
+	<!-- 1. SORTING PLUS, JUST SOME GROUP CHANGES FOR AUTO SORTING PURPOSES. -->
+	<set xpath="/items/item[@name='foodCornMeal']/property[@name='Group']/@value">Food/Cooking,Resources,CFFood/Cooking</set>
+
+	<set xpath="/items/item[@name='resourceCropCottonPlant']/property[@name='Group']/@value">Food/Cooking,Resources,CFFood/Cooking</set>
+
+	<set xpath="/items/item[@name='resourceCropAloeLeaf']/property[@name='Group']/@value">Food/Cooking,Science</set>
+
+	<set xpath="/items/item[@name='drinkJarEmpty']/property[@name='Group']/@value">Food/Cooking,CFDrink/Cooking,Resources</set>
+
+	<set xpath="/items/item[@name='foodRawMeatBundle']/property[@name='Group']/@value">Food/Cooking,CFFood/Cooking,Basics,Limited</set>
+
+
+
+	<!-- 2. PRIMITIVE GEAR, STONE ARROW, AND TORCH GROUP CHANGES FOR AUTO SORTING. -->
+	<set xpath="/items/item[@name='gunBowT0PrimitiveBow']/property[@name='Group']/@value">Ammo/Weapons,Ranged Weapons,Basics,Limited</set>
+
+	<set xpath="/items/item[@name='meleeWpnBladeT0BoneKnife']/property[@name='Group']/@value">Ammo/Weapons,Melee Weapons,Limited</set>
+
+	<set xpath="/items/item[@name='meleeWpnClubT0WoodenClub']/property[@name='Group']/@value">Ammo/Weapons,Melee Weapons,Basics,Limited</set>
+
+	<set xpath="/items/item[@name='meleeWpnBatonT0PipeBaton']/property[@name='Group']/@value">Ammo/Weapons,Melee Weapons,Limited</set>
+
+	<set xpath="/items/item[@name='meleeWpnSpearT0StoneSpear']/property[@name='Group']/@value">Ammo/Weapons,Melee Weapons,Ranged Weapons,Limited</set>
+
+	<set xpath="/items/item[@name='meleeWpnSledgeT0StoneSledgehammer']/property[@name='Group']/@value">Ammo/Weapons,Melee Weapons,Limited</set>
+
+	<set xpath="/items/item[@name='meleeWpnKnucklesT0LeatherKnuckles']/property[@name='Group']/@value">Ammo/Weapons,Melee Weapons,Limited</set>
+
+	<set xpath="/items/item[@name='meleeToolRepairT0StoneAxe']/property[@name='Group']/@value">Tools/Traps,Basics,Limited</set>
+
+	<set xpath="/items/item[@name='meleeToolShovelT0StoneShovel']/property[@name='Group']/@value">Tools/Traps,Limited</set>
+
+	<set xpath="/items/item[@name='meleeToolTorch']/property[@name='Group']/@value">Tools/Traps,Basics,Limited,Building,advBuilding</set>
+
+	<set xpath="/items/item[@name='ammoArrowStone']/property[@name='Group']/@value">Ammo/Weapons,Ammo,Ranged Weapons,Basics,Limited</set>
+
+	<set xpath="/items/item[@name='armorPrimitiveOutfit']/property[@name='Group']/@value">Clothing,Armor,TCArmor,Basics,Limited</set>
+
+	<set xpath="/items/item[@name='armorPrimitiveHelmet']/property[@name='Group']/@value">Clothing,Armor,TCArmor,Limited</set>
+
+	<set xpath="/items/item[@name='armorPrimitiveGloves']/property[@name='Group']/@value">Clothing,Armor,TCArmor,Limited</set>
+
+	<set xpath="/items/item[@name='armorPrimitiveBoots']/property[@name='Group']/@value">Clothing,Armor,TCArmor,Limited</set>
+
+</AGFVanillaPlus-RenamesAlphabeticalSort>

@@ -1,0 +1,15 @@
+c:\GitHub\7D2D-Mods\00_Support\WorkspaceData\Research\obj\Debug\net8.0\DumpRadial.GeneratedMSBuildEditorConfig.editorconfig
+c:\GitHub\7D2D-Mods\00_Support\WorkspaceData\Research\obj\Debug\net8.0\DumpRadial.AssemblyInfoInputs.cache
+c:\GitHub\7D2D-Mods\00_Support\WorkspaceData\Research\obj\Debug\net8.0\DumpRadial.AssemblyInfo.cs
+c:\GitHub\7D2D-Mods\00_Support\WorkspaceData\Research\obj\Debug\net8.0\DumpRadial.csproj.CoreCompileInputs.cache
+c:\GitHub\7D2D-Mods\00_Support\WorkspaceData\Research\obj\Debug\net8.0\DumpRadial.sourcelink.json
+c:\GitHub\7D2D-Mods\00_Support\WorkspaceData\Research\bin\Debug\net8.0\DumpRadial.exe
+c:\GitHub\7D2D-Mods\00_Support\WorkspaceData\Research\bin\Debug\net8.0\DumpRadial.deps.json
+c:\GitHub\7D2D-Mods\00_Support\WorkspaceData\Research\bin\Debug\net8.0\DumpRadial.runtimeconfig.json
+c:\GitHub\7D2D-Mods\00_Support\WorkspaceData\Research\bin\Debug\net8.0\DumpRadial.dll
+c:\GitHub\7D2D-Mods\00_Support\WorkspaceData\Research\bin\Debug\net8.0\DumpRadial.pdb
+c:\GitHub\7D2D-Mods\00_Support\WorkspaceData\Research\obj\Debug\net8.0\DumpRadial.dll
+c:\GitHub\7D2D-Mods\00_Support\WorkspaceData\Research\obj\Debug\net8.0\refint\DumpRadial.dll
+c:\GitHub\7D2D-Mods\00_Support\WorkspaceData\Research\obj\Debug\net8.0\DumpRadial.pdb
+c:\GitHub\7D2D-Mods\00_Support\WorkspaceData\Research\obj\Debug\net8.0\DumpRadial.genruntimeconfig.cache
+c:\GitHub\7D2D-Mods\00_Support\WorkspaceData\Research\obj\Debug\net8.0\ref\DumpRadial.dll

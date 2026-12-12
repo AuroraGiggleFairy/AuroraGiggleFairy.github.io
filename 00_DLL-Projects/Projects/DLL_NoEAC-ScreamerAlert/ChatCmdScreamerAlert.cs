@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 
+// Screamer Alert chat commands: lets players and admins change alert options in chat.
 namespace ScreamerAlert
 {
     public static class ChatCmdScreamerAlert

@@ -5,7 +5,8 @@ namespace FuelAutoShutOff
 	/// <summary>
 	/// Server/host only: extinguish when productive work ends, or when smelt slots
 	/// still hold items that cannot proceed. Heat-only burns (empty craft + empty
-	/// primary smelt slots) keep burning until fuel is gone.
+	/// primary smelt slots) keep burning until fuel is gone. A station that has done
+	/// productive work since it was lit still extinguishes when that work runs out.
 	/// </summary>
 	[HarmonyPatch(typeof(TileEntityWorkstation), nameof(TileEntityWorkstation.UpdateTick))]
 	public static class Patch_TileEntityWorkstation_UpdateTick
@@ -25,8 +26,15 @@ namespace FuelAutoShutOff
 				return;
 			}
 
-			if (__instance == null || !__instance.IsBurning)
+			if (__instance == null)
 			{
+				return;
+			}
+
+			if (!__instance.IsBurning)
+			{
+				// Lit again later starts with no remembered work.
+				FuelAutoShutOffLogic.ClearWorkedSinceLit(__instance);
 				return;
 			}
 
@@ -41,6 +49,11 @@ namespace FuelAutoShutOff
 				___input,
 				___isModuleUsed,
 				___currentMeltTimesLeft);
+
+			if (__state)
+			{
+				FuelAutoShutOffLogic.MarkWorkedSinceLit(__instance);
+			}
 		}
 
 		public static void Postfix(
@@ -51,7 +64,7 @@ namespace FuelAutoShutOff
 			float[] ___currentMeltTimesLeft,
 			bool __state)
 		{
-			if (__instance == null || !__instance.IsBurning)
+			if (__instance == null)
 			{
 				return;
 			}
@@ -61,17 +74,26 @@ namespace FuelAutoShutOff
 				return;
 			}
 
+			if (!__instance.IsBurning)
+			{
+				// Went out on its own (fuel ran out or turned off): forget remembered work.
+				FuelAutoShutOffLogic.ClearWorkedSinceLit(__instance);
+				return;
+			}
+
+			bool hadProductiveWork = __state || FuelAutoShutOffLogic.HasWorkedSinceLit(__instance);
 			if (!FuelAutoShutOffLogic.ShouldExtinguish(
 				__instance,
 				___queue,
 				___input,
 				___isModuleUsed,
 				___currentMeltTimesLeft,
-				__state))
+				hadProductiveWork))
 			{
 				return;
 			}
 
+			FuelAutoShutOffLogic.ClearWorkedSinceLit(__instance);
 			__instance.IsBurning = false;
 		}
 	}

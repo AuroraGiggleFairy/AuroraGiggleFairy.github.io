@@ -14,6 +14,7 @@ Two places own this text:
 |---|---|
 | The `.bat` console (setup) | `engine/INSTALL-ServerSync.ps1` |
 | The `.bat` console (header and startup errors) | `generate.py` |
+| Linux, SteamOS, and macOS setup | `engine/INSTALL-Player.py` and `generate.py` |
 | In-game progress and failure boxes | `DLL_NoEAC-ModSync/ModSyncClient.cs` |
 | The console during the restart | `DLL_NoEAC-ModSync/ModSyncClient.cs` |
 | Server console and log | `DLL_NoEAC-ModSync/ModSyncServer.cs` |
@@ -34,6 +35,7 @@ REM  ModSync for {ServerName}
 REM
 REM  Double-click this file. It sets up your game for this
 REM  server and puts a shortcut on your desktop.
+REM  Windows will ask for administrator.
 REM  The mods themselves come from the server when you play.
 REM
 REM  Close 7 Days to Die before running this.
@@ -159,6 +161,18 @@ Source: `INSTALL-ServerSync.ps1:478-490`
   Note: 0_TFP_Harmony was not found in your Steam game.
 ```
 
+```
+  Checking this copy against Steam...
+  This copy matches Steam.
+  Updated game files that did not match Steam.
+```
+
+```
+  Steam 7 Days to Die is missing files Unity needs.
+  In Steam: right-click 7 Days to Die, Properties, Installed Files,
+  Verify integrity of game files. Then run this file again.
+```
+
 Using a folder as-is:
 
 ```
@@ -166,20 +180,31 @@ Using a folder as-is:
 ```
 
 ### 1.8 Finished
-Source: `INSTALL-ServerSync.ps1:391-395`
+Source: `INSTALL-ServerSync.ps1`
 
 ```
+  Found a leftover from a failed join. Clearing it.
   All set.
 
+  A previous join did not finish. That is cleared now.
+    - a stuck join lock
+    - an unfinished download
+
   A shortcut named "{ServerName}" is on your desktop.
+  That shortcut and this file run as administrator.
   Use it to play. The first time, it downloads the server mods and
   restarts itself once. If the server asks for a password, type it in the game.
 ```
+
+The leftover lines only appear when `ModSync-Attempts.txt`, `ModSync-Staging`, or leftover join helpers (`ModSync-Apply.bat` and lock/remove/replace files) were in that game folder.
 
 ### 1.9 Setup errors
 Source: `INSTALL-ServerSync.ps1` and `generate.py`
 
 ```
+  Asking Windows for administrator...
+  Windows needs administrator for this file.
+  Click Yes when asked, or right-click and choose Run as administrator.
   Could not start ModSync. Ask the admin to send the file again.
   ModSync did not finish. Nothing was broken.
 ```
@@ -193,6 +218,36 @@ The ModSync file is damaged. Ask the admin to send it again.
 No 7 Days to Die folder was given, so nothing was changed.
 Copy failed. Details: {log path}
 ```
+
+### 1.10 Linux, SteamOS, and macOS setup
+Source: `generate.py` header and `INSTALL-Player.py`
+
+The questions, the copy, and the pack lines use the same sentences as the Windows setup above.
+
+```
+  ModSync needs Python 3 for this system.
+  Install Python 3, then run this file again.
+  ModSync did not finish. Nothing was broken.
+  Press Enter to close.
+```
+
+```
+  That folder has no 7DaysToDie.app in it. Try again.
+  That folder has no 7 Days to Die game in it. Try again.
+  This file is not meant to be run directly. Use the ModSync file for your system.
+  That game folder has no Mac game to start.
+  This shortcut could not start 7 Days to Die.
+  Install the Linux version in Steam, then run the ModSync file again.
+```
+
+```
+  A shortcut named "{ServerName}" is on your desktop.
+  On a Steam Deck, open Desktop Mode to see that shortcut.
+  Use it to play.
+  If the server asks for a password, type it in the game.
+```
+
+A .rar pack on these systems says to install 7-Zip or unrar, or ask the admin for a .zip. A .7z pack says to install 7-Zip, or ask the admin for a .zip.
 
 ---
 
@@ -260,9 +315,16 @@ Need about {size} plus room to spare, but only {size} is free.
 ```
 
 ```
-Tried 3 times without getting any further.
-Check that the game folder is not read-only and that the disk is not full.
+Still need:
+  Mods\{path}
+This copy has extra mods this server does not run:
+  {mod folder}
+Close the game and use the server shortcut again.
 ```
+
+The old “Tried 3 times / delete ModSync-Attempts.txt” lockout is gone.
+Three joins with the same leftover bytes clear `ModSync-Staging` and try again.
+Any fail deletes `ModSync-Attempts.txt`. The player uses the shortcut again.
 
 ```
 Could not read the server mod list: {error}
@@ -359,4 +421,4 @@ ModSync-Staging        part-finished download, removed when applied. Also remove
 ModSync-Removed        one dated folder per join, and per pack install, holding mods and files that were removed or replaced
 ```
 
-The game also loads `%AppData%\Roaming\7DaysToDie\Mods`. On a join, everything in that folder is moved to `Mods - Backup\{date time}` beside it. The `Mods` folder stays, empty. That AppData folder is shared by every install that uses the default user data path.
+The game also loads `%AppData%\Roaming\7DaysToDie\Mods` when it uses the default user path. A tool-made copy’s shortcut sets `-UserDataFolder` to that copy’s `UserData` folder, so the shared AppData Mods folder is not loaded and is not emptied. If someone launches Steam without that flag, a join still moves AppData mods to `Mods - Backup\{date time}` beside it.

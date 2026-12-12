@@ -1,0 +1,104 @@
+---
+description: When localization is the work. Meaning, vanilla glossary, and the AGF file shape.
+alwaysApply: false
+---
+
+# Localization Quality Method
+
+Use for AGF mods or assisting other mods’ `Localization.csv` / `Localization.txt`.
+
+## Goals
+
+1. Accurate meaning vs English (gameplay intent, not word-for-word)
+2. Natural phrasing per language
+3. Match vanilla 7D2D glossary and UI prompt style
+4. Match AGF CSV format
+5. Clean encoding (no mojibake)
+
+## Format & references
+
+AGF header:
+
+```
+Key,File,Type,UsedInMainMenu,NoTranslate,KeepLoaded,english,Context / Alternate Text,german,spanish,french,italian,japanese,koreana,polish,brazilian,russian,turkish,schinese,tchinese
+```
+
+- Double quotes enclose a language field that is used (it has text). Do not quote the key, File, Type, UsedInMainMenu, NoTranslate, KeepLoaded, or an empty language cell. An empty Context cell stays blank, with no quotes. Fill all 13 languages; no blank section rows
+- File/Type often blank; use `items,Item` / `ui,label` only if the mod already does
+- Vanilla glossary: `C:\Program Files (x86)\Steam\steamapps\common\7 Days To Die\Data\Config\Localization.csv`
+- Format examples: any AGF mod `Config/Localization.csv` in this repo
+
+## Process (in order)
+
+1. **Setup** — Full AGF header first. Keep keys and `{0}`/`{1}` exact. Fix English only when meaning is wrong. Do not rename author keys.
+2. **Translate for meaning** — Gameplay intent over calques. Resolve ambiguous English from in-game use. Short UI labels; complete item descs (effect + requirements).
+3. **Vanilla glossary** — Match official terms: stations, XP abbrevs (EP/EXP/PE/PD/DP), ammo (ES Saeta, FR Carreau, TR Arbalet Oku, SCH 弩箭 vs TCH 十字弓箭), Hold/Press phrasing.
+4. **Consistency** — One mechanic → one word family per language. Names/descs share roots. Keep SCH/TCH vanilla distinctions; align paired prompt spacing.
+5. **Accuracy vs English** — Every key: same action, requirements, and numbers/placeholders. No Amount→Progress (or similar) unless user approves editorial drift.
+6. **Quality polish** — Only after meaning is solid: natural phrasing, less redundancy. Never “improve” by changing meaning.
+7. **Structural + encoding check** — All langs filled; placeholders present; 20 columns; double quotes only on used language fields; UTF-8; no mojibake.
+8. **English-speaker report** — Always end localization work with the required report below (user does not need to ask).
+
+## Mojibake check
+
+Scan translated cells for encoding corruption before finishing:
+- Classic mojibake: `Ã`, `Â`, `â€™`, `â€`, `ðŸ`, `ï»¿`, `�`
+- Double-encoded UTF-8 (e.g. `Ã©` instead of `é`, `Ã¤` instead of `ä`)
+- Replacement characters or mixed scripts in a single token that should be one language
+- If found: fix source encoding (save UTF-8) and re-translate/restore the correct characters; do not leave “close enough” garbled text
+
+## Required English-speaker report
+
+User mainly verifies English. After any localization create/complete/review/fix pass, **always** include this report unprompted:
+
+1. **Meaning check** — Do all languages still mean the English line? List any keys that drifted or needed interpretation.
+2. **Low confidence** — Which keys/languages were guessed or are weaker? Be specific; say “none” only if truly confident.
+3. **Vanilla glossary** — Any mismatches vs official game terms? List fixes made or remaining gaps.
+4. **Mojibake / encoding** — Any corruption found? Clean or still present?
+5. **Structure** — Placeholders, empty cells, column count, and quotes only on used language fields: OK or not?
+6. **Open risks** — Generic key collisions, ambiguous English (`Hold {0} for {1}` purpose vs duration), or anything needing author/user decision.
+
+Keep it concise; use key names. Do not bury issues under “looks good.”
+
+## Review vs edit
+
+- **Review / pass** → report only; no edits unless asked; still include the required report
+- **Fix / improve / apply** → edit the file; then include the required report
+- Ship meaning fixes before polish
+
+## Definition of Done
+
+- [ ] AGF header + all 13 languages
+- [ ] Vanilla glossary aligned
+- [ ] Meaning matches English per key
+- [ ] Consistent terms within each language
+- [ ] Placeholders/columns valid
+- [ ] No mojibake; UTF-8 clean
+- [ ] No unapproved English meaning changes; keys unchanged
+- [ ] Required English-speaker report delivered
+
+## Anti-patterns
+
+- Literal swaps that miss intent (`dressage` for taming, `Cıvata` for bolt, XP “exchange” for share)
+- Inventing station/ammo names vanilla already has
+- Dropping requirements or placeholders
+- Polishing before meaning/glossary passes
+- Shipping mojibake or non-UTF-8 output
+- Finishing without the English-speaker report
+
+## Vanilla style rules (from vanilla 3.5 Localization.csv)
+
+Match how the game's own translators write. When unsure, find a similar vanilla line and copy its style.
+
+1. Informal "you" everywhere in German (du), Spanish (tú), Italian (tu), Polish (ty), and Turkish (sen). Brazilian uses você. Chinese uses 你.
+2. French uses vous in menus, prompts, and item text, but tu in trader dialogue and in-character notes. Russian uses вы in menus and item text, but ты in trader dialogue, except Trader Jen, who uses вы.
+3. Japanese menus and descriptions use polite です/ます. Korean menus use formal 합니다. Dialogue in both can be more casual.
+4. Key prompts ("Press {0} to...") use the imperative in the same "you" form as rules 1 and 2: Drücke, Appuyez, Pulsa, Premi, Нажмите, Naciśnij.
+5. Button and menu labels use the infinitive in German, French, Spanish, Russian, and Brazilian (Reparieren, Réparer). Italian and Polish use the imperative (Ripara, Napraw).
+6. Avoid gender and plural agreement around a placeholder. Use a colon or dash label ("Repair: {0}"), add a noun ("player {0}"), or use bracketed endings: French (e), plural (s), German (n), Polish /a, Korean 을(를).
+7. English and Turkish item names and headers use Title Case. Spanish, French, Italian, Polish, and Russian capitalize only the first word. German capitalizes all nouns. No ALL CAPS in player-facing text.
+8. French puts a space before : ; ! ? (a non-breaking space is preferred). Spanish uses ¿...? and ¡...!.
+9. Japanese and Chinese use full-width punctuation (。、「」（）！？). Korean uses normal punctuation.
+10. Quotation marks: German and Polish „...“, Russian «...», Spanish, Brazilian, and Simplified Chinese "...", Japanese and Traditional Chinese 「...」, French, Italian, Turkish, and Korean straight "...".
+11. Keep color tags [RRGGBB]...[-], placeholders {0}, and [action:...] tags exactly as in English, placed where the sentence needs them.
+12. Numbers follow local style: German and Spanish "10 %", Turkish "%10", others "10%". German, French, Italian, Polish, Russian, Turkish, and Brazilian use a decimal comma. Item descriptions keep the vanilla layout: a short flavor line, stats, a blank line, then repair and scrap lines, ending with a period. Keep exclamation marks rare outside dialogue.

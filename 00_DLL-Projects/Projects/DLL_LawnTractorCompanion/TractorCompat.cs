@@ -168,7 +168,7 @@ internal static class TractorCompat
 		catch (Exception exception)
 		{
 			Log.Warning("[LawnTractorV3Fix] Could not read the game version.");
-			Log.Exception(exception);
+			UnityEngine.Debug.LogException(exception);
 		}
 	}
 

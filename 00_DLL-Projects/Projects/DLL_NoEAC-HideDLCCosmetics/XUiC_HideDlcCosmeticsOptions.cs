@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Reflection;
 using UnityEngine.Scripting;
 
+// Hide DLC Cosmetics options window controls.
 [Preserve]
 public class XUiC_HideDlcCosmeticsOptions : XUiController
 {

@@ -52,6 +52,7 @@ class ModMeta:
     features: List[str]
     tested_version: str
     mod_type: str
+    is_beta: bool = False
 
 
 def read_json(path: str) -> Dict[str, object]:
@@ -93,19 +94,20 @@ def parse_modinfo(modinfo_path: str, fallback_name: str) -> Tuple[str, str, str,
         return fallback_name, fallback_name, "0.0.0", ""
 
 
-def split_beta_from_display_name(display_name: str, version: str) -> Tuple[str, str]:
-    title = (display_name or "").strip()
+def is_compat_beta(value: str) -> bool:
+    """True when the helper-file BETA column is X."""
+    return str(value or "").strip().upper() == "X"
+
+
+def apply_beta_to_display(display_name: str, version: str, is_beta: bool) -> Tuple[str, str]:
+    title = re.sub(r"^\s*BETA\s*-\s*", "", (display_name or "").strip(), flags=re.IGNORECASE).strip()
     version_text = (version or "").strip()
     if not version_text:
         version_text = "0.0.0"
     if not version_text.lower().startswith("v"):
         version_text = f"v{version_text}"
-
-    match = re.match(r"^\s*(BETA\s*-\s*)(.+)$", title, flags=re.IGNORECASE)
-    if match:
-        cleaned_title = match.group(2).strip()
-        return cleaned_title, f"BETA - {version_text}"
-
+    if is_beta:
+        return title, f"BETA - {version_text}"
     return title, version_text
 
 
@@ -192,6 +194,9 @@ def load_compatibility(csv_path: str) -> Dict[str, Dict[str, str]]:
                 key = (row.get("MOD_NAME") or "").strip()
                 if key:
                     out[key] = {k: (v or "").strip() for k, v in row.items()}
+                folder_base = (row.get("FOLDER_BASE") or "").strip()
+                if folder_base and folder_base not in out:
+                    out[folder_base] = out.get(key, {k: (v or "").strip() for k, v in row.items()})
     except Exception:
         return out
     return out
@@ -732,6 +737,7 @@ def build_mod_signature(mod: ModMeta, media_path: Optional[str]) -> str:
         "features": mod.features,
         "tested_version": mod.tested_version,
         "mod_type": mod.mod_type,
+        "is_beta": mod.is_beta,
         "media": media_stat,
     }
     raw = json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
@@ -763,7 +769,7 @@ def get_mods(layout: Dict[str, object], compatibility: Dict[str, Dict[str, str]]
         token = scheme[1] if scheme else base
         display_name, internal_name, version, desc = parse_modinfo(modinfo, base)
         feats = extract_features(readme_txt)
-        compat_row = compatibility.get(internal_name, {})
+        compat_row = compatibility.get(internal_name) or compatibility.get(base) or compatibility.get(folder) or {}
         previous_name = (compat_row.get("PREVIOUS_MOD_NAME") or "").strip()
         if previous_name in {"", "0", "TBD", "MISSINGDATA"}:
             previous_name = ""
@@ -777,7 +783,8 @@ def get_mods(layout: Dict[str, object], compatibility: Dict[str, Dict[str, str]]
         else:
             mod_type = MOD_TYPE_MAP.get(mod_type_id, "")
 
-        mods.append(ModMeta(folder=folder, base_name=base, token=token, previous_name=previous_name, mod_name=display_name, version=version, description=desc, features=feats, tested_version=tested_version, mod_type=mod_type))
+        is_beta = is_compat_beta(compat_row.get("BETA", ""))
+        mods.append(ModMeta(folder=folder, base_name=base, token=token, previous_name=previous_name, mod_name=display_name, version=version, description=desc, features=feats, tested_version=tested_version, mod_type=mod_type, is_beta=is_beta))
 
     return mods
 
@@ -879,7 +886,7 @@ def generate_for_mod(mod: ModMeta, layout: Dict[str, object], media_image_path: 
     bullet = str(typ.get("feature_bullet", ""))
     _cont_indent_n = int(typ.get("feature_continuation_indent", 0))
     continuation_prefix_override = " " * _cont_indent_n if _cont_indent_n > 0 or bullet == "" else None
-    display_title, display_version = split_beta_from_display_name(mod.mod_name, mod.version)
+    display_title, display_version = apply_beta_to_display(mod.mod_name, mod.version, mod.is_beta)
 
     title_box = zones["title"]
     title_lines = wrap_for_width(draw, display_title, title_font, int(title_box["w"]), int(limits["title_lines"]))

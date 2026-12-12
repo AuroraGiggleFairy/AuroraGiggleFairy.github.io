@@ -1,0 +1,19 @@
+<AGF-Backpack192>
+
+	<!-- Most bag slots a player can have. Vanilla is 96. -->
+	<set xpath="/entity_classes/entity_class[@name='playerMale']/property[@name='MaxBagSize']/@value">192</set>
+
+	<!-- Starting bag slots. Vanilla is 48. Always 96 (double vanilla). Backpack Min60 loads nothing when this mod is installed. -->
+	<set xpath="/entity_classes/entity_class[@name='playerMale']/effect_group/passive_effect[@name='BagSize']/@value">96</set>
+
+	<!-- Free slots before you are slowed. Vanilla is 32. The sandbox carry setting still multiplies this. -->
+	<set xpath="/entity_classes/entity_class[@name='playerMale']/effect_group/triggered_effect[@cvar='.carryCapacityBase'][@operation='set']/@value">64</set>
+
+	<!-- Pack Mule text numbers (slots added per rank). Vanilla is 4, 8, 12, 16, 16. -->
+	<set xpath="/entity_classes/entity_class[@name='playerMale']/effect_group/triggered_effect[@cvar='.packmuleCapacityL1']/@value">8</set>
+	<set xpath="/entity_classes/entity_class[@name='playerMale']/effect_group/triggered_effect[@cvar='.packmuleCapacityL2']/@value">16</set>
+	<set xpath="/entity_classes/entity_class[@name='playerMale']/effect_group/triggered_effect[@cvar='.packmuleCapacityL3']/@value">24</set>
+	<set xpath="/entity_classes/entity_class[@name='playerMale']/effect_group/triggered_effect[@cvar='.packmuleCapacityL4']/@value">32</set>
+	<set xpath="/entity_classes/entity_class[@name='playerMale']/effect_group/triggered_effect[@cvar='.packmuleCapacityL5']/@value">32</set>
+
+</AGF-Backpack192>

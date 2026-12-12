@@ -1,0 +1,12 @@
+<AGFVanillaPlus-LanternPickupPlus>
+
+
+
+	<!-- 1. REMOVING THE PICKUPABLE LANTERS (OLD, NEW, FLASHLIGHTS) FROM TRADER LISTS AS NOT NEEDED NOW. -->
+	<remove xpath="//item[@name='lanternOldBlockVariantHelper']"/>
+
+	<remove xpath="//item[@name='lanternDecorLightBlockVariantHelper']"/>
+
+	<!--I used the "//" method in case in future updates these blocks find themselves in other locations-->
+
+</AGFVanillaPlus-LanternPickupPlus>

@@ -1,7 +1,9 @@
 using HarmonyLib;
 
+// Honk Opens Your Doors horn hook: notices when a vehicle horn plays.
 namespace HonkOpensYourDoors
 {
+	// Detects a horn honk from the horn sound name, so the door can open.
 	[HarmonyPatch(typeof(Vehicle), nameof(Vehicle.GetHornEventName))]
 	internal static class Patch_Vehicle_GetHornEventName
 	{

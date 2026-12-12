@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 
+// Screamer Alert options window controls.
 public class XUiC_ScreamerAlertOptions : XUiController
 {
     private static readonly List<XUiC_ScreamerAlertOptions> LiveControllers = new List<XUiC_ScreamerAlertOptions>();
@@ -336,26 +337,16 @@ public class XUiC_ScreamerAlertOptions : XUiController
             return;
         }
 
-        if (manager.IsServer)
-        {
-            bool countAvailable = DetermineServerCountAvailability(localPlayer.entityId);
-            ServerCountCapabilityKnown = true;
-            ServerCountCapabilityAvailable = countAvailable;
-            pendingRefresh = true;
-            MarkAllDirty();
-            return;
-        }
-
-        SendModeCommand(localPlayer.entityId, null);
+        DetermineServerCountAvailability(localPlayer.entityId);
+        pendingRefresh = true;
+        MarkAllDirty();
     }
 
-    private static void SendModeCommand(int entityId, ScreamerAlertMode? mode)
+    private static void SendModeCommand(int entityId, ScreamerAlertMode mode)
     {
-        string token = !mode.HasValue
-            ? "status"
-            : mode.Value == ScreamerAlertMode.Off
-                ? "off"
-                : mode.Value == ScreamerAlertMode.OnWithNumbers ? "count" : "on";
+        string token = mode == ScreamerAlertMode.Off
+            ? "off"
+            : mode == ScreamerAlertMode.OnWithNumbers ? "count" : "on";
 
         GameManager.Instance?.ChatMessageServer(null, EChatType.Global, entityId, "/agfsa " + token, null, EMessageSender.SenderIdAsPlayer);
     }

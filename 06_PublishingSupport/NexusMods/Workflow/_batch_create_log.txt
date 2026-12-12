@@ -57,3 +57,263 @@ ERROR: Failed to detect newly created mod ID.
 --- Output for AGF-V3-SERVER-SortingCart ---
 
 ---
+
+
+==== Nexus Batch Create: 2026-12-08 19:14:45 (22 mods) ====
+[1/22] FAILED AGF-V3-ADMIN-ConsolePlus (7.1s)
+--- Output for AGF-V3-ADMIN-ConsolePlus ---
+Port 9222 not open � starting Brave with debugging...
+Starting Brave with debugging on port 9222...
+============================================================
+AUTOMATED NEW MOD PUBLICATION PIPELINE: AGF-V3-ADMIN-ConsolePlus
+============================================================
+  Mod Name: AGF - Console Plus - V3.5
+  Version: 1.1.0
+  Category: Gameplay
+  Mod ID: (Will be created)
+  File Display Name: AGF - V3 - ADMIN - ConsolePlus
+
+[Step 1] Opening Draft Creation modal...
+Traceback (most recent call last):
+  File "C:\GitHub\7D2D-Mods\06_PublishingSupport\NexusMods\Workflow\SCRIPT-NexusPlaywright.py", line 1943, in <module>
+    main()
+    ~~~~^^
+  File "C:\GitHub\7D2D-Mods\06_PublishingSupport\NexusMods\Workflow\SCRIPT-NexusPlaywright.py", line 1939, in main
+    args.func(args)
+    ~~~~~~~~~^^^^^^
+  File "C:\GitHub\7D2D-Mods\06_PublishingSupport\NexusMods\Workflow\SCRIPT-NexusPlaywright.py", line 1233, in cmd_publish_new_mod
+    page.wait_for_timeout(2000)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\GitHub\7D2D-Mods\.venv\Lib\site-packages\playwright\sync_api\_generated.py", line 12696, in wait_for_timeout
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.wait_for_timeout(timeout=to_milliseconds(timeout))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\GitHub\7D2D-Mods\.venv\Lib\site-packages\playwright\_impl\_sync_base.py", line 115, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "C:\GitHub\7D2D-Mods\.venv\Lib\site-packages\playwright\_impl\_page.py", line 1142, in wait_for_timeout
+    await self._main_frame.wait_for_timeout(timeout)
+  File "C:\GitHub\7D2D-Mods\.venv\Lib\site-packages\playwright\_impl\_frame.py", line 924, in wait_for_timeout
+    await self._channel.send("waitForTimeout", None, {"waitTimeout": timeout})
+  File "C:\GitHub\7D2D-Mods\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 76, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\GitHub\7D2D-Mods\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 632, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TargetClosedError: Page.wait_for_timeout: Target page, context or browser has been closed
+
+---
+[2/22] FAILED AGF-V3-ADMIN-QuickAdmin (5.2s)
+--- Output for AGF-V3-ADMIN-QuickAdmin ---
+Port 9222 not open � starting Brave with debugging...
+Starting Brave with debugging on port 9222...
+============================================================
+AUTOMATED NEW MOD PUBLICATION PIPELINE: AGF-V3-ADMIN-QuickAdmin
+============================================================
+  Mod Name: AGF - Quick Admin - V3.5
+  Version: 1.0.0
+  Category: Gameplay
+  Mod ID: (Will be created)
+  File Display Name: AGF - V3 - ADMIN - QuickAdmin
+
+[Step 1] Opening Draft Creation modal...
+Traceback (most recent call last):
+  File "C:\GitHub\7D2D-Mods\06_PublishingSupport\NexusMods\Workflow\SCRIPT-NexusPlaywright.py", line 1943, in <module>
+    main()
+    ~~~~^^
+  File "C:\GitHub\7D2D-Mods\06_PublishingSupport\NexusMods\Workflow\SCRIPT-NexusPlaywright.py", line 1939, in main
+    args.func(args)
+    ~~~~~~~~~^^^^^^
+  File "C:\GitHub\7D2D-Mods\06_PublishingSupport\NexusMods\Workflow\SCRIPT-NexusPlaywright.py", line 1233, in cmd_publish_new_mod
+    page.wait_for_timeout(2000)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\GitHub\7D2D-Mods\.venv\Lib\site-packages\playwright\sync_api\_generated.py", line 12696, in wait_for_timeout
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.wait_for_timeout(timeout=to_milliseconds(timeout))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\GitHub\7D2D-Mods\.venv\Lib\site-packages\playwright\_impl\_sync_base.py", line 115, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "C:\GitHub\7D2D-Mods\.venv\Lib\site-packages\playwright\_impl\_page.py", line 1142, in wait_for_timeout
+    await self._main_frame.wait_for_timeout(timeout)
+  File "C:\GitHub\7D2D-Mods\.venv\Lib\site-packages\playwright\_impl\_frame.py", line 924, in wait_for_timeout
+    await self._channel.send("waitForTimeout", None, {"waitTimeout": timeout})
+  File "C:\GitHub\7D2D-Mods\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 76, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\GitHub\7D2D-Mods\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 632, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TargetClosedError: Page.wait_for_timeout: Target page, context or browser has been closed
+
+---
+[3/22] FAILED AGF-V3-ADMIN-Tools (4.2s)
+--- Output for AGF-V3-ADMIN-Tools ---
+Port 9222 not open � starting Brave with debugging...
+Starting Brave with debugging on port 9222...
+============================================================
+AUTOMATED NEW MOD PUBLICATION PIPELINE: AGF-V3-ADMIN-Tools
+============================================================
+  Mod Name: AGF - Tools - V3.5
+  Version: 1.0.0
+  Category: Gameplay
+  Mod ID: (Will be created)
+  File Display Name: AGF - V3 - ADMIN - Tools
+
+[Step 1] Opening Draft Creation modal...
+Traceback (most recent call last):
+  File "C:\GitHub\7D2D-Mods\06_PublishingSupport\NexusMods\Workflow\SCRIPT-NexusPlaywright.py", line 1943, in <module>
+    main()
+    ~~~~^^
+  File "C:\GitHub\7D2D-Mods\06_PublishingSupport\NexusMods\Workflow\SCRIPT-NexusPlaywright.py", line 1939, in main
+    args.func(args)
+    ~~~~~~~~~^^^^^^
+  File "C:\GitHub\7D2D-Mods\06_PublishingSupport\NexusMods\Workflow\SCRIPT-NexusPlaywright.py", line 1232, in cmd_publish_new_mod
+    page.goto(f"{SITE}/games/{GAME_DOMAIN}", wait_until="domcontentloaded")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\GitHub\7D2D-Mods\.venv\Lib\site-packages\playwright\sync_api\_generated.py", line 9875, in goto
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.goto(
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        )
+        ^
+    )
+    ^
+  File "C:\GitHub\7D2D-Mods\.venv\Lib\site-packages\playwright\_impl\_sync_base.py", line 115, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "C:\GitHub\7D2D-Mods\.venv\Lib\site-packages\playwright\_impl\_page.py", line 560, in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\GitHub\7D2D-Mods\.venv\Lib\site-packages\playwright\_impl\_frame.py", line 156, in goto
+    await self._channel.send(
+        "goto", self._navigation_timeout, locals_to_params(locals())
+    )
+  File "C:\GitHub\7D2D-Mods\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 76, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\GitHub\7D2D-Mods\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 632, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Page.goto: net::ERR_ABORTED at https://www.nexusmods.com/games/7daystodie
+Call log:
+  - navigating to "https://www.nexusmods.com/games/7daystodie", waiting until "domcontentloaded"
+
+
+---
+[4/22] FAILED AGF-V3-ADMIN-XuiReloadPlus (4.3s)
+--- Output for AGF-V3-ADMIN-XuiReloadPlus ---
+Port 9222 not open � starting Brave with debugging...
+Starting Brave with debugging on port 9222...
+============================================================
+AUTOMATED NEW MOD PUBLICATION PIPELINE: AGF-V3-ADMIN-XuiReloadPlus
+============================================================
+  Mod Name: AGF - Xui Reload Plus - V3.5
+  Version: 1.0.0
+  Category: Gameplay
+  Mod ID: (Will be created)
+  File Display Name: AGF - V3 - ADMIN - XuiReloadPlus
+
+[Step 1] Opening Draft Creation modal...
+Traceback (most recent call last):
+  File "C:\GitHub\7D2D-Mods\06_PublishingSupport\NexusMods\Workflow\SCRIPT-NexusPlaywright.py", line 1943, in <module>
+    main()
+    ~~~~^^
+  File "C:\GitHub\7D2D-Mods\06_PublishingSupport\NexusMods\Workflow\SCRIPT-NexusPlaywright.py", line 1939, in main
+    args.func(args)
+    ~~~~~~~~~^^^^^^
+  File "C:\GitHub\7D2D-Mods\06_PublishingSupport\NexusMods\Workflow\SCRIPT-NexusPlaywright.py", line 1232, in cmd_publish_new_mod
+    page.goto(f"{SITE}/games/{GAME_DOMAIN}", wait_until="domcontentloaded")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\GitHub\7D2D-Mods\.venv\Lib\site-packages\playwright\sync_api\_generated.py", line 9875, in goto
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.goto(
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        )
+        ^
+    )
+    ^
+  File "C:\GitHub\7D2D-Mods\.venv\Lib\site-packages\playwright\_impl\_sync_base.py", line 115, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "C:\GitHub\7D2D-Mods\.venv\Lib\site-packages\playwright\_impl\_page.py", line 560, in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\GitHub\7D2D-Mods\.venv\Lib\site-packages\playwright\_impl\_frame.py", line 156, in goto
+    await self._channel.send(
+        "goto", self._navigation_timeout, locals_to_params(locals())
+    )
+  File "C:\GitHub\7D2D-Mods\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 76, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\GitHub\7D2D-Mods\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 632, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Page.goto: net::ERR_ABORTED at https://www.nexusmods.com/games/7daystodie
+Call log:
+  - navigating to "https://www.nexusmods.com/games/7daystodie", waiting until "domcontentloaded"
+
+
+---
+[5/22] FAILED AGF-V3-BOTH-ArcheryPlus (4.3s)
+--- Output for AGF-V3-BOTH-ArcheryPlus ---
+Port 9222 not open � starting Brave with debugging...
+Starting Brave with debugging on port 9222...
+============================================================
+AUTOMATED NEW MOD PUBLICATION PIPELINE: AGF-V3-BOTH-ArcheryPlus
+============================================================
+  Mod Name: AGF - Archery Plus - V3.5
+  Version: 1.0.0
+  Category: Gameplay
+  Mod ID: (Will be created)
+  File Display Name: AGF - V3 - BOTH - ArcheryPlus
+Traceback (most recent call last):
+  File "C:\GitHub\7D2D-Mods\06_PublishingSupport\NexusMods\Workflow\SCRIPT-NexusPlaywright.py", line 1943, in <module>
+    main()
+    ~~~~^^
+  File "C:\GitHub\7D2D-Mods\06_PublishingSupport\NexusMods\Workflow\SCRIPT-NexusPlaywright.py", line 1939, in main
+    args.func(args)
+    ~~~~~~~~~^^^^^^
+  File "C:\GitHub\7D2D-Mods\06_PublishingSupport\NexusMods\Workflow\SCRIPT-NexusPlaywright.py", line 1225, in cmd_publish_new_mod
+    page = get_nexus_page(browser)
+  File "C:\GitHub\7D2D-Mods\06_PublishingSupport\NexusMods\Workflow\SCRIPT-NexusPlaywright.py", line 70, in get_nexus_page
+    p = context.new_page()
+  File "C:\GitHub\7D2D-Mods\.venv\Lib\site-packages\playwright\sync_api\_generated.py", line 14531, in new_page
+    return mapping.from_impl(self._sync(self._impl_obj.new_page()))
+                             ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\GitHub\7D2D-Mods\.venv\Lib\site-packages\playwright\_impl\_sync_base.py", line 115, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "C:\GitHub\7D2D-Mods\.venv\Lib\site-packages\playwright\_impl\_browser_context.py", line 347, in new_page
+    return from_channel(await self._channel.send("newPage", None))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\GitHub\7D2D-Mods\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 76, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\GitHub\7D2D-Mods\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 632, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: BrowserContext.new_page: Protocol error (Target.createTarget): Failed to open a new tab
+
+---

@@ -421,7 +421,7 @@ def translate_row(
     m = WRAP_RE.match(en)
     if m:
         word_en = m.group("word")
-        word = (PREFIX.get(word_en) or {}).get(lang) or word_en
+        word = (PREFIX.get(word_en) or HOST.get(word_en) or {}).get(lang) or word_en
         rest_en = m.group("rest")
         name = native_name(src, van)
         if bundle_tail := split_bundle_tail(rest_en)[1]:
@@ -521,7 +521,7 @@ def main() -> None:
         wm = WRAP_RE.match(en)
         if wm:
             w = wm.group("word")
-            if w not in PREFIX:
+            if w not in PREFIX and w not in HOST:
                 unknown[w] = unknown.get(w, 0) + 1
         elif en.strip() and not GEAR_RE.match(en) and not STAGE_RE.match(en):
             if "[FFA94D]" in en or re.match(r"^\[(?:bbbb|cccc|aa|a0)", en):

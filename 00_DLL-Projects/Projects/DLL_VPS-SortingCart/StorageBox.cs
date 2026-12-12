@@ -2,6 +2,7 @@ using System;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 
+// A storage box wrapper that works across game versions.
 namespace SortingCart
 {
 	internal sealed class StorageBox
@@ -52,6 +53,17 @@ namespace SortingCart
 			}
 
 			StorageV32.Invoke(legacyLoot, "UpdateSlot", index, stack);
+		}
+
+		public void SetItemSilent(int index, ItemStack stack)
+		{
+			if (feature?.ItemGrid != null)
+			{
+				feature.ItemGrid.SetItem(index, stack);
+				return;
+			}
+
+			UpdateSlot(index, stack);
 		}
 
 		public (bool anyMoved, bool allMoved) TryStackItem(int startIndex, ItemStack stack)
@@ -142,10 +154,17 @@ namespace SortingCart
 			[MethodImpl(MethodImplOptions.NoInlining)]
 			public static void ApplySortedItems(TEFeatureStorage feature, ItemStack[] sorted)
 			{
-				if (feature?.ItemGrid != null)
+				if (feature == null || sorted == null)
 				{
-					feature.ItemGrid.items = sorted;
+					return;
 				}
+
+				for (int i = 0; i < sorted.Length; i++)
+				{
+					feature.UpdateSlot(i, sorted[i] ?? ItemStack.Empty);
+				}
+
+				feature.ItemGrid?.Touch();
 			}
 		}
 

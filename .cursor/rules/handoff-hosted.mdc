@@ -1,0 +1,30 @@
+---
+description: Read when the user says Hosted. Giggles Site SFTP path for AGF Test dedicated. Do not rediscover this.
+alwaysApply: false
+---
+
+# Hosted dedicated update (Giggles / AGF Test)
+
+If they ask what Hosted does, one fact then a sample. Use the steps below only when they ask you to do the update.
+
+ONLY this server. Do not use FileZilla sites Aarons, Gasms, Gma, Kualija, or MandaPanda. Do not search `sitemanager.xml` for another host. Do not print the password.
+
+When the user asks to update the hosted site / hosted dedicated / Giggles / AGF Test Server, put files on this dedicated. Do not also copy to local Steam Dedicated Server or Manda unless they ask.
+
+## Connection
+
+SFTP, not FTP. Host `63.143.56.130`, port `8822`, user `aurorat`.
+
+Password: FileZilla site named `Giggles Site` in `C:\Users\rft30\AppData\Roaming\FileZilla\sitemanager.xml`. The `<Pass>` text is plain base64. Decode it in the process. Accept the host key. curl cannot do this SFTP. On this PC, Python `paramiko` connects; SSH.NET `Add-Type` in Windows PowerShell 5 often fails on `Microsoft.Bcl.AsyncInterfaces`.
+
+Game join is `63.143.56.130:41341` (AGF Test Server).
+
+## Remote Mods
+
+`63.143.56.130_41341/Mods`
+
+FileZilla’s login root only shows `63.143.56.130_41341`. Open that folder, then `Mods`.
+
+Copy using the same path the file has under `Mods`. Whole-folder replace (versioned mod): delete the old matching folder, upload the new one. Hash the destination and match it to the local file.
+
+A dedicated keeps the DLL it loaded at startup. Tell the user to restart AGF Test before the change applies.

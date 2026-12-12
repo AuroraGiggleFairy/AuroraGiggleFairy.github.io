@@ -1,0 +1,79 @@
+<!--
+  GIGGLE PACK TEMPLATE — Controls the section header rendered for the A. GIGGLE PACK
+  category in the main README. This template is unique in that it includes a changelog
+  block placeholder — no mod cards follow this section.
+
+  PLACEHOLDERS:
+    {{CATEGORY_TITLE}}
+        The section title. Wording comes from [GIGGLE PACK TITLE] in TEMPLATE-CategoryDescriptions.md.
+
+    {{CATEGORY_DOWNLOAD_LINE}}
+        The shared GigglePack version plus three download buttons, one per variant
+        (Server Side EAC Friendly, Server Side EAC Off, Server & Client EAC Off = all mods).
+        Built by build_gigglepack_download_line() from GIGGLEPACK_VARIANTS in 05_pipeline_engine.py.
+        The text beside each button is editable in TEMPLATE-CategoryDescriptions.md:
+        [GIGGLE PACK - SERVER EAC FRIENDLY], [GIGGLE PACK - SERVER EAC OFF], [GIGGLE PACK - ALL],
+        and the dot-folder line under them: [GIGGLE PACK - OPTIONALS NOTE].
+        Example:
+          **GigglePack v1.5.0** - pick the one download that matches your setup:
+          - [**⬇️ Giggle Pack: Server Side, EAC Friendly**](https://.../00_GigglePack_ServerEACFriendly.zip) - ...
+          - [**⬇️ Giggle Pack: Server Side, EAC Off**](https://.../00_GigglePack_ServerEACOff.zip) - ...
+          - [**⬇️ Giggle Pack: Server & Client, EAC Off**](https://.../00_GigglePack_All.zip) - ...
+
+    {{CATEGORY_DESCRIPTION}}
+        The description block from TEMPLATE-CategoryDescriptions.md under [GIGGLE PACK].
+
+    {{GIGGLE_CHANGELOG}}
+        The auto-generated changelog details block (latest release only; older releases stay in
+        05_ReleaseData\GigglePack\gigglepack-release-history.md).
+        Injected by the pipeline — do not edit manually.
+        To write the next release's bullets by hand, put one bullet per line in
+        05_ReleaseData\GigglePack\gigglepack-custom-notes.txt (used and deleted by the next finalize).
+
+  STRUCTURE OF A FULL RENDERED GIGGLE PACK SECTION:
+
+    ---
+
+    <br>
+
+    ## **Giggle Pack**
+
+    GigglePack v1.5.0 - pick the one download that matches your setup:
+    - Giggle Pack: Server Side, EAC Friendly
+    - Giggle Pack: Server Side, EAC Off
+    - Giggle Pack: Server & Client, EAC Off
+
+    All AGF mods in one convenient download.
+    ...
+
+    [(Back to Top)](#agf-7-days-to-die-mods)
+
+    ---
+
+    <details> <summary>Changelog (latest release)</summary>
+    ...
+    </details>
+
+    ---
+
+  NOTE: HTML comment blocks (like this one) are stripped before the template
+  is applied, so documentation here does not appear in the final README.
+-->
+---
+
+<br>
+
+## **{{CATEGORY_TITLE}}**
+
+{{CATEGORY_DOWNLOAD_LINE}}
+
+{{CATEGORY_DESCRIPTION}}
+
+*[(Back to Top)](#agf-7-days-to-die-mods)*
+
+---
+
+{{GIGGLE_CHANGELOG}}
+
+---
+

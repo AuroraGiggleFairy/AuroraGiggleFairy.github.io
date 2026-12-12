@@ -4,6 +4,7 @@ using System.IO;
 using System.Reflection;
 using System.Text.RegularExpressions;
 
+// Screamer Alert modes and saved per-player settings.
 public enum ScreamerAlertMode
 {
     Off = 0,

@@ -27,7 +27,7 @@ public class LawnTractorPatchGuard : IModApi
 		catch (Exception exception)
 		{
 			Log.Warning("[LawnTractorV3Fix] Could not guard OCB's missing SetItemValueMods patch.");
-			Log.Exception(exception);
+			UnityEngine.Debug.LogException(exception);
 		}
 	}
 

@@ -1,0 +1,32 @@
+<AGFVanillaPlus-RenamesAlphabeticalSort>
+
+
+
+	<!-- 1. BLOCK TREEMASTERGROWING. ADD DISPLAYINFO. -->
+	<!-- Looking at a growing planted tree shows loc name. Mature trees do not extend treeMasterGrowing. The seed block does not show this. -->
+	<append xpath="/blocks/block[@name='treeMasterGrowing']">
+		<property name="DisplayInfo" value="Name"/>
+	</append>
+
+
+
+	<!-- 2. BLOCK TREEPLANTEDOAK41M. ADD DISPLAYINFO. -->
+	<append xpath="/blocks/block[@name='treePlantedOak41m']">
+		<property name="DisplayInfo" value="Name"/>
+	</append>
+
+
+
+	<!-- 3. BLOCK TREEPLANTEDMOUNTAINPINE41M. ADD DISPLAYINFO. -->
+	<append xpath="/blocks/block[@name='treePlantedMountainPine41m']">
+		<property name="DisplayInfo" value="Name"/>
+	</append>
+
+
+
+	<!-- 4. BLOCK TREEPLANTEDWINTERPINE28M. ADD DISPLAYINFO. -->
+	<append xpath="/blocks/block[@name='treePlantedWinterPine28m']">
+		<property name="DisplayInfo" value="Name"/>
+	</append>
+
+</AGFVanillaPlus-RenamesAlphabeticalSort>

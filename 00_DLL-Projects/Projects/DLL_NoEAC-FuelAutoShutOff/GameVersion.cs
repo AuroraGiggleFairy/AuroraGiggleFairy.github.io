@@ -1,6 +1,7 @@
 using System;
 using System.Reflection;
 
+// Reads the game version once, so Fuel Auto Shut Off uses the right code path.
 namespace FuelAutoShutOff
 {
 	internal static class GameVersion

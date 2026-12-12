@@ -1,0 +1,11 @@
+<AGF-7DaysToAutomate>
+	<conditional>
+		<if cond="mod_loaded('7D2A')">
+			<conditional>
+				<if cond="mod_loaded('OcbLawnMowing')">
+					<remove xpath="//trader_item_group[@name='schematicsVehiclesMods']/item[@name='modVehicleLawnTractorGrassCollectorSchematic']"/>
+				</if>
+			</conditional>
+		</if>
+	</conditional>
+</AGF-7DaysToAutomate>

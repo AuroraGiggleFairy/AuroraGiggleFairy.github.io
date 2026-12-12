@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using UnityEngine;
 
+// Stores which DLC packs the player chose to hide.
 public static class HideDlcSettings
 {
 	private const string PrefKey = "AGF.HideDLCCosmetics.HiddenPacks";

@@ -1,0 +1,15 @@
+c:\GitHub\7D2D-Mods\00_Support\WorkspaceData\Scratch\sort-button\find\bin\Release\net8.0\find.exe
+c:\GitHub\7D2D-Mods\00_Support\WorkspaceData\Scratch\sort-button\find\bin\Release\net8.0\find.deps.json
+c:\GitHub\7D2D-Mods\00_Support\WorkspaceData\Scratch\sort-button\find\bin\Release\net8.0\find.runtimeconfig.json
+c:\GitHub\7D2D-Mods\00_Support\WorkspaceData\Scratch\sort-button\find\bin\Release\net8.0\find.dll
+c:\GitHub\7D2D-Mods\00_Support\WorkspaceData\Scratch\sort-button\find\bin\Release\net8.0\find.pdb
+c:\GitHub\7D2D-Mods\00_Support\WorkspaceData\Scratch\sort-button\find\obj\Release\net8.0\find.GeneratedMSBuildEditorConfig.editorconfig
+c:\GitHub\7D2D-Mods\00_Support\WorkspaceData\Scratch\sort-button\find\obj\Release\net8.0\find.AssemblyInfoInputs.cache
+c:\GitHub\7D2D-Mods\00_Support\WorkspaceData\Scratch\sort-button\find\obj\Release\net8.0\find.AssemblyInfo.cs
+c:\GitHub\7D2D-Mods\00_Support\WorkspaceData\Scratch\sort-button\find\obj\Release\net8.0\find.csproj.CoreCompileInputs.cache
+c:\GitHub\7D2D-Mods\00_Support\WorkspaceData\Scratch\sort-button\find\obj\Release\net8.0\find.sourcelink.json
+c:\GitHub\7D2D-Mods\00_Support\WorkspaceData\Scratch\sort-button\find\obj\Release\net8.0\find.dll
+c:\GitHub\7D2D-Mods\00_Support\WorkspaceData\Scratch\sort-button\find\obj\Release\net8.0\refint\find.dll
+c:\GitHub\7D2D-Mods\00_Support\WorkspaceData\Scratch\sort-button\find\obj\Release\net8.0\find.pdb
+c:\GitHub\7D2D-Mods\00_Support\WorkspaceData\Scratch\sort-button\find\obj\Release\net8.0\find.genruntimeconfig.cache
+c:\GitHub\7D2D-Mods\00_Support\WorkspaceData\Scratch\sort-button\find\obj\Release\net8.0\ref\find.dll

@@ -1,0 +1,8 @@
+{
+  // ForcePartyMode options:
+  // off: nothing is enforced.
+  // join: new players are put in the server party, but they may leave and make their own.
+  // enforce: all players remain in one server party.
+  "ForcePartyMode": "off",
+  "ServerPartyId": -1  // Do not edit.
+}

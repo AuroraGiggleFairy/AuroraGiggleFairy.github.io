@@ -1,0 +1,24 @@
+{
+  "<xxh128>": {
+    "AGF_ClutterStacks-Windows.pak": "08fc89b9b2f2e8614c04ac5a902fdbf2",
+    "AGF_ClutterStacks-Windows.utoc": "17cc71443dc10c35b704b503ad6c989d",
+    "AGF_ClutterStacks-Windows.ucas": "33fa6decb671239c07d1a6d2e6f10c1a",
+    "AGF_ClutterStacks-WindowsServer.pak": "628d54a2f5b92bbdb76f4200a4cbd55c",
+    "AGF_ClutterStacks-WindowsServer.utoc": "ab4ea5f8f8ec8e51b1cc9494cf9509a1",
+    "AGF_ClutterStacks-WindowsServer.ucas": "e354d9fcac39e7587eabf4a3a47aa5c3",
+    "AGF_ClutterStacks-LinuxServer.pak": "80efa27c088d566c93583e387b1389b5",
+    "AGF_ClutterStacks-LinuxServer.utoc": "f314ccc878c3f13ff700453b350d00fc",
+    "AGF_ClutterStacks-LinuxServer.ucas": "6c8d5613bb9ddc7d36f9de124dad832d",
+    "modinfo.json": "a17bf4354866b440b9498cbd9dcfbd76"
+  },
+  "AGF_ClutterStacks-Windows.pak": "27dd76d87665a65fa642b93aadea25b5",
+  "AGF_ClutterStacks-Windows.utoc": "f224e5e1d63116a289116875cfd1a294",
+  "AGF_ClutterStacks-Windows.ucas": "19a207f11cbd39b0a732dc0b30b0e04f",
+  "AGF_ClutterStacks-WindowsServer.pak": "ade4c3e9f935704dd10180e196e5d334",
+  "AGF_ClutterStacks-WindowsServer.utoc": "24db7e3c2ae992780a34528d3e7dbe2a",
+  "AGF_ClutterStacks-WindowsServer.ucas": "0e95cf914874ab285a9c5e395b1fba63",
+  "AGF_ClutterStacks-LinuxServer.pak": "fe2f33b976c18267bc72af6859648786",
+  "AGF_ClutterStacks-LinuxServer.utoc": "5198ab7097c79a5ea433a1f7cb7bd1f6",
+  "AGF_ClutterStacks-LinuxServer.ucas": "7b53a5a89adb811ab4776ca04397bb12",
+  "modinfo.json": "0883c0e9360d6af12d28b4412e4226e6"
+}

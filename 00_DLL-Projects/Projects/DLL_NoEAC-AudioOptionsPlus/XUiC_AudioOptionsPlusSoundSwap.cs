@@ -4,6 +4,7 @@ using UnityEngine.Scripting;
 using AudioOptionsPlus;
 using System.Collections.Generic;
 
+// Audio Options Plus sound swap window: lets players swap selected game sounds.
 [Preserve]
 public class XUiC_AudioOptionsPlusSoundSwap : XUiController
 {

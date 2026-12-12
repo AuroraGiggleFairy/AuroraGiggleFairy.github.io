@@ -3,3 +3,4 @@ c:\GitHub\7D2D-Mods\00_DLL-Projects\Projects\DLL_NoEAC-OpenAllButton\obj\Release
 c:\GitHub\7D2D-Mods\00_DLL-Projects\Projects\DLL_NoEAC-OpenAllButton\obj\Release\OpenAll.csproj.CoreCompileInputs.cache
 C:\GitHub\7D2D-Mods\00_DLL-Projects\Projects\DLL_NoEAC-OpenAllButton\obj\Release\OpenAll.dll
 C:\GitHub\7D2D-Mods\00_DLL-Projects\Projects\DLL_NoEAC-OpenAllButton\OpenAll.dll
+C:\workspace-tmp\quality-fix-20261209\dll\buildout\DLL_NoEAC-OpenAllButton\OpenAll.dll

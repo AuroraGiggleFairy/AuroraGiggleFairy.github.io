@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xml>
+	<Name value="AGF-V1-VehicleSafeAircraftJumps"/>
+	<DisplayName value="AGF Vehicle Safe Aircraft Jumps"/>
+	<Version value="2.0.0"/>
+	<Description value="Accidental or intentional exiting of vehicles provide safe fall damage for 8 seconds."/>
+	<Author value="AuroraGiggleFairy (AGF)"/>
+	<Website value="https://auroragigglefairy.github.io/"/>
+</xml>

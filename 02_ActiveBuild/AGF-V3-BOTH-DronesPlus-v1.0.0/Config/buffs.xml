@@ -1,0 +1,13 @@
+<AGF-DronesPlus>
+
+
+
+	<!-- 1. NEW BUFF. BUFFAGFDRONEDOCKED. -->
+	<append xpath="/buffs">
+		<buff name="buffAGFDroneDocked" hidden="true" remove_on_death="false">
+			<stack_type value="ignore"/>
+			<duration value="0"/>
+		</buff>
+	</append>
+
+</AGF-DronesPlus>

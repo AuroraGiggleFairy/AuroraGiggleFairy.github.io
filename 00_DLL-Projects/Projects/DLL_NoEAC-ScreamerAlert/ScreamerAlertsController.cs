@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
+// Screamer Alert controller: checks for screamers and hordes and shows alerts.
 public class ScreamerAlertsController : MonoBehaviour
 {
     private static Dictionary<int, bool> playerAlertVisibility = new Dictionary<int, bool>();

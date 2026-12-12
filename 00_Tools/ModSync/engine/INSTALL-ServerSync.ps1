@@ -28,6 +28,8 @@ $RememberFile = Join-Path $env:LOCALAPPDATA ('AGF-ModSync\' + ($ServerName -repl
 
 # The mod rides along inside the .bat as base64 lines. Pull them back out into
 # a temp folder so the copy below has a real mod folder to work from.
+$script:PayloadRoot = $null
+
 function Expand-EmbeddedMod {
     if (-not $BatPath -or -not (Test-Path -LiteralPath $BatPath)) {
         throw 'Could not find the ModSync file to read the mod out of.'
@@ -49,11 +51,16 @@ function Expand-EmbeddedMod {
     Add-Type -AssemblyName System.IO.Compression.FileSystem
     [IO.Compression.ZipFile]::ExtractToDirectory($zip, $out)
     Remove-Item -LiteralPath $zip -Force
+    $script:PayloadRoot = $out
 
-    if (-not (Test-Path -LiteralPath (Join-Path $out 'ModSync.dll'))) {
+    if (Test-Path -LiteralPath (Join-Path $out 'ModSync.dll')) { return $out }
+
+    $dll = Get-ChildItem -LiteralPath $out -Recurse -File -Filter 'ModSync.dll' -ErrorAction SilentlyContinue |
+        Select-Object -First 1
+    if (-not $dll) {
         throw 'The ModSync file is damaged. Ask the admin to send it again.'
     }
-    return $out
+    return $dll.DirectoryName
 }
 
 function Get-RememberedInstall {
@@ -283,7 +290,7 @@ function Install-PackLikeJoin {
     }
 
     $stamp = Get-Date -Format 'yyyy-MM-dd HHmmss'
-    $removedDir = Join-Path $GameDir ('ModSync-Removed\' + $stamp)
+    $removedDir = Join-Path (Get-ModSyncDir $GameDir) ('ModSync-Removed\' + $stamp)
     $movedMods = New-Object System.Collections.Generic.List[string]
     $movedFiles = New-Object System.Collections.Generic.List[string]
     $script:removedReady = $false
@@ -363,7 +370,7 @@ function Test-SameFile {
 
 function Get-PackMarkerPath {
     param([string]$GameDir)
-    return (Join-Path $GameDir 'ModSync-Pack.txt')
+    return (Join-Path (Get-ModSyncDir $GameDir) 'ModSync-Pack.txt')
 }
 
 function Test-PackAlreadyInstalled {
@@ -768,6 +775,26 @@ function Get-OtherInstalls {
     return @($found)
 }
 
+function Test-IsModSyncFolder {
+    param([string]$Dir)
+    $name = Split-Path -Leaf $Dir
+    if ($name -like '*ModSync*') { return $true }
+    if (Test-Path -LiteralPath (Join-Path $Dir 'ModSync.dll')) { return $true }
+    return $false
+}
+
+function Remove-OtherModSyncs {
+    param([string]$GameDir)
+    $modsDir = Join-Path $GameDir 'Mods'
+    if (-not (Test-Path -LiteralPath $modsDir)) { return }
+    foreach ($dir in @(Get-ChildItem -LiteralPath $modsDir -Directory -ErrorAction SilentlyContinue)) {
+        if ($dir.Name -ieq $ModFolderName) { continue }
+        if (-not (Test-IsModSyncFolder $dir.FullName)) { continue }
+        Remove-Item -LiteralPath $dir.FullName -Recurse -Force
+        Write-Host ("  Removed older ModSync: " + $dir.Name) -ForegroundColor Yellow
+    }
+}
+
 function Install-Helper {
     param([string]$GameDir, [string]$Source)
     $dest = Join-Path $GameDir ('Mods\' + $ModFolderName)
@@ -778,13 +805,50 @@ function Install-Helper {
     # 7 Days to Die install that has this mod.
     $joinFile = Join-Path $dest 'modsync-join.txt'
     if (Test-Path -LiteralPath $joinFile) { Remove-Item -LiteralPath $joinFile -Force }
+    Remove-OtherModSyncs $GameDir
+    Install-EmbeddedExtras $GameDir
+}
+
+function Install-EmbeddedExtras {
+    param([string]$GameDir)
+    if (-not $script:PayloadRoot -or -not (Test-Path -LiteralPath $script:PayloadRoot)) { return }
+    $modsDir = Join-Path $GameDir 'Mods'
+    New-Item -ItemType Directory -Path $modsDir -Force | Out-Null
+
+    $extras = New-Object System.Collections.Generic.List[object]
+    if (Test-Path -LiteralPath (Join-Path $script:PayloadRoot 'ModSync.dll')) {
+        foreach ($dir in @(Get-ChildItem -LiteralPath $script:PayloadRoot -Directory -ErrorAction SilentlyContinue)) {
+            if (Test-Path -LiteralPath (Join-Path $dir.FullName 'ModInfo.xml')) { [void]$extras.Add($dir) }
+        }
+    } else {
+        foreach ($dir in @(Get-ChildItem -LiteralPath $script:PayloadRoot -Directory -ErrorAction SilentlyContinue)) {
+            if (Test-Path -LiteralPath (Join-Path $dir.FullName 'ModSync.dll')) { continue }
+            if (Test-Path -LiteralPath (Join-Path $dir.FullName 'ModInfo.xml')) { [void]$extras.Add($dir) }
+        }
+    }
+
+    foreach ($dir in $extras) {
+        $dest = Join-Path $modsDir $dir.Name
+        if (Test-Path -LiteralPath $dest) { Remove-Item -LiteralPath $dest -Recurse -Force }
+        Copy-Quiet $dir.FullName $dest
+        Write-Host ("  Installed " + $dir.Name) -ForegroundColor Green
+        if ($dir.Name -like '*SendLog2Admin*') {
+            foreach ($old in @(Get-ChildItem -LiteralPath $modsDir -Directory -ErrorAction SilentlyContinue)) {
+                if ($old.FullName -eq $dest) { continue }
+                if ($old.Name -like '*SendLog2Admin*' -or (Test-Path -LiteralPath (Join-Path $old.FullName 'SendLog2Admin.dll'))) {
+                    Remove-Item -LiteralPath $old.FullName -Recurse -Force
+                    Write-Host ("  Removed older Send Log: " + $old.Name) -ForegroundColor Yellow
+                }
+            }
+        }
+    }
 }
 
 # The game does not read this file.
 # Setup writes it so a later setup run does not ask again before using this folder.
 function Set-ManagedMarker {
     param([string]$GameDir, [bool]$Managed)
-    $marker = Join-Path $GameDir 'ModSync-Managed.txt'
+    $marker = Join-Path (Get-ModSyncDir $GameDir) 'ModSync-Managed.txt'
     if ($Managed) {
         @(
             "# This game folder is kept matching $ServerName by ModSync."
@@ -801,8 +865,8 @@ function Set-ManagedMarker {
 function Test-ProtectedModName {
     param([string]$Name)
     if ($Name -ieq '0_TFP_Harmony') { return $true }
-    if ($Name -ieq $ModFolderName) { return $true }
-    if ($Name -like 'AGF-NoEAC-ModSync*') { return $true }
+    if ($Name -like '*ModSync*') { return $true }
+    if ($Name -like '*SendLog2Admin*') { return $true }
     return $false
 }
 
@@ -835,7 +899,7 @@ function Write-BackupRecord {
         [void]$lines.Add('# There were no mods of your own here, so nothing was moved.')
     }
 
-    $file = Join-Path $GameDir 'ModSync-Backup.txt'
+    $file = Join-Path (Get-ModSyncDir $GameDir) 'ModSync-Backup.txt'
     if (Test-Path -LiteralPath $file) {
         $lines | Add-Content -LiteralPath $file -Encoding UTF8
     } else {
@@ -849,7 +913,7 @@ function Confirm-Target {
 
     # Already accepted for this server. Do not ask again. A pack install, if it
     # runs, still compares and moves mismatches itself.
-    $serverManaged = Test-Path -LiteralPath (Join-Path $GameDir 'ModSync-Managed.txt')
+    $serverManaged = Test-Path -LiteralPath (Join-Path (Get-ModSyncDir $GameDir) 'ModSync-Managed.txt')
     if ($serverManaged) { return $true }
 
     $foreign = @(Get-ForeignMods $GameDir)
@@ -864,7 +928,7 @@ function Confirm-Target {
     Write-Host ''
     Write-Host "  $ServerName will decide which mods this game uses."
     Write-Host '  Files it replaces, and mods it does not use, are moved to:'
-    Write-Host ('  ' + (Join-Path $GameDir 'ModSync-Removed')) -ForegroundColor Cyan
+    Write-Host ('  ' + (Join-Path (Get-ModSyncDir $GameDir) 'ModSync-Removed')) -ForegroundColor Cyan
     Write-Host '  Nothing is deleted. Each join keeps its own dated folder.'
 
     if ($PackUrls.Count -gt 0) {
@@ -901,6 +965,139 @@ function Confirm-Target {
     return $true
 }
 
+function Get-ModSyncDir {
+    param([string]$GameDir)
+    $home = Join-Path $GameDir 'ModSync'
+    New-Item -ItemType Directory -Path $home -Force | Out-Null
+    foreach ($name in @(
+            'ModSync-Hashes.txt', 'ModSync-ServerHashes.txt', 'ModSync-Attempts.txt',
+            'ModSync-Managed.txt', 'ModSync-Backup.txt', 'ModSync-Pack.txt')) {
+        $src = Join-Path $GameDir $name
+        $dest = Join-Path $home $name
+        if (Test-Path -LiteralPath $src -PathType Leaf) {
+            if (Test-Path -LiteralPath $dest) { Remove-Item -LiteralPath $src -Force }
+            else { Move-Item -LiteralPath $src -Destination $dest }
+        }
+    }
+    foreach ($name in @('ModSync-Staging', 'ModSync-Removed')) {
+        $src = Join-Path $GameDir $name
+        $dest = Join-Path $home $name
+        if (Test-Path -LiteralPath $src -PathType Container) {
+            if (-not (Test-Path -LiteralPath $dest)) {
+                Move-Item -LiteralPath $src -Destination $dest
+            } else {
+                Get-ChildItem -LiteralPath $src -Force | ForEach-Object {
+                    $target = Join-Path $dest $_.Name
+                    if (-not (Test-Path -LiteralPath $target)) { Move-Item -LiteralPath $_.FullName -Destination $target }
+                    else { Remove-Item -LiteralPath $_.FullName -Recurse -Force }
+                }
+                Remove-Item -LiteralPath $src -Recurse -Force -ErrorAction SilentlyContinue
+            }
+        }
+    }
+    Get-ChildItem -LiteralPath $GameDir -File -Force -ErrorAction SilentlyContinue | Where-Object {
+        $_.Name -like 'ModSync-Apply*' -or $_.Name -like 'ModSync-Lock*' -or
+        $_.Name -eq 'ModSync-Remove.txt' -or $_.Name -eq 'ModSync-Replace.txt'
+    } | ForEach-Object { Remove-Item -LiteralPath $_.FullName -Force -ErrorAction SilentlyContinue }
+    return $home
+}
+
+function Test-IsToolCopy {
+    param([string]$GameDir)
+    $name = Split-Path -Leaf $GameDir.TrimEnd('\', '/')
+    return $name -eq $CopyFolderName
+}
+
+function Get-ToolUserDataDir {
+    param([string]$GameDir)
+    $dir = Join-Path $GameDir 'UserData'
+    New-Item -ItemType Directory -Path $dir -Force | Out-Null
+    return $dir
+}
+
+function Set-ShortcutRunAsAdmin {
+    param([string]$Lnk)
+    $bytes = [IO.File]::ReadAllBytes($Lnk)
+    if ($bytes.Length -le 0x15) { return }
+    $bytes[0x15] = $bytes[0x15] -bor 0x20
+    [IO.File]::WriteAllBytes($Lnk, $bytes)
+}
+
+function Ensure-Harmony {
+    param([string]$GameDir)
+    $dest = Join-Path $GameDir 'Mods\0_TFP_Harmony'
+    $hasDll = Test-Path -LiteralPath (Join-Path $dest '0Harmony.dll')
+    if ($hasDll) { return }
+
+    $steam = Get-SteamGameFolder
+    $src = ''
+    if ($steam) { $src = Join-Path $steam 'Mods\0_TFP_Harmony' }
+    if ($src -and (Test-Path -LiteralPath (Join-Path $src '0Harmony.dll'))) {
+        if (Test-Path -LiteralPath $dest) { Remove-Item -LiteralPath $dest -Recurse -Force }
+        Copy-Quiet $src $dest
+        Write-Host '  Installed 0_TFP_Harmony from Steam.' -ForegroundColor Green
+        return
+    }
+    Write-Host '  0_TFP_Harmony is missing. In Steam: Verify integrity of game files, then run this again.' -ForegroundColor Yellow
+}
+
+function Test-SteamEngineOk {
+    param([string]$Steam)
+    foreach ($rel in @(
+            'MonoBleedingEdge\EmbedRuntime\mono-2.0-bdwgc.dll'
+            'UnityPlayer.dll'
+            '7DaysToDie_Data\Managed\Assembly-CSharp.dll'
+        )) {
+        if (-not (Test-Path -LiteralPath (Join-Path $Steam $rel))) { return $false }
+    }
+    return $true
+}
+
+function Verify-ToolCopyEngine {
+    param([string]$GameDir)
+    if (-not (Test-IsToolCopy $GameDir)) { return }
+    $steam = Get-SteamGameFolder
+    if (-not $steam) { return }
+
+    if (-not (Test-SteamEngineOk $steam)) {
+        Write-Host ''
+        Write-Host '  Steam 7 Days to Die is missing files Unity needs.' -ForegroundColor Yellow
+        Write-Host '  In Steam: right-click 7 Days to Die, Properties, Installed Files,'
+        Write-Host '  Verify integrity of game files. Then run this file again.'
+        Write-Host ''
+        return
+    }
+
+    Write-Host '  Checking this copy against Steam...' -ForegroundColor Cyan
+    $xd = @('Mods', 'logs', 'UserData', 'ModSync', 'ModSync-Removed', 'ModSync-Staging')
+    $xf = @(
+        'ModSync-Attempts.txt'
+        'ModSync-Managed.txt'
+        'ModSync-Backup.txt'
+        'ModSync-Pack.txt'
+        'ModSync-Hashes.txt'
+        'ModSync-Apply.bat'
+        'ModSync-LockList.txt'
+        'ModSync-LockCheck.ps1'
+        'ModSync-Locked.txt'
+        'ModSync-Remove.txt'
+        'ModSync-Replace.txt'
+    )
+    $roboArgs = @(
+        $steam, $GameDir, '/E', '/FFT', '/R:1', '/W:1',
+        '/NFL', '/NDL', '/NP', '/NJH', '/NJS',
+        '/XD'
+    ) + $xd + @('/XF') + $xf
+    & robocopy @roboArgs *>> $LogFile
+    $code = $LASTEXITCODE
+    if ($code -ge 8) { throw "Copy failed. Details: $LogFile" }
+    if (($code -band 1) -ne 0) {
+        Write-Host '  Updated game files that did not match Steam.' -ForegroundColor Green
+    } else {
+        Write-Host '  This copy matches Steam.' -ForegroundColor Green
+    }
+}
+
 function New-PlayShortcut {
     param([string]$GameDir)
     $lnk = Join-Path ([Environment]::GetFolderPath('Desktop')) ($ServerName + '.lnk')
@@ -909,6 +1106,16 @@ function New-PlayShortcut {
     $shortcut.TargetPath = Join-Path $GameDir '7DaysToDie.exe'
     $args = '-skipintro -skipnewsscreen=true'
     if (-not $EacOn) { $args += ' -noeac' }
+    # A tool-made copy must not load the shared AppData Mods folder.
+    # Quote the whole token. -UserDataFolder="C:\Program Files\..." splits at the first space.
+    if (Test-IsToolCopy $GameDir) {
+        $udf = Get-ToolUserDataDir $GameDir
+        if ($udf -match '\s') {
+            $args += ' "-UserDataFolder=' + $udf + '"'
+        } else {
+            $args += ' -UserDataFolder=' + $udf
+        }
+    }
     # Not a game preference name. Those are saved into the shared user folder and
     # would change every 7 Days to Die install on this PC.
     $safeName = ($ServerName -replace '"', '')
@@ -917,15 +1124,90 @@ function New-PlayShortcut {
     $shortcut.WorkingDirectory = $GameDir
     $shortcut.Description = $ServerName
     $shortcut.Save()
+    Set-ShortcutRunAsAdmin $lnk
     return $lnk
 }
 
+function Repair-JoinLeftovers {
+    param([string]$GameDir)
+    $cleared = New-Object System.Collections.Generic.List[string]
+    $home = Get-ModSyncDir $GameDir
+    $attempts = Join-Path $home 'ModSync-Attempts.txt'
+    if (Test-Path -LiteralPath $attempts) {
+        Remove-Item -LiteralPath $attempts -Force
+        [void]$cleared.Add('a stuck join lock')
+    }
+
+    $staging = Join-Path $home 'ModSync-Staging'
+    if (Test-Path -LiteralPath $staging) {
+        Remove-Item -LiteralPath $staging -Recurse -Force
+        [void]$cleared.Add('an unfinished download')
+    }
+
+    $helpers = @(
+        'ModSync-Apply.bat'
+        'ModSync-LockList.txt'
+        'ModSync-LockCheck.ps1'
+        'ModSync-Locked.txt'
+        'ModSync-Remove.txt'
+        'ModSync-Replace.txt'
+    )
+    $helperGone = $false
+    Get-ChildItem -LiteralPath $GameDir -File -ErrorAction SilentlyContinue |
+        Where-Object { $_.Name -like 'ModSync-Apply-*.bat' -or $_.Name -like 'ModSync-LockList-*.txt' -or $_.Name -like 'ModSync-LockCheck-*.ps1' -or $_.Name -like 'ModSync-Locked-*.txt' } |
+        ForEach-Object {
+            try {
+                Remove-Item -LiteralPath $_.FullName -Force -ErrorAction Stop
+                $helperGone = $true
+            } catch {
+            }
+        }
+    Get-Process cmd -ErrorAction SilentlyContinue |
+        Where-Object { $_.MainWindowTitle -like 'ModSync -*' } |
+        Stop-Process -Force -ErrorAction SilentlyContinue
+    $helperRoots = New-Object System.Collections.Generic.List[string]
+    [void]$helperRoots.Add($GameDir)
+    [void]$helperRoots.Add($home)
+    $applyDir = Join-Path $env:ProgramData 'AGF-ModSync\Apply'
+    if (Test-Path -LiteralPath $applyDir) { [void]$helperRoots.Add($applyDir) }
+    foreach ($root in $helperRoots) {
+        foreach ($name in $helpers) {
+            $path = Join-Path $root $name
+            if (-not (Test-Path -LiteralPath $path)) { continue }
+            try {
+                Remove-Item -LiteralPath $path -Force -ErrorAction Stop
+                $helperGone = $true
+            } catch {
+                Write-Host '  A leftover join file is still in use. Close the game and run this again.' -ForegroundColor Yellow
+            }
+        }
+    }
+    if (Test-Path -LiteralPath $applyDir) {
+        try {
+            Remove-Item -LiteralPath $applyDir -Recurse -Force -ErrorAction Stop
+            $helperGone = $true
+        } catch {
+        }
+    }
+    if ($helperGone) { [void]$cleared.Add('leftover join files') }
+
+    return @($cleared)
+}
+
 function Write-AllSet {
-    param([bool]$HadPack)
+    param([bool]$HadPack, [string[]]$Repaired)
     Write-Host ''
     Write-Host '  All set.' -ForegroundColor Green
     Write-Host ''
+    if ($Repaired.Count -gt 0) {
+        Write-Host '  A previous join did not finish. That is cleared now.' -ForegroundColor Yellow
+        foreach ($item in $Repaired) {
+            Write-Host ("    - " + $item)
+        }
+        Write-Host ''
+    }
     Write-Host "  A shortcut named `"$ServerName`" is on your desktop."
+    Write-Host '  That shortcut and this file run as administrator.'
     if ($HadPack) {
         Write-Host '  Use it to play. The game will check the server for anything still missing.'
     } else {
@@ -938,12 +1220,19 @@ function Write-AllSet {
 
 function Finish-Setup {
     param([string]$GameDir)
+    Verify-ToolCopyEngine $GameDir
+    $repaired = @(Repair-JoinLeftovers $GameDir)
+    if ($repaired.Count -gt 0) {
+        Write-Host ''
+        Write-Host '  Found a leftover from a failed join. Clearing it.' -ForegroundColor Yellow
+    }
     $hadPack = [bool](Install-OptionalPack $GameDir)
+    Ensure-Harmony $GameDir
     Install-Helper $GameDir $helperSource
     Set-ManagedMarker $GameDir $true
     [void](New-PlayShortcut $GameDir)
     Save-RememberedInstall $GameDir
-    Write-AllSet $hadPack
+    Write-AllSet $hadPack $repaired
 }
 
 '' | Set-Content -LiteralPath $LogFile
@@ -1031,6 +1320,7 @@ try {
             } else {
                 Write-Host '  Note: 0_TFP_Harmony was not found in your Steam game.' -ForegroundColor Yellow
             }
+            New-Item -ItemType Directory -Path (Join-Path $picked 'UserData') -Force | Out-Null
             Write-Host '  Copy finished.' -ForegroundColor Green
         } else {
             Write-Host ("  Using: " + (Split-Path -Leaf $picked)) -ForegroundColor Green

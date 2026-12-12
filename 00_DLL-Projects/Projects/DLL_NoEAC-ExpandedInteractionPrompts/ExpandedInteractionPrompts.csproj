@@ -5,7 +5,6 @@
     <RootNamespace>ExpandedInteractionPrompts</RootNamespace>
     <AssemblyName>ExpandedInteractionPrompts</AssemblyName>
     <LangVersion>latest</LangVersion>
-    <DefaultItemExcludes>$(DefaultItemExcludes);_decomp\**</DefaultItemExcludes>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <OutputPath>.\</OutputPath>

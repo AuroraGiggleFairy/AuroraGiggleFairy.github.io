@@ -1,0 +1,20 @@
+<AGFVanillaPlus-Calendar>
+
+<!--experimental
+	<append xpath="buffs/buff[@name='buffStatusCheck02']">
+
+		<effect_group name="perkBooksRecipes">
+			<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="daynumber" operation="set" value="55">
+				<requirement name="CVarCompare" cvar="#gameDay" operation="GTE" value="5"/>
+			</triggered_effect>
+			
+			
+		</effect_group>
+
+	</append>
+-->
+
+</AGFVanillaPlus-Calendar>
+
+
+

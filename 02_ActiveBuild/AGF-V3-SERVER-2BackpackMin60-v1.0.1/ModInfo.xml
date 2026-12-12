@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xml>
+    <Name value="AGF-2BackpackMin60"/>
+    <DisplayName value="AGF - Backpack Min 60 - V3.5"/>
+    <Version value="1.0.1"/>
+    <Description value="Backpacks start at 60 slots instead of 48"/>
+    <Author value="AuroraGiggleFairy (AGF)"/>
+    <Website value="https://auroragigglefairy.github.io/"/>
+</xml>

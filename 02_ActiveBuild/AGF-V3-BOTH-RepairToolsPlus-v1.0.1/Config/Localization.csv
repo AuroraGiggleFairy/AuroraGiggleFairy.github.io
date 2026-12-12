@@ -1,0 +1,10 @@
+Key,File,Type,UsedInMainMenu,NoTranslate,KeepLoaded,english,Context / Alternate Text,german,spanish,french,italian,japanese,koreana,polish,brazilian,russian,turkish,schinese,tchinese
+xuiRepairDepthSurfaceAGF,UI,HUD,,,,"Surface Block",,"Oberflächenblock","Bloque de superficie","Bloc de surface","Blocco di superficie","表面ブロック","표면 블록","Blok powierzchni","Bloco da superfície","Поверхностный блок","Yüzey Bloğu","表面方块","表面方塊"
+xuiRepairDepth2AGF,UI,HUD,,,,"2 Blocks",,"2 Blöcke","2 bloques","2 blocs","2 blocchi","2ブロック","2블록","2 bloki","2 blocos","2 блока","2 Blok","2个方块","2個方塊"
+xuiRepairDepth3AGF,UI,HUD,,,,"3 Blocks",,"3 Blöcke","3 bloques","3 blocs","3 blocchi","3ブロック","3블록","3 bloki","3 blocos","3 блока","3 Blok","3个方块","3個方塊"
+xuiRepairCapWoodAGF,UI,HUD,,,,"Up to Wood",,"Bis Holz","Hasta madera","Jusqu'au bois","Fino al legno","木材まで","목재까지","Do drewna","Até madeira","До дерева","Tahtaya kadar","至木头","至木頭"
+xuiRepairCapCobbleAGF,UI,HUD,,,,"Up to Cobblestone",,"Bis Pflasterstein","Hasta adoquín","Jusqu'aux pavés","Fino ai ciottoli","玉石まで","조약돌까지","Do bruku","Até pedra portuguesa","До булыжника","Kaldırım taşına kadar","至鹅卵石","至鵝卵石"
+xuiRepairCapConcreteAGF,UI,HUD,,,,"Up to Concrete",,"Bis Beton","Hasta hormigón","Jusqu'au béton","Fino al calcestruzzo","コンクリートまで","콘크리트까지","Do betonu","Até concreto","До бетона","Betona kadar","至混凝土","至混凝土"
+xuiRepairCapSteelAGF,UI,HUD,,,,"Up to Steel",,"Bis Stahl","Hasta acero","Jusqu'à l'acier","Fino all'acciaio","鋼まで","강철까지","Do stali","Até aço","До стали","Çeliğe kadar","至钢","至鋼"
+xuiRepairViewDamageAGF,UI,HUD,,,,"Damage View",,"Schadensansicht","Vista de daño","Vue des dégâts","Vista danni","ダメージ表示","피해 보기","Widok uszkodzeń","Visão de dano","Режим урона","Hasar Görünümü","损伤视图","損傷視圖"
+xuiRepairViewNormalAGF,UI,HUD,,,,"Normal View",,"Normalansicht","Vista normal","Vue normale","Vista normale","通常表示","일반 보기","Widok normalny","Visão normal","Обычный режим","Normal Görünüm","正常视图","正常視圖"

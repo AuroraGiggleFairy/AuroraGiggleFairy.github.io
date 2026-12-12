@@ -7,6 +7,7 @@ using HarmonyLib;
 using Platform;
 using UnityEngine;
 
+// Auto Run: a key that keeps the player or vehicle moving forward, with its own key binding and options.
 namespace AutoRun
 {
     internal static class AutoRunBindingManager
@@ -136,18 +137,18 @@ namespace AutoRun
 
             ApplyUserData(actions, action);
 
-            if (createdAction && !HasKeyboardBinding(action))
+            if (createdAction || Patch_GameOptionsControls_Load.IsRunningLoadControls || !HasKeyboardBinding(action))
+            {
+                TryRestoreStoredBinding(action, AutoRunBindingStoreKey);
+            }
+
+            if (!HasKeyboardBinding(action))
             {
                 action.AddDefaultBinding(Key.Z);
             }
 
             AddRebindableActionIfMissing(actions, action);
             MoveActionAfterRun(actions, action);
-
-            if (createdAction || Patch_GameOptionsControls_Load.IsRunningLoadControls)
-            {
-                TryRestoreStoredBinding(action, AutoRunBindingStoreKey);
-            }
 
             EnsureFlightAssistAction(actions);
         }
@@ -232,7 +233,12 @@ namespace AutoRun
             }
 
             ApplyFlightAssistUserData(actions, action);
-            if (createdAction && !HasKeyboardBinding(action))
+            if (createdAction || Patch_GameOptionsControls_Load.IsRunningLoadControls || !HasKeyboardBinding(action))
+            {
+                TryRestoreStoredBinding(action, FlightAssistBindingStoreKey);
+            }
+
+            if (!HasKeyboardBinding(action))
             {
                 action.AddDefaultBinding(Key.V);
             }
@@ -240,10 +246,6 @@ namespace AutoRun
             AddRebindableActionIfMissing(actions, action);
             PlayerAction anchor = GetActivationAction(actions) ?? actions.Run;
             MoveActionAfterAnchor(actions, anchor, action);
-            if (createdAction || Patch_GameOptionsControls_Load.IsRunningLoadControls)
-            {
-                TryRestoreStoredBinding(action, FlightAssistBindingStoreKey);
-            }
         }
 
         private static void ApplyFlightAssistUserData(PlayerActionsLocal actions, PlayerAction action)
@@ -772,10 +774,7 @@ namespace AutoRun
 
             try
             {
-                if (!TryExtractActionKeyCombo(targetAction, out KeyCombo currentCombo, out _, out _))
-                {
-                    return;
-                }
+                bool hasCurrentCombo = TryExtractActionKeyCombo(targetAction, out KeyCombo currentCombo, out _, out _);
 
                 Dictionary<string, string> map = LoadBindingMap();
                 if (!map.TryGetValue(storeKey, out string value) || string.IsNullOrWhiteSpace(value))
@@ -805,7 +804,7 @@ namespace AutoRun
                 KeyComboExcludeDataField?.SetValue(boxed, excludeData);
                 combo = (KeyCombo)boxed;
 
-                if (AreCombosEqual(currentCombo, combo))
+                if (hasCurrentCombo && AreCombosEqual(currentCombo, combo))
                 {
                     return;
                 }
@@ -1274,6 +1273,88 @@ namespace AutoRun
             player.SetCVar(CVarAnyEnabled, enabled ? 1f : 0f);
         }
 
+        public static bool TryHud(EntityPlayerLocal player, string bindingName, out string value)
+        {
+            value = null;
+            bool text = string.Equals(bindingName, "autorunStatusText", StringComparison.OrdinalIgnoreCase);
+            bool icon = string.Equals(bindingName, "autorunStatusIcon", StringComparison.OrdinalIgnoreCase);
+            bool onFoot = string.Equals(bindingName, "autorunOnFootVisible", StringComparison.OrdinalIgnoreCase);
+            bool vehicleRow = string.Equals(bindingName, "autorunVehicleVisible", StringComparison.OrdinalIgnoreCase);
+            bool mountedRow = string.Equals(bindingName, "autorunMountedVisible", StringComparison.OrdinalIgnoreCase);
+            bool turboRow = string.Equals(bindingName, "autorunTurboVisible", StringComparison.OrdinalIgnoreCase);
+            if (!text && !icon && !onFoot && !vehicleRow && !mountedRow && !turboRow)
+            {
+                return false;
+            }
+
+            bool mounted = player != null && player.AttachedToEntity is EntityVehicle;
+            if (mounted)
+            {
+                EntityVehicle entityVehicle = player.AttachedToEntity as EntityVehicle;
+                State state = GetOrCreateForVehicle(entityVehicle);
+                bool turbo = state != null && state.VehicleSprintLocked;
+                bool driving = state != null && (state.VehicleEnabled || IsCVarEnabled(player, CVarVehicleEnabled));
+                if (mountedRow)
+                {
+                    value = "true";
+                }
+                else if (turboRow)
+                {
+                    value = turbo ? "true" : "false";
+                }
+                else if (vehicleRow)
+                {
+                    value = driving ? "true" : "false";
+                }
+                else if (onFoot)
+                {
+                    value = "false";
+                }
+                else if (text)
+                {
+                    value = FlightAssistHudBindings.MountedWord(entityVehicle, driving);
+                }
+                else
+                {
+                    value = "ui_game_symbol_drive";
+                }
+
+                return true;
+            }
+
+            if (mountedRow || turboRow)
+            {
+                value = "false";
+                return true;
+            }
+
+            bool walking = player != null && IsCVarEnabled(player, CVarOnFootEnabled);
+            State foot = player == null ? null : GetOrCreateForPlayer(player);
+            bool sprint = walking && foot != null && foot.OnFootSprintLocked;
+            if (vehicleRow)
+            {
+                value = "false";
+            }
+            else if (onFoot)
+            {
+                value = walking ? "true" : "false";
+            }
+            else if (!walking)
+            {
+                value = text ? "" : "ui_game_symbol_agility";
+            }
+            else if (text)
+            {
+                value = sprint ? "Sprint" : "Walk";
+            }
+            else
+            {
+                value = sprint ? "ui_game_symbol_run" : "ui_game_symbol_agility";
+            }
+
+            return true;
+        }
+
         public static bool IsAnyIndicatorActive(EntityPlayerLocal player)
         {
             if (player == null)
@@ -1389,6 +1470,7 @@ namespace AutoRun
         }
     }
 
+    // Keeps a vehicle moving forward while vehicle auto run is on.
     [HarmonyPatch(typeof(EntityVehicle), nameof(EntityVehicle.MoveByAttachedEntity))]
     internal static class Patch_EntityVehicle_MoveByAttachedEntity
     {
@@ -1627,6 +1709,7 @@ namespace AutoRun
         }
     }
 
+    // Keeps the player moving forward while auto run is on.
     [HarmonyPatch(typeof(EntityPlayerLocal), nameof(EntityPlayerLocal.MoveByInput))]
     internal static class Patch_EntityPlayerLocal_MoveByInput
     {
@@ -1857,6 +1940,7 @@ namespace AutoRun
         }
     }
 
+    // Reads the auto run controller option from the mod's own store, not game prefs.
     [HarmonyPatch(typeof(XUiC_OptionEntryGamePrefAbs), "parseGamePref")]
     internal static class Patch_XUiC_OptionEntryGamePrefAbs_parseGamePref
     {
@@ -1867,6 +1951,7 @@ namespace AutoRun
         }
     }
 
+    // Answers the auto run HUD bindings on the HUD stat bar.
     [HarmonyPatch(typeof(XUiC_HUDStatBar), "GetBindingValueInternal")]
     internal static class Patch_XUiC_HUDStatBar_GetBindingValueInternal
     {
@@ -1874,11 +1959,6 @@ namespace AutoRun
         [HarmonyPrefix]
         public static bool Prefix(XUiC_HUDStatBar __instance, ref string _value, string _bindingName, ref bool __result)
         {
-            if (!string.Equals(_bindingName, "autorunactive", StringComparison.OrdinalIgnoreCase))
-            {
-                return true;
-            }
-
             EntityPlayerLocal player = __instance?.localPlayer ?? __instance?.xui?.playerUI?.entityPlayer;
             if (player == null)
             {
@@ -1890,12 +1970,25 @@ namespace AutoRun
                 player = GameManager.Instance?.World?.GetPrimaryPlayer();
             }
 
+            if (AutoRunStateStore.TryHud(player, _bindingName, out string hudValue))
+            {
+                _value = hudValue;
+                __result = true;
+                return false;
+            }
+
+            if (!string.Equals(_bindingName, "autorunactive", StringComparison.OrdinalIgnoreCase))
+            {
+                return true;
+            }
+
             _value = AutoRunStateStore.IsAnyIndicatorActive(player) ? "true" : "false";
             __result = true;
             return false;
         }
     }
 
+    // Answers the auto run HUD bindings on other HUD windows.
     [HarmonyPatch(typeof(XUiController), "GetBindingValueInternal")]
     internal static class Patch_XUiController_GetBindingValueInternal
     {
@@ -1903,11 +1996,6 @@ namespace AutoRun
         [HarmonyPrefix]
         public static bool Prefix(XUiController __instance, ref string _value, string _bindingName, ref bool __result)
         {
-            if (!string.Equals(_bindingName, "autorunactive", StringComparison.OrdinalIgnoreCase))
-            {
-                return true;
-            }
-
             EntityPlayerLocal player = null;
 
             if (__instance is XUiC_HUDStatBar statBar)
@@ -1929,12 +2017,25 @@ namespace AutoRun
                 player = GameManager.Instance?.World?.GetPrimaryPlayer();
             }
 
+            if (AutoRunStateStore.TryHud(player, _bindingName, out string hudValue))
+            {
+                _value = hudValue;
+                __result = true;
+                return false;
+            }
+
+            if (!string.Equals(_bindingName, "autorunactive", StringComparison.OrdinalIgnoreCase))
+            {
+                return true;
+            }
+
             _value = AutoRunStateStore.IsAnyIndicatorActive(player) ? "true" : "false";
             __result = true;
             return false;
         }
     }
 
+    // Loads the current auto run controller option into the options screen.
     [HarmonyPatch(typeof(XUiC_OptionEntryGamePrefBool), "initCurrentValue")]
     internal static class Patch_XUiC_OptionEntryGamePrefBool_initCurrentValue
     {
@@ -1945,6 +2046,7 @@ namespace AutoRun
         }
     }
 
+    // Saves the auto run controller option when the player applies it.
     [HarmonyPatch(typeof(XUiC_OptionEntryGamePrefAbs), "ApplySelection")]
     internal static class Patch_XUiC_OptionEntryGamePrefAbs_ApplySelection
     {
@@ -1961,6 +2063,7 @@ namespace AutoRun
         }
     }
 
+    // Discards unsaved auto run controller option changes.
     [HarmonyPatch(typeof(XUiC_OptionEntryGamePrefBool), "DiscardCurrentChange")]
     internal static class Patch_XUiC_OptionEntryGamePrefBool_DiscardCurrentChange
     {
@@ -1977,6 +2080,7 @@ namespace AutoRun
         }
     }
 
+    // Resets the auto run controller option to its default.
     [HarmonyPatch(typeof(XUiC_OptionEntryGamePrefBool), "ResetToDefault")]
     internal static class Patch_XUiC_OptionEntryGamePrefBool_ResetToDefault
     {
@@ -1993,6 +2097,7 @@ namespace AutoRun
         }
     }
 
+    // Applies the auto run controller option right away when it changes.
     [HarmonyPatch(typeof(XUiC_OptionEntryGamePrefBool), "immediatelyApplyCurrentSelection")]
     internal static class Patch_XUiC_OptionEntryGamePrefBool_immediatelyApplyCurrentSelection
     {
@@ -2009,6 +2114,7 @@ namespace AutoRun
         }
     }
 
+    // Adds the auto run key action after vanilla creates its actions.
     [HarmonyPatch(typeof(PlayerActionsLocal), "CreateActions")]
     internal static class Patch_PlayerActionsLocal_CreateActions
     {
@@ -2019,6 +2125,7 @@ namespace AutoRun
         }
     }
 
+    // Adds the auto run key action when the player actions object is built.
     [HarmonyPatch(typeof(PlayerActionsLocal), MethodType.Constructor)]
     internal static class Patch_PlayerActionsLocal_Ctor
     {
@@ -2029,6 +2136,7 @@ namespace AutoRun
         }
     }
 
+    // Adds the auto run key to the controls options screen.
     [HarmonyPatch(typeof(XUiC_OptionsControls), "createControlsEntries")]
     internal static class Patch_XUiC_OptionsControls_createControlsEntries
     {
@@ -2045,6 +2153,7 @@ namespace AutoRun
         }
     }
 
+    // Saves the auto run key binding with the game's controls.
     [HarmonyPatch(typeof(GameOptionsControls), "Save")]
     internal static class Patch_GameOptionsControls_Save
     {
@@ -2064,6 +2173,7 @@ namespace AutoRun
         }
     }
 
+    // Marks that controls are loading, so the auto run binding loads right.
     [HarmonyPatch(typeof(GameOptionsControls), "Load")]
     internal static class Patch_GameOptionsControls_Load
     {
@@ -2092,6 +2202,7 @@ namespace AutoRun
         }
     }
 
+    // Saves the auto run key right after the player binds it.
     [HarmonyPatch(typeof(XUiC_OptionsControlsNewBinding), "onBindingReceived")]
     internal static class Patch_XUiC_OptionsControlsNewBinding_onBindingReceived
     {

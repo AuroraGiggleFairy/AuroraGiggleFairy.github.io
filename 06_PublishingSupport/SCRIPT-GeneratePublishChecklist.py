@@ -12,6 +12,7 @@ Outputs a comprehensive, up-to-date Publish-Checklist.md for all 90 ActiveBuild 
 
 from __future__ import annotations
 
+import csv
 import datetime as dt
 import json
 import os
@@ -27,6 +28,7 @@ CHECKLIST_PATH = REPO_ROOT / "06_PublishingSupport" / "Publish-Checklist.md"
 NEXUS_CONFIG_PATH = REPO_ROOT / "06_PublishingSupport" / "NexusMods" / "Workflow" / "nexusmods-config.json"
 NEXUS_STATUS_PATH = REPO_ROOT / "06_PublishingSupport" / "NexusMods" / "Workflow" / "Nexus-Status.json"
 SEVEN_CONFIG_PATH = REPO_ROOT / "06_PublishingSupport" / "7DaysToDieMods" / "Workflow" / "7dtdmods-config.json"
+COMPAT_CSV_PATH = REPO_ROOT / "05_ReleaseData" / "ReadmeSystem" / "HELPER_ModCompatibility.csv"
 
 SPECIAL_MAP = {
     "1hudplus": "hudplus1main",
@@ -38,6 +40,26 @@ SPECIAL_MAP = {
     "3visualentitytrackeraddon": "visualentitytrackeraddon",
     "2showstabilityoption": "showstabilityoption",
 }
+
+
+
+def is_compat_beta(value: str) -> bool:
+    """True when the helper-file BETA column is X."""
+    return str(value or "").strip().upper() == "X"
+
+
+def load_compat_beta_flags(csv_path: Path) -> dict[str, bool]:
+    flags: dict[str, bool] = {}
+    if not csv_path.is_file():
+        return flags
+    with csv_path.open("r", encoding="utf-8-sig", newline="") as handle:
+        for row in csv.DictReader(handle):
+            flag = is_compat_beta(row.get("BETA", ""))
+            for key in (row.get("MOD_NAME", ""), row.get("FOLDER_BASE", "")):
+                name = str(key or "").strip()
+                if name:
+                    flags[name] = flag
+    return flags
 
 
 def clean_key(s: str) -> str:
@@ -89,6 +111,8 @@ def main() -> None:
     if SEVEN_CONFIG_PATH.exists():
         with open(SEVEN_CONFIG_PATH, "r", encoding="utf-8") as f:
             seven_cfg = json.load(f).get("mods", {})
+
+    beta_flags = load_compat_beta_flags(COMPAT_CSV_PATH)
 
     old_checklist = {}
     if CHECKLIST_PATH.exists():
@@ -142,7 +166,7 @@ def main() -> None:
                 has_screenshot = True
                 break
 
-        is_beta = "BETA" in disp_name.upper()
+        is_beta = beta_flags.get(base_name, False)
 
         # Lookups
         seven_match = find_matching_entry(base_name, seven_cfg)
@@ -211,7 +235,7 @@ def main() -> None:
                 n_status = old_match["nexus"]
 
         # ── Special cases ──
-        if base_name == "0AGF-V3-CLIENT-LawnTractorPatchGuard":
+        if base_name == "0AGF-V3-CLIENT-LawnTractorPatchGuard" or "2HUDPlusColor-" in base_name or "1HUDPlusColor" in base_name:
             s_status = "packaged"
             n_status = "packaged"
         elif base_name == "AGF-V3-ADMIN-Fix4DestroyBiomeBadge":
@@ -248,7 +272,7 @@ def main() -> None:
         "",
         "Screenshot = yes if a real capture exists in `00_Images/01_ImageWorkflow/PrimaryImageSources/` (not the generated `02_ImagesFinal/*_01.png` banner).",
         "",
-        "BETA = ModInfo DisplayName contains `BETA` — skip auto upload/update unless named explicitly.",
+        "BETA = helper file BETA column is X — skip auto upload/update unless named explicitly.",
         "",
         f"**Summary:** Total Mods: **{len(mods_data)}** | Nexus: **{n_done}** done, **{n_update}** update, **{n_upload}** upload | 7dtdmods: **{s_done}** done, **{s_update}** update, **{s_upload}** upload",
         "",
@@ -269,13 +293,18 @@ def main() -> None:
     print(f"  Nexus: {n_done} done, {n_update} needs update, {n_upload} first upload needed")
     print(f"  7dtdmods: {s_done} done, {s_update} needs update, {s_upload} first upload needed")
 
+    if os.environ.get("_SKIP_CANVAS_SYNC"):
+        return
+
     # Sync Publishing Matrix Canvas
     sync_matrix = REPO_ROOT / "06_PublishingSupport" / "SCRIPT-SyncPublishingMatrix.py"
     if sync_matrix.is_file():
         import subprocess
         import sys
         try:
-            subprocess.run([sys.executable, str(sync_matrix)], check=True)
+            env = os.environ.copy()
+            env["_SKIP_CHECKLIST_GEN"] = "1"
+            subprocess.run([sys.executable, str(sync_matrix)], env=env, check=True)
         except Exception as e:
             print(f"Note: Matrix canvas sync skipped: {e}")
 

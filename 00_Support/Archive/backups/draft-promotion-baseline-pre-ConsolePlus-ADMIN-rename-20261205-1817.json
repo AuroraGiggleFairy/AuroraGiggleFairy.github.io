@@ -1,0 +1,817 @@
+{
+  "AGF-4Modders-10IngredientSlots": {
+    "folder": "AGF-4Modders-10IngredientSlots-v1.0.2",
+    "recorded_at": "2026-06-15T02:20:47",
+    "version": "1.0.2"
+  },
+  "AGF-4Modders-AntiCM": {
+    "folder": "AGF-4Modders-AntiCM-v0.0.2",
+    "recorded_at": "2026-06-15T02:20:47",
+    "version": "0.0.2"
+  },
+  "AGF-4Modders-CustomWindowEnteringDuration": {
+    "folder": "AGF-4Modders-CustomWindowEnteringDuration-v1.0.1",
+    "recorded_at": "2026-06-15T02:20:47",
+    "version": "1.0.1"
+  },
+  "AGF-4Modders-ESCWindowPlus": {
+    "folder": "AGF-4Modders-ESCWindowPlus-v0.3.2",
+    "recorded_at": "2026-06-15T02:20:47",
+    "version": "0.3.2"
+  },
+  "AGF-4Modders-Fix4DestroyBiomeBadge": {
+    "folder": "AGF-4Modders-Fix4DestroyBiomeBadge-v2.0.0",
+    "recorded_at": "2026-07-31T13:06:32",
+    "version": "2.0.0"
+  },
+  "AGF-4Modders-Fix4PerkPageReset": {
+    "folder": "AGF-4Modders-Fix4PerkPageReset-v1.0.0",
+    "recorded_at": "2026-08-28T12:59:27",
+    "version": "1.0.0"
+  },
+  "AGF-4Modders-Fix4RemoveItems": {
+    "folder": "AGF-4Modders-Fix4RemoveItems-v1.0.1",
+    "recorded_at": "2026-06-15T02:20:47",
+    "version": "1.0.1"
+  },
+  "AGF-4Modders-ItemTypeIconColor": {
+    "folder": "AGF-4Modders-ItemTypeIconColor-v2.0.0",
+    "recorded_at": "2026-07-02T00:10:00",
+    "version": "2.0.0"
+  },
+  "AGF-4Modders-SkillPointCap": {
+    "folder": "AGF-4Modders-SkillPointCap-v1.0.1",
+    "recorded_at": "2026-06-15T02:20:47",
+    "version": "1.0.1"
+  },
+  "AGF-BackpackPlus-060Slots": {
+    "folder": "AGF-BackpackPlus-060Slots-v4.0.0",
+    "recorded_at": "2026-06-16T02:18:18",
+    "version": "4.0.0"
+  },
+  "AGF-BackpackPlus-072Slots": {
+    "folder": "AGF-BackpackPlus-072Slots-v4.0.0",
+    "recorded_at": "2026-06-16T16:37:37",
+    "version": "4.0.0"
+  },
+  "AGF-BackpackPlus-084Slots": {
+    "folder": "AGF-BackpackPlus-084Slots-v4.0.0",
+    "recorded_at": "2026-06-16T17:29:02",
+    "version": "4.0.0"
+  },
+  "AGF-BackpackPlus-119Slots": {
+    "folder": "AGF-BackpackPlus-119Slots-v2.0.0",
+    "recorded_at": "2026-06-16T22:01:37",
+    "version": "2.0.0"
+  },
+  "AGF-HUDPlus-1Main": {
+    "folder": "AGF-HUDPlus-1Main-v6.0.0",
+    "recorded_at": "2026-06-15T03:01:34",
+    "version": "6.0.0"
+  },
+  "AGF-HUDPlus-BMCounter": {
+    "folder": "AGF-HUDPlus-BMCounter-v3.0.0",
+    "recorded_at": "2026-07-02T14:17:42",
+    "version": "3.0.0"
+  },
+  "AGF-HUDPlus-HealthBars": {
+    "folder": "AGF-HUDPlus-HealthBars-v5.0.0",
+    "recorded_at": "2026-06-15T03:01:34",
+    "version": "5.0.0"
+  },
+  "AGF-HUDPlus-PurpleBook": {
+    "folder": "AGF-HUDPlus-PurpleBook-v3.0.0",
+    "recorded_at": "2026-06-29T15:24:03",
+    "version": "3.0.0"
+  },
+  "AGF-HUDPlus-RemoveEnteringPopUp": {
+    "folder": "AGF-HUDPlus-RemoveEnteringPopUp-v2.0.0",
+    "recorded_at": "2026-06-15T03:01:34",
+    "version": "2.0.0"
+  },
+  "AGF-HUDPlus-VisualEntityTracker": {
+    "folder": "AGF-HUDPlus-VisualEntityTracker-v1.0.0",
+    "recorded_at": "2026-07-18T03:06:13",
+    "version": "1.0.0"
+  },
+  "AGF-HUDPluszOther-RemoveWrittentormAlerts": {
+    "folder": "AGF-HUDPluszOther-RemoveWrittentormAlerts-v2.0.1",
+    "recorded_at": "2026-06-15T02:20:47",
+    "version": "2.0.1"
+  },
+  "AGF-LockableStations": {
+    "folder": "AGF-V3-SERVER-LockableStations-v1.2.2",
+    "recorded_at": "2026-09-27T05:28:00",
+    "version": "1.2.2"
+  },
+  "AGF-NoEAC-AudioOptionsPlus": {
+    "folder": "AGF-NoEAC-AudioOptionsPlus-v2.0.0",
+    "recorded_at": "2026-07-17T09:46:34",
+    "version": "2.0.0"
+  },
+  "AGF-NoEAC-AutoRun": {
+    "folder": "AGF-NoEAC-AutoRun-v2.0.0",
+    "recorded_at": "2026-06-21T15:50:24",
+    "version": "2.0.0"
+  },
+  "AGF-NoEAC-CombatGlitchMitigations": {
+    "folder": "AGF-NoEAC-CombatGlitchMitigations-v0.0.1",
+    "recorded_at": "2026-08-22T16:06:08",
+    "version": "0.0.1"
+  },
+  "AGF-NoEAC-ConsoleOpacityMod": {
+    "folder": "AGF-NoEAC-ConsoleOpacityMod-v1.0.1",
+    "recorded_at": "2026-06-15T02:20:47",
+    "version": "1.0.1"
+  },
+  "AGF-NoEAC-CosmeticLockIcon": {
+    "folder": "AGF-NoEAC-CosmeticLockIcon-v3.0.0",
+    "recorded_at": "2026-07-02T00:10:00",
+    "version": "3.0.0"
+  },
+  "AGF-NoEAC-EnhancedAGF": {
+    "folder": "AGF-NoEAC-EnhancedAGF-v4.0.0",
+    "recorded_at": "2026-06-16T20:28:57",
+    "version": "4.0.0"
+  },
+  "AGF-NoEAC-ExpandedInteractionPrompts": {
+    "folder": "AGF-NoEAC-ExpandedInteractionPrompts-v1.1.1",
+    "recorded_at": "2026-06-15T02:20:47",
+    "version": "1.1.1"
+  },
+  "AGF-NoEAC-FlightAssist": {
+    "folder": "AGF-NoEAC-FlightAssist-v1.0.1",
+    "recorded_at": "2026-06-15T02:20:47",
+    "version": "1.0.1"
+  },
+  "AGF-NoEAC-FuelAutoShutOff": {
+    "folder": "AGF-NoEAC-FuelAutoShutOff-v1.0.0",
+    "recorded_at": "2026-08-10T13:51:26",
+    "version": "1.0.0"
+  },
+  "AGF-NoEAC-GlobalStormTracker": {
+    "folder": "AGF-NoEAC-GlobalStormTracker-v2.0.0",
+    "recorded_at": "2026-06-16T03:42:40",
+    "version": "2.0.0"
+  },
+  "AGF-NoEAC-GyroFlightModes": {
+    "folder": "AGF-NoEAC-GyroFlightModes-v1.0.0",
+    "recorded_at": "2026-09-01T23:11:17",
+    "version": "1.0.0"
+  },
+  "AGF-NoEAC-HideDLCCosmetics": {
+    "folder": "AGF-NoEAC-HideDLCCosmetics-v1.0.0",
+    "recorded_at": "2026-08-25T16:46:37",
+    "version": "1.0.0"
+  },
+  "AGF-NoEAC-ItemTypeIconColor": {
+    "folder": "AGF-NoEAC-ItemTypeIconColor-v1.0.3",
+    "recorded_at": "2026-06-15T02:20:47",
+    "version": "1.0.3"
+  },
+  "AGF-NoEAC-LockableWorkstations": {
+    "folder": "AGF-NoEAC-LockableWorkstations-v1.2.1",
+    "recorded_at": "2026-06-15T02:20:47",
+    "version": "1.2.1"
+  },
+  "AGF-NoEAC-MapPlus": {
+    "folder": "AGF-NoEAC-MapPlus-v1.0.0",
+    "recorded_at": "2026-08-22T16:06:08",
+    "version": "1.0.0"
+  },
+  "AGF-NoEAC-ModSync": {
+    "folder": "AGF-NoEAC-ModSync-v0.1.3",
+    "recorded_at": "2026-10-05T06:25:08",
+    "version": "0.1.3"
+  },
+  "AGF-NoEAC-MultiLookStorage": {
+    "folder": "AGF-NoEAC-MultiLookStorage-v0.0.1",
+    "recorded_at": "2026-10-05T06:25:08",
+    "version": "0.0.1"
+  },
+  "AGF-NoEAC-OpenAllButton": {
+    "folder": "AGF-NoEAC-OpenAllButton-v2.0.0",
+    "recorded_at": "2026-07-25T17:24:50",
+    "version": "2.0.0"
+  },
+  "AGF-NoEAC-PartyGroupPlus": {
+    "folder": "AGF-NoEAC-PartyGroupPlus-v1.0.0",
+    "recorded_at": "2026-08-29T00:24:26",
+    "version": "1.0.0"
+  },
+  "AGF-NoEAC-QuartermasterCrafting": {
+    "folder": "AGF-NoEAC-QuartermasterCrafting-v0.0.2",
+    "recorded_at": "2026-10-06T10:35:02",
+    "version": "0.0.2"
+  },
+  "AGF-NoEAC-ScreamerAlert": {
+    "folder": "AGF-NoEAC-ScreamerAlert-v2.0.0",
+    "recorded_at": "2026-06-16T03:42:40",
+    "version": "2.0.0"
+  },
+  "AGF-NoEAC-SmeltTimerOption": {
+    "folder": "AGF-NoEAC-SmeltTimerOption-v1.0.0",
+    "recorded_at": "2026-08-03T00:51:34",
+    "version": "1.0.0"
+  },
+  "AGF-NoEAC-StorageLaptop": {
+    "folder": "AGF-NoEAC-StorageLaptop-v0.0.1",
+    "recorded_at": "2026-10-05T06:25:08",
+    "version": "0.0.1"
+  },
+  "AGF-NoEAC-Toolbelt12Slots": {
+    "folder": "AGF-NoEAC-Toolbelt12Slots-v2.0.0",
+    "recorded_at": "2026-06-16T03:42:40",
+    "version": "2.0.0"
+  },
+  "AGF-NoEAC-VisualEntityTrackerAddon": {
+    "folder": "AGF-NoEAC-VisualEntityTrackerAddon-v1.0.0",
+    "recorded_at": "2026-08-28T16:41:43",
+    "version": "1.0.0"
+  },
+  "AGF-PurpleBookGenerator": {
+    "folder": "AGF-PurpleBookGenerator-v0.0.1",
+    "recorded_at": "2026-06-15T02:20:47",
+    "version": "0.0.1"
+  },
+  "AGF-Requested-AnimalTrackerAlwaysOn": {
+    "folder": "AGF-Requested-AnimalTrackerAlwaysOn-v1.0.0",
+    "recorded_at": "2026-09-06T01:15:22",
+    "version": "1.0.0"
+  },
+  "AGF-Requested-NoLootDestroyOnEmpty": {
+    "folder": "AGF-Requested-NoLootDestroyOnEmpty-v1.0.0",
+    "recorded_at": "2026-07-14T21:01:43",
+    "version": "1.0.0"
+  },
+  "AGF-Requested-SmallerInteractionPrompt": {
+    "folder": "AGF-Requested-SmallerInteractionPrompt-v2.0.0",
+    "recorded_at": "2026-07-22T23:20:21",
+    "version": "2.0.0"
+  },
+  "AGF-Requested-TinyBuffsPopUp": {
+    "folder": "AGF-Requested-TinyBuffsPopUp-v2.0.0",
+    "recorded_at": "2026-07-22T23:20:21",
+    "version": "2.0.0"
+  },
+  "AGF-V3-ADMIN-ESCWindowPlus": {
+    "folder": "AGF-V3-ADMIN-ESCWindowPlus-v0.3.3",
+    "recorded_at": "2026-10-08T16:10:31",
+    "version": "0.3.3"
+  },
+  "AGF-V3-ADMIN-ModSync": {
+    "folder": "AGF-V3-ADMIN-ModSync-v0.2.1",
+    "recorded_at": "2026-11-17T11:29:35",
+    "version": "0.2.1"
+  },
+  "AGF-V3-ADMIN-QuickAdmin": {
+    "folder": "AGF-V3-ADMIN-QuickAdmin-v1.0.0",
+    "recorded_at": "2026-12-02T10:51:02",
+    "version": "1.0.0"
+  },
+  "AGF-V3-ADMIN-SendLog2Admin": {
+    "folder": "AGF-V3-ADMIN-SendLog2Admin-v0.0.2",
+    "recorded_at": "2026-10-16T12:50:46",
+    "version": "0.0.2"
+  },
+  "AGF-V3-ADMIN-Tools": {
+    "folder": "AGF-V3-ADMIN-Tools-v1.0.0",
+    "recorded_at": "2026-12-02T13:23:33",
+    "version": "1.0.0"
+  },
+  "AGF-V3-ADMIN-XuiReloadPlus": {
+    "folder": "AGF-V3-ADMIN-XuiReloadPlus-v1.0.0",
+    "recorded_at": "2026-12-02T12:21:46",
+    "version": "1.0.0"
+  },
+  "AGF-V3-BOTH-ArcheryPlus": {
+    "folder": "AGF-V3-BOTH-ArcheryPlus-v1.0.0",
+    "recorded_at": "2026-12-02T18:00:56",
+    "version": "1.0.0"
+  },
+  "AGF-V3-BOTH-BiomePaints": {
+    "folder": "AGF-V3-BOTH-BiomePaints-v0.0.1",
+    "recorded_at": "2026-10-12T17:51:25",
+    "version": "0.0.1"
+  },
+  "AGF-V3-BOTH-CombatGlitchMitigations": {
+    "folder": "AGF-V3-BOTH-CombatGlitchMitigations-v0.0.2",
+    "recorded_at": "2026-10-08T16:10:31",
+    "version": "0.0.2"
+  },
+  "AGF-V3-BOTH-DroneBackpackMode": {
+    "folder": "AGF-V3-BOTH-DroneBackpackMode-v0.0.2",
+    "recorded_at": "2026-10-15T21:39:26",
+    "version": "0.0.2"
+  },
+  "AGF-V3-BOTH-MultiLookStorage": {
+    "folder": "AGF-V3-BOTH-MultiLookStorage-v0.0.4",
+    "recorded_at": "2026-10-18T14:11:00",
+    "version": "0.0.4"
+  },
+  "AGF-V3-BOTH-QuartermasterCrafting": {
+    "folder": "AGF-V3-BOTH-QuartermasterCrafting-v1.0.0",
+    "recorded_at": "2026-12-02T18:00:56",
+    "version": "1.0.0"
+  },
+  "AGF-V3-BOTH-RepairToolsPlus": {
+    "folder": "AGF-V3-BOTH-RepairToolsPlus-v1.0.0",
+    "recorded_at": "2026-12-02T18:00:56",
+    "version": "1.0.0"
+  },
+  "AGF-V3-BOTH-ShovelsPlus": {
+    "folder": "AGF-V3-BOTH-ShovelsPlus-v1.0.0",
+    "recorded_at": "2026-12-02T18:00:56",
+    "version": "1.0.0"
+  },
+  "AGF-V3-BOTH-StorageLaptop": {
+    "folder": "AGF-V3-BOTH-StorageLaptop-v1.0.0",
+    "recorded_at": "2026-12-02T18:00:56",
+    "version": "1.0.0"
+  },
+  "AGF-V3-BOTH-TerrainBlocks": {
+    "folder": "AGF-V3-BOTH-TerrainBlocks-v0.0.1",
+    "recorded_at": "2026-10-15T21:39:26",
+    "version": "0.0.1"
+  },
+  "AGF-V3-CLIENT-ConsoleOpacityMod": {
+    "folder": "AGF-V3-CLIENT-ConsoleOpacityMod-v1.0.1",
+    "recorded_at": "2026-10-08T15:07:01",
+    "version": "1.0.1"
+  },
+  "AGF-V3-CLIENT-ConsolePlus": {
+    "folder": "AGF-V3-CLIENT-ConsolePlus-v1.0.2",
+    "recorded_at": "2026-12-02T12:21:46",
+    "version": "1.0.2"
+  },
+  "AGF-V3-CLIENT-HUDTesting": {
+    "folder": "AGF-V3-CLIENT-HUDTesting-v0.0.1",
+    "recorded_at": "2026-11-06T09:03:30",
+    "version": "0.0.1"
+  },
+  "AGF-V3-CLIENT-HoldPickup": {
+    "folder": "AGF-V3-CLIENT-HoldPickup-v1.0.0",
+    "recorded_at": "2026-12-02T18:00:56",
+    "version": "1.0.0"
+  },
+  "AGF-V3-SERVER-2Backpack120": {
+    "folder": "AGF-V3-SERVER-2Backpack120-v1.0.0",
+    "recorded_at": "2026-12-02T18:00:56",
+    "version": "1.0.0"
+  },
+  "AGF-V3-SERVER-2Backpack192": {
+    "folder": "AGF-V3-SERVER-2Backpack192-v1.0.0",
+    "recorded_at": "2026-12-02T18:00:56",
+    "version": "1.0.0"
+  },
+  "AGF-V3-SERVER-2HUDPlusColor-Brick": {
+    "folder": "AGF-V3-SERVER-2HUDPlusColor-Brick-v0.0.1",
+    "recorded_at": "2026-12-02T12:21:46",
+    "version": "0.0.1"
+  },
+  "AGF-V3-SERVER-2HUDPlusColor-Charcoal": {
+    "folder": "AGF-V3-SERVER-2HUDPlusColor-Charcoal-v0.0.1",
+    "recorded_at": "2026-12-02T12:21:46",
+    "version": "0.0.1"
+  },
+  "AGF-V3-SERVER-2HUDPlusColor-Copper": {
+    "folder": "AGF-V3-SERVER-2HUDPlusColor-Copper-v0.0.1",
+    "recorded_at": "2026-12-02T12:21:46",
+    "version": "0.0.1"
+  },
+  "AGF-V3-SERVER-2HUDPlusColor-Dusk": {
+    "folder": "AGF-V3-SERVER-2HUDPlusColor-Dusk-v0.0.1",
+    "recorded_at": "2026-12-02T12:21:46",
+    "version": "0.0.1"
+  },
+  "AGF-V3-SERVER-2HUDPlusColor-Pine": {
+    "folder": "AGF-V3-SERVER-2HUDPlusColor-Pine-v0.0.1",
+    "recorded_at": "2026-12-02T12:21:46",
+    "version": "0.0.1"
+  },
+  "AGF-V3-SERVER-2HUDPlusColor-Plum": {
+    "folder": "AGF-V3-SERVER-2HUDPlusColor-Plum-v0.0.1",
+    "recorded_at": "2026-12-02T12:21:46",
+    "version": "0.0.1"
+  },
+  "AGF-V3-SERVER-2HUDPlusColor-Rose": {
+    "folder": "AGF-V3-SERVER-2HUDPlusColor-Rose-v0.0.1",
+    "recorded_at": "2026-12-02T12:21:46",
+    "version": "0.0.1"
+  },
+  "AGF-V3-SERVER-2HUDPlusColor-Slate": {
+    "folder": "AGF-V3-SERVER-2HUDPlusColor-Slate-v0.0.1",
+    "recorded_at": "2026-12-02T12:21:46",
+    "version": "0.0.1"
+  },
+  "AGF-V3-SERVER-2ShowStabilityOption": {
+    "folder": "AGF-V3-SERVER-2ShowStabilityOption-v0.0.1",
+    "recorded_at": "2026-10-09T06:09:36",
+    "version": "1.0.0"
+  },
+  "AGF-V3-SERVER-BMKillCounter": {
+    "folder": "AGF-V3-SERVER-BMKillCounter-v0.0.2",
+    "recorded_at": "2026-12-03T21:54:08",
+    "version": "0.0.2"
+  },
+  "AGF-V3-SERVER-BackpackMin60": {
+    "folder": "AGF-V3-SERVER-BackpackMin60-v1.0.0",
+    "recorded_at": "2026-11-06T09:03:30",
+    "version": "1.0.0"
+  },
+  "AGF-V3-SERVER-DecorationBlock": {
+    "folder": "AGF-V3-SERVER-DecorationBlock-v3.0.3",
+    "recorded_at": "2026-10-08T15:07:01",
+    "version": "3.0.3"
+  },
+  "AGF-V3-SERVER-FiveCraftSlots": {
+    "folder": "AGF-V3-SERVER-FiveCraftSlots-v0.0.1",
+    "recorded_at": "2026-12-02T12:21:46",
+    "version": "0.0.1"
+  },
+  "AGF-V3-SERVER-LockableStations": {
+    "folder": "AGF-V3-SERVER-LockableStations-v1.2.2",
+    "recorded_at": "2026-10-15T21:39:26",
+    "version": "1.2.2"
+  },
+  "AGF-V3-SERVER-NoScrollBackpack": {
+    "folder": "AGF-V3-SERVER-NoScrollBackpack-v0.0.2",
+    "recorded_at": "2026-10-15T21:39:26",
+    "version": "0.0.2"
+  },
+  "AGF-V3-SERVER-POISwitchesUnlockDoors": {
+    "folder": "AGF-V3-SERVER-POISwitchesUnlockDoors-v1.0.0",
+    "recorded_at": "2026-10-11T13:02:14",
+    "version": "1.0.0"
+  },
+  "AGF-V3-SERVER-RereadableBooks": {
+    "folder": "AGF-V3-SERVER-RereadableBooks-v1.0.0",
+    "recorded_at": "2026-10-16T10:29:07",
+    "version": "1.0.0"
+  },
+  "AGF-V3-SERVER-StrongerStart": {
+    "folder": "AGF-V3-SERVER-StrongerStart-v0.0.1",
+    "recorded_at": "2026-10-16T14:42:18",
+    "version": "0.0.1"
+  },
+  "AGF-VP-AdminModdingSupport": {
+    "folder": "AGF-VP-AdminModdingSupport-v2.0.0",
+    "recorded_at": "2026-07-23T15:34:17",
+    "version": "2.0.0"
+  },
+  "AGF-VP-AlternativeRecipes": {
+    "folder": "AGF-VP-AlternativeRecipes-v2.0.0",
+    "recorded_at": "2026-07-23T15:34:17",
+    "version": "2.0.0"
+  },
+  "AGF-VP-AmmoDisassembly": {
+    "folder": "AGF-VP-AmmoDisassembly-v2.0.0",
+    "recorded_at": "2026-07-23T15:34:17",
+    "version": "2.0.0"
+  },
+  "AGF-VP-ApiaryPlus": {
+    "folder": "AGF-VP-ApiaryPlus-v1.0.4",
+    "recorded_at": "2026-06-15T02:20:47",
+    "version": "1.0.4"
+  },
+  "AGF-VP-ArcheryFeathersChange": {
+    "folder": "AGF-VP-ArcheryFeathersChange-v2.0.0",
+    "recorded_at": "2026-07-23T15:34:17",
+    "version": "2.0.0"
+  },
+  "AGF-VP-ArmorHarvestMods": {
+    "folder": "AGF-VP-ArmorHarvestMods-v2.1.1",
+    "recorded_at": "2026-06-15T02:20:47",
+    "version": "2.1.1"
+  },
+  "AGF-VP-AutomobilesRespawn": {
+    "folder": "AGF-VP-AutomobilesRespawn-v4.0.0",
+    "recorded_at": "2026-07-02T17:50:27",
+    "version": "4.0.0"
+  },
+  "AGF-VP-BedrollPlus": {
+    "folder": "AGF-VP-BedrollPlus-v2.0.0",
+    "recorded_at": "2026-06-26T15:03:49",
+    "version": "2.0.0"
+  },
+  "AGF-VP-BetterEggChance": {
+    "folder": "AGF-VP-BetterEggChance-v3.0.0",
+    "recorded_at": "2026-07-02T15:25:35",
+    "version": "3.0.0"
+  },
+  "AGF-VP-BreakItGetIt": {
+    "folder": "AGF-VP-BreakItGetIt-v2.0.0",
+    "recorded_at": "2026-07-02T15:13:23",
+    "version": "2.0.0"
+  },
+  "AGF-VP-BuyTraderVendingMachines": {
+    "folder": "AGF-VP-BuyTraderVendingMachines-v3.0.3",
+    "recorded_at": "2026-06-15T02:20:47",
+    "version": "3.0.3"
+  },
+  "AGF-VP-CraftSewingKits": {
+    "folder": "AGF-VP-CraftSewingKits-v2.0.0",
+    "recorded_at": "2026-07-02T15:13:23",
+    "version": "2.0.0"
+  },
+  "AGF-VP-CraftStackEngBattCells": {
+    "folder": "AGF-VP-CraftStackEngBattCells-v4.0.0",
+    "recorded_at": "2026-09-02T20:41:10",
+    "version": "4.0.0"
+  },
+  "AGF-VP-CraftVitamins": {
+    "folder": "AGF-VP-CraftVitamins-v2.0.0",
+    "recorded_at": "2026-07-02T15:13:23",
+    "version": "2.0.0"
+  },
+  "AGF-VP-DecorationBlock": {
+    "folder": "AGF-VP-DecorationBlock-v3.0.3",
+    "recorded_at": "2026-06-15T02:20:47",
+    "version": "3.0.3"
+  },
+  "AGF-VP-DewsPlus": {
+    "folder": "AGF-VP-DewsPlus-v2.4.3",
+    "recorded_at": "2026-06-15T02:20:47",
+    "version": "2.4.3"
+  },
+  "AGF-VP-DoorsPlus": {
+    "folder": "AGF-VP-DoorsPlus-v4.0.0",
+    "recorded_at": "2026-08-22T18:55:50",
+    "version": "4.0.0"
+  },
+  "AGF-VP-DrinkableAcid": {
+    "folder": "AGF-VP-DrinkableAcid-v3.0.0",
+    "recorded_at": "2026-07-23T15:34:17",
+    "version": "3.0.0"
+  },
+  "AGF-VP-DyesPlus": {
+    "folder": "AGF-VP-DyesPlus-v4.0.0",
+    "recorded_at": "2026-07-23T15:34:17",
+    "version": "4.0.0"
+  },
+  "AGF-VP-FarmingPlus": {
+    "folder": "AGF-VP-FarmingPlus-v5.6.3",
+    "recorded_at": "2026-06-15T02:20:47",
+    "version": "5.6.3"
+  },
+  "AGF-VP-FloraHarvester": {
+    "folder": "AGF-VP-FloraHarvester-v3.0.0",
+    "recorded_at": "2026-07-14T19:01:40",
+    "version": "3.0.0"
+  },
+  "AGF-VP-FuelBurnPlus": {
+    "folder": "AGF-VP-FuelBurnPlus-v3.0.0",
+    "recorded_at": "2026-06-26T15:03:49",
+    "version": "3.0.0"
+  },
+  "AGF-VP-HelpfulRenames": {
+    "folder": "AGF-VP-HelpfulRenames-v3.0.0",
+    "recorded_at": "2026-09-04T23:11:31",
+    "version": "3.0.0"
+  },
+  "AGF-VP-LargerStorageOption": {
+    "folder": "AGF-VP-LargerStorageOption-v1.0.0",
+    "recorded_at": "2026-06-26T17:57:27",
+    "version": "1.0.0"
+  },
+  "AGF-VP-MasterTool": {
+    "folder": "AGF-VP-MasterTool-v7.0.0",
+    "recorded_at": "2026-07-02T17:04:41",
+    "version": "7.0.0"
+  },
+  "AGF-VP-MaxLevel500": {
+    "folder": "AGF-VP-MaxLevel500-v3.0.0",
+    "recorded_at": "2026-06-26T17:57:27",
+    "version": "3.0.0"
+  },
+  "AGF-VP-MedicalTreatOthersTreatedInjuries": {
+    "folder": "AGF-VP-MedicalTreatOthersTreatedInjuries-v0.0.2",
+    "recorded_at": "2026-06-15T02:20:47",
+    "version": "0.0.2"
+  },
+  "AGF-VP-MedicallyTreatOthers": {
+    "folder": "AGF-VP-MedicallyTreatOthers-v0.0.2",
+    "recorded_at": "2026-06-15T02:20:47",
+    "version": "0.0.2"
+  },
+  "AGF-VP-MedicationNoInsectSlow": {
+    "folder": "AGF-VP-MedicationNoInsectSlow-v1.1.1",
+    "recorded_at": "2026-06-15T02:20:47",
+    "version": "1.1.1"
+  },
+  "AGF-VP-MiningPlus": {
+    "folder": "AGF-VP-MiningPlus-v2.0.0",
+    "recorded_at": "2026-07-23T15:34:17",
+    "version": "2.0.0"
+  },
+  "AGF-VP-Mod988": {
+    "folder": "AGF-VP-Mod988-v2.0.2",
+    "recorded_at": "2026-06-15T02:20:47",
+    "version": "2.0.2"
+  },
+  "AGF-VP-ModBundling": {
+    "folder": "AGF-VP-ModBundling-v1.0.2",
+    "recorded_at": "2026-06-15T02:20:47",
+    "version": "1.0.2"
+  },
+  "AGF-VP-ModSlotsPlus": {
+    "folder": "AGF-VP-ModSlotsPlus-v4.0.0",
+    "recorded_at": "2026-06-26T15:03:49",
+    "version": "4.0.0"
+  },
+  "AGF-VP-PaintbrushPlus": {
+    "folder": "AGF-VP-PaintbrushPlus-v3.0.0",
+    "recorded_at": "2026-07-23T15:34:17",
+    "version": "3.0.0"
+  },
+  "AGF-VP-PickupLanternsPlus": {
+    "folder": "AGF-VP-PickupLanternsPlus-v3.0.0",
+    "recorded_at": "2026-06-26T15:03:49",
+    "version": "3.0.0"
+  },
+  "AGF-VP-PlayerResetQuests": {
+    "folder": "AGF-VP-PlayerResetQuests-v3.0.0",
+    "recorded_at": "2026-06-26T15:03:49",
+    "version": "3.0.0"
+  },
+  "AGF-VP-PlayerVendingMachinesPlus": {
+    "folder": "AGF-VP-PlayerVendingMachinesPlus-v1.0.1",
+    "recorded_at": "2026-06-15T02:20:47",
+    "version": "1.0.1"
+  },
+  "AGF-VP-PumpkinsPlus": {
+    "folder": "AGF-VP-PumpkinsPlus-v2.0.5",
+    "recorded_at": "2026-06-15T02:20:47",
+    "version": "2.0.5"
+  },
+  "AGF-VP-QuickStart": {
+    "folder": "AGF-VP-QuickStart-v2.0.1",
+    "recorded_at": "2026-06-15T02:20:47",
+    "version": "2.0.1"
+  },
+  "AGF-VP-RebundleBundles": {
+    "folder": "AGF-VP-RebundleBundles-v2.0.0",
+    "recorded_at": "2026-06-26T15:03:49",
+    "version": "2.0.0"
+  },
+  "AGF-VP-RecipeRottingFlesh": {
+    "folder": "AGF-VP-RecipeRottingFlesh-v2.0.0",
+    "recorded_at": "2026-07-23T15:34:17",
+    "version": "2.0.0"
+  },
+  "AGF-VP-RestorePowerAnyTime": {
+    "folder": "AGF-VP-RestorePowerAnyTime-v2.0.0",
+    "recorded_at": "2026-07-02T15:13:23",
+    "version": "2.0.0"
+  },
+  "AGF-VP-ScrapBatts4Acid": {
+    "folder": "AGF-VP-ScrapBatts4Acid-v2.0.0",
+    "recorded_at": "2026-07-02T15:25:35",
+    "version": "2.0.0"
+  },
+  "AGF-VP-ScrapEquipmentFaster": {
+    "folder": "AGF-VP-ScrapEquipmentFaster-v2.0.0",
+    "recorded_at": "2026-07-02T15:13:23",
+    "version": "2.0.0"
+  },
+  "AGF-VP-SimplifiedStacks": {
+    "folder": "AGF-VP-SimplifiedStacks-v2.0.0",
+    "recorded_at": "2026-06-26T15:03:49",
+    "version": "2.0.0"
+  },
+  "AGF-VP-SmeltingPlus": {
+    "folder": "AGF-VP-SmeltingPlus-v3.0.0",
+    "recorded_at": "2026-08-03T00:44:55",
+    "version": "3.0.0"
+  },
+  "AGF-VP-StayLongerAnimalCorpse": {
+    "folder": "AGF-VP-StayLongerAnimalCorpse-v3.0.0",
+    "recorded_at": "2026-07-02T18:10:22",
+    "version": "3.0.0"
+  },
+  "AGF-VP-StayLongerPlayerBackpack": {
+    "folder": "AGF-VP-StayLongerPlayerBackpack-v3.0.0",
+    "recorded_at": "2026-07-02T18:10:22",
+    "version": "3.0.0"
+  },
+  "AGF-VP-StayLongerZombieLoot": {
+    "folder": "AGF-VP-StayLongerZombieLoot-v2.0.2",
+    "recorded_at": "2026-06-15T02:20:47",
+    "version": "2.0.2"
+  },
+  "AGF-VP-TacticalRiflePlus": {
+    "folder": "AGF-VP-TacticalRiflePlus-v3.0.0",
+    "recorded_at": "2026-07-23T15:34:17",
+    "version": "3.0.0"
+  },
+  "AGF-VP-TraderAlwaysOpen": {
+    "folder": "AGF-VP-TraderAlwaysOpen-v2.0.2",
+    "recorded_at": "2026-06-15T02:20:47",
+    "version": "2.0.2"
+  },
+  "AGF-VP-TraderCostlierPrices": {
+    "folder": "AGF-VP-TraderCostlierPrices-v1.0.1",
+    "recorded_at": "2026-06-15T02:20:47",
+    "version": "1.0.1"
+  },
+  "AGF-VP-TraderSellsMoreBooks": {
+    "folder": "AGF-VP-TraderSellsMoreBooks-v3.0.1",
+    "recorded_at": "2026-06-15T02:20:47",
+    "version": "3.0.1"
+  },
+  "AGF-VP-TradersRestockEvery2Days": {
+    "folder": "AGF-VP-TradersRestockEvery2Days-v1.0.1",
+    "recorded_at": "2026-06-15T02:20:47",
+    "version": "1.0.1"
+  },
+  "AGF-VP-TreesPlus": {
+    "folder": "AGF-VP-TreesPlus-v3.0.2",
+    "recorded_at": "2026-06-15T02:20:47",
+    "version": "3.0.2"
+  },
+  "AGF-VP-VehiclePerformance": {
+    "folder": "AGF-VP-VehiclePerformance-v2.0.0",
+    "recorded_at": "2026-07-02T15:13:23",
+    "version": "2.0.0"
+  },
+  "AGF-VP-VehicleStoragePlus": {
+    "folder": "AGF-VP-VehicleStoragePlus-v3.0.0",
+    "recorded_at": "2026-07-02T15:13:23",
+    "version": "3.0.0"
+  },
+  "AGF-VP-VehiclesExtraSeating": {
+    "folder": "AGF-VP-VehiclesExtraSeating-v2.0.0",
+    "recorded_at": "2026-07-02T15:13:23",
+    "version": "2.0.0"
+  },
+  "AGF-VP-WriteStoryOnCrate": {
+    "folder": "AGF-VP-WriteStoryOnCrate-v1.0.1",
+    "recorded_at": "2026-06-15T02:20:47",
+    "version": "1.0.1"
+  },
+  "AGF-VP-XPDeathPenaltyReduction": {
+    "folder": "AGF-VP-XPDeathPenaltyReduction-v2.0.1",
+    "recorded_at": "2026-06-15T02:20:47",
+    "version": "2.0.1"
+  },
+  "AGF-VP-ZombieBiomeSpawning": {
+    "folder": "AGF-VP-ZombieBiomeSpawning-v3.0.1",
+    "recorded_at": "2026-06-15T02:20:47",
+    "version": "3.0.1"
+  },
+  "AGF-VP-ZombieCorpseLeaveQuicker": {
+    "folder": "AGF-VP-ZombieCorpseLeaveQuicker-v3.0.0",
+    "recorded_at": "2026-07-02T18:01:36",
+    "version": "3.0.0"
+  },
+  "AGF-VP-ZombieLargerHordes": {
+    "folder": "AGF-VP-ZombieLargerHordes-v2.0.2",
+    "recorded_at": "2026-06-15T02:20:47",
+    "version": "2.0.2"
+  },
+  "AGF-VPS-HonkOpensYourDoors": {
+    "folder": "AGF-VPS-HonkOpensYourDoors-v1.0.0",
+    "recorded_at": "2026-09-01T23:11:17",
+    "version": "1.0.0"
+  },
+  "AGF-VPS-SortingCart": {
+    "folder": "AGF-VPS-SortingCart-v2.0.0",
+    "recorded_at": "2026-08-30T04:01:45",
+    "version": "2.0.0"
+  },
+  "zzzAGF-Requested-NoLootDestroyOnEmpty": {
+    "folder": "zzzAGF-Requested-NoLootDestroyOnEmpty-v1.0.2",
+    "recorded_at": "2026-07-14T21:05:20",
+    "version": "1.0.2"
+  },
+  "zzzAGF-Special-Compatibilities": {
+    "folder": "zzzAGF-Special-Compatibilities-v5.0.0",
+    "recorded_at": "2026-07-01T10:57:36",
+    "version": "5.0.0"
+  },
+  "zzzAGF-Special-NoEACCompatibilities": {
+    "folder": "zzzAGF-Special-NoEACCompatibilities-v1.0.0",
+    "recorded_at": "2026-09-05T00:24:29",
+    "version": "1.0.0"
+  },
+  "zzzAGF-V3-CLIENT-LawnTractorV3Simplified": {
+    "folder": "zzzAGF-V3-CLIENT-LawnTractorV3Simplified-v0.0.2",
+    "recorded_at": "2026-11-17T11:29:35",
+    "version": "0.0.2"
+  },
+  "zzzAGF-V3-SERVER-zHelpfulRenamesSSPatch": {
+    "folder": "zzzAGF-V3-SERVER-zHelpfulRenamesSSPatch-v0.0.1",
+    "recorded_at": "2026-11-17T11:29:35",
+    "version": "0.0.1"
+  },
+  "zzzzzAGF-V3-COMPAT-7DaysToAutomate": {
+    "folder": "zzzzzAGF-V3-COMPAT-7DaysToAutomate-v0.0.1",
+    "recorded_at": "2026-11-17T11:29:35",
+    "version": "0.0.1"
+  },
+  "zzzzzAGF-V3-COMPAT-VanillaPlus": {
+    "folder": "zzzzzAGF-V3-COMPAT-VanillaPlus-v0.0.1",
+    "recorded_at": "2026-11-06T09:03:30",
+    "version": "0.0.1"
+  }
+}

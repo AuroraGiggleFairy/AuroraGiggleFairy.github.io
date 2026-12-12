@@ -279,7 +279,7 @@ Use only `00_Support/Automation/workflow/00_dispatch.py` with one of these modes
 
 **Why:** To create a pack-level release version and a ready-to-post update summary for Discord (and later website use).
 
-1. After pack zips are created, treat `00_GigglePack_All.zip` as the canonical build source.
+1. After pack zips are created, treat `00_GigglePack_All.zip` (Server & Client, EAC Off = every mod) as the canonical build source. The two server-side variants (`00_GigglePack_ServerEACFriendly.zip`, `00_GigglePack_ServerEACOff.zip`) share the same version and changelog and get their own versioned copies.
 2. Track pack release state in `05_GigglePackReleaseData/gigglepack-release-state.json`.
 3. Compare current GigglePack mod versions against the previous state to determine what changed since the last GigglePack release.
 4. Assign a GigglePack release version automatically:

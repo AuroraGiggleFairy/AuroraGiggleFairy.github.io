@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Reflection;
+using System.Threading;
 
 namespace ModSync
 {
@@ -26,6 +28,16 @@ namespace ModSync
 		/// <summary>Across all downloaders, per tick. Keeps sending from eating a whole frame.</summary>
 		private const int MaxChunksPerTick = 24;
 
+		/// <summary>
+		/// Before login the game packs every queued package into a 32,768 byte buffer, then
+		/// copies it into a second buffer that already used 8 bytes for a header. Anything
+		/// from 32,761 through 32,768 bytes kills the writer thread and drops the client.
+		/// </summary>
+		private const int PreAuthBatchBytes = 32760;
+
+		/// <summary>Length prefix, package id, and the four ints in front of a payload.</summary>
+		private const int PackageOverhead = 32;
+
 		private static double baseBytesPerSecond = 10.0 * 1024 * 1024;
 		private static bool capSetByAdmin;
 		private static int maxActive = 6;
@@ -44,6 +56,7 @@ namespace ModSync
 		private static ModSyncHashCache hashes;
 		private static readonly List<Transfer> transfers = new List<Transfer>();
 		private static readonly List<string> excludes = new List<string>();
+		private static readonly List<string> ignores = new List<string>();
 
 		private static bool manifestBuilt;
 		private static int manifestVersion;
@@ -51,11 +64,24 @@ namespace ModSync
 		private static byte[] tooOldManifest;
 		private static readonly List<ManifestEntry> selfManifest = new List<ManifestEntry>();
 		private static byte[][] selfChunks;
+		private static byte[][] selfLegacyChunks;
 		private static bool selfBuilt;
 		private static string serverVersion = "";
 		private static DateTime manifestBuiltAt = DateTime.MinValue;
 		private static byte[][] manifestChunks;
 		private static bool registered;
+
+		private class PendingManifest
+		{
+			public ClientInfo Client;
+			public int Version;
+			public byte[][] Chunks;
+			public int Next;
+		}
+
+		private static readonly List<PendingManifest> pendingManifests = new List<PendingManifest>();
+		private static FieldInfo pendingField;
+		private static bool pendingFieldBroken;
 
 		public static void Init(string modPath)
 		{
@@ -77,6 +103,7 @@ namespace ModSync
 		private static void ReadServerConfig(string modPath)
 		{
 			excludes.Clear();
+			ignores.Clear();
 			if (string.IsNullOrEmpty(modPath))
 			{
 				return;
@@ -96,6 +123,13 @@ namespace ModSync
 					continue;
 				}
 
+				if (line.StartsWith("Mods/", StringComparison.OrdinalIgnoreCase)
+					|| line.StartsWith("Mods\\", StringComparison.OrdinalIgnoreCase))
+				{
+					AddIgnore(line);
+					continue;
+				}
+
 				int eq = line.IndexOf('=');
 				if (eq < 1)
 				{
@@ -107,6 +141,10 @@ namespace ModSync
 				if (key == "EXCLUDE" && val.Length > 0)
 				{
 					excludes.Add(val.ToLowerInvariant());
+				}
+				else if (key == "IGNORE" && val.Length > 0)
+				{
+					AddIgnore(val);
 				}
 				else if (key == "MAXMBPERSEC")
 				{
@@ -133,6 +171,33 @@ namespace ModSync
 			{
 				ModSyncCommon.Info("Excluding " + excludes.Count + " mod folder(s) from sync.");
 			}
+
+			if (ignores.Count > 0)
+			{
+				ModSyncCommon.Info("Ignoring " + ignores.Count + " path(s). Changes there will not block a join.");
+			}
+		}
+
+		private static void AddIgnore(string raw)
+		{
+			string error;
+			string path = ModSyncCommon.NormalizeIgnorePath(raw, out error);
+			if (path == null)
+			{
+				ModSyncCommon.Warn("Ignore line skipped (" + error + "): " + raw);
+				return;
+			}
+
+			for (int i = 0; i < ignores.Count; i++)
+			{
+				if (ignores[i].Equals(path, StringComparison.OrdinalIgnoreCase))
+				{
+					return;
+				}
+			}
+
+			ignores.Add(path);
+			ModSyncCommon.Info("Ignoring Mods/" + path);
 		}
 
 		private static bool IsExcluded(string relPath)
@@ -167,7 +232,7 @@ namespace ModSync
 
 			if (hashes == null)
 			{
-				hashes = new ModSyncHashCache(Path.Combine(ModSyncCommon.GameDir, "ModSync-ServerHashes.txt"));
+				hashes = new ModSyncHashCache(ModSyncCommon.ServerHashesPath);
 			}
 
 			DateTime started = DateTime.UtcNow;
@@ -190,7 +255,7 @@ namespace ModSync
 			{
 				string full = files[i];
 				string rel = ModSyncCommon.NormalizeRel(full.Substring(root.Length));
-				if (IsExcluded(rel))
+				if (IsExcluded(rel) || ModSyncCommon.IsIgnoredPath(rel, ignores))
 				{
 					continue;
 				}
@@ -309,9 +374,65 @@ namespace ModSync
 			return playersOnline <= 7 ? 0.55 : 0.4;
 		}
 
+		/// <summary>
+		/// PartyGroupPlus writes its json again after the startup hash, often at the same length.
+		/// Read that file again before this client gets the list, so the check matches the bytes that will be sent.
+		/// </summary>
+		private static void RefreshRewrittenFiles()
+		{
+			if (manifest == null || hashes == null)
+			{
+				return;
+			}
+
+			for (int i = 0; i < manifest.Count; i++)
+			{
+				ManifestEntry entry = manifest[i];
+				if (!IsRewrittenWhileRunning(entry.RelPath))
+				{
+					continue;
+				}
+
+				string full = Path.Combine(ModSyncCommon.ServerModsDir, entry.RelPath.Replace('/', Path.DirectorySeparatorChar));
+				FileInfo fi = new FileInfo(full);
+				if (!fi.Exists)
+				{
+					continue;
+				}
+
+				string hash;
+				try
+				{
+					hash = hashes.Get(full);
+				}
+				catch (Exception ex)
+				{
+					ModSyncCommon.Warn("Could not refresh " + entry.RelPath + ": " + ex.Message);
+					continue;
+				}
+
+				if (hash == null || (hash == entry.Hash && fi.Length == entry.Size))
+				{
+					continue;
+				}
+
+				entry.Hash = hash;
+				entry.Size = fi.Length;
+				manifestChunks = SliceManifest();
+				ModSyncCommon.Info("Refreshed " + entry.RelPath + " in the sync list. The mod rewrote it after startup.");
+			}
+		}
+
+		private static bool IsRewrittenWhileRunning(string relPath)
+		{
+			return !string.IsNullOrEmpty(relPath)
+				&& (relPath.Equals("PartyGroupPlus.json", StringComparison.OrdinalIgnoreCase)
+					|| relPath.EndsWith("/PartyGroupPlus.json", StringComparison.OrdinalIgnoreCase));
+		}
+
 		private static byte[][] SliceManifest()
 		{
-			byte[] packed = ModSyncCommon.SerializeManifest(manifest);
+			byte[] packed = ModSyncCommon.SerializeManifest(manifest, ignores);
 			int count = Math.Max(1, (packed.Length + ModSyncCommon.ChunkSize - 1) / ModSyncCommon.ChunkSize);
 			byte[][] chunks = new byte[count][];
 			for (int i = 0; i < count; i++)
@@ -343,8 +464,7 @@ namespace ModSync
 				tooOldManifest = ModSyncCommon.SerializeManifest(entries);
 			}
 
-			client.SendPackage(NetPackageManager.GetPackage<NetPackageModSyncManifest>()
-				.Setup(ModSyncCommon.TooOldManifestVersion, 0, 1, tooOldManifest));
+			EnqueueManifest(client, ModSyncCommon.TooOldManifestVersion, new byte[][] { tooOldManifest });
 		}
 
 		/// <summary>Files of the ModSync folder this server loaded. Built once, with the mod list.</summary>
@@ -370,7 +490,7 @@ namespace ModSync
 
 			if (hashes == null)
 			{
-				hashes = new ModSyncHashCache(Path.Combine(ModSyncCommon.GameDir, "ModSync-ServerHashes.txt"));
+				hashes = new ModSyncHashCache(ModSyncCommon.ServerHashesPath);
 			}
 
 			string modsRoot = ModSyncCommon.ServerModsDir;
@@ -398,17 +518,41 @@ namespace ModSync
 			}
 
 			selfChunks = SlicePacked(ModSyncCommon.SerializeManifest(selfManifest));
+			List<ManifestEntry> legacy = new List<ManifestEntry>(selfManifest.Count);
+			for (int i = 0; i < selfManifest.Count; i++)
+			{
+				ManifestEntry entry = selfManifest[i];
+				legacy.Add(new ManifestEntry
+				{
+					RelPath = LegacyModSyncPath(entry.RelPath),
+					Size = entry.Size,
+					Hash = entry.Hash
+				});
+			}
+
+			selfLegacyChunks = SlicePacked(ModSyncCommon.SerializeManifest(legacy));
 			hashes.Save();
 			return selfManifest.Count > 0;
 		}
 
+		/// <summary>
+		/// Folder name the 0.1.7 installer recognizes and that sorts ahead of
+		/// AGF-V3-ADMIN-ModSync-v0.1.7, so the next launch loads this copy.
+		/// </summary>
+		private static string LegacyModSyncPath(string rel)
+		{
+			int slash = rel.IndexOf('/');
+			if (slash < 0)
+			{
+				return "AGF-ModSync/" + rel;
+			}
+
+			return "AGF-ModSync" + rel.Substring(slash);
+		}
+
 		private static void SendSelfManifest(ClientInfo client)
 		{
-			for (int i = 0; i < selfChunks.Length; i++)
-			{
-				client.SendPackage(NetPackageManager.GetPackage<NetPackageModSyncManifest>()
-					.Setup(ModSyncCommon.SelfUpdateManifestVersion, i, selfChunks.Length, selfChunks[i]));
-			}
+			EnqueueManifest(client, ModSyncCommon.SelfUpdateManifestVersion, selfChunks);
 		}
 
 		private static byte[][] SlicePacked(byte[] packed)
@@ -449,10 +593,22 @@ namespace ModSync
 				return;
 			}
 
+			// 0.1.8 and newer can replace every ModSync folder, including the one that loaded.
+			// Older than that only replaces a folder named AGF-ModSync, and the game loads
+			// the older versioned folder first, so that folder stays forever. Send those
+			// clients this copy under AGF-ModSync. It sorts first, so the next launch is
+			// this version, and that launch then removes the leftover folders.
 			if (serverVersion != "0.0.0"
 				&& ModSyncCommon.CompareVersions(clientVersion, serverVersion) < 0)
 			{
-				if (EnsureSelfManifest())
+				if (!EnsureSelfManifest())
+				{
+					ModSyncCommon.Warn("Could not read this server's ModSync files. Stopping the join.");
+					SendTooOldManifest(client);
+					return;
+				}
+
+				if (ModSyncCommon.CompareVersions(clientVersion, "0.1.8") >= 0)
 				{
 					ModSyncCommon.Info("Client " + Describe(client) + " has ModSync " + clientVersion
 						+ ". Sending " + serverVersion + ".");
@@ -460,18 +616,16 @@ namespace ModSync
 					return;
 				}
 
-				ModSyncCommon.Warn("Could not read this server's ModSync files. Stopping the join.");
-				SendTooOldManifest(client);
+				ModSyncCommon.Info("Client " + Describe(client) + " has ModSync " + clientVersion
+					+ ". Sending it as AGF-ModSync so this version loads first.");
+				EnqueueManifest(client, ModSyncCommon.SelfUpdateManifestVersion, selfLegacyChunks);
 				return;
 			}
 
 			BuildManifest();
+			RefreshRewrittenFiles();
 			ModSyncCommon.Info("Client " + Describe(client) + " asked for the mod manifest (protocol " + protocol + ").");
-			for (int i = 0; i < manifestChunks.Length; i++)
-			{
-				client.SendPackage(NetPackageManager.GetPackage<NetPackageModSyncManifest>()
-					.Setup(manifestVersion, i, manifestChunks.Length, manifestChunks[i]));
-			}
+			EnqueueManifest(client, manifestVersion, manifestChunks);
 		}
 
 		public static void OnRequest(ClientInfo client, int version, int[] indices)
@@ -649,6 +803,8 @@ namespace ModSync
 
 		private static void OnGameUpdate(ref ModEvents.SGameUpdateData _)
 		{
+			PumpManifests();
+
 			if (transfers.Count == 0)
 			{
 				lastRefill = DateTime.UtcNow;
@@ -778,7 +934,14 @@ namespace ModSync
 		private static bool Pump(Transfer t, int maxChunks)
 		{
 			int budget = maxChunks;
+			int batch = 0;
 			byte[] buffer = new byte[ModSyncCommon.ChunkSize];
+
+			bool oneAtATime = QueuedPackages(t.Client) < 0;
+			if (!oneAtATime && QueueBusy(t.Client) && !DrainQueue(t.Client))
+			{
+				return true;
+			}
 
 			while (budget > 0 && sendTokens >= ModSyncCommon.ChunkSize
 				&& t.ChunksSent - t.ChunksAcked < windowChunks)
@@ -787,8 +950,22 @@ namespace ModSync
 				{
 					if (t.FilePos >= t.Files.Count)
 					{
+						if (!FitsBatch(64, ref batch, oneAtATime))
+						{
+							if (oneAtATime || !DrainQueue(t.Client))
+							{
+								return true;
+							}
+							batch = 0;
+							if (!FitsBatch(64, ref batch, false))
+							{
+								return true;
+							}
+						}
+
 						t.Client.SendPackage(NetPackageManager.GetPackage<NetPackageModSyncDone>()
 							.Setup(true, "All files sent"));
+						FlushQueue(t.Client);
 						ModSyncCommon.Info("Finished sending to " + Describe(t.Client));
 						return false;
 					}
@@ -810,7 +987,23 @@ namespace ModSync
 					t.ChunkCount = (int)Math.Max(1, (t.Stream.Length + ModSyncCommon.ChunkSize - 1) / ModSyncCommon.ChunkSize);
 				}
 
+				long mark = t.Stream.Position;
 				int read = t.Stream.Read(buffer, 0, buffer.Length);
+				if (!FitsBatch(read, ref batch, oneAtATime))
+				{
+					t.Stream.Position = mark;
+					if (oneAtATime || !DrainQueue(t.Client))
+					{
+						return true;
+					}
+					batch = 0;
+					if (!FitsBatch(read, ref batch, false))
+					{
+						return true;
+					}
+					t.Stream.Position = mark + read;
+				}
+
 				byte[] payload;
 				if (read == buffer.Length)
 				{
@@ -837,7 +1030,220 @@ namespace ModSync
 				}
 			}
 
+			if (batch > 0)
+			{
+				FlushQueue(t.Client);
+			}
+
 			return true;
+		}
+
+		private static void EnqueueManifest(ClientInfo client, int version, byte[][] chunks)
+		{
+			if (client == null || chunks == null || chunks.Length == 0)
+			{
+				return;
+			}
+
+			for (int i = pendingManifests.Count - 1; i >= 0; i--)
+			{
+				if (pendingManifests[i].Client == client)
+				{
+					pendingManifests.RemoveAt(i);
+				}
+			}
+
+			pendingManifests.Add(new PendingManifest
+			{
+				Client = client,
+				Version = version,
+				Chunks = chunks,
+				Next = 0
+			});
+			PumpManifests();
+		}
+
+		private static void PumpManifests()
+		{
+			for (int i = pendingManifests.Count - 1; i >= 0; i--)
+			{
+				PendingManifest item = pendingManifests[i];
+				if (ClientGone(item.Client))
+				{
+					pendingManifests.RemoveAt(i);
+					continue;
+				}
+
+				int batch = 0;
+				bool oneAtATime = QueuedPackages(item.Client) < 0;
+				if (!oneAtATime && QueueBusy(item.Client) && !DrainQueue(item.Client))
+				{
+					continue;
+				}
+
+				while (item.Next < item.Chunks.Length)
+				{
+					byte[] chunk = item.Chunks[item.Next];
+					int length = chunk == null ? 0 : chunk.Length;
+					if (!FitsBatch(length, ref batch, oneAtATime))
+					{
+						if (oneAtATime || !DrainQueue(item.Client))
+						{
+							break;
+						}
+						batch = 0;
+						if (!FitsBatch(length, ref batch, false))
+						{
+							break;
+						}
+					}
+
+					item.Client.SendPackage(NetPackageManager.GetPackage<NetPackageModSyncManifest>()
+						.Setup(item.Version, item.Next, item.Chunks.Length, chunk));
+					item.Next++;
+				}
+
+				if (batch > 0)
+				{
+					FlushQueue(item.Client);
+				}
+
+				if (item.Next >= item.Chunks.Length)
+				{
+					pendingManifests.RemoveAt(i);
+				}
+			}
+		}
+
+		/// <summary>Bytes this payload will take once the game frames it.</summary>
+		private static bool FitsBatch(int payloadLength, ref int batch, bool oneAtATime)
+		{
+			if (oneAtATime && batch > 0)
+			{
+				return false;
+			}
+
+			int wire = PackageOverhead + (payloadLength > 0 ? payloadLength : 0);
+			if (wire > PreAuthBatchBytes || batch + wire > PreAuthBatchBytes)
+			{
+				return false;
+			}
+
+			batch += wire;
+			return true;
+		}
+
+		private static FieldInfo FindPendingField(Type type)
+		{
+			const BindingFlags flags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
+			while (type != null && type != typeof(object))
+			{
+				FieldInfo field = type.GetField("writerListPending", flags);
+				if (field != null)
+				{
+					return field;
+				}
+
+				type = type.BaseType;
+			}
+
+			return null;
+		}
+
+		private static bool QueueBusy(ClientInfo client)
+		{
+			int queued = QueuedPackages(client);
+			return queued != 0;
+		}
+
+		private static int QueuedPackages(ClientInfo client)
+		{
+			try
+			{
+				object conn = client != null && client.netConnection != null ? client.netConnection[0] : null;
+				if (conn == null)
+				{
+					return 0;
+				}
+
+				if (pendingField == null && !pendingFieldBroken)
+				{
+					pendingField = FindPendingField(conn.GetType());
+					if (pendingField == null)
+					{
+						pendingFieldBroken = true;
+						ModSyncCommon.Warn("Could not see the pre-login send queue. Sending one piece at a time.");
+					}
+				}
+
+				if (pendingField == null)
+				{
+					return -1;
+				}
+
+				object list = pendingField.GetValue(conn);
+				if (list == null)
+				{
+					return 0;
+				}
+
+				PropertyInfo count = list.GetType().GetProperty("Count");
+				return (int)count.GetValue(list, null);
+			}
+			catch (Exception)
+			{
+				return -1;
+			}
+		}
+
+		private static void FlushQueue(ClientInfo client)
+		{
+			try
+			{
+				if (client != null && client.netConnection != null && client.netConnection[0] != null)
+				{
+					client.netConnection[0].FlushSendQueue();
+				}
+			}
+			catch (Exception)
+			{
+			}
+		}
+
+		/// <summary>Waits until this client's queued packages have been handed to the socket writer.</summary>
+		private static bool DrainQueue(ClientInfo client)
+		{
+			FlushQueue(client);
+			if (QueuedPackages(client) < 0)
+			{
+				return false;
+			}
+
+			DateTime start = DateTime.UtcNow;
+			while (QueuedPackages(client) > 0)
+			{
+				if (ClientGone(client) || (DateTime.UtcNow - start).TotalMilliseconds > 40)
+				{
+					return false;
+				}
+
+				Thread.Sleep(1);
+			}
+
+			return true;
+		}
+
+		private static bool ClientGone(ClientInfo client)
+		{
+			try
+			{
+				return client == null || client.netConnection == null
+					|| client.netConnection[0] == null || client.netConnection[0].IsDisconnected();
+			}
+			catch (Exception)
+			{
+				return true;
+			}
 		}
 	}
 }

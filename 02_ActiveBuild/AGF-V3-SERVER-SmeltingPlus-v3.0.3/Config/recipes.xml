@@ -1,0 +1,56 @@
+<AGFVanillaPlus-SmeltingPlus>
+
+
+
+	<!-- 1. SAND SMELTS AT SAME RATE AS STONE AND CLAY FOR SIMPLICITY. 6,000 SAND SMELTS INTO 30,000 IN THE FORGE. -->
+	<set xpath="/recipes/recipe[@name='resourceCrushedSand']/ingredient[@name='unit_glass']/@count">5</set>
+
+
+
+	<!-- 2. TO CONTROL THE EXACT AMOUNTS OF CLAY, SAND, AND ROCKS IN THE FORGE... MOSTLY FOR US OCD PEOPLE. -->
+	<append xpath="/recipes">
+		<recipe name="unit_clay" count="1" material_based="true" craft_area="forge" craft_time="1" craft_exp_gain="0" always_unlocked="true" use_ingredient_modifier="false">
+			<ingredient name="unit_clay" count="1"/>
+		</recipe>
+		<recipe name="unit_glass" count="1" material_based="true" craft_area="forge" craft_time="1" craft_exp_gain="0" always_unlocked="true" use_ingredient_modifier="false">
+			<ingredient name="unit_glass" count="1"/>
+		</recipe>
+		<recipe name="unit_stone" count="1" material_based="true" craft_area="forge" craft_time="1" craft_exp_gain="0" always_unlocked="true" use_ingredient_modifier="false">
+			<ingredient name="unit_stone" count="1"/>
+		</recipe>
+	</append>
+
+
+
+	<!-- 3. ADVANCED METAL SMELTING, A STACK OF 6,000 SMELTS 1:5 LIKE STONE. -->
+	<append xpath="/recipes">
+		<!--ADV Iron-->
+		<recipe name="resourceScrapIronAdvSmelt" count="6000" craft_time="4" craft_area="workbench" craft_exp_gain="0" tags="learnable,workbenchCrafting">
+			<ingredient name="resourceScrapIron" count="30000"/>
+		</recipe>
+		<recipe name="resourceScrapIronAdvSmelt" count="6000" craft_time="4" craft_area="workbench" craft_exp_gain="0" tags="learnable,workbenchCrafting">
+			<ingredient name="resourceScrapIronBundle" count="5"/>
+		</recipe>
+		<!--ADV Brass-->
+		<recipe name="resourceScrapBrassAdvSmelt" count="6000" craft_time="4" craft_area="workbench" craft_exp_gain="0" tags="learnable,workbenchCrafting">
+			<ingredient name="resourceScrapBrass" count="30000"/>
+		</recipe>
+		<recipe name="resourceScrapBrassAdvSmelt" count="6000" craft_time="4" craft_area="workbench" craft_exp_gain="0" tags="learnable,workbenchCrafting">
+			<ingredient name="resourceRadiator" count="120"/>
+		</recipe>
+		<recipe name="resourceScrapBrassAdvSmelt" count="6000" craft_time="4" craft_area="workbench" craft_exp_gain="0" tags="learnable,workbenchCrafting">
+			<ingredient name="casinoCoin" count="30000"/>
+		</recipe>
+		<recipe name="resourceScrapBrassAdvSmelt" count="6000" craft_time="4" craft_area="workbench" craft_exp_gain="0" tags="learnable,workbenchCrafting">
+			<ingredient name="resourceScrapBrassBundle" count="5"/>
+		</recipe>
+		<!--ADV Lead-->
+		<recipe name="resourceScrapLeadAdvSmelt" count="6000" craft_time="4" craft_area="workbench" craft_exp_gain="0" tags="learnable,workbenchCrafting">
+			<ingredient name="resourceScrapLead" count="30000"/>
+		</recipe>
+		<recipe name="resourceScrapLeadAdvSmelt" count="6000" craft_time="4" craft_area="workbench" craft_exp_gain="0" tags="learnable,workbenchCrafting">
+			<ingredient name="resourceLeadBundle" count="5"/>
+		</recipe>
+	</append>
+
+</AGFVanillaPlus-SmeltingPlus>

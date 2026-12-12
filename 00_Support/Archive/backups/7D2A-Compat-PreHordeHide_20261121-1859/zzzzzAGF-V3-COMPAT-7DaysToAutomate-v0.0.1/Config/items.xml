@@ -1,0 +1,21 @@
+<AGF-7DaysToAutomate>
+	<conditional>
+		<if cond="mod_loaded('7D2A')">
+			<conditional>
+				<if cond="mod_loaded('AGF-SimplifiedStacks')">
+					<set xpath="/items/item[@name='researchNote']/property[@name='Stacknumber']/@value">50</set>
+				</if>
+			</conditional>
+			<conditional>
+				<if cond="mod_loaded('OcbLawnMowing')">
+					<set xpath="/items/item[@name='modVehicleLawnTractorGrassCollectorSchematic']/property[@name='CreativeMode']/@value">None</set>
+				</if>
+			</conditional>
+			<conditional>
+				<if cond="mod_loaded('AGF-LargerStorageOption')">
+					<set xpath="/items/item[@name='meleeToolRepairT3Nailgun']/property[@name='MassUpgradeBlocks']/@value">cntWoodWritableCrate,cntIronWritableCrate,cntWoodWritableCrateLarge,cntIronWritableCrateLarge</set>
+				</if>
+			</conditional>
+		</if>
+	</conditional>
+</AGF-7DaysToAutomate>

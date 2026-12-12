@@ -1,0 +1,10 @@
+<AGF-Backpack120>
+
+	<!-- Pack Mule free slots, total per rank. Vanilla is 4, 12, 24, 40, 56. -->
+	<set xpath="/progression/perks/perk[@name='perkPackMule']/effect_group/passive_effect[@name='CarryCapacity']/@value">5,15,30,50,70</set>
+
+	<!-- Book perks that remove the slowdown. Vanilla is 96. Fireman's Almanac has 2 lines; both are set. -->
+	<set xpath="/progression/perks/book[@name='perkFiremansAlmanacComplete']/effect_group/passive_effect[@name='CarryCapacity']/@value">120</set>
+	<set xpath="/progression/perks/book[@name='perkNightStalkerThiefAdrenaline']/effect_group/passive_effect[@name='CarryCapacity']/@value">120</set>
+
+</AGF-Backpack120>

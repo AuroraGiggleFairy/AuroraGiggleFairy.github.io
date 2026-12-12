@@ -1,0 +1,10 @@
+---
+description: blocks.xml Extends, flatten, decoration blocks, VariantHelpers, and CustomIcon. Read the research note.
+alwaysApply: false
+---
+
+# Blocks flatten
+
+Read `00_Support/WorkspaceData/Research/7D2D-v3.1-BlocksXml-Extends-Flatten.md`.
+
+Use it for flattening, decoration blocks, VariantHelpers, and CustomIcon. The research note is the home for the facts.

@@ -1,0 +1,13 @@
+---
+description: XML patch conditionals. mod_loaded, game_version, and a patch if versus a runtime binding. Read the notes.
+alwaysApply: false
+---
+
+# Conditional XML
+
+Read these notes. They hold the facts.
+
+- Patch `<if>` versus a runtime binding: `00_Support/Automation/workflow/BMCounter-BloodMoon-Source-Workflow.md`
+- Version branches: `00_Support/WorkspaceData/Research/7D2D-v3.3-Inventory-Toolbelt-Storage.md`
+
+Use this for a patch `<conditional>`, `mod_loaded`, and `game_version`. Do not use `gamestat` in a patch `<if>`. A version check uses `version(1,3,30)`, not `version(3,3)`.

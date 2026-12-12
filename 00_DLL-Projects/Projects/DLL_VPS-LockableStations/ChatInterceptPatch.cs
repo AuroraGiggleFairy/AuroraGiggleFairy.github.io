@@ -1,8 +1,10 @@
 using System.Collections.Generic;
 using HarmonyLib;
 
+// Lockable Stations chat intercept: handles its chat commands before they post to chat.
 namespace LockableWorkstations
 {
+	// Catches Lockable Stations chat commands on the server.
 	[HarmonyPatch(typeof(GameManager), "ChatMessageServer")]
 	public static class ChatInterceptPatch
 	{

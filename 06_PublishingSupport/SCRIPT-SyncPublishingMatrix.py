@@ -5,6 +5,7 @@ into the canvas file without modifying the React component code.
 """
 from __future__ import annotations
 
+import csv
 import json
 import os
 import re
@@ -14,6 +15,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 REPO_ROOT = HERE.parent
 STATE_FILE = HERE / "Publish-State.json"
+COMPAT_CSV_PATH = REPO_ROOT / "05_ReleaseData" / "ReadmeSystem" / "HELPER_ModCompatibility.csv"
 CHECKLIST_FILE = HERE / "Publish-Checklist.md"
 CANVAS_FILE = Path(os.environ.get("USERPROFILE", "")) / ".cursor/projects/c-GitHub-7D2D-Mods/canvases/mod-publishing-matrix.canvas.tsx"
 DELTA_SCRIPT = HERE / "SCRIPT-PublishDelta.py"
@@ -30,20 +32,25 @@ def load_json(path: Path) -> dict:
     return {}
 
 
+def is_compat_beta(value: str) -> bool:
+    """True when the helper-file BETA column is X."""
+    return str(value or "").strip().upper() == "X"
+
+
 def get_beta_mods() -> set[str]:
-    betas = set()
-    active_dir = REPO_ROOT / "02_ActiveBuild"
-    if active_dir.is_dir():
-        for d in active_dir.iterdir():
-            modinfo = d / "ModInfo.xml"
-            if modinfo.is_file():
-                try:
-                    text = modinfo.read_text(encoding="utf-8")
-                    if "BETA" in text:
-                        base = re.sub(r"-v\d+.*$", "", d.name)
-                        betas.add(base)
-                except Exception:
-                    pass
+    # Read helper BETA column (X) keyed by FOLDER_BASE / MOD_NAME.
+    # Do not scan ModInfo.xml text for the word BETA.
+    betas: set[str] = set()
+    if not COMPAT_CSV_PATH.is_file():
+        return betas
+    with COMPAT_CSV_PATH.open("r", encoding="utf-8-sig", newline="") as handle:
+        for row in csv.DictReader(handle):
+            if not is_compat_beta(row.get("BETA", "")):
+                continue
+            for key in (row.get("MOD_NAME", ""), row.get("FOLDER_BASE", "")):
+                name = str(key or "").strip()
+                if name:
+                    betas.add(name)
     return betas
 
 
@@ -152,6 +159,13 @@ def inject_canvas(rows: list[dict]) -> bool:
 
 def main():
     import subprocess
+    # 0. Regenerate checklist from ActiveBuild & live site configs (if not invoked from checklist generator)
+    checklist_script = HERE / "SCRIPT-GeneratePublishChecklist.py"
+    if checklist_script.is_file() and not os.environ.get("_SKIP_CHECKLIST_GEN"):
+        env = os.environ.copy()
+        env["_SKIP_CANVAS_SYNC"] = "1"
+        subprocess.run([sys.executable, str(checklist_script)], env=env, check=True)
+
     # 1. Update delta state first
     subprocess.run([sys.executable, str(DELTA_SCRIPT)], check=True)
 

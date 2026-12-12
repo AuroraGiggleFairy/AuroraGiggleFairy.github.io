@@ -1,0 +1,26 @@
+<AGF-2PurpleBook>
+
+
+
+	<!-- 1. CHANGE /TEMPLATES/ICONBUTTON PURPLEBOOKBORDER. -->
+	<!-- PURPLE BOOK PAGING ICON BORDER. SAME BUILD AS HUD PLUS TEMPLATES 2: THE BLACK RING IS THE PARENT AND THE ICON FACE IS THE CHILD DRAWN ON TOP, ALL INSIDE THE BUTTON SPRITE SO THE HOVER SCALE GROWS BOTH. ONLY BUTTONS WITH purplebookborder="true" SHOW IT. -->
+	<setattribute xpath="/templates/iconbutton" name="purplebookborder">false</setattribute>
+
+
+
+	<!-- 2. NEW SPRITE. PBBLACK. -->
+	<append xpath="/templates/iconbutton/sprite">
+		<sprite name="pbBlack" depth="1" pos="0,0" width="${width}" height="${height}" pivot="${pivot}" sprite="${sprite}" type="${type}" color="0,0,0,255" globalopacitymod="0" foregroundlayer="true" visible="${purplebookborder}">
+			<sprite name="pbRing0" depth="1" pos="-1,0" width="${width}" height="${height}" pivot="${pivot}" sprite="${sprite}" type="${type}" color="0,0,0,255" globalopacitymod="0" foregroundlayer="true"/>
+			<sprite name="pbRing1" depth="1" pos="1,0" width="${width}" height="${height}" pivot="${pivot}" sprite="${sprite}" type="${type}" color="0,0,0,255" globalopacitymod="0" foregroundlayer="true"/>
+			<sprite name="pbRing2" depth="1" pos="0,1" width="${width}" height="${height}" pivot="${pivot}" sprite="${sprite}" type="${type}" color="0,0,0,255" globalopacitymod="0" foregroundlayer="true"/>
+			<sprite name="pbRing3" depth="1" pos="0,-1" width="${width}" height="${height}" pivot="${pivot}" sprite="${sprite}" type="${type}" color="0,0,0,255" globalopacitymod="0" foregroundlayer="true"/>
+			<sprite name="pbRing4" depth="1" pos="-1,1" width="${width}" height="${height}" pivot="${pivot}" sprite="${sprite}" type="${type}" color="0,0,0,255" globalopacitymod="0" foregroundlayer="true"/>
+			<sprite name="pbRing5" depth="1" pos="1,1" width="${width}" height="${height}" pivot="${pivot}" sprite="${sprite}" type="${type}" color="0,0,0,255" globalopacitymod="0" foregroundlayer="true"/>
+			<sprite name="pbRing6" depth="1" pos="-1,-1" width="${width}" height="${height}" pivot="${pivot}" sprite="${sprite}" type="${type}" color="0,0,0,255" globalopacitymod="0" foregroundlayer="true"/>
+			<sprite name="pbRing7" depth="1" pos="1,-1" width="${width}" height="${height}" pivot="${pivot}" sprite="${sprite}" type="${type}" color="0,0,0,255" globalopacitymod="0" foregroundlayer="true"/>
+			<sprite name="pbFace" depth="10" pos="0,0" width="${width}" height="${height}" pivot="${pivot}" sprite="${sprite}" type="${type}" foregroundlayer="true" color="{% !btn_enabled ? color(${color_disabled}) : (defined('btn_selected') and btn_selected ? color(${color_selected}) : (btn_hovered ? color(${color_hovered}) : color(${color_default}) ) ) }"/>
+		</sprite>
+	</append>
+
+</AGF-2PurpleBook>

@@ -1,0 +1,1250 @@
+{
+  "AGF-VP-TreesPlus": {
+    "signature": "5afcd0bc1c36cd92ef5072ac8e3aac74702fd2fa1b13b3ca723fbdef5fc17efb",
+    "version": "3.0.2",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-4Modders-10IngredientSlots": {
+    "signature": "46d8cb212989f6c14cad1174ebb6368ad411c20d11f00e460e2dab128a9bfbe1",
+    "version": "1.0.2",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-4Modders-CustomWindowEnteringDuration": {
+    "signature": "caefc881536e2720f7b41d5095c721dfedcdc08032dd6b4d70a473233e890a5a",
+    "version": "1.0.1",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-4Modders-Fix4DestroyBiomeBadge": {
+    "signature": "076f00254020013edc83e2e64f20a7ae2241df370c5557a7e4f841d67e217593",
+    "version": "2.1.0",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-4Modders-Fix4RemoveItems": {
+    "signature": "a4123b77a868d4faddeba24792e9e0775e9641a6a75637059029a29abaae1c73",
+    "version": "1.0.1",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-4Modders-SkillPointCap": {
+    "signature": "2cf8ea53dbf0fe9511155797f2dcf52da0a25a86616bde299c37c2319854e62f",
+    "version": "1.0.1",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-BackpackPlus-060Slots": {
+    "signature": "431f509a46e8269b38d5ee8f55950f128a6642e6be70c7de47a01c5c3cbf4e75",
+    "version": "5.0.0",
+    "has_media": true,
+    "media_file": "AGF-BackpackPlus-060Slots_01.png"
+  },
+  "AGF-BackpackPlus-072Slots": {
+    "signature": "0693e2bb7a50b24c5cbbbb3ccf8be0da1273dff56c814f660e7966d8d1b5ef22",
+    "version": "5.0.0",
+    "has_media": true,
+    "media_file": "AGF-BackpackPlus-072Slots_01.png"
+  },
+  "AGF-BackpackPlus-084Slots": {
+    "signature": "80218d177a5234aab3e8e01b9c9a4bf7ee1938e593fca8da067705beedf857a3",
+    "version": "5.0.0",
+    "has_media": true,
+    "media_file": "AGF-BackpackPlus-084Slots_01.png"
+  },
+  "AGF-BackpackPlus-119Slots": {
+    "signature": "ed64fc84596b6ae238128aec61081794f7820eba04b715414880f129ebe60862",
+    "version": "3.0.0",
+    "has_media": true,
+    "media_file": "AGF-BackpackPlus-119Slots_01.png"
+  },
+  "AGF-HUDPlus-1Main": {
+    "signature": "90fd24a5ce906991a2c9d795ee4aa29d1475af488f7e4481ef1e762afaaa948b",
+    "version": "6.6.1",
+    "has_media": true,
+    "media_file": "AGF-HUDPlus-1Main_01.png"
+  },
+  "AGF-HUDPlus-BMCounter": {
+    "signature": "6493560ce836ad7b2060acab2a31e6bbba8e96ede4e0f9bed7ff390a5a85ed7b",
+    "version": "4.0.2",
+    "has_media": true,
+    "media_file": "AGF-HUDPlus-BMCounter_01.png"
+  },
+  "AGF-HUDPlus-HealthBars": {
+    "signature": "61027f3d1b64d809d6b4367f68a24c7b045578be7439413a315b796fc2ac8377",
+    "version": "5.0.1",
+    "has_media": true,
+    "media_file": "AGF-HUDPlus-HealthBars_01.png"
+  },
+  "AGF-HUDPlus-PurpleBook": {
+    "signature": "1726f6c329d2acc47cfd682e01328525ae7ba82004099f4fa51e9669f0bffd0b",
+    "version": "3.2.0",
+    "has_media": true,
+    "media_file": "AGF-HUDPlus-PurpleBook_01.png"
+  },
+  "AGF-HUDPlus-RemoveEnteringPopUp": {
+    "signature": "197b24a28a28dc800ac827942bce9780add360b0ae229983d65a13f09bf37ced",
+    "version": "2.1.1",
+    "has_media": true,
+    "media_file": "AGF-HUDPlus-RemoveEnteringPopUp_01.png"
+  },
+  "AGF-HUDPluszOther-RemoveWrittentormAlerts": {
+    "signature": "f303e3043a28af4557a77f7edc26ee07230ee11ea2f156c7fe571bb9c222f40d",
+    "version": "2.0.1",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-HUDPluszOther-SmallerInteractionPrompt": {
+    "signature": "70cc3f22b35dedd368e85836b28cf7382f9dde86f8bb3d9652fbc8f1028afb2c",
+    "version": "1.0.1",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-HUDPluszOther-TinyBuffsPopUp": {
+    "signature": "7b4816d5cca230dfdc72f4311330be1660fea66b757a648a4551aaeac90ea219",
+    "version": "1.0.1",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-NoEAC-AudioOptionsPlus": {
+    "signature": "bf3d71699972ee53d20f177461b3e78d111e6326014871e277a2e804615c3db6",
+    "version": "2.1.0",
+    "has_media": true,
+    "media_file": "AGF-NoEAC-AudioOptionsPlus_01.png"
+  },
+  "AGF-NoEAC-AutoRun": {
+    "signature": "09c1419549726d650845d7e358cf406f0516e022ce9f3945b2a55f99f79c284a",
+    "version": "2.2.0",
+    "has_media": true,
+    "media_file": "AGF-NoEAC-AutoRun_01.png"
+  },
+  "AGF-NoEAC-ConsoleOpacityMod": {
+    "signature": "e02c94309069e08d2dca50ea72ffe0136d3bfc057d0a59e2a44b17cca80756f1",
+    "version": "1.0.1",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-NoEAC-CosmeticLockIcon": {
+    "signature": "c0403f4db5aad67b69fe944162bebf72f718aa9a685336de5c6568a386051c58",
+    "version": "3.1.2",
+    "has_media": true,
+    "media_file": "AGF-NoEAC-CosmeticLockIcon_01.png"
+  },
+  "AGF-NoEAC-EnhancedAGF": {
+    "signature": "4784913640f429e16a9be3880cf0ef033ae50aec65104dbe51a0ac700df75454",
+    "version": "5.0.0",
+    "has_media": true,
+    "media_file": "AGF-NoEAC-EnhancedAGF_01.png"
+  },
+  "AGF-NoEAC-ExpandedInteractionPrompts": {
+    "signature": "5c59c8ff0b26f8c14f39fff30c705de7dc0ca51148bc929a8f765cdd3f096916",
+    "version": "1.1.1",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-NoEAC-FlightAssist": {
+    "signature": "a3ef451ebdd416955839607e3b8dd21194ed2ce7cd699aa5a86d4ae45faa93d3",
+    "version": "1.0.1",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-NoEAC-GlobalStormTracker": {
+    "signature": "788e1c3fef9bb9f316f1c25109f1cfb13e54ccd5f14d5cc97d6781cf80cc580b",
+    "version": "2.1.1",
+    "has_media": true,
+    "media_file": "AGF-NoEAC-GlobalStormTracker_01.png"
+  },
+  "AGF-NoEAC-ItemTypeIconColor": {
+    "signature": "4042a5b691210e00e20c68cda9d3ab8276eb9d355e49d426d32865e77696a17d",
+    "version": "1.0.3",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-NoEAC-LockableWorkstations": {
+    "signature": "70cf4db3220afa7ff8a610e3a59d8c3b3e555fd02677d6b37a4163a4fbd85bbd",
+    "version": "1.2.1",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-NoEAC-OpenAllButton": {
+    "signature": "2a3832e9207bb199a157c310cb1201ed8e7c706afeeb36e8ecbb1e0217487380",
+    "version": "2.0.1",
+    "has_media": true,
+    "media_file": "AGF-NoEAC-OpenAllButton_01.png"
+  },
+  "AGF-NoEAC-ScreamerAlert": {
+    "signature": "ca96f3296a79b78248cc77e7296d0574841432893468b30c119e3ad23797882d",
+    "version": "2.3.3",
+    "has_media": true,
+    "media_file": "AGF-NoEAC-ScreamerAlert_01.png"
+  },
+  "AGF-NoEAC-SortingBox": {
+    "signature": "fdffde3c9b36ed6e62af6c958d3e1b1efc9c42fbb82ef84c3da78783094c590d",
+    "version": "1.0.6",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-NoEAC-Toolbelt12Slots": {
+    "signature": "2d1743fb2f730906f538ba1b904bb962c9a90f52d8087cb2b6da9353de8eef24",
+    "version": "2.3.0",
+    "has_media": true,
+    "media_file": "AGF-NoEAC-Toolbelt12Slots_01.png"
+  },
+  "AGF-VP-AdminModdingSupport": {
+    "signature": "e97de80a8f0003e55bd7ad0fdba11b6f35965d38bdc068d5e48378eb0612f81c",
+    "version": "2.0.0",
+    "has_media": true,
+    "media_file": "AGF-VP-AdminModdingSupport_01.png"
+  },
+  "AGF-VP-AlternativeRecipes": {
+    "signature": "b2d3991913fca30db013daf1d284fb524969bc9ce6308801b3ac3c53a3412159",
+    "version": "2.0.0",
+    "has_media": true,
+    "media_file": "AGF-VP-AlternativeRecipes_01.png"
+  },
+  "AGF-VP-AmmoDisassembly": {
+    "signature": "7661cd358ce34965a112add4c2a4dc607741ee1c1450a149a08917ca546f72b1",
+    "version": "2.0.1",
+    "has_media": true,
+    "media_file": "AGF-VP-AmmoDisassembly_01.png"
+  },
+  "AGF-VP-ApiaryPlus": {
+    "signature": "c2a5debd06bb82648ca0dd64d3edcfd33d1d0977c254d63571c1bb990d6648e7",
+    "version": "1.0.4",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-VP-ArcheryFeathersChange": {
+    "signature": "833f75b081081b4bb5ae976a9ed5ee5755f6e2373afe28e8bf0903f444ef9d98",
+    "version": "2.0.0",
+    "has_media": true,
+    "media_file": "AGF-VP-ArcheryFeathersChange_01.png"
+  },
+  "AGF-VP-ArmorHarvestMods": {
+    "signature": "1bfcfbe50f2a623a511c79af157ad32813275c5355b4a2d84bc208aaa3c4db9e",
+    "version": "2.1.1",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-VP-AutomobilesRespawn": {
+    "signature": "07ce41b55ca710ebb4f694c2eb07b7c3125ff4b923191432ac81069f420e4007",
+    "version": "4.1.1",
+    "has_media": true,
+    "media_file": "AGF-VP-AutomobilesRespawn_01.png"
+  },
+  "AGF-VP-BedrollPlus": {
+    "signature": "281b4adde05673797277189f309cc14b20e6e1aacd9d59371a2916003ba2cefa",
+    "version": "2.1.1",
+    "has_media": true,
+    "media_file": "AGF-VP-BedrollPlus_01.png"
+  },
+  "AGF-VP-BetterEggChance": {
+    "signature": "847101ca93fbe41808db788e3f564c4e0418a9f7a2b1241dabc0c437ce2d9cf8",
+    "version": "3.1.1",
+    "has_media": true,
+    "media_file": "AGF-VP-BetterEggChance_01.png"
+  },
+  "AGF-VP-BreakItGetIt": {
+    "signature": "cd67b0c9440cda8fd51323cb66706f8ecab0b2c7a2a170a5ac7e7b56e587f2f1",
+    "version": "2.2.0",
+    "has_media": true,
+    "media_file": "AGF-VP-BreakItGetIt_01.png"
+  },
+  "AGF-VP-BuyTraderVendingMachines": {
+    "signature": "f157877ba5c47f466d578d7d1f519e651c00f7c92007a4ff2eb3b2e9922e2b5f",
+    "version": "3.0.3",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-VP-CraftSewingKits": {
+    "signature": "6886c3016d099b77dfe404690be850851a48b9fcbcf719cea175026409ff203b",
+    "version": "2.1.1",
+    "has_media": true,
+    "media_file": "AGF-VP-CraftSewingKits_01.png"
+  },
+  "AGF-VP-CraftStackEngBattCells": {
+    "signature": "fd9b1c48da78934851df201efb63e760f6285b589fbd71ce60d9706895be1b74",
+    "version": "4.0.0",
+    "has_media": true,
+    "media_file": "AGF-VP-CraftStackEngBattCells_01.png"
+  },
+  "AGF-VP-CraftVitamins": {
+    "signature": "d94fe81184033255feb28cc810fd245cfd2787ff84117579f8ff2ab289ef1144",
+    "version": "2.1.2",
+    "has_media": true,
+    "media_file": "AGF-VP-CraftVitamins_01.png"
+  },
+  "AGF-VP-DecorationBlock": {
+    "signature": "637f0e88a6cbfd3374d04d39df917f514ea2560c35208a4eff3327668759b0f8",
+    "version": "3.0.3",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-VP-DewsPlus": {
+    "signature": "df0525c8b4ea530d2a0f137182c0f8fe763d22b6bb4e045811a59089b0484801",
+    "version": "2.4.3",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-VP-DoorsPlus": {
+    "signature": "4c47564135e34019193953a620e5c3eb08c57bc826359b88c4a10e465109a6cf",
+    "version": "4.0.1",
+    "has_media": true,
+    "media_file": "AGF-VP-DoorsPlus_01.png"
+  },
+  "AGF-VP-DrinkableAcid": {
+    "signature": "aa2998324fdc7b7a5b5655636d040823465a2c37b582186e0d33d50010d2dbbb",
+    "version": "3.0.1",
+    "has_media": true,
+    "media_file": "AGF-VP-DrinkableAcid_01.png"
+  },
+  "AGF-VP-DyesPlus": {
+    "signature": "d96a2b79c78046cfaef36a46143e07347069dc8b482d31ad9a343c1ec405dddd",
+    "version": "4.1.0",
+    "has_media": true,
+    "media_file": "AGF-VP-DyesPlus_01.png"
+  },
+  "AGF-VP-FarmingPlus": {
+    "signature": "ee13a1950a512785dd3ae5e7d498ec9d892db7057b30bf3b9e48c2e755165221",
+    "version": "5.6.3",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-VP-FloraHarvester": {
+    "signature": "e3a18a8f4778fccca8f2c56b1bbc087ca13e5b74530fe735b67f0f9b7f043c3a",
+    "version": "3.0.2",
+    "has_media": true,
+    "media_file": "AGF-VP-FloraHarvester_01.png"
+  },
+  "AGF-VP-FuelBurnPlus": {
+    "signature": "0e307dd362a543b7ccef961bf0241ee61a4770b27d75054a795cd69d55b6d12c",
+    "version": "3.1.2",
+    "has_media": true,
+    "media_file": "AGF-VP-FuelBurnPlus_01.png"
+  },
+  "AGF-VP-MasterTool": {
+    "signature": "649d080fc9e8e7004e68cc5a0f555bc5cd84d122c1418c238da7204cb8377a06",
+    "version": "7.1.2",
+    "has_media": true,
+    "media_file": "AGF-VP-MasterTool_01.png"
+  },
+  "AGF-VP-MaxLevel500": {
+    "signature": "d4c4a840131ae43c48f2d0a710094f3c6eab5c701bbcd42537b994e356134247",
+    "version": "3.1.1",
+    "has_media": true,
+    "media_file": "AGF-VP-MaxLevel500_01.png"
+  },
+  "AGF-VP-MedicationNoInsectSlow": {
+    "signature": "28fe396fd7fcd202e75042d173db384c9b866a1f7642a8782db2c49e7d7820be",
+    "version": "1.1.1",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-VP-MiningPlus": {
+    "signature": "c67b5eb5e6c497828b667c733be06a2d54224a74642287bf14ee9de432ca4628",
+    "version": "2.0.1",
+    "has_media": true,
+    "media_file": "AGF-VP-MiningPlus_01.png"
+  },
+  "AGF-VP-Mod988": {
+    "signature": "67b6868d7a477b4e2258465297f7111f1a060dc4631c9eeb831413e48236e3dd",
+    "version": "3.0.0",
+    "has_media": true,
+    "media_file": "AGF-VP-Mod988_01.png"
+  },
+  "AGF-VP-ModBundling": {
+    "signature": "f05bbebfae5944451362c0cc025aac653f8843014498c48781a262a369c9ffe9",
+    "version": "1.0.2",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-VP-ModSlotsPlus": {
+    "signature": "022206ec923f11616a25d4d1f9562f50847655d809a7f4aca8a0aacd8d3410a1",
+    "version": "4.1.2",
+    "has_media": true,
+    "media_file": "AGF-VP-ModSlotsPlus_01.png"
+  },
+  "AGF-VP-PaintbrushPlus": {
+    "signature": "5c546f0c9a98718a44d93885604482d58e4c4a20dd3de70620a1f3b23bf3c247",
+    "version": "3.0.0",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-VP-PickupLanternsPlus": {
+    "signature": "238b50f26ac3346657c591e72828c1b6a8352acda3d0d1c7e837ae86a4241744",
+    "version": "3.1.1",
+    "has_media": true,
+    "media_file": "AGF-VP-PickupLanternsPlus_01.png"
+  },
+  "AGF-VP-PlayerResetQuests": {
+    "signature": "4026c2de9b7d91bc0e923262f7ab7d49c607bca0950132b4d307ce8f80b3a5ff",
+    "version": "3.1.1",
+    "has_media": true,
+    "media_file": "AGF-VP-PlayerResetQuests_01.png"
+  },
+  "AGF-VP-PlayerVendingMachinesPlus": {
+    "signature": "a26e1ef3a069a27088b168228f14a5dacc02a2b633d115c21bf733c04bc7e7fd",
+    "version": "1.0.1",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-VP-PumpkinsPlus": {
+    "signature": "3709559edea9a8278a3251ede0144afafb4612cf2a1bf5ac1f567bcc6514a198",
+    "version": "2.0.5",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-VP-QuickStart": {
+    "signature": "36b5c710057cac9cee1575e5f28d09c90c7e4bf58d8ba7c21e0d90fe89f0eb40",
+    "version": "2.0.1",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-VP-RebundleBundles": {
+    "signature": "23f13f1dc0665326f7092742363ec6b1b33be42f5342c3394b450755fb0480cc",
+    "version": "2.1.2",
+    "has_media": true,
+    "media_file": "AGF-VP-RebundleBundles_01.png"
+  },
+  "AGF-VP-RecipeRottingFlesh": {
+    "signature": "ba485a99359e04b1f98c9fa38fcbce791593a88e78a0bcbcc643fc163fbd3be2",
+    "version": "2.0.0",
+    "has_media": true,
+    "media_file": "AGF-VP-RecipeRottingFlesh_01.png"
+  },
+  "AGF-VP-RenamesAlphabeticalSort": {
+    "signature": "00f53b2c0bd7b3d0ef51eb7fc1dcb128aaf8302683de3630b1acb2210e52c692",
+    "version": "2.0.5",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-VP-RestorePowerAnyTime": {
+    "signature": "84edd90b503fcbd3675d7a9a765cf7f664dd587e20a7de7e6112efdc3bd964b1",
+    "version": "2.1.1",
+    "has_media": true,
+    "media_file": "AGF-VP-RestorePowerAnyTime_01.png"
+  },
+  "AGF-VP-ScrapBatts4Acid": {
+    "signature": "35a6d4c6625a3cb0a8ebc6c4b8d5f202e3f68fd484dd4e98949c85a802d6f602",
+    "version": "2.1.1",
+    "has_media": true,
+    "media_file": "AGF-VP-ScrapBatts4Acid_01.png"
+  },
+  "AGF-VP-ScrapEquipmentFaster": {
+    "signature": "415eb95be1f8eb63a35688751dd7f8cd5c375e65995c2eb1cb9e54d079c0b909",
+    "version": "2.1.1",
+    "has_media": true,
+    "media_file": "AGF-VP-ScrapEquipmentFaster_01.png"
+  },
+  "AGF-VP-SimplifiedStacks": {
+    "signature": "f70858eb11264c8da5146159ced8f869dc613b200ad1d73e23dd84dd8e131c4c",
+    "version": "2.1.2",
+    "has_media": true,
+    "media_file": "AGF-VP-SimplifiedStacks_01.png"
+  },
+  "AGF-VP-SmeltingPlus": {
+    "signature": "8d7d10174c254e0e7fd130b6e1d2f1d20a335e9e76de01040c32f148b2ed6a49",
+    "version": "3.0.1",
+    "has_media": true,
+    "media_file": "AGF-VP-SmeltingPlus_01.png"
+  },
+  "AGF-VP-StayLongerAnimalCorpse": {
+    "signature": "5ffcf3e770bec002e1c2e6053860d04d48be7225118a15a1ab08991d1de2f52f",
+    "version": "3.1.1",
+    "has_media": true,
+    "media_file": "AGF-VP-StayLongerAnimalCorpse_01.png"
+  },
+  "AGF-VP-StayLongerPlayerBackpack": {
+    "signature": "a8c9d21bd927dde482f732c5db326a293f5ac1d939a89d4c35e04c35b6e5de00",
+    "version": "3.1.1",
+    "has_media": true,
+    "media_file": "AGF-VP-StayLongerPlayerBackpack_01.png"
+  },
+  "AGF-VP-StayLongerZombieLoot": {
+    "signature": "3469aec8bf6ef7ea8e6873adcd68ba4d3031704869465154159ee5e311cb5666",
+    "version": "2.0.2",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-VP-TacticalRiflePlus": {
+    "signature": "64746928c009e461ec7a6a9c854d9b650550bbeff0d92ee08a279eb0dc805cbd",
+    "version": "3.0.0",
+    "has_media": true,
+    "media_file": "AGF-VP-TacticalRiflePlus_01.png"
+  },
+  "AGF-VP-TraderAlwaysOpen": {
+    "signature": "df7b6802a02c69eac9990d8ffe354fd3ab0de4488360e83f38cfa681e3eb258f",
+    "version": "2.0.2",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-VP-TraderCostlierPrices": {
+    "signature": "8c6642dd6fc2e98d7b93e2e0abbf36232559c04507a53531a35cdacd3dff4145",
+    "version": "1.0.1",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-VP-TraderSellsMoreBooks": {
+    "signature": "91a37d17249477493a416a73a46512af2d570597402f797697fb0542f385da5c",
+    "version": "3.0.1",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-VP-TradersRestockEvery2Days": {
+    "signature": "467de1f5031499a07dd1451d742629eedfd40401e9f7ca04e4085b752b0ac2da",
+    "version": "1.0.1",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-VP-VehiclePerformance": {
+    "signature": "c027214aed7f3857893eaa1b7a7a6216c0ccd1ebc1c809f49ec4564b2fc7dada",
+    "version": "2.1.1",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-VP-VehiclesExtraSeating": {
+    "signature": "bf7c77407fc227883d532335ac5d312fe8bd06c898eee063c659ca023f3210c3",
+    "version": "2.1.1",
+    "has_media": true,
+    "media_file": "AGF-VP-VehiclesExtraSeating_01.png"
+  },
+  "AGF-VP-VehicleStoragePlus": {
+    "signature": "39b179c25698478ab945ce41c02cc51639c80a946c1968f3208e0cacbf98cfff",
+    "version": "3.1.1",
+    "has_media": true,
+    "media_file": "AGF-VP-VehicleStoragePlus_01.png"
+  },
+  "AGF-VP-WriteStoryOnCrate": {
+    "signature": "7a081f4691d13d968fcce3c58c5cfcda69b29d43c23a103fdae93380d5765d10",
+    "version": "1.0.1",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-VP-XPDeathPenaltyReduction": {
+    "signature": "70077976af09aefc51cec2ca6efb44cb8a042a83d149b231552f94df2c92ff8d",
+    "version": "2.0.1",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-VP-ZombieBiomeSpawning": {
+    "signature": "1bf9cbe6eed182d7e656aef8f4891acfda6f9af0393002a1e992a5c7ed17d1af",
+    "version": "3.0.1",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-VP-ZombieCorpseLeaveQuicker": {
+    "signature": "0c621a44a456c7b22607ae57c74efe0d2d7f0bb14c96933cd10efc9e45830211",
+    "version": "3.1.1",
+    "has_media": true,
+    "media_file": "AGF-VP-ZombieCorpseLeaveQuicker_01.png"
+  },
+  "AGF-VP-ZombieLargerHordes": {
+    "signature": "71f620ce73ce2e92724b6ec0996b448e44d6d2038f19c7472984de2164e584dd",
+    "version": "2.0.2",
+    "has_media": false,
+    "media_file": ""
+  },
+  "zzzAGF-Special-Compatibilities": {
+    "signature": "e77b5c9795d73e17b9415b9c661b3d5fd6113f236fc9aa0c65dda73522b4be15",
+    "version": "5.3.0",
+    "has_media": true,
+    "media_file": "zzzAGF-Special-Compatibilities_01.png"
+  },
+  "AGF-VP-LargerStorageOption": {
+    "signature": "5dd5a8c1252124980036692c7feb14f9773ce1ed8a8d4641f7a3a3fb0e4fec17",
+    "version": "1.2.0",
+    "has_media": true,
+    "media_file": "AGF-VP-LargerStorageOption_01.png"
+  },
+  "zzzAGF-Special-LocalizationPatches": {
+    "signature": "1b2a970f25bb8d9fca00ca1a1759c0b9e87013c086a01525ca89fb141f25a4d7",
+    "version": "1.0.2",
+    "has_media": true,
+    "media_file": "zzzAGF-Special-LocalizationPatches_01.png"
+  },
+  "AGF-HUDPlus-Weekday": {
+    "signature": "f132503267d752e36ee77332c6dc230c38746f50ed4c15a7cae8c672492d1090",
+    "version": "3.1.3",
+    "has_media": true,
+    "media_file": "AGF-HUDPlus-Weekday_01.png"
+  },
+  "zzzAGF-Requested-LootStaysOnEmpty": {
+    "signature": "74e42340ed33f668afcbe7f8de356a58e2f02f1ca6b957ece35238076c24aa2a",
+    "version": "1.0.4",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-HUDPlus-VisualEntityTracker": {
+    "signature": "ab54f387719b9a8652ee5988369abdf6885ea8e6fae6746f40d15aaad37f393a",
+    "version": "1.1.1",
+    "has_media": true,
+    "media_file": "AGF-HUDPlus-VisualEntityTracker_01.png"
+  },
+  "AGF-Requested-SmallerInteractionPrompt": {
+    "signature": "17646409f4deff20a8077b181b8f214bb7bc02cd49b9ab3a1b98f43a5b157681",
+    "version": "2.0.0",
+    "has_media": true,
+    "media_file": "AGF-Requested-SmallerInteractionPrompt_01.png"
+  },
+  "AGF-Requested-TinyBuffsPopUp": {
+    "signature": "0ccfa95a1f52ecb7c36de11a6554bdebf53179dfbbf35b02d32bfa7cb2885bf0",
+    "version": "2.0.0",
+    "has_media": true,
+    "media_file": "AGF-Requested-TinyBuffsPopUp_01.png"
+  },
+  "AGF-NoEAC-SmeltTimerOption": {
+    "signature": "947e0451ac217c50d25982762570c241611269932502acc9b0f4bc7a0fba9738",
+    "version": "1.1.0",
+    "has_media": true,
+    "media_file": "AGF-NoEAC-SmeltTimerOption_01.png"
+  },
+  "AGF-NoEAC-FuelAutoShutOff": {
+    "signature": "6b668fc9435a4af952de6527e0eb065064623580b8894615a3e11d63605b621b",
+    "version": "1.0.0",
+    "has_media": true,
+    "media_file": "AGF-NoEAC-FuelAutoShutOff_01.png"
+  },
+  "AGF-NoEAC-MapPlus": {
+    "signature": "043850aa3b2b1dc7ac3d2946a91e09ea27fbb1f24dfefc73082922ca82be0138",
+    "version": "1.1.2",
+    "has_media": true,
+    "media_file": "AGF-NoEAC-MapPlus_01.png"
+  },
+  "AGF-NoEAC-HideDLCCosmetics": {
+    "signature": "8410dbd99aace39f926cb5f214d142c6c87807aab70def21e2513343097dfc9a",
+    "version": "1.1.0",
+    "has_media": true,
+    "media_file": "AGF-NoEAC-HideDLCCosmetics_01.png"
+  },
+  "AGF-4Modders-Fix4PerkPageReset": {
+    "signature": "bdcef17aefc37dcdfcca6c04c6c4806fa57a2cbc05f8f77794fbdd523e198b13",
+    "version": "1.0.0",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-NoEAC-VisualEntityTrackerAddon": {
+    "signature": "b6a9ab6029a5e56c268a5ca8cba5b2a6812bc74e262ae149e70abb2b6887b4c3",
+    "version": "1.0.0",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-NoEAC-PartyGroupPlus": {
+    "signature": "a535934976181b038d4bf4ca3cc3c32890628274355521d674b4436d0f08c57b",
+    "version": "1.2.0",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-VPS-SortingCart": {
+    "signature": "426fd50935804aa4136a86d326b534995f6cb06d568650fd3dd6ab0e3a703d9e",
+    "version": "2.1.0",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-NoEAC-GyroFlightModes": {
+    "signature": "c63845757fa09b5c3e13f9b1787e6bed409609d948fcd45193b058a45ab55c4a",
+    "version": "1.0.1",
+    "has_media": true,
+    "media_file": "AGF-NoEAC-GyroFlightModes_01.png"
+  },
+  "AGF-VPS-HonkOpensYourDoors": {
+    "signature": "cefafa68b78b89d644e528c642c348ca35246c10019f59c3c7acead0022d9e17",
+    "version": "1.0.1",
+    "has_media": true,
+    "media_file": "AGF-VPS-HonkOpensYourDoors_01.png"
+  },
+  "AGF-VP-HelpfulRenames": {
+    "signature": "ac840403e0faec44317cabab453a498215e833b703f26ca5c9ff16e72d69e44d",
+    "version": "3.0.0",
+    "has_media": false,
+    "media_file": ""
+  },
+  "zzzAGF-Special-NoEACCompatibilities": {
+    "signature": "1b31388d12f91d19aa7c4cfca0d054c4758dcce6719f0177d0ab33ce5f92e3f9",
+    "version": "1.0.0",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-VP-zHelpfulRenames": {
+    "signature": "b0ab1e3b482a67855092616ca64b67941c58c2ea6cefa0425f608cbe69ec667c",
+    "version": "3.0.1",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-Requested-AnimalTrackerAlwaysOn": {
+    "signature": "604e428aa39e18e98cf082aa575536fa4d22074d5941de8783e8052e65e9a697",
+    "version": "1.0.0",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-VPS-FuelAutoShutOff": {
+    "signature": "2f65bb8a8af5c561b3ad5e580e166ce8f5f7c248418f7129e9e92f789acd2996",
+    "version": "1.1.0",
+    "has_media": true,
+    "media_file": "AGF-VPS-FuelAutoShutOff_01.png"
+  },
+  "AGF-VPS-GlobalStormTracker": {
+    "signature": "1050640aaf64fecc2865541e3288d70a0bc10cacfdd88acd0ddefd600852ad6f",
+    "version": "2.1.2",
+    "has_media": true,
+    "media_file": "AGF-VPS-GlobalStormTracker_01.png"
+  },
+  "AGF-VPS-ScreamerAlert": {
+    "signature": "7133a791439f554389089c1f8641874b770a4092d9a03e196f1978e680bcbf33",
+    "version": "2.3.4",
+    "has_media": true,
+    "media_file": "AGF-VPS-ScreamerAlert_01.png"
+  },
+  "AGF-VPS-VisualEntityTrackerAddon": {
+    "signature": "ac37f06f6add2ff543d235400ba040b07d8fd61323ea4709b055081c219af8ae",
+    "version": "1.0.1",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-VPS-LootTimerHolds": {
+    "signature": "9744d0d5360324e15178761a2326cba744e611c8dbd8c0eaa18c5da6f060ba2b",
+    "version": "1.0.0",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-V3-ADMIN-Fix4DestroyBiomeBadge": {
+    "signature": "9c4dafeb893885d1c5178112911e2e37a2b6c9498e0d2d228022f7fde6b2a313",
+    "version": "2.1.1",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-V3-ADMIN-Fix4PerkPageReset": {
+    "signature": "902f293bef3e3cb6d436014a53d44a0e6d7d6b4be8665e09519caa9859fa4b7e",
+    "version": "1.0.1",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-V3-BOTH-PartyGroupPlus": {
+    "signature": "131510dd1dabccacf731172fed2e4a2da70a72444923801329398c26b04e3b27",
+    "version": "1.2.5",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-V3-SERVER-3VisualEntityTrackerAddon": {
+    "signature": "a1a56a6ffa2730303fce67a76af73e5b8e8667927b2bfc725d81d92d32482a1f",
+    "version": "1.0.2",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-V3-SERVER-AnimalTrackerAlwaysOn": {
+    "signature": "d3685f4a201415be216071c266c053b31b41239364a8a5ca1a85adc5ea419186",
+    "version": "1.0.1",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-V3-SERVER-LootTimerHolds": {
+    "signature": "cee8b0e7aa0d6508c19769beab706f3866e5d98b05dfbd6eca2bc0193d849e67",
+    "version": "1.0.2",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-V3-SERVER-PaintbrushPlus": {
+    "signature": "57987c1d3659143820589339f7fafe9ddb43138ca267a813915428bf9bca7a10",
+    "version": "3.0.1",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-V3-SERVER-SortingCart": {
+    "signature": "a4ee53662a702c02b50a703c5682e67ba08b2fbd2b0d94aaee81e1753ef1163b",
+    "version": "2.1.2",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-V3-SERVER-VehiclePerformance": {
+    "signature": "8732282fec2043ee5c54301a4cba72b391822c3754cfba42c9b96c81be3ebe57",
+    "version": "2.1.2",
+    "has_media": false,
+    "media_file": ""
+  },
+  "zzzAGF-V3-SERVER-HelpfulRenames": {
+    "signature": "f49c2f1b3f91b0af7b48961a6812f4cd3c5c24754041b21ee33e9ba81c2532a1",
+    "version": "3.0.2",
+    "has_media": false,
+    "media_file": ""
+  },
+  "zzzAGF-V3-SERVER-LootStaysOnEmpty": {
+    "signature": "843e4826a98000c4d98af6c8b7c2558f3a4d857f2b5d028fb753a2fe49789184",
+    "version": "1.0.5",
+    "has_media": false,
+    "media_file": ""
+  },
+  "0AGF-V3-CLIENT-LawnTractorPatchGuard": {
+    "signature": "b09a3fb8023a413c158f5e65ecb95b359ecc51ce806b82b9f8a6b6c99f68ac9b",
+    "version": "1.0.1",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-V3-BOTH-CosmeticLockIcon": {
+    "signature": "a3d7328338516e068c200391ff55eca91d06c90bc24ac708c16d99a94fb10558",
+    "version": "3.1.4",
+    "has_media": true,
+    "media_file": "CosmeticLockIcon_01.png"
+  },
+  "AGF-V3-BOTH-GyroFlightModes": {
+    "signature": "c63f132a3f68968d62c205b6f07600c259c2c6cc663234f28e2ca8dca7d8abb5",
+    "version": "1.0.2",
+    "has_media": true,
+    "media_file": "GyroFlightModes_01.png"
+  },
+  "AGF-V3-BOTH-Toolbelt12Slots": {
+    "signature": "12b39cae8d62ed0253e76b850c20f7d0ecb66926f7ca4189f191465b784112b3",
+    "version": "2.3.1",
+    "has_media": true,
+    "media_file": "Toolbelt12Slots_01.png"
+  },
+  "AGF-V3-CLIENT-AudioOptionsPlus": {
+    "signature": "8a12154781ac3976cfeea16a5e303f6626b49ec2b5422c0a6dc19d4138198b7e",
+    "version": "2.1.1",
+    "has_media": true,
+    "media_file": "AudioOptionsPlus_01.png"
+  },
+  "AGF-V3-CLIENT-AutoRun": {
+    "signature": "0a9a55d4fb06c977252c83536b5a912435d3ffb765c1e5233994750bae041e9e",
+    "version": "2.2.1",
+    "has_media": true,
+    "media_file": "AutoRun_01.png"
+  },
+  "AGF-V3-CLIENT-ConsolePlus": {
+    "signature": "4fb2efd057f79b3b48a9881ef19b7b9ea402a6eb6331d51514f6f026d16158ce",
+    "version": "1.0.2",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-V3-CLIENT-EnhancedAGF": {
+    "signature": "3c839ce006427d6b39ca9864400cb7af3e3a86f0d4c121b36cd9209f52f264db",
+    "version": "5.1.1",
+    "has_media": true,
+    "media_file": "EnhancedAGF_01.png"
+  },
+  "AGF-V3-CLIENT-HideDLCCosmetics": {
+    "signature": "823184ec17b6c4e776a9c8b83fdeaec5d03fdd631634649558ef3d2ab72cd4fd",
+    "version": "1.2.0",
+    "has_media": true,
+    "media_file": "HideDLCCosmetics_01.png"
+  },
+  "AGF-V3-CLIENT-MapPlus": {
+    "signature": "e974dccfae81fc19c229c328939e556216ca69ff0533f4d1c8f1548f8de49cbd",
+    "version": "1.1.3",
+    "has_media": true,
+    "media_file": "MapPlus_01.png"
+  },
+  "AGF-V3-CLIENT-OpenAllButton": {
+    "signature": "c8dbe5634086f9655f0981a8eacd9fa557e6d4115fefc83c095b9f1c4a3cb91d",
+    "version": "2.0.2",
+    "has_media": true,
+    "media_file": "OpenAllButton_01.png"
+  },
+  "AGF-V3-CLIENT-SmeltTimerOption": {
+    "signature": "b320444cded28e1eb7d7b235c382f302ad7d7f40305d2b7c31eb3727245b195c",
+    "version": "1.1.1",
+    "has_media": true,
+    "media_file": "SmeltTimerOption_01.png"
+  },
+  "AGF-V3-SERVER-1HUDPlus": {
+    "signature": "68b8e77adf39449e6b22ed03778c38230d8f944a6972772d50d33939f62ffc56",
+    "version": "6.6.2",
+    "has_media": true,
+    "media_file": "1HUDPlus_01.png"
+  },
+  "AGF-V3-SERVER-2BMCounter": {
+    "signature": "6015e071f2a10144a271a4d6e758fa3a715c13889cc4ee5bfc7dce7cbb9de0fe",
+    "version": "4.0.5",
+    "has_media": true,
+    "media_file": "2BMCounter_01.png"
+  },
+  "AGF-V3-SERVER-2PurpleBook": {
+    "signature": "5da3fced83d21abdae6bd60b951c3215a0bf188bf3f3aac037b15bfe9de1c6fe",
+    "version": "3.3.1",
+    "has_media": true,
+    "media_file": "2PurpleBook_01.png"
+  },
+  "AGF-V3-SERVER-2RemoveEnteringPopUp": {
+    "signature": "4a09e217386d2806ea33cf926ce1553bcf3cbe3943f16bbd13d78cd382fe2b0b",
+    "version": "2.1.2",
+    "has_media": true,
+    "media_file": "2RemoveEnteringPopUp_01.png"
+  },
+  "AGF-V3-SERVER-2VisualEntityTracker": {
+    "signature": "daa70d460e7f52e9df2d1c3ea7c7308e0a879e2725b51a36d23832b944efe7e5",
+    "version": "1.2.0",
+    "has_media": true,
+    "media_file": "2VisualEntityTracker_01.png"
+  },
+  "AGF-V3-SERVER-2Weekday": {
+    "signature": "eb9b931263bf4798d522573af542caddbe076022ad2163661254bf98cbd7e122",
+    "version": "3.1.4",
+    "has_media": true,
+    "media_file": "2Weekday_01.png"
+  },
+  "AGF-V3-SERVER-AdminModdingSupport": {
+    "signature": "3dc893cf3aced8984c6bb6f54a8706a2eda6bc6ffed271ff857cf8ffb9ecf159",
+    "version": "2.0.1",
+    "has_media": true,
+    "media_file": "AdminModdingSupport_01.png"
+  },
+  "AGF-V3-SERVER-AlternativeRecipes": {
+    "signature": "c854340532983ba6ea0cba336fde626e3386244800e31bbd643a4048a9ec4795",
+    "version": "2.0.1",
+    "has_media": true,
+    "media_file": "AlternativeRecipes_01.png"
+  },
+  "AGF-V3-SERVER-AmmoDisassembly": {
+    "signature": "7de68fb8bd058591955ef5ad7b978a806ca597e58b64177343c938d16bdf3ad1",
+    "version": "2.0.2",
+    "has_media": true,
+    "media_file": "AmmoDisassembly_01.png"
+  },
+  "AGF-V3-SERVER-ArcheryFeathersChange": {
+    "signature": "8d54aa1d2274a005d763f59874153eea496461b45a87422b762b81ed73af52dd",
+    "version": "2.0.1",
+    "has_media": true,
+    "media_file": "ArcheryFeathersChange_01.png"
+  },
+  "AGF-V3-SERVER-AutomobilesRespawn": {
+    "signature": "5bf513a8796e680c9295c289651a614b7c707e15f7e9fc4d496c53a933494700",
+    "version": "4.1.3",
+    "has_media": true,
+    "media_file": "AutomobilesRespawn_01.png"
+  },
+  "AGF-V3-SERVER-BedrollPlus": {
+    "signature": "861985917d3c2f0d82500a803457a81fc04dc103fc35fc01011879f97de0b652",
+    "version": "2.1.2",
+    "has_media": true,
+    "media_file": "BedrollPlus_01.png"
+  },
+  "AGF-V3-SERVER-BetterEggChance": {
+    "signature": "a1d5e4be8951f0e16191300169b9cd4345822f0f8821ab0ede623e6a51e5a148",
+    "version": "3.1.2",
+    "has_media": true,
+    "media_file": "BetterEggChance_01.png"
+  },
+  "AGF-V3-SERVER-BreakItGetIt": {
+    "signature": "15e43927e4466a1570a0f22c85767dd9f203c59807cd434f70c9667ab90c8dd7",
+    "version": "2.2.1",
+    "has_media": true,
+    "media_file": "BreakItGetIt_01.png"
+  },
+  "AGF-V3-SERVER-CraftSewingKits": {
+    "signature": "6b89c33e0095f4d99a2dd0c5cad3f4cc84b7271f068201e0d52f2839f3849fd3",
+    "version": "2.1.2",
+    "has_media": true,
+    "media_file": "CraftSewingKits_01.png"
+  },
+  "AGF-V3-SERVER-CraftStackEngBattCells": {
+    "signature": "e179753ff91715b241afcf120443de420b266648a56f1add4fa24a4959c28b07",
+    "version": "4.0.2",
+    "has_media": true,
+    "media_file": "CraftStackEngBattCells_01.png"
+  },
+  "AGF-V3-SERVER-CraftVitamins": {
+    "signature": "98fe46274d5cb28be1523f3cbd3a3118cbbc414786e0c9b83dcf3a5028c05fe8",
+    "version": "2.1.4",
+    "has_media": true,
+    "media_file": "CraftVitamins_01.png"
+  },
+  "AGF-V3-SERVER-DecorationBlock": {
+    "signature": "834b7d6f77e0e1bfaba93f53c40466d2d8b69bb7b87f1a86292952f509229af7",
+    "version": "3.0.4",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-V3-SERVER-DoorsPlus": {
+    "signature": "d1a607d788b56c1aeed46bc4e361d38225677603872b5e6ab960fe590803d88a",
+    "version": "4.0.2",
+    "has_media": true,
+    "media_file": "DoorsPlus_01.png"
+  },
+  "AGF-V3-SERVER-DrinkableAcid": {
+    "signature": "491d7251a2c527f3a5c193e847ac0a1f803075ddd3defc5670989ff582529e8e",
+    "version": "3.0.2",
+    "has_media": true,
+    "media_file": "DrinkableAcid_01.png"
+  },
+  "AGF-V3-SERVER-DyesPlus": {
+    "signature": "8f4a2131b178b1950ff0aec2a69a434d85f1c49f1b308c5845daa3ee90cf1fb4",
+    "version": "4.1.1",
+    "has_media": true,
+    "media_file": "DyesPlus_01.png"
+  },
+  "AGF-V3-SERVER-FloraHarvester": {
+    "signature": "8e775dfbe9da802d919f8383666fb2abc269283d838829294d5606cbde39222f",
+    "version": "3.0.5",
+    "has_media": true,
+    "media_file": "FloraHarvester_01.png"
+  },
+  "AGF-V3-SERVER-FuelAutoShutOff": {
+    "signature": "0c4ef8c658ce2a52df1a2a0e7ac63e924b4e3d55d588a2be2b06d4ba5218e30a",
+    "version": "1.1.1",
+    "has_media": true,
+    "media_file": "FuelAutoShutOff_01.png"
+  },
+  "AGF-V3-SERVER-FuelBurnPlus": {
+    "signature": "a3003d9953025abf4d580769cd3eaf528a8bf168f55576f90617e316cb74ba9e",
+    "version": "3.1.3",
+    "has_media": true,
+    "media_file": "FuelBurnPlus_01.png"
+  },
+  "AGF-V3-SERVER-GlobalStormTracker": {
+    "signature": "49df3478680dcf1b1e90f5fd0e4b34f7a04806298655d68e828ddf88eeed8bab",
+    "version": "2.1.3",
+    "has_media": true,
+    "media_file": "GlobalStormTracker_01.png"
+  },
+  "AGF-V3-SERVER-HonkOpensYourDoors": {
+    "signature": "0b03667f3c2b835acb5ae55f2b449843a06d3e7c4738b6a594945585e1f6ede7",
+    "version": "1.0.3",
+    "has_media": true,
+    "media_file": "HonkOpensYourDoors_01.png"
+  },
+  "AGF-V3-SERVER-LargerStorageOption": {
+    "signature": "57882a425c558a89191e3fe8390e31202bae590c7a7bc04801364bbc7de5cc74",
+    "version": "1.2.3",
+    "has_media": true,
+    "media_file": "LargerStorageOption_01.png"
+  },
+  "AGF-V3-SERVER-MasterTool": {
+    "signature": "aff3541c24fd710a9d010a526c4712af5208979a6917cc8c2a53fe1879e08c6d",
+    "version": "7.1.4",
+    "has_media": true,
+    "media_file": "MasterTool_01.png"
+  },
+  "AGF-V3-SERVER-MaxLevel500": {
+    "signature": "ba59f2e0f1cdc6deb1d4a8d33a96bbc7f253194f807ed3358dfb7cd95b161e78",
+    "version": "3.1.2",
+    "has_media": true,
+    "media_file": "MaxLevel500_01.png"
+  },
+  "AGF-V3-SERVER-MiningPlus": {
+    "signature": "c96d04d6dfa56b9af5e00d0672b431e1bbe80e7aabfc701b7168a7ed2af82536",
+    "version": "2.0.2",
+    "has_media": true,
+    "media_file": "MiningPlus_01.png"
+  },
+  "AGF-V3-SERVER-Mod988": {
+    "signature": "751fd348781d038b3e19fdc12b84f17837989b142cc632230f541bcef42317bc",
+    "version": "3.0.1",
+    "has_media": true,
+    "media_file": "Mod988_01.png"
+  },
+  "AGF-V3-SERVER-ModSlotsPlus": {
+    "signature": "32ba78522e19dff1dc2d9b8046c923e700aecd41503b6fa0d201bc8a5830cf02",
+    "version": "4.1.3",
+    "has_media": true,
+    "media_file": "ModSlotsPlus_01.png"
+  },
+  "AGF-V3-SERVER-PickupLanternsPlus": {
+    "signature": "15d8bdb92c7a3cbd35c35275963ad4aa5cbc6db0909eece7dc9add174148cb5f",
+    "version": "3.1.2",
+    "has_media": true,
+    "media_file": "PickupLanternsPlus_01.png"
+  },
+  "AGF-V3-SERVER-PlayerResetQuests": {
+    "signature": "6ba6f4c4ab1343119cca46b83c2a968c084eaa68721afe138c56449a18307c31",
+    "version": "3.1.2",
+    "has_media": true,
+    "media_file": "PlayerResetQuests_01.png"
+  },
+  "AGF-V3-SERVER-RebundleBundles": {
+    "signature": "4b66ad842e374a77d86ffbd0cb44d0ed3146cfc6d09d951a5b7106a46e882dc8",
+    "version": "2.1.3",
+    "has_media": true,
+    "media_file": "RebundleBundles_01.png"
+  },
+  "AGF-V3-SERVER-RecipeRottingFlesh": {
+    "signature": "52fb1d23ea6fd69baa1ca7c1be88b25e9a54c7296d12a8a6e8040e82a86ba9ce",
+    "version": "2.0.1",
+    "has_media": true,
+    "media_file": "RecipeRottingFlesh_01.png"
+  },
+  "AGF-V3-SERVER-RestorePowerAnyTime": {
+    "signature": "e21ae2437b1168ea8af6bc0ece08415f965181ac2c61147d22b34700a0ae4833",
+    "version": "2.1.2",
+    "has_media": true,
+    "media_file": "RestorePowerAnyTime_01.png"
+  },
+  "AGF-V3-SERVER-ScrapBatts4Acid": {
+    "signature": "52a49d9df7e520fc83312b5216754bed7a2e10e8a9a6b9164bb571d78537ecdd",
+    "version": "2.1.2",
+    "has_media": true,
+    "media_file": "ScrapBatts4Acid_01.png"
+  },
+  "AGF-V3-SERVER-ScrapEquipmentFaster": {
+    "signature": "1c306c0251e326bafcbda87181be428c13b7267d6ff025753035a51e2318add2",
+    "version": "2.1.2",
+    "has_media": true,
+    "media_file": "ScrapEquipmentFaster_01.png"
+  },
+  "AGF-V3-SERVER-ScreamerAlert": {
+    "signature": "a0885d08b03138011574e925637249119996e9d703390ffa746d5910e0a26b1f",
+    "version": "2.3.5",
+    "has_media": true,
+    "media_file": "ScreamerAlert_01.png"
+  },
+  "AGF-V3-SERVER-SimplifiedStacks": {
+    "signature": "e1d544e551e4cc983b38fb936eacbb1b4fdcf144c7b058de161052dae4cbf0f2",
+    "version": "2.2.1",
+    "has_media": true,
+    "media_file": "SimplifiedStacks_01.png"
+  },
+  "AGF-V3-SERVER-SmallerInteractionPrompt": {
+    "signature": "8ab05ddbb29e67b240e9718f58702b991c85d2a4cb743fae1ed54f2264e3ac07",
+    "version": "2.0.1",
+    "has_media": true,
+    "media_file": "SmallerInteractionPrompt_01.png"
+  },
+  "AGF-V3-SERVER-SmeltingPlus": {
+    "signature": "07988395648bfd352f9aaeb45e32a09fc64b0632b3d2ffc43460711868b1730e",
+    "version": "3.0.2",
+    "has_media": true,
+    "media_file": "SmeltingPlus_01.png"
+  },
+  "AGF-V3-SERVER-StayLongerAnimalCorpse": {
+    "signature": "0d0db37811f650888a08e8ecbdc63e9e28d7f1e39a7e007a6d15b48506612e3b",
+    "version": "3.1.2",
+    "has_media": true,
+    "media_file": "StayLongerAnimalCorpse_01.png"
+  },
+  "AGF-V3-SERVER-StayLongerPlayerBackpack": {
+    "signature": "5c763bcceeae1a02d35a8fa58c7f825db67b5aa0f2937b4cdec19b5d74ab879b",
+    "version": "3.1.2",
+    "has_media": true,
+    "media_file": "StayLongerPlayerBackpack_01.png"
+  },
+  "AGF-V3-SERVER-TacticalRiflePlus": {
+    "signature": "d9db72e6aac8e6daa8b3b423007b226ec3c93c861d354b2643c068f564e089ce",
+    "version": "3.0.1",
+    "has_media": true,
+    "media_file": "TacticalRiflePlus_01.png"
+  },
+  "AGF-V3-SERVER-TinyBuffsPopUp": {
+    "signature": "9d20deaf8988042ea9cd18d09f4017d52c2dfca48de90ac6ad941e04d5275a30",
+    "version": "2.0.1",
+    "has_media": true,
+    "media_file": "TinyBuffsPopUp_01.png"
+  },
+  "AGF-V3-SERVER-VehiclesExtraSeating": {
+    "signature": "6c7f5f215d42e56bee9910addcdce922dfd9824971c568ad6ba5e7caa5eb14c2",
+    "version": "2.1.2",
+    "has_media": true,
+    "media_file": "VehiclesExtraSeating_01.png"
+  },
+  "AGF-V3-SERVER-VehicleStoragePlus": {
+    "signature": "4db5baae2e15883694c8adfdd1a54eadfc696b01ed33926779ec488ce5991e9f",
+    "version": "3.1.2",
+    "has_media": true,
+    "media_file": "VehicleStoragePlus_01.png"
+  },
+  "AGF-V3-SERVER-ZombieCorpseLeaveQuicker": {
+    "signature": "213bec664f44a5649698f194a4cc185b659cb56f678c76f56d721925f3873232",
+    "version": "3.1.2",
+    "has_media": true,
+    "media_file": "ZombieCorpseLeaveQuicker_01.png"
+  },
+  "zzzAGF-V3-CLIENT-LawnTractorV3Fix": {
+    "signature": "15f91939751d30e9e3625d3ead2d5571ee3b9765e59e507f035dcd64fb02451c",
+    "version": "1.0.2",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-V3-SERVER-2ShowStabilityOption": {
+    "signature": "eb1c780f8a76d6a6bc535e8110977cadc5bf1b922792936d7971dc4fbf557947",
+    "version": "1.0.0",
+    "has_media": true,
+    "media_file": "2ShowStabilityOption_01.png"
+  },
+  "AGF-V3-SERVER-POISwitchesUnlockDoors": {
+    "signature": "6ff7195b9cfafb29116709d238bb0ead3a411df1f94cb43390b6ee7e21056125",
+    "version": "1.0.0",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-V3-SERVER-LockableStations": {
+    "signature": "15dd38898832025793e0add6f09e8d2a738e8e06a438c42da0771b81afb0e8f8",
+    "version": "1.2.3",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-V3-SERVER-RereadableBooks": {
+    "signature": "d02e205fb0e5c86d6bf9338ac4347658448b78cd951b656dcec1fee3b6adb380",
+    "version": "1.0.0",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-V3-SERVER-BackpackMin60": {
+    "signature": "cb47479698efb626723717a66c34a2d3a20baf104901e475f7911f534c7d3cdb",
+    "version": "1.0.0",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-V3-ADMIN-QuickAdmin": {
+    "signature": "ca582e27adf8db61ca51d200ed2c220f3f705c43ad2aac3cd78aff2c27362567",
+    "version": "1.0.0",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-V3-ADMIN-XuiReloadPlus": {
+    "signature": "f50c239bb66ac7a556f919384818350816cc36f7f1b73ce35523f51438326e22",
+    "version": "1.0.0",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-V3-ADMIN-Tools": {
+    "signature": "1e818ec1c45a6dcedcda0dbf7e0796c85f645d1b032dc5c18d28e5d4350d986b",
+    "version": "1.0.0",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-V3-BOTH-ArcheryPlus": {
+    "signature": "607b524f9944f339cc0615d7a244503c844ecb990f8cedce7c1b09738d6021bf",
+    "version": "1.0.0",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-V3-BOTH-QuartermasterCrafting": {
+    "signature": "aa6088b66b4cdc01a7c5fedad80df37b0e8177463e856533519e3ddb9f4269bd",
+    "version": "1.0.0",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-V3-BOTH-RepairToolsPlus": {
+    "signature": "b58a6cbdb99f0f88761801aea9b10e49003e501afb62f751c52a091fc635e2f2",
+    "version": "1.0.0",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-V3-BOTH-ShovelsPlus": {
+    "signature": "cb0d2a5c9119828d6150867d2e1ed7eeab6fd2e144dd0255ca5e2b73b385d262",
+    "version": "1.0.0",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-V3-BOTH-StorageLaptop": {
+    "signature": "4ecf4a3d2d4502a450ea80b74f34dada7ae2875d35a26cebc4d315480ef44cdb",
+    "version": "1.0.0",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-V3-CLIENT-HoldPickup": {
+    "signature": "2b07193973f8debadf971ac67c355dcb2a06926de478aac92dee0385f554d449",
+    "version": "1.0.0",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-V3-SERVER-2Backpack120": {
+    "signature": "5f371fa094269cdf9e30277e05c683a34a73d7db9a58aa5b636dd07d308852ec",
+    "version": "1.0.0",
+    "has_media": false,
+    "media_file": ""
+  },
+  "AGF-V3-SERVER-2Backpack192": {
+    "signature": "06a7995d37cabbb281cf21688dc118d0f0a2f557480fb02dd5b36e8792709709",
+    "version": "1.0.0",
+    "has_media": false,
+    "media_file": ""
+  }
+}

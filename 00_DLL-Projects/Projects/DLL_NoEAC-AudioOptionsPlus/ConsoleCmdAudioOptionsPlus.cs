@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 
+// Audio Options Plus console command: lets players check or change audio options from the console.
 namespace AudioOptionsPlus;
 
 public class ConsoleCmdAudioOptionsPlus : ConsoleCmdAbstract

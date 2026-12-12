@@ -4,8 +4,10 @@ using System.Reflection.Emit;
 using System.Runtime.CompilerServices;
 using HarmonyLib;
 
+// Loot Timer Holds: pauses the loot respawn timer while a container is open or has items.
 namespace LootTimerHolds
 {
+    // Holds the loot respawn timer during the storage update.
     [HarmonyPatch(typeof(TEFeatureStorage), nameof(TEFeatureStorage.UpdateTick))]
     public static class Patch_TEFeatureStorage_UpdateTick
     {
@@ -133,6 +135,70 @@ namespace LootTimerHolds
 
                 target.GetType().GetField(name, flags)?.SetValue(target, value);
             }
+        }
+    }
+
+    // Updates the loot hold when the server answers a lock request.
+    [HarmonyPatch(typeof(TEFeatureStorage), nameof(TEFeatureStorage.OnLockResponseServer))]
+    public static class Patch_TEFeatureStorage_OnLockResponseServer
+    {
+        public static bool Prepare()
+        {
+            GameVersion.Initialize();
+            return GameVersion.UseV33;
+        }
+
+        public static void Prefix(TEFeatureStorage __instance, out ulong __state)
+        {
+            __state = HoldOpenV33.Capture(__instance);
+        }
+
+        public static void Postfix(TEFeatureStorage __instance, ulong __state)
+        {
+            HoldOpenV33.Restore(__instance, __state);
+        }
+    }
+
+    // Updates the loot hold when a local lock answer comes back.
+    [HarmonyPatch(typeof(TEFeatureStorage), nameof(TEFeatureStorage.OnLockResponseLocal))]
+    public static class Patch_TEFeatureStorage_OnLockResponseLocal
+    {
+        public static bool Prepare()
+        {
+            GameVersion.Initialize();
+            return GameVersion.UseV33;
+        }
+
+        public static void Prefix(TEFeatureStorage __instance, out ulong __state)
+        {
+            __state = HoldOpenV33.Capture(__instance);
+        }
+
+        public static void Postfix(TEFeatureStorage __instance, ulong __state)
+        {
+            HoldOpenV33.Restore(__instance, __state);
+        }
+    }
+
+    internal static class HoldOpenV33
+    {
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static ulong Capture(TEFeatureStorage storage)
+        {
+            ItemStackGrid grid = storage.ItemGrid;
+            if (grid == null || grid.PlayerOwned || !grid.Touched)
+                return 0UL;
+            return grid.WorldTimeTouched;
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static void Restore(TEFeatureStorage storage, ulong held)
+        {
+            if (held == 0UL)
+                return;
+            ItemStackGrid grid = storage.ItemGrid;
+            if (grid != null)
+                grid.WorldTimeTouched = held;
         }
     }
 }

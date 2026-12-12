@@ -1,5 +1,6 @@
 using UnityEngine;
 
+// Splits kill XP between nearby party members.
 namespace PartyGroupPlus
 {
 	public static class PartyGroupPlusXP

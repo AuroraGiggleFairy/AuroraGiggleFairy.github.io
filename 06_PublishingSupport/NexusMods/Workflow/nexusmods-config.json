@@ -1302,7 +1302,7 @@
       "summary_override": "",
       "description_override": ""
     },
-    "AGF-V3-SERVER-2BMCounter": {
+    "AGF-V3-SERVER-2BMCountdown": {
       "intent": "update",
       "nexus_mod_id": 11219,
       "update_group_id": "7653149",
@@ -2153,7 +2153,7 @@
     "AGF-V3-SERVER-AnimalTrackerAlwaysOn": {
       "intent": "update",
       "nexus_mod_id": 13111,
-      "update_group_id": "",
+      "update_group_id": "8141217",
       "update_group_name": "AGF - V3 - SERVER - AnimalTrackerAlwaysOn",
       "file_category": "main",
       "legacy_latest_file_id": 0,
@@ -2185,7 +2185,7 @@
     "AGF-V3-SERVER-LootTimerHolds": {
       "intent": "update",
       "nexus_mod_id": 13113,
-      "update_group_id": "",
+      "update_group_id": "8141226",
       "update_group_name": "AGF - V3 - SERVER - LootTimerHolds",
       "file_category": "main",
       "legacy_latest_file_id": 0,
@@ -2201,7 +2201,7 @@
     "AGF-V3-SERVER-SortingCart": {
       "intent": "update",
       "nexus_mod_id": 13114,
-      "update_group_id": "",
+      "update_group_id": "8141229",
       "update_group_name": "AGF - V3 - SERVER - SortingCart",
       "file_category": "main",
       "legacy_latest_file_id": 0,

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using HarmonyLib;
 
+// Catches Screamer Alert chat commands on the server before they post to chat.
 [HarmonyPatch(typeof(GameManager), "ChatMessageServer")]
 public static class ServerChatCommandInterceptPatch
 {

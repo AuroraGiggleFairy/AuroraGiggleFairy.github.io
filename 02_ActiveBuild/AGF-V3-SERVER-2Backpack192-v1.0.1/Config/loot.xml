@@ -1,0 +1,9 @@
+<AGF-2Backpack192>
+
+
+
+	<!-- 1. LOOT CONTAINER PLAYERBACKPACK. CHANGE SIZE. -->
+	<!-- Death backpack. Vanilla is 8 x 15 (120): 96 bag + 10 toolbelt + 13 gear = 119. Here: 192 bag + 15 toolbelt + 13 gear (4 armor, 4 clothing, 4 biome, 1 backpack) = 220. 8 x 28 = 224. -->
+	<set xpath="/lootcontainers/lootcontainer[@name='playerBackpack']/@size">8,28</set>
+
+</AGF-2Backpack192>

@@ -1,6 +1,7 @@
 using System;
 using HarmonyLib;
 
+// Quartermaster Crafting entry point: applies the Harmony patches when the game starts.
 namespace QuartermasterCrafting
 {
 	public class ModAPI : IModApi
@@ -10,8 +11,21 @@ namespace QuartermasterCrafting
 			try
 			{
 				GameVersion.Initialize();
-				PackageEmit.Prepare(typeof(NetPackageQuartermasterRequest), typeof(NetPackageQuartermasterReply));
+				PackageEmit.Prepare(typeof(NetPackageQuartermasterRequest), typeof(NetPackageQuartermasterReply), typeof(NetPackageQuartermasterStation));
 				new Harmony("com.agfprojects.quartermastercrafting").PatchAll();
+				ModEvents.GameUpdate.RegisterHandler((ref ModEvents.SGameUpdateData _) =>
+				{
+					Storage.TickScan();
+				});
+				ModEvents.PlayerDisconnected.RegisterHandler((ref ModEvents.SPlayerDisconnectedData data) =>
+				{
+					int entityId = data.ClientInfo?.entityId ?? -1;
+					if (entityId >= 0)
+					{
+						ServerPay.RefundAny(entityId);
+						Storage.ForgetPlayer(entityId);
+					}
+				});
 				Log.Info("Loaded.");
 			}
 			catch (Exception ex)

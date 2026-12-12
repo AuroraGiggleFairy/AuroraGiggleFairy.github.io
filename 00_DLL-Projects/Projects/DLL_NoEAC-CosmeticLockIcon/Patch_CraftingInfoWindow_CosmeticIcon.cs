@@ -1,13 +1,15 @@
 using HarmonyLib;
 
+// Shows the cosmetic lock icon in the crafting info window.
 [HarmonyPatch(typeof(XUiC_CraftingInfoWindow), "GetBindingValueInternal")]
 public class Patch_CraftingInfoWindow_CosmeticIcon
 {
     static bool Prefix(ref bool __result, ref string value, string bindingName, XUiC_CraftingInfoWindow __instance)
     {
-        bool isIconBinding = bindingName == "itemtypeicon";
+        bool isIconBinding = bindingName == "itemtypeicon" || bindingName == "altitemtypeicon";
+        bool isHasIconBinding = bindingName == "hasitemtypeicon";
         bool isTintBinding = bindingName == "itemtypeicontint" || bindingName == "altitemtypeiconcolor";
-        if (!isIconBinding && !isTintBinding)
+        if (!isIconBinding && !isHasIconBinding && !isTintBinding)
         {
             return true;
         }
@@ -22,7 +24,13 @@ public class Patch_CraftingInfoWindow_CosmeticIcon
                 {
                     if (isIconBinding)
                     {
-                        value = itemClass.AltItemTypeIcon;
+                        value = string.Empty;
+                        __result = true;
+                        return false;
+                    }
+                    if (isHasIconBinding)
+                    {
+                        value = "False";
                         __result = true;
                         return false;
                     }

@@ -1,6 +1,7 @@
 using System;
 using System.Reflection;
 
+// Reads the game version once, so Party Group Plus uses the right code path for 3.3 and newer.
 namespace PartyGroupPlus
 {
 	internal static class GameVersion

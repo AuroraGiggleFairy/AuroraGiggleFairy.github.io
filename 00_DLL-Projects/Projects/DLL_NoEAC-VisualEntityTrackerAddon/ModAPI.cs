@@ -2,6 +2,7 @@ using System;
 using HarmonyLib;
 using UnityEngine;
 
+// Visual Entity Tracker Addon entry point: applies the patches and starts the manager.
 namespace VisualEntityTrackerAddon
 {
     public class ModAPI : IModApi

@@ -1,6 +1,7 @@
 using System;
 using System.Reflection;
 
+// Reads the game version once, so Smelt Timer Option uses the right code path.
 internal static class GameVersion
 {
 	private static bool initialized;

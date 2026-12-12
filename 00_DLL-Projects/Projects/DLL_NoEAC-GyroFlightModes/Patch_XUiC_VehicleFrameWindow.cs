@@ -1,8 +1,11 @@
+using System.Runtime.CompilerServices;
 using Audio;
 using HarmonyLib;
 
+// Gyro Flight Modes vehicle window: adds the flight mode button to the vehicle screen.
 namespace GyroFlightModes
 {
+	// Adds the flight mode button when the vehicle window is built.
 	[HarmonyPatch(typeof(XUiC_VehicleFrameWindow), nameof(XUiC_VehicleFrameWindow.Init))]
 	internal static class Patch_XUiC_VehicleFrameWindow_Init
 	{
@@ -66,7 +69,9 @@ namespace GyroFlightModes
 			RefreshSelected(btnOriginal, btnHeli, GyroFlightModesApi.ReadMode(vehicle));
 		}
 
-		private static bool layoutShifted;
+		private const int GyroLayoutShift = -34;
+
+		private static readonly ConditionalWeakTable<XUiC_VehicleFrameWindow, StrongBox<int>> appliedShift = new ConditionalWeakTable<XUiC_VehicleFrameWindow, StrongBox<int>>();
 
 		private static void ApplyGyroOnlyLayout(XUiC_VehicleFrameWindow window, bool isGyro)
 		{
@@ -74,11 +79,6 @@ namespace GyroFlightModes
 			if (row?.ViewComponent != null)
 			{
 				row.ViewComponent.IsVisible = isGyro;
-			}
-
-			if (isGyro == layoutShifted)
-			{
-				return;
 			}
 
 			XUiController cosmetic = window.GetChildById("cosmeticparts");
@@ -107,12 +107,19 @@ namespace GyroFlightModes
 				}
 			}
 
-			int delta = isGyro ? -34 : 34;
+			StrongBox<int> box = appliedShift.GetOrCreateValue(window);
+			int want = isGyro ? GyroLayoutShift : 0;
+			int delta = want - box.Value;
+			if (delta == 0)
+			{
+				return;
+			}
+
 			Nudge(cosmeticHeader, delta);
 			Nudge(cosmetic, delta);
 			Nudge(modifierHeader, delta);
 			Nudge(parts, delta);
-			layoutShifted = isGyro;
+			box.Value = want;
 		}
 
 		private static void Nudge(XUiController controller, int deltaY)
@@ -141,6 +148,7 @@ namespace GyroFlightModes
 		}
 	}
 
+	// Refreshes the flight mode button when the window shows a different vehicle.
 	[HarmonyPatch(typeof(XUiC_VehicleFrameWindow), nameof(XUiC_VehicleFrameWindow.Vehicle), MethodType.Setter)]
 	internal static class Patch_XUiC_VehicleFrameWindow_SetVehicle
 	{
@@ -150,6 +158,7 @@ namespace GyroFlightModes
 		}
 	}
 
+	// Refreshes the flight mode button when the vehicle window opens.
 	[HarmonyPatch(typeof(XUiC_VehicleFrameWindow), nameof(XUiC_VehicleFrameWindow.OnOpen))]
 	internal static class Patch_XUiC_VehicleFrameWindow_OnOpen
 	{
@@ -159,6 +168,7 @@ namespace GyroFlightModes
 		}
 	}
 
+	// Answers the flight mode bindings, so the button only shows for gyrocopters.
 	[HarmonyPatch(typeof(XUiC_VehicleFrameWindow), "GetBindingValueInternal")]
 	internal static class Patch_XUiC_VehicleFrameWindow_Bindings
 	{

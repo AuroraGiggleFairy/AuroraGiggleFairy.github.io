@@ -1,5 +1,7 @@
 using System;
+using UnityEngine;
 
+// Repair Tools Plus settings: reads the upgrade cap and other options.
 namespace RepairToolsPlus
 {
     public enum UpgradeCapTier
@@ -10,18 +12,29 @@ namespace RepairToolsPlus
         Steel = 4
     }
 
-    public enum DamageFilterMode
-    {
-        BlocksOnly = 0,
-        All = 1,
-        TerrainOnly = 2
-    }
-
     public static class RepairToolsSettings
     {
-        public static bool IsDamageVisionActive = true;
+        const string PrefDamageVision = "AGF.RepairToolsPlus.DamageVision";
+
+        static bool _isDamageVisionActive = true;
+
+        public static bool IsDamageVisionActive
+        {
+            get { return _isDamageVisionActive; }
+            set
+            {
+                _isDamageVisionActive = value;
+                PlayerPrefs.SetInt(PrefDamageVision, value ? 1 : 0);
+                PlayerPrefs.Save();
+            }
+        }
+
         public static UpgradeCapTier CurrentCap = UpgradeCapTier.Steel;
-        public static DamageFilterMode CurrentFilter = DamageFilterMode.BlocksOnly;
+
+        public static void Load()
+        {
+            _isDamageVisionActive = PlayerPrefs.GetInt(PrefDamageVision, 1) != 0;
+        }
 
         public static UpgradeCapTier GetUpgradeTargetTier(Block block)
         {

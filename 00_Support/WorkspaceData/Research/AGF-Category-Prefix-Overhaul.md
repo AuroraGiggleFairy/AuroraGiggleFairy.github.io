@@ -1,6 +1,6 @@
 # AGF naming — suggestion
 
-Applied 2026-10-08 to ActiveBuild and the scoped Draft mods. TerrainLeveler is still TBD and its folder was not renamed. The other Draft folders were not renamed. Giggle Pack = footer only.
+Applied 2026-10-08 to ActiveBuild and the scoped Draft mods. ShovelsPlus (was TerrainLeveler) is BOTH in Draft: `AGF-V3-BOTH-ShovelsPlus-v0.0.3`. The other Draft folders were not renamed. Giggle Pack = footer only.
 
 ## Locked (2026-10-07)
 
@@ -126,7 +126,7 @@ SCOPE in the folder comes from the mod type table: 1, 2, and 5 are SERVER, 3 is 
 
 The HUDPlus shelf is dropped. `HUDPlus-1Main` becomes `1HUDPlus`. `BMCounter`, `PurpleBook`, `RemoveEnteringPopUp`, `VisualEntityTracker`, and `Weekday` get a `2` so they load next to it. `VisualEntityTrackerAddon` gets a `3` so it loads after the tracker.
 
-Draft is unchanged except this list: CombatGlitchMitigations, MultiLookStorage, QuartermasterCrafting, and StorageLaptop are BOTH. ESCWindowPlus and ModSync are ADMIN. DecorationBlock is SERVER. ConsoleOpacityMod is CLIENT. TerrainLeveler stays `TBD`.
+Draft is unchanged except this list: CombatGlitchMitigations, MultiLookStorage, QuartermasterCrafting, and StorageLaptop are BOTH. ESCWindowPlus and ModSync are ADMIN. DecorationBlock is SERVER. ConsoleOpacityMod is CLIENT. ShovelsPlus (was TerrainLeveler) is BOTH.
 
 ### ActiveBuild
 
@@ -223,7 +223,6 @@ Draft is unchanged except this list: CombatGlitchMitigations, MultiLookStorage, 
 
 | Current folder | New folder |
 |---|---|
-| `AGF-NoEAC-TerrainLeveler-v0.0.2` | `AGF-V3-TBD-TerrainLeveler-v0.0.2` |
 | `AGF-4Modders-10IngredientSlots-v1.0.2` | `AGF-V3-ADMIN-10IngredientSlots-v1.0.2` |
 | `AGF-4Modders-AntiCM-v0.0.2` | `AGF-V3-ADMIN-AntiCM-v0.0.2` |
 | `AGF-4Modders-CustomWindowEnteringDuration-v1.0.1` | `AGF-V3-ADMIN-CustomWindowEnteringDuration-v1.0.1` |
@@ -235,6 +234,7 @@ Draft is unchanged except this list: CombatGlitchMitigations, MultiLookStorage, 
 | `AGF-NoEAC-CombatGlitchMitigations-v0.0.1` | `AGF-V3-BOTH-CombatGlitchMitigations-v0.0.1` |
 | `AGF-NoEAC-MultiLookStorage-v0.0.1` | `AGF-V3-BOTH-MultiLookStorage-v0.0.1` |
 | `AGF-NoEAC-QuartermasterCrafting-v0.0.2` | `AGF-V3-BOTH-QuartermasterCrafting-v0.0.2` |
+| `AGF-NoEAC-TerrainLeveler-v0.0.3` | `AGF-V3-BOTH-ShovelsPlus-v0.0.3` |
 | `AGF-NoEAC-StorageLaptop-v0.0.1` | `AGF-V3-BOTH-StorageLaptop-v0.0.1` |
 | `AGF-NoEAC-ConsoleOpacityMod-v1.0.1` | `AGF-V3-CLIENT-ConsoleOpacityMod-v1.0.1` |
 | `AGF-VP-ApiaryPlus-v1.0.4` | `AGF-V3-SERVER-ApiaryPlus-v1.0.4` |
@@ -359,7 +359,6 @@ A `0` or `z` and `V3` stay on the folder. They are not in Name or DisplayName. S
 
 | New folder | Suggested Name | Suggested DisplayName |
 |---|---|---|
-| `AGF-V3-TBD-TerrainLeveler-v0.0.2` | `AGF-TerrainLeveler` | `AGF Terrain Leveler` |
 | `AGF-V3-ADMIN-10IngredientSlots-v1.0.2` | `AGF-10IngredientSlots` | `AGF 10 Ingredient Slots` |
 | `AGF-V3-ADMIN-AntiCM-v0.0.2` | `AGF-AntiCM` | `AGF Anti CM` |
 | `AGF-V3-ADMIN-CustomWindowEnteringDuration-v1.0.1` | `AGF-CustomWindowEnteringDuration` | `AGF Custom Window Entering Duration` |
@@ -371,6 +370,7 @@ A `0` or `z` and `V3` stay on the folder. They are not in Name or DisplayName. S
 | `AGF-V3-BOTH-CombatGlitchMitigations-v0.0.1` | `AGF-CombatGlitchMitigations` | `AGF Combat Glitch Mitigations` |
 | `AGF-V3-BOTH-MultiLookStorage-v0.0.1` | `AGF-MultiLookStorage` | `AGF Multi Look Storage` |
 | `AGF-V3-BOTH-QuartermasterCrafting-v0.0.2` | `AGF-QuartermasterCrafting` | `AGF Quartermaster Crafting` |
+| `AGF-V3-BOTH-ShovelsPlus-v0.0.3` | `AGF-ShovelsPlus` | `AGF Shovels Plus` |
 | `AGF-V3-BOTH-StorageLaptop-v0.0.1` | `AGF-StorageLaptop` | `AGF Storage Laptop` |
 | `AGF-V3-CLIENT-ConsoleOpacityMod-v1.0.1` | `AGF-ConsoleOpacityMod` | `AGF Console Opacity Mod` |
 | `AGF-V3-SERVER-ApiaryPlus-v1.0.4` | `AGF-ApiaryPlus` | `AGF Apiary Plus` |

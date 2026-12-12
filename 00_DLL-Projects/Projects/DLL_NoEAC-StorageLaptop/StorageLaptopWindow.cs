@@ -7,6 +7,7 @@ using System.Text;
 using UnityEngine;
 using UnityEngine.Scripting;
 
+// Storage Laptop window: lists storage and handles pulling and delivering items.
 namespace StorageLaptop
 {
 	[Preserve]
@@ -17,6 +18,8 @@ namespace StorageLaptop
 		private static bool applyOnOpen;
 		private static int pendingRequest;
 		private static byte pendingStatus;
+		private static int pendingOpenStorages;
+		private static int pendingOwnedStorages;
 		private static List<StorageRow> pendingRows;
 
 		private readonly List<StorageRow> source = new List<StorageRow>();
@@ -45,11 +48,19 @@ namespace StorageLaptop
 		private ViewRow pendingTake;
 		private string searchText = string.Empty;
 		private string selectedCategory = string.Empty;
+		private XUiV_Label pageLabel;
+		private XUiV_Label storageCountLabel;
+		private XUiController pageDownButton;
+		private XUiController pageUpButton;
 		private int offset;
+		private int pageIndex;
 		private int requestId;
 		private int wheelFrame = -1;
 		private bool windowOpen;
 		private bool draggingScroll;
+		private bool scrollThumbHot;
+		private float dragThumbTop;
+		private float dragGrab;
 		private bool draggingAmount;
 		private bool inspectBound;
 		private bool headerPending;
@@ -64,6 +75,7 @@ namespace StorageLaptop
 		private int heldQuality;
 		private bool heldLocked;
 		private Vector3i heldChest;
+		private int heldSlot = -1;
 		private bool useAfterRefresh;
 		private bool consumePump;
 		private XUiC_ItemStack useStack;
@@ -78,6 +90,7 @@ namespace StorageLaptop
 		private int consumeQuality;
 		private bool consumeLocked;
 		private Vector3i consumeChest;
+		private int consumeSlot = -1;
 		private int useWait;
 		private int iconRefresh;
 		private int useItemType;
@@ -124,8 +137,17 @@ namespace StorageLaptop
 			takeAmountInput = Find(this, "takeAmountInput") as XUiC_TextInput;
 			XUiController empty = Find(this, "emptyLabel");
 			emptyLabel = empty != null ? empty.ViewComponent as XUiV_Label : null;
-			scrollTrack = ViewOf(this, "scrollTrackBg");
+			scrollTrack = ViewOf(this, "scrollbarbackground");
 			scrollThumb = ViewOf(this, "scrollThumb");
+			XUiController scrollThumbController = Find(this, "scrollThumb");
+			if (scrollThumbController != null)
+			{
+				scrollThumbController.OnHover += (_, over) =>
+				{
+					scrollThumbHot = over;
+					PaintScrollThumb();
+				};
+			}
 			takeTrack = ViewOf(this, "takeTrack");
 			takeThumb = ViewOf(this, "takeThumb");
 			takePopup = ViewOf(this, "takePopupBlocker");
@@ -185,6 +207,20 @@ namespace StorageLaptop
 			BindCategory("catDecor", "Decor/Miscellaneous");
 			BindCategory("catMedical", "TCMedical");
 			BindCategory("catArmor", "TCArmor");
+			pageLabel = ViewOf(this, "pageLabel") as XUiV_Label;
+			storageCountLabel = ViewOf(this, "storageCount") as XUiV_Label;
+			pageDownButton = Find(this, "pageDown");
+			pageUpButton = Find(this, "pageUp");
+			if (pageDownButton != null)
+			{
+				pageDownButton.OnPress += (_, __) => ChangePage(-1);
+			}
+
+			if (pageUpButton != null)
+			{
+				pageUpButton.OnPress += (_, __) => ChangePage(1);
+			}
+
 			XUiController up = Find(this, "scrollUp");
 			XUiController down = Find(this, "scrollDown");
 			if (up != null)
@@ -204,6 +240,7 @@ namespace StorageLaptop
 
 			BindScroll(this);
 			BindScroll(Find(this, "list"));
+			BindScroll(Find(this, "scrollbarbackground"));
 			BindScroll(Find(this, "scrollTrackBg"));
 			BindScroll(Find(this, "scrollThumb"));
 			HideTakePopup();
@@ -254,6 +291,8 @@ namespace StorageLaptop
 				return;
 			}
 
+			DropTransferIfInventorySelected();
+
 			if (headerPending)
 			{
 				headerPending = false;
@@ -266,14 +305,25 @@ namespace StorageLaptop
 			bool held = Input.GetMouseButton(0);
 			if (Input.GetMouseButtonDown(0))
 			{
-				draggingScroll = PointerOver(scrollTrack) || PointerOver(scrollThumb);
+				bool overThumb = PointerOver(scrollThumb);
+				draggingScroll = overThumb || PointerOver(scrollTrack);
 				draggingAmount = PointerOver(takeTrack) || PointerOver(takeThumb);
+				if (draggingScroll)
+				{
+					BeginScrollDrag(overThumb);
+				}
 			}
 
+			bool wasDraggingScroll = draggingScroll;
 			if (!held)
 			{
 				draggingScroll = false;
 				draggingAmount = false;
+			}
+
+			if (wasDraggingScroll && !draggingScroll)
+			{
+				PaintScrollThumb();
 			}
 
 			if (draggingScroll)
@@ -304,7 +354,7 @@ namespace StorageLaptop
 			float wheel = Input.GetAxis("Mouse ScrollWheel");
 			if (Mathf.Abs(wheel) > 0.01f)
 			{
-				NoteWheel(wheel > 0f ? -3 : 3);
+				NoteWheel(wheel > 0f ? -1 : 1);
 			}
 		}
 
@@ -318,6 +368,7 @@ namespace StorageLaptop
 			draggingAmount = false;
 			searchText = string.Empty;
 			offset = 0;
+			pageIndex = 0;
 			source.Clear();
 			if (search != null)
 			{
@@ -333,7 +384,7 @@ namespace StorageLaptop
 			{
 				applyOnOpen = false;
 				requestId = pendingRequest;
-				ApplyResult(pendingRequest, pendingStatus, pendingRows);
+				ApplyResult(pendingRequest, pendingStatus, pendingRows, pendingOpenStorages, pendingOwnedStorages);
 				return;
 			}
 
@@ -368,8 +419,9 @@ namespace StorageLaptop
 				PackageEmit.Take<NetPackageStorageLaptop>().SetupQuery(StorageLaptopSession.Pos, pendingRequest));
 		}
 
-		public static void Receive(int responseId, byte status, List<StorageRow> rows)
+		public static void Receive(int responseId, byte status, List<StorageRow> rows, int openCount, int ownedCount, bool deliver, ItemStack[] items)
 		{
+			bool refresh = deliver && AcceptDelivery(responseId, items);
 			EntityPlayerLocal player = GameManager.Instance?.World?.GetPrimaryPlayer();
 			if (status == StorageService.StatusInUse)
 			{
@@ -387,11 +439,11 @@ namespace StorageLaptop
 				return;
 			}
 
-			if (status == StorageService.StatusNoPower && (Instance == null || !Instance.windowOpen))
+			if ((status == StorageService.StatusNoPower || status == StorageService.StatusTooFar || status == StorageService.StatusWait) && (Instance == null || !Instance.windowOpen))
 			{
 				if (player != null)
 				{
-					GameManager.ShowTooltip(player, Localization.Get("agfStorageLaptopNeedPower"));
+					GameManager.ShowTooltip(player, Localization.Get(StatusKey(status)));
 				}
 
 				return;
@@ -403,18 +455,92 @@ namespace StorageLaptop
 				applyOnOpen = true;
 				pendingRequest = responseId;
 				pendingStatus = status;
+				pendingOpenStorages = openCount;
+				pendingOwnedStorages = ownedCount;
 				pendingRows = rows;
 				ui.windowManager.Open("storageLaptop", true);
+				if (refresh && Instance != null && Instance.windowOpen)
+				{
+					Instance.RequestQuery();
+				}
+
 				return;
 			}
 
-			Instance?.AcceptResult(responseId, status, rows);
+			Instance?.AcceptResult(responseId, status, rows, openCount, ownedCount);
+			if (refresh && Instance != null && Instance.windowOpen)
+			{
+				Instance.RequestQuery();
+			}
 		}
 
-		public void AcceptResult(int responseId, byte status, List<StorageRow> rows)
+		// The server removed these from the containers. This client owns the backpack, on every game type.
+		private static bool AcceptDelivery(int responseId, ItemStack[] items)
 		{
-			requestId = responseId;
-			ApplyResult(responseId, status, rows);
+			List<ItemStack> leftovers = AddToLocalBag(items);
+			EntityPlayerLocal player = GameManager.Instance?.World?.GetPrimaryPlayer();
+			if (leftovers.Count > 0 && player != null)
+			{
+				GameManager.ShowTooltip(player, Localization.Get("agfStorageLaptopBagFull"));
+			}
+
+			ItemStack[] payload = leftovers.Count == 0 ? new ItemStack[0] : leftovers.ToArray();
+			if (StorageService.IsServer())
+			{
+				StorageService.AckDelivery(GameManager.Instance?.World, player, responseId, payload);
+			}
+			else
+			{
+				NetPackageStorageLaptop.Submit(
+					PackageEmit.Take<NetPackageStorageLaptop>().SetupAck(StorageLaptopSession.Pos, responseId, payload));
+			}
+
+			return leftovers.Count > 0;
+		}
+
+		private static List<ItemStack> AddToLocalBag(ItemStack[] items)
+		{
+			var left = new List<ItemStack>();
+			if (items == null || items.Length == 0)
+			{
+				return left;
+			}
+
+			EntityPlayerLocal player = GameManager.Instance?.World?.GetPrimaryPlayer();
+			LocalPlayerUI ui = player != null ? LocalPlayerUI.GetUIForPlayer(player) : null;
+			XUiM_PlayerInventory inventory = ui?.xui?.PlayerInventory;
+			for (int i = 0; i < items.Length; i++)
+			{
+				ItemStack source = items[i];
+				if (source == null || source.IsEmpty())
+				{
+					continue;
+				}
+
+				ItemStack copy = source.Clone();
+				if (inventory == null)
+				{
+					left.Add(copy);
+					continue;
+				}
+
+				bool added = inventory.AddItem(copy);
+				if (!copy.IsEmpty())
+				{
+					left.Add(copy);
+				}
+				else if (!added)
+				{
+					left.Add(source.Clone());
+				}
+			}
+
+			return left;
+		}
+
+		public void AcceptResult(int responseId, byte status, List<StorageRow> rows, int openCount, int ownedCount)
+		{
+			ApplyResult(responseId, status, rows, openCount, ownedCount);
 		}
 
 		public void OnScrollDelta(float delta)
@@ -424,7 +550,7 @@ namespace StorageLaptop
 				return;
 			}
 
-			NoteWheel(delta > 0f ? -3 : 3);
+			NoteWheel(delta > 0f ? -1 : 1);
 		}
 
 		public int ReadAmount()
@@ -456,7 +582,14 @@ namespace StorageLaptop
 
 			RefreshTransferCount();
 			PaintAmountThumb();
+			ShowTakeCount(UsesHudPlusActions() && row.Source.Count > 1);
+			if (takeAmountInput != null)
+			{
+				takeAmountInput.Text = "1";
+			}
+
 			SetTransferVisible(false);
+			PaintRowBackgrounds();
 		}
 
 		private void PaintTakeRow(ViewRow row)
@@ -489,22 +622,21 @@ namespace StorageLaptop
 				}
 			}
 
-			bool locked = row.Source.Locked;
 			if (takePopupTitle != null)
 			{
 				takePopupTitle.Text = row.Name ?? string.Empty;
-				takePopupTitle.Position = new Vector2i(takePopupTitle.Position.x, locked ? -1 : -8);
+				takePopupTitle.Position = new Vector2i(takePopupTitle.Position.x, -8);
 			}
 
 			if (takeChest != null)
 			{
-				takeChest.IsVisible = locked;
-				takeChest.Text = locked ? row.Chest ?? string.Empty : string.Empty;
+				takeChest.IsVisible = false;
+				takeChest.Text = string.Empty;
 			}
 
 			if (takeLock != null)
 			{
-				takeLock.IsVisible = locked;
+				takeLock.IsVisible = false;
 			}
 
 			if (takeQuality != null)
@@ -547,12 +679,14 @@ namespace StorageLaptop
 			useAfterRefresh = keepUse;
 			draggingAmount = false;
 			ShiftStats(false, lastHasStats);
+			ShowTakeCount(false);
 			if (transferView != null)
 			{
 				transferView.IsVisible = false;
 			}
 
 			ShowEmptyInspect();
+			PaintRowBackgrounds();
 		}
 
 		public void TakeOne()
@@ -565,6 +699,19 @@ namespace StorageLaptop
 			useAfterRefresh = false;
 			RememberSelection();
 			Pull(pendingTake, 1);
+		}
+
+		public void TakeSelected()
+		{
+			if (pendingTake?.Source == null)
+			{
+				return;
+			}
+
+			int count = Mathf.Clamp(ReadAmount(), 1, pendingTake.Source.Count);
+			useAfterRefresh = false;
+			RememberSelection();
+			Pull(pendingTake, count);
 		}
 
 		public void TakeAll()
@@ -659,6 +806,11 @@ namespace StorageLaptop
 			RememberSelection();
 			if (UsesHoldAnimation(itemClass))
 			{
+				if (PromptThenConsume(pendingTake, itemClass, lookup))
+				{
+					return;
+				}
+
 				BeginConsume(pendingTake, itemClass, lookup);
 				return;
 			}
@@ -685,6 +837,44 @@ namespace StorageLaptop
 			return false;
 		}
 
+		private bool PromptThenConsume(ViewRow row, ItemClass itemClass, ItemValue lookup)
+		{
+			ItemActionEat eat = null;
+			if (itemClass?.Actions != null)
+			{
+				for (int i = 0; i < itemClass.Actions.Length; i++)
+				{
+					if (itemClass.Actions[i] is ItemActionEat candidate && candidate.UsePrompt)
+					{
+						eat = candidate;
+						break;
+					}
+				}
+			}
+
+			if (eat == null || xui == null)
+			{
+				return false;
+			}
+
+			XUiC_MessageBoxWindowGroup.ShowOkCancel(
+				xui,
+				Localization.Get(eat.PromptTitle),
+				Localization.Get(eat.PromptDescription),
+				"",
+				() =>
+				{
+					if (xui != null)
+					{
+						xui.IsUsingItemActionEntryPromptComplete = true;
+					}
+
+					BeginConsume(row, itemClass, lookup);
+				},
+				() => { });
+			return true;
+		}
+
 		private void BeginConsume(ViewRow row, ItemClass itemClass, ItemValue lookup)
 		{
 			EntityPlayerLocal player = xui?.playerUI?.entityPlayer;
@@ -706,12 +896,11 @@ namespace StorageLaptop
 				}
 			}
 
-			ItemValue value = new ItemValue(lookup.type, true);
-			value.Quality = (ushort)Mathf.Clamp(row.Source.Quality, 0, 6);
+			ItemValue value = ValueFor(row.Source);
 			string itemName = row.Source.ItemName;
 			int quality = row.Source.Quality;
-			bool locked = row.Source.Locked;
 			Vector3i chest = row.Source.ChestPos;
+			int slot = row.Source.Slot;
 			GameVersion.Initialize();
 			if (!GameVersion.UseV33)
 			{
@@ -719,11 +908,11 @@ namespace StorageLaptop
 				return;
 			}
 
-			GameManager.Instance.StartCoroutine(ConsumeAnimatedV33(itemName, quality, locked, chest, actionIndex, value));
+			GameManager.Instance.StartCoroutine(ConsumeAnimatedV33(itemName, quality, chest, slot, actionIndex, value));
 		}
 
 		[MethodImpl(MethodImplOptions.NoInlining)]
-		private IEnumerator ConsumeAnimatedV33(string itemName, int quality, bool locked, Vector3i chest, int actionIndex, ItemValue value)
+		private IEnumerator ConsumeAnimatedV33(string itemName, int quality, Vector3i chest, int slot, int actionIndex, ItemValue value)
 		{
 			EntityPlayerLocal player = xui?.playerUI?.entityPlayer;
 			if (player == null)
@@ -762,8 +951,8 @@ namespace StorageLaptop
 					requestId,
 					itemName,
 					quality,
-					locked,
 					chest,
+					slot,
 					1));
 		}
 
@@ -850,22 +1039,18 @@ namespace StorageLaptop
 				&& consumeName == row.Source.ItemName
 				&& consumeQuality == row.Source.Quality
 				&& consumeLocked == row.Source.Locked
-				&& consumeChest == row.Source.ChestPos)
+				&& consumeChest == row.Source.ChestPos
+				&& consumeSlot == row.Source.Slot)
 			{
 				return;
 			}
 
-			ItemValue value = new ItemValue(lookup.type, true);
-			value.Quality = (ushort)Mathf.Clamp(row.Source.Quality, 0, 6);
-			if (row.Source.HasDurability && value.MaxUseTimes > 0f)
-			{
-				value.UseTimes = (1f - Mathf.Clamp01(row.Source.DurabilityFill)) * value.MaxUseTimes;
-			}
-
+			ItemValue value = ValueFor(row.Source);
 			consumeName = row.Source.ItemName;
 			consumeQuality = row.Source.Quality;
 			consumeLocked = row.Source.Locked;
 			consumeChest = row.Source.ChestPos;
+			consumeSlot = row.Source.Slot;
 			suppressUseStack = true;
 			stack.ItemStack = new ItemStack(value, Math.Max(1, row.Source.Count));
 			useStackCount = stack.ItemStack == null || stack.ItemStack.IsEmpty() ? 0 : StackAccess.Count(stack.ItemStack);
@@ -914,8 +1099,8 @@ namespace StorageLaptop
 					requestId,
 					consumeName,
 					consumeQuality,
-					consumeLocked,
 					consumeChest,
+					consumeSlot,
 					amount));
 		}
 
@@ -949,17 +1134,32 @@ namespace StorageLaptop
 					requestId,
 					row.Source.ItemName,
 					row.Source.Quality,
-					row.Source.Locked,
 					row.Source.ChestPos,
-					false,
+					row.Source.Slot,
 					Math.Max(1, amount)));
 		}
 
-		public void ApplyResult(int responseId, byte status, List<StorageRow> rows)
+		public void ApplyResult(int responseId, byte status, List<StorageRow> rows, int openCount, int ownedCount)
 		{
 			if (responseId != requestId)
 			{
 				return;
+			}
+
+			if (status == StorageService.StatusNoPower || status == StorageService.StatusTooFar)
+			{
+				if (xui?.playerUI?.entityPlayer != null)
+				{
+					GameManager.ShowTooltip(xui.playerUI.entityPlayer, Localization.Get(StatusKey(status)));
+				}
+
+				return;
+			}
+
+			if (storageCountLabel != null)
+			{
+				string currentColor = openCount == ownedCount ? "[DECEA3]" : "[FF0000]";
+				storageCountLabel.Text = currentColor + openCount + "[-][DECEA3]/" + ownedCount;
 			}
 
 			source.Clear();
@@ -988,14 +1188,53 @@ namespace StorageLaptop
 				return;
 			}
 
+			if (status == StorageService.StatusBagFull || status == StorageService.StatusNoPower || status == StorageService.StatusTooFar || status == StorageService.StatusWait)
+			{
+				GameManager.ShowTooltip(xui.playerUI.entityPlayer, Localization.Get(StatusKey(status)));
+			}
+		}
+
+		private static string StatusKey(byte status)
+		{
 			if (status == StorageService.StatusBagFull)
 			{
-				GameManager.ShowTooltip(xui.playerUI.entityPlayer, Localization.Get("agfStorageLaptopBagFull"));
+				return "agfStorageLaptopBagFull";
 			}
-			else if (status == StorageService.StatusNoPower)
+
+			if (status == StorageService.StatusTooFar)
 			{
-				GameManager.ShowTooltip(xui.playerUI.entityPlayer, Localization.Get("agfStorageLaptopNeedPower"));
+				return "agfStorageLaptopTooFar";
 			}
+
+			if (status == StorageService.StatusWait)
+			{
+				return "agfStorageLaptopWait";
+			}
+
+			return "agfStorageLaptopNeedPower";
+		}
+
+		private static ItemValue ValueFor(StorageRow row)
+		{
+			if (row?.Display != null && !row.Display.IsEmpty())
+			{
+				return row.Display.Clone();
+			}
+
+			ItemValue lookup = ItemClass.GetItem(row != null ? row.ItemName : string.Empty, false);
+			ItemValue value = new ItemValue(lookup.type, true);
+			if (row == null)
+			{
+				return value;
+			}
+
+			value.Quality = (ushort)Mathf.Clamp(row.Quality, 0, 6);
+			if (row.HasDurability && value.MaxUseTimes > 0f)
+			{
+				value.UseTimes = (1f - Mathf.Clamp01(row.DurabilityFill)) * value.MaxUseTimes;
+			}
+
+			return value;
 		}
 
 		private void RequestQuery()
@@ -1009,6 +1248,7 @@ namespace StorageLaptop
 		{
 			searchText = _text ?? string.Empty;
 			offset = 0;
+			pageIndex = 0;
 			Rebuild();
 		}
 
@@ -1027,6 +1267,7 @@ namespace StorageLaptop
 			{
 				selectedCategory = captured;
 				offset = 0;
+				pageIndex = 0;
 				PaintCategories();
 				Rebuild();
 			};
@@ -1036,14 +1277,12 @@ namespace StorageLaptop
 		{
 			for (int i = 0; i < categoryButtons.Count; i++)
 			{
-				XUiView view = categoryButtons[i].ViewComponent;
-				if (!(view is XUiV_Sprite sprite))
+				if (!(categoryButtons[i].ViewComponent is XUiV_Button button))
 				{
 					continue;
 				}
 
-				bool selected = string.Equals(categoryGroups[i], selectedCategory, StringComparison.Ordinal);
-				sprite.Color = selected ? new Color32(255, 214, 90, 255) : new Color32(220, 220, 220, 255);
+				button.Selected = string.Equals(categoryGroups[i], selectedCategory, StringComparison.Ordinal);
 			}
 		}
 
@@ -1081,12 +1320,10 @@ namespace StorageLaptop
 			}
 
 			filtered.Sort(Compare);
-			int max = Math.Max(0, filtered.Count - rowViews.Length);
-			if (offset > max)
-			{
-				offset = max;
-			}
-
+			int size = Math.Max(1, rowViews.Length);
+			int pages = Math.Max(1, (filtered.Count + size - 1) / size);
+			pageIndex = Mathf.Clamp(pageIndex, 0, pages - 1);
+			offset = pageIndex * size;
 			Paint();
 		}
 
@@ -1248,6 +1485,45 @@ namespace StorageLaptop
 
 			PaintScrollThumb();
 			PaintAmountThumb();
+			PaintPage();
+		}
+
+		private void ChangePage(int delta)
+		{
+			int size = Math.Max(1, rowViews.Length);
+			int pages = Math.Max(1, (filtered.Count + size - 1) / size);
+			int next = Mathf.Clamp(pageIndex + delta, 0, pages - 1);
+			if (next == pageIndex)
+			{
+				PaintPage();
+				return;
+			}
+
+			pageIndex = next;
+			SetOffset(pageIndex * size);
+			PaintPage();
+		}
+
+		private void PaintPage()
+		{
+			int size = Math.Max(1, rowViews.Length);
+			int pages = Math.Max(1, (filtered.Count + size - 1) / size);
+			pageIndex = Mathf.Clamp(pageIndex, 0, pages - 1);
+			if (pageLabel != null)
+			{
+				pageLabel.Text = (pageIndex + 1) + "/" + pages;
+			}
+
+			SetPageButtonEnabled(pageDownButton, pageIndex > 0);
+			SetPageButtonEnabled(pageUpButton, pageIndex < pages - 1);
+		}
+
+		private static void SetPageButtonEnabled(XUiController button, bool enabled)
+		{
+			if (button?.ViewComponent is XUiV_Button view)
+			{
+				view.Enabled = enabled;
+			}
 		}
 
 		private void NoteWheel(int direction)
@@ -1258,7 +1534,7 @@ namespace StorageLaptop
 			}
 
 			wheelFrame = Time.frameCount;
-			Scroll(direction);
+			ChangePage(direction);
 		}
 
 		private void BindScroll(XUiController controller)
@@ -1271,6 +1547,29 @@ namespace StorageLaptop
 			controller.OnScroll += (_, delta) => OnScrollDelta(delta);
 		}
 
+		private void BeginScrollDrag(bool overThumb)
+		{
+			ScrollSpan(out int max, out int thumbH, out float travel);
+			float currentTop = max == 0 || travel <= 0f ? 0f : offset / (float)max * travel;
+			dragThumbTop = currentTop;
+			dragGrab = thumbH * 0.5f;
+			if (overThumb && TryPointerLocal(scrollTrack, out Vector3 local))
+			{
+				dragGrab = (-local.y - 4f) - currentTop;
+			}
+		}
+
+		private void ScrollSpan(out int max, out int thumbH, out float travel)
+		{
+			int visible = Math.Max(1, rowViews == null ? 1 : rowViews.Length);
+			int total = Math.Max(visible, filtered.Count);
+			max = Math.Max(0, filtered.Count - visible);
+			int trackH = scrollTrack != null ? Math.Max(1, scrollTrack.Size.y) : 1;
+			int inner = Math.Max(1, trackH - 8);
+			thumbH = max == 0 ? inner : Mathf.Clamp(inner * visible / total, 24, inner);
+			travel = Mathf.Max(0f, inner - thumbH);
+		}
+
 		private void ApplyScrollFromPointer()
 		{
 			if (!TryPointerLocal(scrollTrack, out Vector3 local))
@@ -1278,13 +1577,9 @@ namespace StorageLaptop
 				return;
 			}
 
-			int trackH = scrollTrack.Size.y;
-			int thumbH = scrollThumb != null ? scrollThumb.Size.y : 24;
-			int max = Math.Max(0, filtered.Count - rowViews.Length);
-			float fromTop = Mathf.Clamp(-local.y, 0f, trackH);
-			float travel = Mathf.Max(1f, trackH - thumbH);
-			float thumbTop = Mathf.Clamp(fromTop - thumbH * 0.5f, 0f, travel);
-			int next = max == 0 ? 0 : Mathf.RoundToInt(thumbTop / travel * max);
+			ScrollSpan(out int max, out _, out float travel);
+			dragThumbTop = travel <= 0f ? 0f : Mathf.Clamp(-local.y - 4f - dragGrab, 0f, travel);
+			int next = max == 0 || travel <= 0f ? 0 : Mathf.RoundToInt(dragThumbTop / travel * max);
 			SetOffset(next);
 		}
 
@@ -1309,7 +1604,9 @@ namespace StorageLaptop
 
 		private void SetOffset(int next)
 		{
-			int max = Math.Max(0, filtered.Count - rowViews.Length);
+			int size = Math.Max(1, rowViews.Length);
+			int pages = Math.Max(1, (filtered.Count + size - 1) / size);
+			int max = (pages - 1) * size;
 			next = Mathf.Clamp(next, 0, max);
 			if (next == offset)
 			{
@@ -1328,16 +1625,29 @@ namespace StorageLaptop
 				return;
 			}
 
-			int visible = Math.Max(1, rowViews.Length);
-			int total = Math.Max(visible, filtered.Count);
-			int max = Math.Max(0, filtered.Count - rowViews.Length);
-			int trackH = Math.Max(1, scrollTrack.Size.y);
-			int thumbH = max == 0 ? trackH : Mathf.Clamp(trackH * visible / total, 28, trackH);
-			float travel = Mathf.Max(0f, trackH - thumbH);
-			float top = max == 0 ? 0f : (float)offset / max * travel;
-			scrollThumb.Size = new Vector2i(scrollThumb.Size.x, thumbH);
-			scrollThumb.Position = new Vector2i(scrollThumb.Position.x, -Mathf.RoundToInt(top));
-			scrollThumb.IsVisible = filtered.Count > 0;
+			ScrollSpan(out int max, out int thumbH, out float travel);
+			float top = draggingScroll
+				? dragThumbTop
+				: (max == 0 || travel <= 0f ? 0f : (float)offset / max * travel);
+			scrollThumb.Size = new Vector2i(8, thumbH);
+			scrollThumb.Position = new Vector2i(4, -(4 + Mathf.RoundToInt(top)));
+			scrollThumb.IsVisible = true;
+			if (scrollThumb is XUiV_Sprite thumbSprite)
+			{
+				if (max == 0)
+				{
+					thumbSprite.Color = new Color32(64, 64, 64, 255);
+				}
+				else if (scrollThumbHot || draggingScroll)
+				{
+					thumbSprite.Color = new Color32(250, 255, 163, 255);
+				}
+				else
+				{
+					thumbSprite.Color = new Color32(255, 255, 255, 255);
+				}
+			}
+
 			scrollThumb.SetDirty();
 		}
 
@@ -1566,14 +1876,10 @@ namespace StorageLaptop
 			}
 
 			ItemValue lookup = ItemClass.GetItem(row.Source.ItemName, false);
-			ItemValue value = new ItemValue(lookup.type, true);
-			value.Quality = (ushort)Mathf.Clamp(row.Source.Quality, 0, 6);
-			if (row.Source.HasDurability && value.MaxUseTimes > 0f)
-			{
-				value.UseTimes = (1f - Mathf.Clamp01(row.Source.DurabilityFill)) * value.MaxUseTimes;
-			}
+			ItemValue value = ValueFor(row.Source);
 
 			ItemStack stack = new ItemStack(value, Math.Max(1, row.Source.Count));
+			ClearPlayerInspect(info);
 			RememberSelection(row);
 			lastHasStats = XUiM_ItemStack.HasItemStats(stack);
 			info.SetInfo(stack, info, XUiC_ItemActionList.ItemActionListTypes.None);
@@ -1581,6 +1887,12 @@ namespace StorageLaptop
 			if (info.mainActionItemList != null)
 			{
 				info.mainActionItemList.AddActionListEntry(new StorageLaptopTakeAction(info));
+				if (row.Source.Count > 1 && UsesHudPlusActions())
+				{
+					info.mainActionItemList.AddActionListEntry(new StorageLaptopTakeAllButOneAction(info));
+					info.mainActionItemList.AddActionListEntry(new StorageLaptopTakeAllAction(info));
+				}
+
 				foreach (UseChoice choice in UsesFor(value.ItemClass))
 				{
 					if (choice.Kind == ItemActionEntryUse.ConsumeType.Open && EnsureUseStack() != null)
@@ -1592,7 +1904,7 @@ namespace StorageLaptop
 					info.mainActionItemList.AddActionListEntry(new StorageLaptopUseAction(info, choice.Kind, choice.Label, choice.Icon));
 				}
 
-				if (row.Source.Count > 1)
+				if (row.Source.Count > 1 && !UsesHudPlusActions())
 				{
 					info.mainActionItemList.AddActionListEntry(new StorageLaptopTransferAction(info));
 				}
@@ -1715,6 +2027,281 @@ namespace StorageLaptop
 			}
 		}
 
+		private void DropTransferIfInventorySelected()
+		{
+			if (pendingTake == null && !amountTake && !transferOpen)
+			{
+				return;
+			}
+
+			XUiC_ItemInfoWindow info = Find(InspectRoot(), "itemInfoPanel") as XUiC_ItemInfoWindow;
+			if (info == null)
+			{
+				return;
+			}
+
+			bool playerSlot = info.selectedItemStack != null && info.selectedItemStack != useStack;
+			if (!playerSlot && info.selectedEquipmentStack == null && info.selectedPartStack == null)
+			{
+				return;
+			}
+
+			pendingTake = null;
+			heldActive = false;
+			draggingAmount = false;
+			holdStep = 0;
+			ShowTakeCount(false);
+			SetTransferVisible(false);
+			PaintRowBackgrounds();
+		}
+
+		private void ClearPlayerInspect(XUiC_ItemInfoWindow info)
+		{
+			if (info == null)
+			{
+				return;
+			}
+
+			if (info.selectedItemStack != null && info.selectedItemStack != useStack)
+			{
+				info.selectedItemStack.IsSelected = false;
+			}
+
+			if (info.selectedEquipmentStack != null)
+			{
+				info.selectedEquipmentStack.IsSelected = false;
+			}
+
+			if (info.selectedPartStack != null)
+			{
+				info.selectedPartStack.IsSelected = false;
+			}
+
+			info.selectedItemStack = null;
+			info.selectedEquipmentStack = null;
+			info.selectedPartStack = null;
+		}
+
+		private bool hudPlusKnown;
+		private bool hudPlusActions;
+		private bool hudCountReady;
+		private bool amountTake;
+		private const int PackedRowHeight = 26;
+		private const int PackedRowStride = 30;
+		private const int PackedActionRows = 6;
+		private XUiView actionGrid;
+		private Vector2i actionGridHome;
+		private bool actionGridHomeSet;
+		private int actionCellHome = 42;
+		private readonly List<ActionRowHome> actionRowHomes = new List<ActionRowHome>();
+
+		public bool TakeUsesSelectedAmount => amountTake;
+
+		private bool UsesHudPlusActions()
+		{
+			if (!hudPlusKnown)
+			{
+				hudPlusKnown = true;
+				hudPlusActions = ModManager.GetMod("AGF-1HUDPlus") != null;
+			}
+
+			return hudPlusActions;
+		}
+
+		private void ShowTakeCount(bool on)
+		{
+			if (!UsesHudPlusActions())
+			{
+				on = false;
+			}
+
+			amountTake = on;
+			XUiView counter = ViewOf(this, "hudTakeCount");
+			XUiController info = Find(InspectRoot(), "itemInfoPanel");
+			XUiController gridController = Find(info, "itemActions");
+			if (gridController?.ViewComponent != null && !actionGridHomeSet)
+			{
+				actionGrid = gridController.ViewComponent;
+				actionGridHome = actionGrid.Position;
+				actionGridHomeSet = true;
+			}
+
+			if (!on || counter?.uiTransform == null || gridController?.Parent?.ViewComponent?.uiTransform == null || actionGrid == null)
+			{
+				if (actionGrid != null)
+				{
+					actionGrid.Position = actionGridHome;
+					actionGrid.SetDirty();
+				}
+
+				PackActionRows(gridController, false);
+				if (gridController is XUiC_ItemActionList actionList)
+				{
+					actionList.RefreshActionList();
+				}
+				if (counter != null)
+				{
+					counter.IsVisible = false;
+				}
+
+				amountTake = false;
+				return;
+			}
+
+			UseHudCountControls();
+			if (counter.uiTransform.parent != gridController.Parent.ViewComponent.uiTransform)
+			{
+				counter.uiTransform.SetParent(gridController.Parent.ViewComponent.uiTransform, false);
+			}
+
+			counter.Position = actionGridHome;
+			counter.Size = new Vector2i(149, PackedRowHeight);
+			counter.IsVisible = true;
+			counter.SetDirty();
+			actionGrid.Position = new Vector2i(actionGridHome.x, actionGridHome.y - PackedRowStride);
+			actionGrid.SetDirty();
+			PackActionRows(gridController, true);
+		}
+
+		private void PackActionRows(XUiController gridController, bool pack)
+		{
+			XUiV_Grid grid = actionGrid as XUiV_Grid;
+			if (grid == null || gridController?.Children == null)
+			{
+				return;
+			}
+
+			if (actionRowHomes.Count == 0)
+			{
+				actionCellHome = grid.CellHeight > 0 ? grid.CellHeight : 42;
+				foreach (XUiController child in gridController.Children)
+				{
+					actionRowHomes.Add(CaptureActionRow(child));
+				}
+			}
+
+			grid.CellHeight = pack ? PackedRowStride : actionCellHome;
+			grid.SetDirty();
+			for (int i = 0; i < actionRowHomes.Count; i++)
+			{
+				ApplyActionRow(actionRowHomes[i], pack);
+				if (i < PackedActionRows || actionRowHomes[i].Root == null)
+				{
+					continue;
+				}
+
+				actionRowHomes[i].Root.IsVisible = !pack;
+				actionRowHomes[i].Root.SetDirty();
+			}
+		}
+
+		private static ActionRowHome CaptureActionRow(XUiController entry)
+		{
+			XUiView root = entry?.ViewComponent;
+			XUiView background = entry?.GetChildById("background")?.ViewComponent;
+			XUiView icon = entry?.GetChildById("icon")?.ViewComponent;
+			XUiView name = entry?.GetChildById("name")?.ViewComponent;
+			XUiView key = entry?.GetChildById("keyboardButton")?.ViewComponent;
+			XUiView pad = entry?.GetChildById("gamepadIcon")?.ViewComponent;
+			return new ActionRowHome
+			{
+				Root = root,
+				RootSize = root != null ? root.Size : Vector2i.zero,
+				Background = background,
+				BackgroundSize = background != null ? background.Size : Vector2i.zero,
+				Icon = icon,
+				IconPos = icon != null ? icon.Position : Vector2i.zero,
+				IconSize = icon != null ? icon.Size.y : 24,
+				Name = name,
+				NamePos = name != null ? name.Position : Vector2i.zero,
+				Key = key,
+				KeyPos = key != null ? key.Position : Vector2i.zero,
+				Pad = pad,
+				PadPos = pad != null ? pad.Position : Vector2i.zero
+			};
+		}
+
+		private static void ApplyActionRow(ActionRowHome row, bool pack)
+		{
+			if (row.Root != null)
+			{
+				row.Root.Size = pack ? new Vector2i(row.RootSize.x, PackedRowHeight) : row.RootSize;
+				row.Root.SetDirty();
+			}
+
+			if (row.Background != null)
+			{
+				row.Background.Size = pack ? new Vector2i(row.BackgroundSize.x, PackedRowHeight) : row.BackgroundSize;
+				row.Background.SetDirty();
+			}
+
+			int mid = -PackedRowHeight / 2;
+			PlaceActionPart(row.Icon, pack ? new Vector2i(row.IconPos.x, -((PackedRowHeight - row.IconSize) / 2)) : row.IconPos);
+			PlaceActionPart(row.Name, pack ? new Vector2i(row.NamePos.x, mid) : row.NamePos);
+			PlaceActionPart(row.Key, pack ? new Vector2i(row.KeyPos.x, mid) : row.KeyPos);
+			PlaceActionPart(row.Pad, pack ? new Vector2i(row.PadPos.x, mid) : row.PadPos);
+		}
+
+		private static void PlaceActionPart(XUiView view, Vector2i pos)
+		{
+			if (view == null)
+			{
+				return;
+			}
+
+			view.Position = pos;
+			view.SetDirty();
+		}
+
+		private sealed class ActionRowHome
+		{
+			public XUiView Root;
+			public Vector2i RootSize;
+			public XUiView Background;
+			public Vector2i BackgroundSize;
+			public XUiView Icon;
+			public Vector2i IconPos;
+			public int IconSize;
+			public XUiView Name;
+			public Vector2i NamePos;
+			public XUiView Key;
+			public Vector2i KeyPos;
+			public XUiView Pad;
+			public Vector2i PadPos;
+		}
+
+		private void UseHudCountControls()
+		{
+			if (hudCountReady)
+			{
+				return;
+			}
+
+			hudCountReady = true;
+			XUiC_TextInput amount = Find(this, "hudTakeAmount") as XUiC_TextInput;
+			if (amount != null)
+			{
+				takeAmountInput = amount;
+				takeAmountInput.OnChangeHandler += (_, __, ___) => PaintAmountThumb();
+			}
+
+			BindCountPress("hudCountMin", -2);
+			BindCountPress("hudCountDown", -1);
+			BindCountPress("hudCountUp", 1);
+			BindCountPress("hudCountMax", 2);
+		}
+
+		private void BindCountPress(string id, int mode)
+		{
+			XUiController button = Find(this, id);
+			if (button == null)
+			{
+				return;
+			}
+
+			button.OnPress += (_, __) => NudgeAmount(mode);
+		}
+
 		private void RefreshTransferCount()
 		{
 			if (transferCount != null && pendingTake?.Source != null)
@@ -1741,14 +2328,34 @@ namespace StorageLaptop
 			heldQuality = row.Source.Quality;
 			heldLocked = row.Source.Locked;
 			heldChest = row.Source.ChestPos;
+			heldSlot = row.Source.Slot;
 		}
 
-		private bool SameHeld(ViewRow view, string name, int quality, bool locked, Vector3i chest)
+		public bool IsRowSelected(ViewRow row)
+		{
+			if (row?.Source == null || pendingTake?.Source == null)
+			{
+				return false;
+			}
+
+			return SameHeld(row, pendingTake.Source.ItemName, pendingTake.Source.Quality, pendingTake.Source.Locked, pendingTake.Source.ChestPos, pendingTake.Source.Slot);
+		}
+
+		private void PaintRowBackgrounds()
+		{
+			foreach (StorageLaptopRow row in rowViews)
+			{
+				row.RefreshStripe();
+			}
+		}
+
+		private bool SameHeld(ViewRow view, string name, int quality, bool locked, Vector3i chest, int slot)
 		{
 			return view?.Source != null
 				&& string.Equals(view.Source.ItemName, name, StringComparison.Ordinal)
 				&& view.Source.Quality == quality
 				&& view.Source.Locked == locked
+				&& view.Source.Slot == slot
 				&& view.Source.ChestPos.x == chest.x
 				&& view.Source.ChestPos.y == chest.y
 				&& view.Source.ChestPos.z == chest.z;
@@ -1760,6 +2367,7 @@ namespace StorageLaptop
 			int quality = heldQuality;
 			bool locked = heldLocked;
 			Vector3i chest = heldChest;
+			int slot = heldSlot;
 			bool haveTarget = heldActive;
 			if (pendingTake?.Source != null)
 			{
@@ -1767,6 +2375,7 @@ namespace StorageLaptop
 				quality = pendingTake.Source.Quality;
 				locked = pendingTake.Source.Locked;
 				chest = pendingTake.Source.ChestPos;
+				slot = pendingTake.Source.Slot;
 				haveTarget = true;
 			}
 
@@ -1778,7 +2387,7 @@ namespace StorageLaptop
 			ViewRow match = null;
 			foreach (ViewRow view in filtered)
 			{
-				if (!SameHeld(view, name, quality, locked, chest))
+				if (!SameHeld(view, name, quality, locked, chest, slot))
 				{
 					continue;
 				}
@@ -1813,6 +2422,8 @@ namespace StorageLaptop
 
 			PaintAmountThumb();
 			SetTransferVisible(keepTransfer);
+			ShowTakeCount(UsesHudPlusActions() && match.Source.Count > 1);
+			PaintRowBackgrounds();
 		}
 
 		private static void RestoreInspectBlock(XUiView view, XUiView border, Vector2i homePos, Vector2i homeSize, int borderHomeHeight)
@@ -2528,19 +3139,12 @@ namespace StorageLaptop
 				category = Localization.Get(itemClass.Groups[0]);
 			}
 
-			string chest = string.Empty;
-			if (row.Locked)
-			{
-				string blockName = Localization.Get(row.ChestBlock);
-				chest = string.Format(Localization.Get("agfStorageLaptopChest"), blockName, row.Distance);
-			}
-
 			Color tint = Color.white;
 			string typeIcon = string.Empty;
 			Color typeIconColor = Color.white;
 			if (itemClass != null)
 			{
-				tint = itemClass.GetIconTint(null);
+				tint = itemClass.GetIconTint(row.Display);
 				StoredTypeIcon(itemClass, xui, row, out typeIcon, out typeIconColor);
 			}
 
@@ -2555,7 +3159,7 @@ namespace StorageLaptop
 				IconTint = tint,
 				TypeIcon = typeIcon,
 				TypeIconColor = typeIconColor,
-				Chest = chest
+				Chest = string.Empty
 			};
 		}
 	}
@@ -2657,16 +3261,8 @@ namespace StorageLaptop
 			if (nameLabel != null)
 			{
 				nameLabel.Text = row.Name;
-				if (row.Source.Locked)
-				{
-					nameLabel.Position = new Vector2i(nameLabel.Position.x, -12);
-					nameLabel.Size = new Vector2i(270, 22);
-				}
-				else
-				{
-					nameLabel.Position = new Vector2i(nameLabel.Position.x, -24);
-					nameLabel.Size = new Vector2i(270, 40);
-				}
+				nameLabel.Position = new Vector2i(nameLabel.Position.x, -24);
+				nameLabel.Size = new Vector2i(240, 40);
 			}
 
 			if (qualityLabel != null)
@@ -2701,15 +3297,19 @@ namespace StorageLaptop
 
 			if (lockIcon != null)
 			{
-				lockIcon.IsVisible = row.Source.Locked;
+				lockIcon.IsVisible = false;
 			}
 
 			if (chestLabel != null)
 			{
-				chestLabel.Text = row.Chest ?? string.Empty;
-				chestLabel.IsVisible = row.Source.Locked;
-				chestLabel.Position = new Vector2i(chestLabel.Position.x, -28);
+				chestLabel.Text = string.Empty;
+				chestLabel.IsVisible = false;
 			}
+		}
+
+		public void RefreshStripe()
+		{
+			PaintBackground();
 		}
 
 		private void PaintBackground()
@@ -2719,13 +3319,21 @@ namespace StorageLaptop
 				return;
 			}
 
-			if (hovered && bound != null)
+			if (Window != null && Window.IsRowSelected(bound))
 			{
-				background.Color = new Color32(72, 72, 72, 255);
+				background.SpriteName = "ui_game_select_row";
+				background.Color = new Color32(255, 255, 255, 255);
 				return;
 			}
 
-				background.Color = alternateRow ? new Color32(54, 54, 54, 255) : new Color32(40, 40, 40, 255);
+			background.SpriteName = "menu_empty";
+			if (hovered && bound != null)
+			{
+				background.Color = new Color32(96, 96, 96, 255);
+				return;
+			}
+
+			background.Color = alternateRow ? new Color32(54, 54, 54, 255) : new Color32(40, 40, 40, 255);
 		}
 
 		private XUiView ViewOf(string id)
@@ -2775,7 +3383,40 @@ namespace StorageLaptop
 
 		public override void OnActivated()
 		{
-			StorageLaptopWindow.Instance?.TakeOne();
+			StorageLaptopWindow window = StorageLaptopWindow.Instance;
+			if (window != null && window.TakeUsesSelectedAmount)
+			{
+				window.TakeSelected();
+				return;
+			}
+
+			window?.TakeOne();
+		}
+	}
+
+	public sealed class StorageLaptopTakeAllAction : BaseItemActionEntry
+	{
+		public StorageLaptopTakeAllAction(XUiController controller)
+			: base(controller, Localization.Get("btnTakeAll"), "ui_game_symbol_store_all_up")
+		{
+		}
+
+		public override void OnActivated()
+		{
+			StorageLaptopWindow.Instance?.TakeAll();
+		}
+	}
+
+	public sealed class StorageLaptopTakeAllButOneAction : BaseItemActionEntry
+	{
+		public StorageLaptopTakeAllButOneAction(XUiController controller)
+			: base(controller, Localization.Get("agfStorageLaptopAllButOne"), "ui_game_symbol_hand")
+		{
+		}
+
+		public override void OnActivated()
+		{
+			StorageLaptopWindow.Instance?.TakeAllButOne();
 		}
 	}
 

@@ -1,0 +1,1201 @@
+﻿<AGF-TerrainBlocks>
+	<append xpath="/blocks">
+
+		<!-- Master Templates for 5 Upgrade Tiers -->
+		<block name="agfTerrainBlockMasterFrame">
+			<property name="CreativeMode" value="None"/>
+			<property name="DescriptionKey" value="agfTerrainBlockDesc"/>
+			<property name="Material" value="Mwood_weak_shapes"/>
+			<property name="Shape" value="TerrainCube"/>
+			<property name="Mesh" value="terrain"/>
+			<property name="Collide" value="sight,movement,melee,bullet,arrow,rocket"/>
+			<property name="Path" value="solid"/>
+			<property name="SortOrder1" value="S005"/>
+			<property name="FuelValue" value="100"/>
+			<property name="EconomicValue" value="10"/>
+			<property name="EconomicBundleSize" value="20"/>
+			<property name="CanPickup" value="true" param1="agfTerrainBlockVariantHelper"/>
+			<property class="RepairItems">
+				<property name="resourceWood" value="2"/>
+			</property>
+			<drop event="Harvest" name="resourceWood" count="2" tag="allHarvest,lumberjackHarvest,perkJunkMiner"/>
+			<drop event="Destroy" count="0"/>
+			<drop event="Fall" name="terrDestroyedWoodDebris" count="1" prob="0.75" stick_chance="1"/>
+			<property name="UpgradeSound" value="place_block_wood"/>
+			<property name="SoundPickup" value="buildingblock_grab"/>
+			<property name="SoundPlace" value="buildingblock_place"/>
+			<property name="Group" value="Building,advBuilding"/>
+			<property name="Tags" value="wood"/>
+			<property name="FilterTags" value="MC_building,SC_terrain"/>
+		</block>
+
+		<block name="agfTerrainBlockMasterWood">
+			<property name="CreativeMode" value="None"/>
+			<property name="DescriptionKey" value="agfTerrainBlockDesc"/>
+			<property name="Material" value="Mwood_shapes"/>
+			<property name="Shape" value="TerrainCube"/>
+			<property name="Mesh" value="terrain"/>
+			<property name="Collide" value="sight,movement,melee,bullet,arrow,rocket"/>
+			<property name="Path" value="solid"/>
+			<property name="SortOrder1" value="S005"/>
+			<property name="FuelValue" value="500"/>
+			<property name="EconomicValue" value="10"/>
+			<property name="EconomicBundleSize" value="20"/>
+			<property class="RepairItems">
+				<property name="resourceWood" value="3"/>
+			</property>
+			<drop event="Harvest" name="resourceWood" count="2" tag="allHarvest,lumberjackHarvest,perkJunkMiner"/>
+			<drop event="Destroy" count="0"/>
+			<drop event="Fall" name="terrDestroyedWoodDebris" count="1" prob="0.75" stick_chance="1"/>
+			<property name="UpgradeSound" value="place_block_wood"/>
+			<property name="SoundPickup" value="woodblock_grab"/>
+			<property name="SoundPlace" value="woodblock_place"/>
+			<property name="Group" value="Building,advBuilding"/>
+			<property name="Tags" value="wood"/>
+			<property name="FilterTags" value="MC_building,SC_terrain"/>
+		</block>
+
+		<block name="agfTerrainBlockMasterCobblestone">
+			<property name="CreativeMode" value="None"/>
+			<property name="DescriptionKey" value="agfTerrainBlockDesc"/>
+			<property name="Material" value="Mcobblestone_shapes"/>
+			<property name="Shape" value="TerrainCube"/>
+			<property name="Mesh" value="terrain"/>
+			<property name="Collide" value="sight,movement,melee,bullet,arrow,rocket"/>
+			<property name="Path" value="solid"/>
+			<property name="SortOrder1" value="S005"/>
+			<property name="EconomicValue" value="14"/>
+			<property name="EconomicBundleSize" value="20"/>
+			<property class="RepairItems">
+				<property name="resourceCobblestones" value="8"/>
+			</property>
+			<drop event="Harvest" name="resourceClayLump" count="6" tag="allHarvest,perkJunkMiner"/>
+			<drop event="Harvest" name="resourceRockSmall" count="6" tag="allHarvest,perkJunkMiner"/>
+			<drop event="Destroy" count="0"/>
+			<drop event="Fall" name="terrDestroyedStone" count="1" prob="0.75" stick_chance="1"/>
+			<property name="UpgradeSound" value="place_block_concrete"/>
+			<property name="SoundPickup" value="cobblestoneblock_grab"/>
+			<property name="SoundPlace" value="cobblestoneblock_place"/>
+			<property name="Group" value="Building,advBuilding"/>
+			<property name="Tags" value="stone"/>
+			<property name="FilterTags" value="MC_building,SC_terrain"/>
+		</block>
+
+		<block name="agfTerrainBlockMasterConcrete">
+			<property name="CreativeMode" value="None"/>
+			<property name="DescriptionKey" value="agfTerrainBlockDesc"/>
+			<property name="DisplayType" value="blockHardened"/>
+			<property name="Material" value="Mconcrete_shapes"/>
+			<property name="Shape" value="TerrainCube"/>
+			<property name="Mesh" value="terrain"/>
+			<property name="Collide" value="sight,movement,melee,bullet,arrow,rocket"/>
+			<property name="Path" value="solid"/>
+			<property name="SortOrder1" value="S005"/>
+			<property name="EconomicValue" value="50"/>
+			<property name="EconomicBundleSize" value="20"/>
+			<property class="RepairItems">
+				<property name="resourceConcreteMix" value="8"/>
+			</property>
+			<drop event="Harvest" name="resourceRockSmall" count="25" tag="allHarvest,perkJunkMiner"/>
+			<drop event="Destroy" count="0"/>
+			<drop event="Fall" name="terrDestroyedStone" count="1" prob="0.75" stick_chance="1"/>
+			<property name="UpgradeSound" value="place_block_concrete"/>
+			<property name="SoundPickup" value="concreteblock_grab"/>
+			<property name="SoundPlace" value="concreteblock_place"/>
+			<property name="Group" value="Building,advBuilding"/>
+			<property name="Tags" value="concrete"/>
+			<property name="FilterTags" value="MC_building,SC_terrain"/>
+		</block>
+
+		<block name="agfTerrainBlockMasterSteel">
+			<property name="CreativeMode" value="None"/>
+			<property name="DescriptionKey" value="agfTerrainBlockDesc"/>
+			<property name="DisplayType" value="blockHardened"/>
+			<property name="Material" value="Msteel_shapes"/>
+			<property name="Shape" value="TerrainCube"/>
+			<property name="Mesh" value="terrain"/>
+			<property name="Collide" value="sight,movement,melee,bullet,arrow,rocket"/>
+			<property name="Path" value="solid"/>
+			<property name="SortOrder1" value="S005"/>
+			<property name="EconomicValue" value="160"/>
+			<property class="RepairItems">
+				<property name="resourceForgedSteel" value="8"/>
+			</property>
+			<drop event="Harvest" name="resourceScrapIron" count="20" tag="allHarvest,perkJunkMiner"/>
+			<drop event="Destroy" count="0"/>
+			<drop event="Fall" name="terrDestroyedStone" count="1" prob="0.75" stick_chance="1"/>
+			<property name="SoundPickup" value="metalblock_grab"/>
+			<property name="SoundPlace" value="metalblock_place"/>
+			<property name="Group" value="Building,advBuilding"/>
+			<property name="Tags" value="metal"/>
+			<property name="FilterTags" value="MC_building,SC_terrain"/>
+		</block>
+
+		<!-- Variant Helper Block -->
+		<block name="agfTerrainBlockVariantHelper">
+			<property name="Extends" value="agfTerrainBlockMasterFrame"/>
+			<property name="CreativeMode" value="Player"/>
+			<property name="CustomIcon" value="terrForestGround"/>
+			<property name="Texture" value="195,570,570,570,570,570"/>
+			<property name="UiBackgroundTexture" value="195"/>
+			<property name="ItemTypeIcon" value="all_blocks"/>
+			<property name="DescriptionKey" value="blockVariantHelperGroupDesc"/>
+			<property name="SelectAlternates" value="true"/>
+			<property name="PlaceAltBlockValue" value="agfTerrainPineForestGroundFrame,agfTerrainBurntForestGroundFrame,agfTerrainDesertSandFrame,agfTerrainSnowGroundFrame,agfTerrainWastelandRubbleFrame,agfTerrainPlainDirtFrame,agfTerrainGravelFrame,agfTerrainAsphaltFrame,agfTerrainNaturalStoneFrame,agfTerrainSandstoneFrame,agfTerrainWoodDebrisFrame,agfTerrainIronOreFrame,agfTerrainLeadOreFrame,agfTerrainCoalOreFrame,agfTerrainPotassiumNitrateFrame,agfTerrainOilShaleFrame"/>
+			<property name="SortOrder1" value="S005"/>
+			<property name="SortOrder2" value="0000"/>
+			<property name="Group" value="Building,advBuilding"/>
+			<property name="FilterTags" value="MC_playerBlocks,SC_playerHelpers"/>
+		</block>
+
+		<!-- === Pine Forest Ground Chain === -->
+		<block name="agfTerrainPineForestGroundFrame">
+			<property name="Extends" value="agfTerrainBlockMasterFrame"/>
+			<property name="CreativeMode" value="Player"/>
+			<property name="Path" value="solid"/>
+			<property name="SortOrder2" value="0010"/>
+			<property name="CustomIcon" value="terrForestGround"/>
+			<property name="Texture" value="195,570,570,570,570,570"/>
+			<property name="UiBackgroundTexture" value="195"/>
+			<property class="UpgradeBlock">
+				<property name="ToBlock" value="agfTerrainPineForestGroundWood"/>
+				<property name="Item" value="resourceWood"/>
+				<property name="ItemCount" value="8"/>
+				<property name="UpgradeHitCount" value="4"/>
+			</property>
+		</block>
+
+		<block name="agfTerrainPineForestGroundWood">
+			<property name="Extends" value="agfTerrainBlockMasterWood"/>
+			<property name="CreativeMode" value="Player"/>
+			<property name="Path" value="solid"/>
+			<property name="SortOrder2" value="0010"/>
+			<property name="CustomIcon" value="terrForestGround"/>
+			<property name="Texture" value="195,570,570,570,570,570"/>
+			<property name="UiBackgroundTexture" value="195"/>
+			<property class="UpgradeBlock">
+				<property name="ToBlock" value="agfTerrainPineForestGroundCobblestone"/>
+				<property name="Item" value="resourceCobblestones"/>
+				<property name="ItemCount" value="10"/>
+				<property name="UpgradeHitCount" value="4"/>
+			</property>
+		</block>
+
+		<block name="agfTerrainPineForestGroundCobblestone">
+			<property name="Extends" value="agfTerrainBlockMasterCobblestone"/>
+			<property name="Path" value="solid"/>
+			<property name="CustomIcon" value="terrForestGround"/>
+			<property name="Texture" value="195,570,570,570,570,570"/>
+			<property name="UiBackgroundTexture" value="195"/>
+			<property class="UpgradeBlock">
+				<property name="ToBlock" value="agfTerrainPineForestGroundConcrete"/>
+				<property name="Item" value="resourceConcreteMix"/>
+				<property name="ItemCount" value="10"/>
+				<property name="UpgradeHitCount" value="4"/>
+			</property>
+		</block>
+
+		<block name="agfTerrainPineForestGroundConcrete">
+			<property name="Extends" value="agfTerrainBlockMasterConcrete"/>
+			<property name="Path" value="solid"/>
+			<property name="CustomIcon" value="terrForestGround"/>
+			<property name="Texture" value="195,570,570,570,570,570"/>
+			<property name="UiBackgroundTexture" value="195"/>
+			<property class="UpgradeBlock">
+				<property name="ToBlock" value="agfTerrainPineForestGroundSteel"/>
+				<property name="Item" value="resourceForgedSteel"/>
+				<property name="ItemCount" value="10"/>
+				<property name="UpgradeHitCount" value="4"/>
+			</property>
+		</block>
+
+		<block name="agfTerrainPineForestGroundSteel">
+			<property name="Extends" value="agfTerrainBlockMasterSteel"/>
+			<property name="Path" value="solid"/>
+			<property name="CustomIcon" value="terrForestGround"/>
+			<property name="Texture" value="195,570,570,570,570,570"/>
+			<property name="UiBackgroundTexture" value="195"/>
+		</block>
+
+		<!-- === Burnt Forest Ground Chain === -->
+		<block name="agfTerrainBurntForestGroundFrame">
+			<property name="Extends" value="agfTerrainBlockMasterFrame"/>
+			<property name="CreativeMode" value="Player"/>
+			<property name="Path" value="solid"/>
+			<property name="SortOrder2" value="0020"/>
+			<property name="CustomIcon" value="terrBurntForestGround"/>
+			<property name="Texture" value="288,570,570,570,570,570"/>
+			<property name="UiBackgroundTexture" value="288"/>
+			<property class="UpgradeBlock">
+				<property name="ToBlock" value="agfTerrainBurntForestGroundWood"/>
+				<property name="Item" value="resourceWood"/>
+				<property name="ItemCount" value="8"/>
+				<property name="UpgradeHitCount" value="4"/>
+			</property>
+		</block>
+
+		<block name="agfTerrainBurntForestGroundWood">
+			<property name="Extends" value="agfTerrainBlockMasterWood"/>
+			<property name="CreativeMode" value="Player"/>
+			<property name="Path" value="solid"/>
+			<property name="SortOrder2" value="0020"/>
+			<property name="CustomIcon" value="terrBurntForestGround"/>
+			<property name="Texture" value="288,570,570,570,570,570"/>
+			<property name="UiBackgroundTexture" value="288"/>
+			<property class="UpgradeBlock">
+				<property name="ToBlock" value="agfTerrainBurntForestGroundCobblestone"/>
+				<property name="Item" value="resourceCobblestones"/>
+				<property name="ItemCount" value="10"/>
+				<property name="UpgradeHitCount" value="4"/>
+			</property>
+		</block>
+
+		<block name="agfTerrainBurntForestGroundCobblestone">
+			<property name="Extends" value="agfTerrainBlockMasterCobblestone"/>
+			<property name="Path" value="solid"/>
+			<property name="CustomIcon" value="terrBurntForestGround"/>
+			<property name="Texture" value="288,570,570,570,570,570"/>
+			<property name="UiBackgroundTexture" value="288"/>
+			<property class="UpgradeBlock">
+				<property name="ToBlock" value="agfTerrainBurntForestGroundConcrete"/>
+				<property name="Item" value="resourceConcreteMix"/>
+				<property name="ItemCount" value="10"/>
+				<property name="UpgradeHitCount" value="4"/>
+			</property>
+		</block>
+
+		<block name="agfTerrainBurntForestGroundConcrete">
+			<property name="Extends" value="agfTerrainBlockMasterConcrete"/>
+			<property name="Path" value="solid"/>
+			<property name="CustomIcon" value="terrBurntForestGround"/>
+			<property name="Texture" value="288,570,570,570,570,570"/>
+			<property name="UiBackgroundTexture" value="288"/>
+			<property class="UpgradeBlock">
+				<property name="ToBlock" value="agfTerrainBurntForestGroundSteel"/>
+				<property name="Item" value="resourceForgedSteel"/>
+				<property name="ItemCount" value="10"/>
+				<property name="UpgradeHitCount" value="4"/>
+			</property>
+		</block>
+
+		<block name="agfTerrainBurntForestGroundSteel">
+			<property name="Extends" value="agfTerrainBlockMasterSteel"/>
+			<property name="Path" value="solid"/>
+			<property name="CustomIcon" value="terrBurntForestGround"/>
+			<property name="Texture" value="288,570,570,570,570,570"/>
+			<property name="UiBackgroundTexture" value="288"/>
+		</block>
+
+		<!-- === Desert Sand Chain === -->
+		<block name="agfTerrainDesertSandFrame">
+			<property name="Extends" value="agfTerrainBlockMasterFrame"/>
+			<property name="CreativeMode" value="Player"/>
+			<property name="Path" value="solid"/>
+			<property name="SortOrder2" value="0030"/>
+			<property name="CustomIcon" value="terrSand"/>
+			<property name="Texture" value="185"/>
+			<property name="UiBackgroundTexture" value="185"/>
+			<property class="UpgradeBlock">
+				<property name="ToBlock" value="agfTerrainDesertSandWood"/>
+				<property name="Item" value="resourceWood"/>
+				<property name="ItemCount" value="8"/>
+				<property name="UpgradeHitCount" value="4"/>
+			</property>
+		</block>
+
+		<block name="agfTerrainDesertSandWood">
+			<property name="Extends" value="agfTerrainBlockMasterWood"/>
+			<property name="CreativeMode" value="Player"/>
+			<property name="Path" value="solid"/>
+			<property name="SortOrder2" value="0030"/>
+			<property name="CustomIcon" value="terrSand"/>
+			<property name="Texture" value="185"/>
+			<property name="UiBackgroundTexture" value="185"/>
+			<property class="UpgradeBlock">
+				<property name="ToBlock" value="agfTerrainDesertSandCobblestone"/>
+				<property name="Item" value="resourceCobblestones"/>
+				<property name="ItemCount" value="10"/>
+				<property name="UpgradeHitCount" value="4"/>
+			</property>
+		</block>
+
+		<block name="agfTerrainDesertSandCobblestone">
+			<property name="Extends" value="agfTerrainBlockMasterCobblestone"/>
+			<property name="Path" value="solid"/>
+			<property name="CustomIcon" value="terrSand"/>
+			<property name="Texture" value="185"/>
+			<property name="UiBackgroundTexture" value="185"/>
+			<property class="UpgradeBlock">
+				<property name="ToBlock" value="agfTerrainDesertSandConcrete"/>
+				<property name="Item" value="resourceConcreteMix"/>
+				<property name="ItemCount" value="10"/>
+				<property name="UpgradeHitCount" value="4"/>
+			</property>
+		</block>
+
+		<block name="agfTerrainDesertSandConcrete">
+			<property name="Extends" value="agfTerrainBlockMasterConcrete"/>
+			<property name="Path" value="solid"/>
+			<property name="CustomIcon" value="terrSand"/>
+			<property name="Texture" value="185"/>
+			<property name="UiBackgroundTexture" value="185"/>
+			<property class="UpgradeBlock">
+				<property name="ToBlock" value="agfTerrainDesertSandSteel"/>
+				<property name="Item" value="resourceForgedSteel"/>
+				<property name="ItemCount" value="10"/>
+				<property name="UpgradeHitCount" value="4"/>
+			</property>
+		</block>
+
+		<block name="agfTerrainDesertSandSteel">
+			<property name="Extends" value="agfTerrainBlockMasterSteel"/>
+			<property name="Path" value="solid"/>
+			<property name="CustomIcon" value="terrSand"/>
+			<property name="Texture" value="185"/>
+			<property name="UiBackgroundTexture" value="185"/>
+		</block>
+
+		<!-- === Snow Ground Chain === -->
+		<block name="agfTerrainSnowGroundFrame">
+			<property name="Extends" value="agfTerrainBlockMasterFrame"/>
+			<property name="CreativeMode" value="Player"/>
+			<property name="Path" value="solid"/>
+			<property name="SortOrder2" value="0040"/>
+			<property name="CustomIcon" value="terrSnow"/>
+			<property name="Texture" value="6,569,569,569,569,569"/>
+			<property name="UiBackgroundTexture" value="6"/>
+			<property class="UpgradeBlock">
+				<property name="ToBlock" value="agfTerrainSnowGroundWood"/>
+				<property name="Item" value="resourceWood"/>
+				<property name="ItemCount" value="8"/>
+				<property name="UpgradeHitCount" value="4"/>
+			</property>
+		</block>
+
+		<block name="agfTerrainSnowGroundWood">
+			<property name="Extends" value="agfTerrainBlockMasterWood"/>
+			<property name="CreativeMode" value="Player"/>
+			<property name="Path" value="solid"/>
+			<property name="SortOrder2" value="0040"/>
+			<property name="CustomIcon" value="terrSnow"/>
+			<property name="Texture" value="6,569,569,569,569,569"/>
+			<property name="UiBackgroundTexture" value="6"/>
+			<property class="UpgradeBlock">
+				<property name="ToBlock" value="agfTerrainSnowGroundCobblestone"/>
+				<property name="Item" value="resourceCobblestones"/>
+				<property name="ItemCount" value="10"/>
+				<property name="UpgradeHitCount" value="4"/>
+			</property>
+		</block>
+
+		<block name="agfTerrainSnowGroundCobblestone">
+			<property name="Extends" value="agfTerrainBlockMasterCobblestone"/>
+			<property name="Path" value="solid"/>
+			<property name="CustomIcon" value="terrSnow"/>
+			<property name="Texture" value="6,569,569,569,569,569"/>
+			<property name="UiBackgroundTexture" value="6"/>
+			<property class="UpgradeBlock">
+				<property name="ToBlock" value="agfTerrainSnowGroundConcrete"/>
+				<property name="Item" value="resourceConcreteMix"/>
+				<property name="ItemCount" value="10"/>
+				<property name="UpgradeHitCount" value="4"/>
+			</property>
+		</block>
+
+		<block name="agfTerrainSnowGroundConcrete">
+			<property name="Extends" value="agfTerrainBlockMasterConcrete"/>
+			<property name="Path" value="solid"/>
+			<property name="CustomIcon" value="terrSnow"/>
+			<property name="Texture" value="6,569,569,569,569,569"/>
+			<property name="UiBackgroundTexture" value="6"/>
+			<property class="UpgradeBlock">
+				<property name="ToBlock" value="agfTerrainSnowGroundSteel"/>
+				<property name="Item" value="resourceForgedSteel"/>
+				<property name="ItemCount" value="10"/>
+				<property name="UpgradeHitCount" value="4"/>
+			</property>
+		</block>
+
+		<block name="agfTerrainSnowGroundSteel">
+			<property name="Extends" value="agfTerrainBlockMasterSteel"/>
+			<property name="Path" value="solid"/>
+			<property name="CustomIcon" value="terrSnow"/>
+			<property name="Texture" value="6,569,569,569,569,569"/>
+			<property name="UiBackgroundTexture" value="6"/>
+		</block>
+
+		<!-- === Wasteland Rubble Chain === -->
+		<block name="agfTerrainWastelandRubbleFrame">
+			<property name="Extends" value="agfTerrainBlockMasterFrame"/>
+			<property name="CreativeMode" value="Player"/>
+			<property name="SortOrder2" value="0050"/>
+			<property name="CustomIcon" value="terrDestroyedStone"/>
+			<property name="Texture" value="438"/>
+			<property name="UiBackgroundTexture" value="438"/>
+			<property class="UpgradeBlock">
+				<property name="ToBlock" value="agfTerrainWastelandRubbleWood"/>
+				<property name="Item" value="resourceWood"/>
+				<property name="ItemCount" value="8"/>
+				<property name="UpgradeHitCount" value="4"/>
+			</property>
+		</block>
+
+		<block name="agfTerrainWastelandRubbleWood">
+			<property name="Extends" value="agfTerrainBlockMasterWood"/>
+			<property name="CreativeMode" value="Player"/>
+			<property name="SortOrder2" value="0050"/>
+			<property name="CustomIcon" value="terrDestroyedStone"/>
+			<property name="Texture" value="438"/>
+			<property name="UiBackgroundTexture" value="438"/>
+			<property class="UpgradeBlock">
+				<property name="ToBlock" value="agfTerrainWastelandRubbleCobblestone"/>
+				<property name="Item" value="resourceCobblestones"/>
+				<property name="ItemCount" value="10"/>
+				<property name="UpgradeHitCount" value="4"/>
+			</property>
+		</block>
+
+		<block name="agfTerrainWastelandRubbleCobblestone">
+			<property name="Extends" value="agfTerrainBlockMasterCobblestone"/>
+			<property name="CustomIcon" value="terrDestroyedStone"/>
+			<property name="Texture" value="438"/>
+			<property name="UiBackgroundTexture" value="438"/>
+			<property class="UpgradeBlock">
+				<property name="ToBlock" value="agfTerrainWastelandRubbleConcrete"/>
+				<property name="Item" value="resourceConcreteMix"/>
+				<property name="ItemCount" value="10"/>
+				<property name="UpgradeHitCount" value="4"/>
+			</property>
+		</block>
+
+		<block name="agfTerrainWastelandRubbleConcrete">
+			<property name="Extends" value="agfTerrainBlockMasterConcrete"/>
+			<property name="CustomIcon" value="terrDestroyedStone"/>
+			<property name="Texture" value="438"/>
+			<property name="UiBackgroundTexture" value="438"/>
+			<property class="UpgradeBlock">
+				<property name="ToBlock" value="agfTerrainWastelandRubbleSteel"/>
+				<property name="Item" value="resourceForgedSteel"/>
+				<property name="ItemCount" value="10"/>
+				<property name="UpgradeHitCount" value="4"/>
+			</property>
+		</block>
+
+		<block name="agfTerrainWastelandRubbleSteel">
+			<property name="Extends" value="agfTerrainBlockMasterSteel"/>
+			<property name="CustomIcon" value="terrDestroyedStone"/>
+			<property name="Texture" value="438"/>
+			<property name="UiBackgroundTexture" value="438"/>
+		</block>
+
+		<!-- === Plain Dirt Chain === -->
+		<block name="agfTerrainPlainDirtFrame">
+			<property name="Extends" value="agfTerrainBlockMasterFrame"/>
+			<property name="CreativeMode" value="Player"/>
+			<property name="SortOrder2" value="0060"/>
+			<property name="CustomIcon" value="terrDirt"/>
+			<property name="Texture" value="2"/>
+			<property name="UiBackgroundTexture" value="2"/>
+			<property class="UpgradeBlock">
+				<property name="ToBlock" value="agfTerrainPlainDirtWood"/>
+				<property name="Item" value="resourceWood"/>
+				<property name="ItemCount" value="8"/>
+				<property name="UpgradeHitCount" value="4"/>
+			</property>
+		</block>
+
+		<block name="agfTerrainPlainDirtWood">
+			<property name="Extends" value="agfTerrainBlockMasterWood"/>
+			<property name="CreativeMode" value="Player"/>
+			<property name="SortOrder2" value="0060"/>
+			<property name="CustomIcon" value="terrDirt"/>
+			<property name="Texture" value="2"/>
+			<property name="UiBackgroundTexture" value="2"/>
+			<property class="UpgradeBlock">
+				<property name="ToBlock" value="agfTerrainPlainDirtCobblestone"/>
+				<property name="Item" value="resourceCobblestones"/>
+				<property name="ItemCount" value="10"/>
+				<property name="UpgradeHitCount" value="4"/>
+			</property>
+		</block>
+
+		<block name="agfTerrainPlainDirtCobblestone">
+			<property name="Extends" value="agfTerrainBlockMasterCobblestone"/>
+			<property name="CustomIcon" value="terrDirt"/>
+			<property name="Texture" value="2"/>
+			<property name="UiBackgroundTexture" value="2"/>
+			<property class="UpgradeBlock">
+				<property name="ToBlock" value="agfTerrainPlainDirtConcrete"/>
+				<property name="Item" value="resourceConcreteMix"/>
+				<property name="ItemCount" value="10"/>
+				<property name="UpgradeHitCount" value="4"/>
+			</property>
+		</block>
+
+		<block name="agfTerrainPlainDirtConcrete">
+			<property name="Extends" value="agfTerrainBlockMasterConcrete"/>
+			<property name="CustomIcon" value="terrDirt"/>
+			<property name="Texture" value="2"/>
+			<property name="UiBackgroundTexture" value="2"/>
+			<property class="UpgradeBlock">
+				<property name="ToBlock" value="agfTerrainPlainDirtSteel"/>
+				<property name="Item" value="resourceForgedSteel"/>
+				<property name="ItemCount" value="10"/>
+				<property name="UpgradeHitCount" value="4"/>
+			</property>
+		</block>
+
+		<block name="agfTerrainPlainDirtSteel">
+			<property name="Extends" value="agfTerrainBlockMasterSteel"/>
+			<property name="CustomIcon" value="terrDirt"/>
+			<property name="Texture" value="2"/>
+			<property name="UiBackgroundTexture" value="2"/>
+		</block>
+
+		<!-- === Gravel Chain === -->
+		<block name="agfTerrainGravelFrame">
+			<property name="Extends" value="agfTerrainBlockMasterFrame"/>
+			<property name="CreativeMode" value="Player"/>
+			<property name="SortOrder2" value="0070"/>
+			<property name="CustomIcon" value="terrGravel"/>
+			<property name="Texture" value="11"/>
+			<property name="UiBackgroundTexture" value="11"/>
+			<property class="UpgradeBlock">
+				<property name="ToBlock" value="agfTerrainGravelWood"/>
+				<property name="Item" value="resourceWood"/>
+				<property name="ItemCount" value="8"/>
+				<property name="UpgradeHitCount" value="4"/>
+			</property>
+		</block>
+
+		<block name="agfTerrainGravelWood">
+			<property name="Extends" value="agfTerrainBlockMasterWood"/>
+			<property name="CreativeMode" value="Player"/>
+			<property name="SortOrder2" value="0070"/>
+			<property name="CustomIcon" value="terrGravel"/>
+			<property name="Texture" value="11"/>
+			<property name="UiBackgroundTexture" value="11"/>
+			<property class="UpgradeBlock">
+				<property name="ToBlock" value="agfTerrainGravelCobblestone"/>
+				<property name="Item" value="resourceCobblestones"/>
+				<property name="ItemCount" value="10"/>
+				<property name="UpgradeHitCount" value="4"/>
+			</property>
+		</block>
+
+		<block name="agfTerrainGravelCobblestone">
+			<property name="Extends" value="agfTerrainBlockMasterCobblestone"/>
+			<property name="CustomIcon" value="terrGravel"/>
+			<property name="Texture" value="11"/>
+			<property name="UiBackgroundTexture" value="11"/>
+			<property class="UpgradeBlock">
+				<property name="ToBlock" value="agfTerrainGravelConcrete"/>
+				<property name="Item" value="resourceConcreteMix"/>
+				<property name="ItemCount" value="10"/>
+				<property name="UpgradeHitCount" value="4"/>
+			</property>
+		</block>
+
+		<block name="agfTerrainGravelConcrete">
+			<property name="Extends" value="agfTerrainBlockMasterConcrete"/>
+			<property name="CustomIcon" value="terrGravel"/>
+			<property name="Texture" value="11"/>
+			<property name="UiBackgroundTexture" value="11"/>
+			<property class="UpgradeBlock">
+				<property name="ToBlock" value="agfTerrainGravelSteel"/>
+				<property name="Item" value="resourceForgedSteel"/>
+				<property name="ItemCount" value="10"/>
+				<property name="UpgradeHitCount" value="4"/>
+			</property>
+		</block>
+
+		<block name="agfTerrainGravelSteel">
+			<property name="Extends" value="agfTerrainBlockMasterSteel"/>
+			<property name="CustomIcon" value="terrGravel"/>
+			<property name="Texture" value="11"/>
+			<property name="UiBackgroundTexture" value="11"/>
+		</block>
+
+		<!-- === Asphalt Chain === -->
+		<block name="agfTerrainAsphaltFrame">
+			<property name="Extends" value="agfTerrainBlockMasterFrame"/>
+			<property name="CreativeMode" value="Player"/>
+			<property name="SortOrder2" value="0080"/>
+			<property name="CustomIcon" value="terrAsphalt"/>
+			<property name="Texture" value="10"/>
+			<property name="UiBackgroundTexture" value="10"/>
+			<property class="UpgradeBlock">
+				<property name="ToBlock" value="agfTerrainAsphaltWood"/>
+				<property name="Item" value="resourceWood"/>
+				<property name="ItemCount" value="8"/>
+				<property name="UpgradeHitCount" value="4"/>
+			</property>
+		</block>
+
+		<block name="agfTerrainAsphaltWood">
+			<property name="Extends" value="agfTerrainBlockMasterWood"/>
+			<property name="CreativeMode" value="Player"/>
+			<property name="SortOrder2" value="0080"/>
+			<property name="CustomIcon" value="terrAsphalt"/>
+			<property name="Texture" value="10"/>
+			<property name="UiBackgroundTexture" value="10"/>
+			<property class="UpgradeBlock">
+				<property name="ToBlock" value="agfTerrainAsphaltCobblestone"/>
+				<property name="Item" value="resourceCobblestones"/>
+				<property name="ItemCount" value="10"/>
+				<property name="UpgradeHitCount" value="4"/>
+			</property>
+		</block>
+
+		<block name="agfTerrainAsphaltCobblestone">
+			<property name="Extends" value="agfTerrainBlockMasterCobblestone"/>
+			<property name="CustomIcon" value="terrAsphalt"/>
+			<property name="Texture" value="10"/>
+			<property name="UiBackgroundTexture" value="10"/>
+			<property class="UpgradeBlock">
+				<property name="ToBlock" value="agfTerrainAsphaltConcrete"/>
+				<property name="Item" value="resourceConcreteMix"/>
+				<property name="ItemCount" value="10"/>
+				<property name="UpgradeHitCount" value="4"/>
+			</property>
+		</block>
+
+		<block name="agfTerrainAsphaltConcrete">
+			<property name="Extends" value="agfTerrainBlockMasterConcrete"/>
+			<property name="CustomIcon" value="terrAsphalt"/>
+			<property name="Texture" value="10"/>
+			<property name="UiBackgroundTexture" value="10"/>
+			<property class="UpgradeBlock">
+				<property name="ToBlock" value="agfTerrainAsphaltSteel"/>
+				<property name="Item" value="resourceForgedSteel"/>
+				<property name="ItemCount" value="10"/>
+				<property name="UpgradeHitCount" value="4"/>
+			</property>
+		</block>
+
+		<block name="agfTerrainAsphaltSteel">
+			<property name="Extends" value="agfTerrainBlockMasterSteel"/>
+			<property name="CustomIcon" value="terrAsphalt"/>
+			<property name="Texture" value="10"/>
+			<property name="UiBackgroundTexture" value="10"/>
+		</block>
+
+		<!-- === Natural Stone Chain === -->
+		<block name="agfTerrainNaturalStoneFrame">
+			<property name="Extends" value="agfTerrainBlockMasterFrame"/>
+			<property name="CreativeMode" value="Player"/>
+			<property name="SortOrder2" value="0100"/>
+			<property name="CustomIcon" value="terrStone"/>
+			<property name="Texture" value="1"/>
+			<property name="UiBackgroundTexture" value="1"/>
+			<property class="UpgradeBlock">
+				<property name="ToBlock" value="agfTerrainNaturalStoneWood"/>
+				<property name="Item" value="resourceWood"/>
+				<property name="ItemCount" value="8"/>
+				<property name="UpgradeHitCount" value="4"/>
+			</property>
+		</block>
+
+		<block name="agfTerrainNaturalStoneWood">
+			<property name="Extends" value="agfTerrainBlockMasterWood"/>
+			<property name="CreativeMode" value="Player"/>
+			<property name="SortOrder2" value="0100"/>
+			<property name="CustomIcon" value="terrStone"/>
+			<property name="Texture" value="1"/>
+			<property name="UiBackgroundTexture" value="1"/>
+			<property class="UpgradeBlock">
+				<property name="ToBlock" value="agfTerrainNaturalStoneCobblestone"/>
+				<property name="Item" value="resourceCobblestones"/>
+				<property name="ItemCount" value="10"/>
+				<property name="UpgradeHitCount" value="4"/>
+			</property>
+		</block>
+
+		<block name="agfTerrainNaturalStoneCobblestone">
+			<property name="Extends" value="agfTerrainBlockMasterCobblestone"/>
+			<property name="CustomIcon" value="terrStone"/>
+			<property name="Texture" value="1"/>
+			<property name="UiBackgroundTexture" value="1"/>
+			<property class="UpgradeBlock">
+				<property name="ToBlock" value="agfTerrainNaturalStoneConcrete"/>
+				<property name="Item" value="resourceConcreteMix"/>
+				<property name="ItemCount" value="10"/>
+				<property name="UpgradeHitCount" value="4"/>
+			</property>
+		</block>
+
+		<block name="agfTerrainNaturalStoneConcrete">
+			<property name="Extends" value="agfTerrainBlockMasterConcrete"/>
+			<property name="CustomIcon" value="terrStone"/>
+			<property name="Texture" value="1"/>
+			<property name="UiBackgroundTexture" value="1"/>
+			<property class="UpgradeBlock">
+				<property name="ToBlock" value="agfTerrainNaturalStoneSteel"/>
+				<property name="Item" value="resourceForgedSteel"/>
+				<property name="ItemCount" value="10"/>
+				<property name="UpgradeHitCount" value="4"/>
+			</property>
+		</block>
+
+		<block name="agfTerrainNaturalStoneSteel">
+			<property name="Extends" value="agfTerrainBlockMasterSteel"/>
+			<property name="CustomIcon" value="terrStone"/>
+			<property name="Texture" value="1"/>
+			<property name="UiBackgroundTexture" value="1"/>
+		</block>
+
+		<!-- === Sandstone Chain === -->
+		<block name="agfTerrainSandstoneFrame">
+			<property name="Extends" value="agfTerrainBlockMasterFrame"/>
+			<property name="CreativeMode" value="Player"/>
+			<property name="SortOrder2" value="0110"/>
+			<property name="CustomIcon" value="terrSandStone"/>
+			<property name="Texture" value="185,184,184,184,184,184"/>
+			<property name="UiBackgroundTexture" value="185"/>
+			<property class="UpgradeBlock">
+				<property name="ToBlock" value="agfTerrainSandstoneWood"/>
+				<property name="Item" value="resourceWood"/>
+				<property name="ItemCount" value="8"/>
+				<property name="UpgradeHitCount" value="4"/>
+			</property>
+		</block>
+
+		<block name="agfTerrainSandstoneWood">
+			<property name="Extends" value="agfTerrainBlockMasterWood"/>
+			<property name="CreativeMode" value="Player"/>
+			<property name="SortOrder2" value="0110"/>
+			<property name="CustomIcon" value="terrSandStone"/>
+			<property name="Texture" value="185,184,184,184,184,184"/>
+			<property name="UiBackgroundTexture" value="185"/>
+			<property class="UpgradeBlock">
+				<property name="ToBlock" value="agfTerrainSandstoneCobblestone"/>
+				<property name="Item" value="resourceCobblestones"/>
+				<property name="ItemCount" value="10"/>
+				<property name="UpgradeHitCount" value="4"/>
+			</property>
+		</block>
+
+		<block name="agfTerrainSandstoneCobblestone">
+			<property name="Extends" value="agfTerrainBlockMasterCobblestone"/>
+			<property name="CustomIcon" value="terrSandStone"/>
+			<property name="Texture" value="185,184,184,184,184,184"/>
+			<property name="UiBackgroundTexture" value="185"/>
+			<property class="UpgradeBlock">
+				<property name="ToBlock" value="agfTerrainSandstoneConcrete"/>
+				<property name="Item" value="resourceConcreteMix"/>
+				<property name="ItemCount" value="10"/>
+				<property name="UpgradeHitCount" value="4"/>
+			</property>
+		</block>
+
+		<block name="agfTerrainSandstoneConcrete">
+			<property name="Extends" value="agfTerrainBlockMasterConcrete"/>
+			<property name="CustomIcon" value="terrSandStone"/>
+			<property name="Texture" value="185,184,184,184,184,184"/>
+			<property name="UiBackgroundTexture" value="185"/>
+			<property class="UpgradeBlock">
+				<property name="ToBlock" value="agfTerrainSandstoneSteel"/>
+				<property name="Item" value="resourceForgedSteel"/>
+				<property name="ItemCount" value="10"/>
+				<property name="UpgradeHitCount" value="4"/>
+			</property>
+		</block>
+
+		<block name="agfTerrainSandstoneSteel">
+			<property name="Extends" value="agfTerrainBlockMasterSteel"/>
+			<property name="CustomIcon" value="terrSandStone"/>
+			<property name="Texture" value="185,184,184,184,184,184"/>
+			<property name="UiBackgroundTexture" value="185"/>
+		</block>
+
+		<!-- === Wood Debris Chain === -->
+		<block name="agfTerrainWoodDebrisFrame">
+			<property name="Extends" value="agfTerrainBlockMasterFrame"/>
+			<property name="CreativeMode" value="Player"/>
+			<property name="SortOrder2" value="0120"/>
+			<property name="CustomIcon" value="terrDestroyedStone"/>
+			<property name="CustomIconTint" value="C68C53"/>
+			<property name="Texture" value="439"/>
+			<property name="UiBackgroundTexture" value="439"/>
+			<property class="UpgradeBlock">
+				<property name="ToBlock" value="agfTerrainWoodDebrisWood"/>
+				<property name="Item" value="resourceWood"/>
+				<property name="ItemCount" value="8"/>
+				<property name="UpgradeHitCount" value="4"/>
+			</property>
+		</block>
+
+		<block name="agfTerrainWoodDebrisWood">
+			<property name="Extends" value="agfTerrainBlockMasterWood"/>
+			<property name="CreativeMode" value="Player"/>
+			<property name="SortOrder2" value="0120"/>
+			<property name="CustomIcon" value="terrDestroyedStone"/>
+			<property name="CustomIconTint" value="C68C53"/>
+			<property name="Texture" value="439"/>
+			<property name="UiBackgroundTexture" value="439"/>
+			<property class="UpgradeBlock">
+				<property name="ToBlock" value="agfTerrainWoodDebrisCobblestone"/>
+				<property name="Item" value="resourceCobblestones"/>
+				<property name="ItemCount" value="10"/>
+				<property name="UpgradeHitCount" value="4"/>
+			</property>
+		</block>
+
+		<block name="agfTerrainWoodDebrisCobblestone">
+			<property name="Extends" value="agfTerrainBlockMasterCobblestone"/>
+			<property name="CustomIcon" value="terrDestroyedStone"/>
+			<property name="CustomIconTint" value="C68C53"/>
+			<property name="Texture" value="439"/>
+			<property name="UiBackgroundTexture" value="439"/>
+			<property class="UpgradeBlock">
+				<property name="ToBlock" value="agfTerrainWoodDebrisConcrete"/>
+				<property name="Item" value="resourceConcreteMix"/>
+				<property name="ItemCount" value="10"/>
+				<property name="UpgradeHitCount" value="4"/>
+			</property>
+		</block>
+
+		<block name="agfTerrainWoodDebrisConcrete">
+			<property name="Extends" value="agfTerrainBlockMasterConcrete"/>
+			<property name="CustomIcon" value="terrDestroyedStone"/>
+			<property name="CustomIconTint" value="C68C53"/>
+			<property name="Texture" value="439"/>
+			<property name="UiBackgroundTexture" value="439"/>
+			<property class="UpgradeBlock">
+				<property name="ToBlock" value="agfTerrainWoodDebrisSteel"/>
+				<property name="Item" value="resourceForgedSteel"/>
+				<property name="ItemCount" value="10"/>
+				<property name="UpgradeHitCount" value="4"/>
+			</property>
+		</block>
+
+		<block name="agfTerrainWoodDebrisSteel">
+			<property name="Extends" value="agfTerrainBlockMasterSteel"/>
+			<property name="CustomIcon" value="terrDestroyedStone"/>
+			<property name="CustomIconTint" value="C68C53"/>
+			<property name="Texture" value="439"/>
+			<property name="UiBackgroundTexture" value="439"/>
+		</block>
+
+		<!-- === Iron Ore Chain === -->
+		<block name="agfTerrainIronOreFrame">
+			<property name="Extends" value="agfTerrainBlockMasterFrame"/>
+			<property name="CreativeMode" value="Player"/>
+			<property name="SortOrder2" value="0130"/>
+			<property name="CustomIcon" value="terrOreIron"/>
+			<property name="Texture" value="33"/>
+			<property name="UiBackgroundTexture" value="33"/>
+			<property class="UpgradeBlock">
+				<property name="ToBlock" value="agfTerrainIronOreWood"/>
+				<property name="Item" value="resourceWood"/>
+				<property name="ItemCount" value="8"/>
+				<property name="UpgradeHitCount" value="4"/>
+			</property>
+		</block>
+
+		<block name="agfTerrainIronOreWood">
+			<property name="Extends" value="agfTerrainBlockMasterWood"/>
+			<property name="CreativeMode" value="Player"/>
+			<property name="SortOrder2" value="0130"/>
+			<property name="CustomIcon" value="terrOreIron"/>
+			<property name="Texture" value="33"/>
+			<property name="UiBackgroundTexture" value="33"/>
+			<property class="UpgradeBlock">
+				<property name="ToBlock" value="agfTerrainIronOreCobblestone"/>
+				<property name="Item" value="resourceCobblestones"/>
+				<property name="ItemCount" value="10"/>
+				<property name="UpgradeHitCount" value="4"/>
+			</property>
+		</block>
+
+		<block name="agfTerrainIronOreCobblestone">
+			<property name="Extends" value="agfTerrainBlockMasterCobblestone"/>
+			<property name="CustomIcon" value="terrOreIron"/>
+			<property name="Texture" value="33"/>
+			<property name="UiBackgroundTexture" value="33"/>
+			<property class="UpgradeBlock">
+				<property name="ToBlock" value="agfTerrainIronOreConcrete"/>
+				<property name="Item" value="resourceConcreteMix"/>
+				<property name="ItemCount" value="10"/>
+				<property name="UpgradeHitCount" value="4"/>
+			</property>
+		</block>
+
+		<block name="agfTerrainIronOreConcrete">
+			<property name="Extends" value="agfTerrainBlockMasterConcrete"/>
+			<property name="CustomIcon" value="terrOreIron"/>
+			<property name="Texture" value="33"/>
+			<property name="UiBackgroundTexture" value="33"/>
+			<property class="UpgradeBlock">
+				<property name="ToBlock" value="agfTerrainIronOreSteel"/>
+				<property name="Item" value="resourceForgedSteel"/>
+				<property name="ItemCount" value="10"/>
+				<property name="UpgradeHitCount" value="4"/>
+			</property>
+		</block>
+
+		<block name="agfTerrainIronOreSteel">
+			<property name="Extends" value="agfTerrainBlockMasterSteel"/>
+			<property name="CustomIcon" value="terrOreIron"/>
+			<property name="Texture" value="33"/>
+			<property name="UiBackgroundTexture" value="33"/>
+		</block>
+
+		<!-- === Lead Ore Chain === -->
+		<block name="agfTerrainLeadOreFrame">
+			<property name="Extends" value="agfTerrainBlockMasterFrame"/>
+			<property name="CreativeMode" value="Player"/>
+			<property name="SortOrder2" value="0140"/>
+			<property name="CustomIcon" value="terrOreLead"/>
+			<property name="Texture" value="316"/>
+			<property name="UiBackgroundTexture" value="316"/>
+			<property class="UpgradeBlock">
+				<property name="ToBlock" value="agfTerrainLeadOreWood"/>
+				<property name="Item" value="resourceWood"/>
+				<property name="ItemCount" value="8"/>
+				<property name="UpgradeHitCount" value="4"/>
+			</property>
+		</block>
+
+		<block name="agfTerrainLeadOreWood">
+			<property name="Extends" value="agfTerrainBlockMasterWood"/>
+			<property name="CreativeMode" value="Player"/>
+			<property name="SortOrder2" value="0140"/>
+			<property name="CustomIcon" value="terrOreLead"/>
+			<property name="Texture" value="316"/>
+			<property name="UiBackgroundTexture" value="316"/>
+			<property class="UpgradeBlock">
+				<property name="ToBlock" value="agfTerrainLeadOreCobblestone"/>
+				<property name="Item" value="resourceCobblestones"/>
+				<property name="ItemCount" value="10"/>
+				<property name="UpgradeHitCount" value="4"/>
+			</property>
+		</block>
+
+		<block name="agfTerrainLeadOreCobblestone">
+			<property name="Extends" value="agfTerrainBlockMasterCobblestone"/>
+			<property name="CustomIcon" value="terrOreLead"/>
+			<property name="Texture" value="316"/>
+			<property name="UiBackgroundTexture" value="316"/>
+			<property class="UpgradeBlock">
+				<property name="ToBlock" value="agfTerrainLeadOreConcrete"/>
+				<property name="Item" value="resourceConcreteMix"/>
+				<property name="ItemCount" value="10"/>
+				<property name="UpgradeHitCount" value="4"/>
+			</property>
+		</block>
+
+		<block name="agfTerrainLeadOreConcrete">
+			<property name="Extends" value="agfTerrainBlockMasterConcrete"/>
+			<property name="CustomIcon" value="terrOreLead"/>
+			<property name="Texture" value="316"/>
+			<property name="UiBackgroundTexture" value="316"/>
+			<property class="UpgradeBlock">
+				<property name="ToBlock" value="agfTerrainLeadOreSteel"/>
+				<property name="Item" value="resourceForgedSteel"/>
+				<property name="ItemCount" value="10"/>
+				<property name="UpgradeHitCount" value="4"/>
+			</property>
+		</block>
+
+		<block name="agfTerrainLeadOreSteel">
+			<property name="Extends" value="agfTerrainBlockMasterSteel"/>
+			<property name="CustomIcon" value="terrOreLead"/>
+			<property name="Texture" value="316"/>
+			<property name="UiBackgroundTexture" value="316"/>
+		</block>
+
+		<!-- === Coal Ore Chain === -->
+		<block name="agfTerrainCoalOreFrame">
+			<property name="Extends" value="agfTerrainBlockMasterFrame"/>
+			<property name="CreativeMode" value="Player"/>
+			<property name="SortOrder2" value="0150"/>
+			<property name="CustomIcon" value="terrOreCoal"/>
+			<property name="Texture" value="34"/>
+			<property name="UiBackgroundTexture" value="34"/>
+			<property class="UpgradeBlock">
+				<property name="ToBlock" value="agfTerrainCoalOreWood"/>
+				<property name="Item" value="resourceWood"/>
+				<property name="ItemCount" value="8"/>
+				<property name="UpgradeHitCount" value="4"/>
+			</property>
+		</block>
+
+		<block name="agfTerrainCoalOreWood">
+			<property name="Extends" value="agfTerrainBlockMasterWood"/>
+			<property name="CreativeMode" value="Player"/>
+			<property name="SortOrder2" value="0150"/>
+			<property name="CustomIcon" value="terrOreCoal"/>
+			<property name="Texture" value="34"/>
+			<property name="UiBackgroundTexture" value="34"/>
+			<property class="UpgradeBlock">
+				<property name="ToBlock" value="agfTerrainCoalOreCobblestone"/>
+				<property name="Item" value="resourceCobblestones"/>
+				<property name="ItemCount" value="10"/>
+				<property name="UpgradeHitCount" value="4"/>
+			</property>
+		</block>
+
+		<block name="agfTerrainCoalOreCobblestone">
+			<property name="Extends" value="agfTerrainBlockMasterCobblestone"/>
+			<property name="CustomIcon" value="terrOreCoal"/>
+			<property name="Texture" value="34"/>
+			<property name="UiBackgroundTexture" value="34"/>
+			<property class="UpgradeBlock">
+				<property name="ToBlock" value="agfTerrainCoalOreConcrete"/>
+				<property name="Item" value="resourceConcreteMix"/>
+				<property name="ItemCount" value="10"/>
+				<property name="UpgradeHitCount" value="4"/>
+			</property>
+		</block>
+
+		<block name="agfTerrainCoalOreConcrete">
+			<property name="Extends" value="agfTerrainBlockMasterConcrete"/>
+			<property name="CustomIcon" value="terrOreCoal"/>
+			<property name="Texture" value="34"/>
+			<property name="UiBackgroundTexture" value="34"/>
+			<property class="UpgradeBlock">
+				<property name="ToBlock" value="agfTerrainCoalOreSteel"/>
+				<property name="Item" value="resourceForgedSteel"/>
+				<property name="ItemCount" value="10"/>
+				<property name="UpgradeHitCount" value="4"/>
+			</property>
+		</block>
+
+		<block name="agfTerrainCoalOreSteel">
+			<property name="Extends" value="agfTerrainBlockMasterSteel"/>
+			<property name="CustomIcon" value="terrOreCoal"/>
+			<property name="Texture" value="34"/>
+			<property name="UiBackgroundTexture" value="34"/>
+		</block>
+
+		<!-- === Potassium Nitrate Chain === -->
+		<block name="agfTerrainPotassiumNitrateFrame">
+			<property name="Extends" value="agfTerrainBlockMasterFrame"/>
+			<property name="CreativeMode" value="Player"/>
+			<property name="SortOrder2" value="0160"/>
+			<property name="CustomIcon" value="terrOrePotassiumNitrate"/>
+			<property name="Texture" value="300"/>
+			<property name="UiBackgroundTexture" value="300"/>
+			<property class="UpgradeBlock">
+				<property name="ToBlock" value="agfTerrainPotassiumNitrateWood"/>
+				<property name="Item" value="resourceWood"/>
+				<property name="ItemCount" value="8"/>
+				<property name="UpgradeHitCount" value="4"/>
+			</property>
+		</block>
+
+		<block name="agfTerrainPotassiumNitrateWood">
+			<property name="Extends" value="agfTerrainBlockMasterWood"/>
+			<property name="CreativeMode" value="Player"/>
+			<property name="SortOrder2" value="0160"/>
+			<property name="CustomIcon" value="terrOrePotassiumNitrate"/>
+			<property name="Texture" value="300"/>
+			<property name="UiBackgroundTexture" value="300"/>
+			<property class="UpgradeBlock">
+				<property name="ToBlock" value="agfTerrainPotassiumNitrateCobblestone"/>
+				<property name="Item" value="resourceCobblestones"/>
+				<property name="ItemCount" value="10"/>
+				<property name="UpgradeHitCount" value="4"/>
+			</property>
+		</block>
+
+		<block name="agfTerrainPotassiumNitrateCobblestone">
+			<property name="Extends" value="agfTerrainBlockMasterCobblestone"/>
+			<property name="CustomIcon" value="terrOrePotassiumNitrate"/>
+			<property name="Texture" value="300"/>
+			<property name="UiBackgroundTexture" value="300"/>
+			<property class="UpgradeBlock">
+				<property name="ToBlock" value="agfTerrainPotassiumNitrateConcrete"/>
+				<property name="Item" value="resourceConcreteMix"/>
+				<property name="ItemCount" value="10"/>
+				<property name="UpgradeHitCount" value="4"/>
+			</property>
+		</block>
+
+		<block name="agfTerrainPotassiumNitrateConcrete">
+			<property name="Extends" value="agfTerrainBlockMasterConcrete"/>
+			<property name="CustomIcon" value="terrOrePotassiumNitrate"/>
+			<property name="Texture" value="300"/>
+			<property name="UiBackgroundTexture" value="300"/>
+			<property class="UpgradeBlock">
+				<property name="ToBlock" value="agfTerrainPotassiumNitrateSteel"/>
+				<property name="Item" value="resourceForgedSteel"/>
+				<property name="ItemCount" value="10"/>
+				<property name="UpgradeHitCount" value="4"/>
+			</property>
+		</block>
+
+		<block name="agfTerrainPotassiumNitrateSteel">
+			<property name="Extends" value="agfTerrainBlockMasterSteel"/>
+			<property name="CustomIcon" value="terrOrePotassiumNitrate"/>
+			<property name="Texture" value="300"/>
+			<property name="UiBackgroundTexture" value="300"/>
+		</block>
+
+		<!-- === Oil Shale Chain === -->
+		<block name="agfTerrainOilShaleFrame">
+			<property name="Extends" value="agfTerrainBlockMasterFrame"/>
+			<property name="CreativeMode" value="Player"/>
+			<property name="SortOrder2" value="0170"/>
+			<property name="CustomIcon" value="terrOreOilDeposit"/>
+			<property name="Texture" value="440"/>
+			<property name="UiBackgroundTexture" value="440"/>
+			<property class="UpgradeBlock">
+				<property name="ToBlock" value="agfTerrainOilShaleWood"/>
+				<property name="Item" value="resourceWood"/>
+				<property name="ItemCount" value="8"/>
+				<property name="UpgradeHitCount" value="4"/>
+			</property>
+		</block>
+
+		<block name="agfTerrainOilShaleWood">
+			<property name="Extends" value="agfTerrainBlockMasterWood"/>
+			<property name="CreativeMode" value="Player"/>
+			<property name="SortOrder2" value="0170"/>
+			<property name="CustomIcon" value="terrOreOilDeposit"/>
+			<property name="Texture" value="440"/>
+			<property name="UiBackgroundTexture" value="440"/>
+			<property class="UpgradeBlock">
+				<property name="ToBlock" value="agfTerrainOilShaleCobblestone"/>
+				<property name="Item" value="resourceCobblestones"/>
+				<property name="ItemCount" value="10"/>
+				<property name="UpgradeHitCount" value="4"/>
+			</property>
+		</block>
+
+		<block name="agfTerrainOilShaleCobblestone">
+			<property name="Extends" value="agfTerrainBlockMasterCobblestone"/>
+			<property name="CustomIcon" value="terrOreOilDeposit"/>
+			<property name="Texture" value="440"/>
+			<property name="UiBackgroundTexture" value="440"/>
+			<property class="UpgradeBlock">
+				<property name="ToBlock" value="agfTerrainOilShaleConcrete"/>
+				<property name="Item" value="resourceConcreteMix"/>
+				<property name="ItemCount" value="10"/>
+				<property name="UpgradeHitCount" value="4"/>
+			</property>
+		</block>
+
+		<block name="agfTerrainOilShaleConcrete">
+			<property name="Extends" value="agfTerrainBlockMasterConcrete"/>
+			<property name="CustomIcon" value="terrOreOilDeposit"/>
+			<property name="Texture" value="440"/>
+			<property name="UiBackgroundTexture" value="440"/>
+			<property class="UpgradeBlock">
+				<property name="ToBlock" value="agfTerrainOilShaleSteel"/>
+				<property name="Item" value="resourceForgedSteel"/>
+				<property name="ItemCount" value="10"/>
+				<property name="UpgradeHitCount" value="4"/>
+			</property>
+		</block>
+
+		<block name="agfTerrainOilShaleSteel">
+			<property name="Extends" value="agfTerrainBlockMasterSteel"/>
+			<property name="CustomIcon" value="terrOreOilDeposit"/>
+			<property name="Texture" value="440"/>
+			<property name="UiBackgroundTexture" value="440"/>
+		</block>
+
+	</append>
+</AGF-TerrainBlocks>

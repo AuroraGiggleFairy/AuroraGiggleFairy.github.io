@@ -1,0 +1,19 @@
+<AGFVanillaPlus-CraftStackEngBattCells>
+
+
+
+	<!-- 1. BATTERY BANK EDIT TO MAKE SURE STACKABLE BATTERIES ACT LIKE A TIER 6 BATTERY. -->
+	<set xpath="/blocks/block[@name='batterybank']/property[@name='OutputPerStack']/@value">100</set>
+
+	<set xpath="/blocks/block[@name='solarbank']/property[@name='OutputPerStack']/@value">60</set>
+
+	<set xpath="/blocks/block[@name='batterybank']/property[@name='SlotItem']/@value">carBatteryCharge</set>
+
+
+
+	<!-- 2. CRAFTABLE SOLAR BANKS. -->
+	<append xpath="/blocks/block[@name='solarbank']">
+		<property name="UnlockedBy" value="craftingElectrician"/>
+	</append>
+
+</AGFVanillaPlus-CraftStackEngBattCells>

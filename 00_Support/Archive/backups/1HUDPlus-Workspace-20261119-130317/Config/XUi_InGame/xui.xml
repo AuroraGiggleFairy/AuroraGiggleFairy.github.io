@@ -1,0 +1,126 @@
+<AGF-HUDPlus>
+
+	<!--
+	1. COMPASS. THE LOCATION WINDOW IS TAKEN OFF THE TOOLBELT AND SHOWN WITH THE COMPASS.
+	3. MENUS AND CHAT. CHAT COMMANDS IS ADDED TO THE PAUSE MENU ONLY WHEN A MOD WITH CHAT COMMANDS IS LOADED.
+	4. STATIONS AND COLLECTORS. THE SPACER IS FIRST AND THE CARD IS LAST, SO THE PLATE DRAWS BEHIND THE STATION PIECES.
+	5. CHARACTER WINDOW. SAME TOP SPACER AS THE STATIONS.
+	6. INVENTORY. THE LOOT PANEL LINES UP TO THE TOP.
+	7. DEW COLLECTOR. SPACER FIRST, THEN CATALYST, FUEL, MODS, AND THE COLLECTOR.
+	-->
+
+
+
+	<!-- 1. COMPASS. THE LOCATION WINDOW IS TAKEN OFF THE TOOLBELT AND SHOWN WITH THE COMPASS. -->
+	<remove xpath="/xui/window_group[@name='toolbelt']/window[@name='windowLocation']"/>
+	<remove xpath="/xui/window_group[@name='compass']/window[@name='windowEntering']"/>
+	<append xpath="/xui/window_group[@name='compass']">
+		<window name="windowLocation"/>
+	</append>
+
+
+
+	<!-- 3. MENUS AND CHAT. CHAT COMMANDS IS ADDED TO THE PAUSE MENU ONLY WHEN A MOD WITH CHAT COMMANDS IS LOADED. -->
+	<conditional>
+		<if cond="mod_loaded('AGF-EnhancedAGF') or mod_loaded('AGF-ScreamerAlert') or mod_loaded('AGF-3VisualEntityTrackerAddon') or mod_loaded('AGF-2VisualEntityTracker') or mod_loaded('AGF-LockableStations')">
+			<append xpath="/xui/window_group[@name='ingameMenu']">
+				<window name="windowAGFFeatures"/>
+			</append>
+		</if>
+	</conditional>
+
+
+
+	<!-- 4. STATIONS AND COLLECTORS. THE SPACER IS FIRST AND THE CARD IS LAST, SO THE PLATE DRAWS BEHIND THE STATION PIECES. -->
+	<prepend xpath="/xui/window_group[@name='workstation_campfire']">
+		<window name="windowAGFStationTop"/>
+	</prepend>
+	<append xpath="/xui/window_group[@name='workstation_campfire']">
+		<window name="windowAGFCardCampfire"/>
+	</append>
+	<prepend xpath="/xui/window_group[@name='workstation_forge']">
+		<window name="windowAGFStationTop"/>
+	</prepend>
+	<append xpath="/xui/window_group[@name='workstation_forge']">
+		<window name="windowAGFCardForge"/>
+	</append>
+	<prepend xpath="/xui/window_group[@name='workstation_forge_nosmelting']">
+		<window name="windowAGFStationTop"/>
+	</prepend>
+	<append xpath="/xui/window_group[@name='workstation_forge_nosmelting']">
+		<window name="windowAGFCardForgeNoSmelt"/>
+	</append>
+	<prepend xpath="/xui/window_group[@name='workstation_cementMixer']">
+		<window name="windowAGFStationTop"/>
+	</prepend>
+	<append xpath="/xui/window_group[@name='workstation_cementMixer']">
+		<window name="windowAGFCardOutput"/>
+	</append>
+	<prepend xpath="/xui/window_group[@name='workstation_workbench']">
+		<window name="windowAGFStationTop"/>
+	</prepend>
+	<append xpath="/xui/window_group[@name='workstation_workbench']">
+		<window name="windowAGFCardOutput"/>
+	</append>
+	<prepend xpath="/xui/window_group[@name='workstation_chemistryStation']">
+		<window name="windowAGFStationTop"/>
+	</prepend>
+	<append xpath="/xui/window_group[@name='workstation_chemistryStation']">
+		<window name="windowAGFCardChemistry"/>
+	</append>
+
+
+
+	<!-- 5. CHARACTER WINDOW. THE CARD AND THE 20PX INSET ARE INSIDE THE CHARACTER AND STATUS WINDOWS. -->
+
+
+
+	<!-- 6. INVENTORY. THE LOOT PANEL LINES UP TO THE TOP. -->
+	<set xpath="/xui/window_group[@name='looting']/@left_panel_valign_top">true</set>
+
+
+
+	<!-- 7. DEW COLLECTOR. SPACER FIRST, THEN CATALYST, FUEL, MODS, AND THE COLLECTOR. -->
+	<prepend xpath="/xui/window_group[@name='dewcollector']">
+		<window name="windowAGFStationTop"/>
+	</prepend>
+	<remove xpath="/xui/window_group[@name='dewcollector']/window[@name='windowDewCollectorMods']" />
+	<remove xpath="/xui/window_group[@name='dewcollector']/window[@name='windowDewCollector']" />
+	<remove xpath="/xui/window_group[@name='dewcollector']/window[@name='windowCollectorCatalyst']" />
+	<remove xpath="/xui/window_group[@name='dewcollector']/window[@name='windowCollectorFuel']" />
+	<insertBefore xpath="/xui/window_group[@name='dewcollector']/window[@name='windowNonPagingHeader']">
+		<window name="windowCollectorCatalyst" />
+		<window name="windowCollectorFuel" />
+		<window name="windowDewCollectorMods" />
+		<window name="windowDewCollector" />
+	</insertBefore>
+
+
+
+	<!-- 8. SPOTLIGHT. THE PLATE IS LAST SO IT DRAWS BEHIND THE CAMERA PREVIEW. -->
+	<append xpath="/xui/window_group[@name='powerspotlight']">
+		<window name="windowAGFCardSpotlight"/>
+	</append>
+
+
+	<!-- 9. THESE COLUMNS SIT 24PX ABOVE THE WINDOW. DROP THE STACK SO THE COLUMN TOP MATCHES CHARACTER. -->
+	<setattribute xpath="/xui/window_group[@name='map']" name="stack_panel_y_offset">433</setattribute>
+	<setattribute xpath="/xui/window_group[@name='skills']" name="stack_panel_y_offset">433</setattribute>
+	<setattribute xpath="/xui/window_group[@name='quests']" name="stack_panel_y_offset">433</setattribute>
+	<setattribute xpath="/xui/window_group[@name='challenges']" name="stack_panel_y_offset">433</setattribute>
+	<setattribute xpath="/xui/window_group[@name='players']" name="stack_panel_y_offset">433</setattribute>
+	<setattribute xpath="/xui/window_group[@name='cosmetics']" name="stack_panel_y_offset">433</setattribute>
+
+
+	<!-- 10. MAP AND QUEST PLATES ARE LAST SO THE WINDOWS UNDER THEM STAY IN FRONT. -->
+	<append xpath="/xui/window_group[@name='map']">
+		<window name="windowAGFCardMapLeft"/>
+	</append>
+	<append xpath="/xui/window_group[@name='quests']">
+		<window name="windowAGFCardQuestList"/>
+		<window name="windowAGFCardQuestDetail"/>
+	</append>
+	<append xpath="/xui/window_group[@name='cosmetics']">
+		<window name="windowAGFCardCosmetics"/>
+	</append>
+</AGF-HUDPlus>

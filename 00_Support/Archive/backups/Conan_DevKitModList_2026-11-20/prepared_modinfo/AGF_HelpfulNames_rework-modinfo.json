@@ -1,0 +1,24 @@
+{
+	"name": "AGF_HelpfulNames_v2",
+	"description": "Items now have prefixes and other support structure to better sort items and possibly understand what they are for and/or do.\r\n\r\nI believe DLC items that I have organized so far are included in both items and recipes.",
+	"changeNote": "I FOUND MY PROBLEM! Much better now. :)",
+	"author": "AuroraGiggleFairy",
+	"authorUrl": "",
+	"versionMajor": 2,
+	"versionMinor": 0,
+	"versionBuild": 1,
+	"bRequiresLoadOnStartup": false,
+	"steamPublishedFileId": "",
+	"steamTestLivePublishedFileId": "",
+	"steamWorkshopFileIds":
+	{
+		"mainClient": "3747587629",
+		"publicBetaClient": "3747587676"
+	},
+	"steamVisibility": 0,
+	"folderName": "AGF_HelpfulNames_rework",
+	"devkitRevisionNumber": 1002,
+	"devkitSnapshotId": 0,
+	"fileSize": 0,
+	"minimumVersion": "Enhanced"
+}

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xml>
+	<Name value="AGF-ShovelsPlus"/>
+	<DisplayName value="AGF - Shovels Plus - V3.5"/>
+	<Version value="1.0.1"/>
+	<Description value="Shovels and augers can fill gaps, flatten terrain, and clean debris."/>
+	<Author value="AuroraGiggleFairy (AGF)"/>
+	<Website value="https://auroragigglefairy.github.io/"/>
+	<SkipWithAntiCheat value="true"/>
+</xml>

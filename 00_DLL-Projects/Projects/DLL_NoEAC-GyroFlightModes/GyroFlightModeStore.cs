@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Reflection;
 using HarmonyLib;
 
+// Stores each gyrocopter's chosen flight mode, so it is kept between sessions.
 namespace GyroFlightModes
 {
 	internal static class GyroFlightModeStore

@@ -1,0 +1,8 @@
+<AGFVanillaPlus-MaxLevel500>
+
+
+
+	<!-- 1. LEVEL 500 CAP. -->
+	<set xpath="/progression/level/@max_level">500</set>
+
+</AGFVanillaPlus-MaxLevel500>

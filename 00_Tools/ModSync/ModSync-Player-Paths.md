@@ -24,10 +24,10 @@ Same as before: first join downloads from the server.
 If the pack is already in place, they play. If anything is still missing, the server fills the gaps.
 
 **Desktop shortcut**  
-Named for the server. Starts that game folder with EAC on or off as the admin set. At the main menu it joins the server.
+Named for the server. Starts that game folder as administrator, with EAC on or off as the admin set. At the main menu it joins the server. Game writes stay in that copy’s `UserData` folder.
 
 **Run the .bat again**  
-Reinstalls ModSync. Does not download the pack again if that folder already has this seed.
+Reinstalls ModSync. Clears a stuck join lock and an unfinished download if those are there. Does not download the pack again if that folder already has this seed.
 
 **Join again later**  
 No backup. Missing files from the server. Extra mods are set aside.

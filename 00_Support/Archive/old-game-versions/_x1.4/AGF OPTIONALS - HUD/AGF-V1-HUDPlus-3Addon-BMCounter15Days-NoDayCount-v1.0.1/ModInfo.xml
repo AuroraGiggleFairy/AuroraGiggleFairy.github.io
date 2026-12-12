@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xml>
+	<Name value="AGF-V1-HUDPlus-BMCounter15Days-NoDayCount"/>
+	<DisplayName value="AGF HUD Plus - No Days, BM countdown 15days"/>
+	<Version value="1.0.1"/>
+	<Description value="Replaces the Day Count with BM countdown for every 15 days"/>
+	<Author value="AuroraGiggleFairy (AGF)"/>
+	<Website value="https://auroragigglefairy.github.io/"/>
+</xml>

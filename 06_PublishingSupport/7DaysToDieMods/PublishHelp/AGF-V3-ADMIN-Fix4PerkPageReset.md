@@ -1,6 +1,6 @@
-# AGF-V3-ADMIN-Fix4PerkPageReset v1.0.1
+# AGF-V3-ADMIN-Fix4PerkPageReset v1.0.2
 ### 7DaysToDieMods Details
-Generated: 2026-10-12  05:52 PM
+Generated: 2026-12-12  02:13 PM
 
 Description is for **Import**, not Edit paste.
 
@@ -47,6 +47,12 @@ Server / client / both:
 Client Side Only
 ```
 
+Mod category (from the helper file, informational):
+
+```text
+ADMIN
+```
+
 ---
 
 ## 4) Description
@@ -64,7 +70,7 @@ Stops a perk buy from resetting a multi-page perk back to page 1.
 <h2><span style="color:#8DB580">Mod Scope</span></h2>
 
 <ul>
-<li><span style="color:#DDCDFA"><strong>7d2d Version:</strong></span> 3</li>
+<li><span style="color:#DDCDFA"><strong>7d2d Version:</strong></span> 3.5</li>
 <li><span style="color:#DDCDFA"><strong>Languages Supported:</strong></span> All 13 game-supported languages.</li>
 <li><span style="color:#DDCDFA"><strong>Mod Type:</strong></span> Client-Side (EAC Off)
 <ul>
@@ -251,13 +257,13 @@ Same image on **thumbnail** and **gallery** unless `_01` is over 2MB:
 Version:
 
 ```text
-1.0.1
+1.0.2
 ```
 
 Text field (plain text only — do not copy a code fence; that becomes a code block on the site).
 The site joins a single Enter into one line. Keep the blank line between entries:
 
-Mod name overhaul.
+Updated for 7 Days to Die version 3.5.
 
 ---
 
@@ -284,7 +290,7 @@ Mod Type: Client-Side (EAC Off): EAC off is required, each player installs it on
 Version of Mod:
 
 ```text
-1.0.1
+1.0.2
 ```
 
 ---

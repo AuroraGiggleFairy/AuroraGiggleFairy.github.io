@@ -1,0 +1,30 @@
+<AGF-TerrainLeveler>
+
+
+
+	<!-- 1. ITEM MELEETOOLSHOVELT0STONESHOVEL. CHANGE TAGS. -->
+	<set xpath="/items/item[@name='meleeToolShovelT0StoneShovel']/property[@name='Tags']/@value">T0,melee,grunting,medium,tool,longShaft,shovel,attStrength,perkMiner69r,perkMotherLode,canHaveCosmetic,harvestingSkill,terrainLeveler</set>
+
+
+
+	<!-- 2. ITEM MELEETOOLSHOVELT1IRONSHOVEL. CHANGE TAGS. -->
+	<set xpath="/items/item[@name='meleeToolShovelT1IronShovel']/property[@name='Tags']/@value">T1,melee,grunting,medium,tool,longShaft,shovel,attStrength,perkMiner69r,perkMotherLode,canHaveCosmetic,harvestingSkill,scrap100,terrainLeveler</set>
+
+
+
+	<!-- 3. ITEM MELEETOOLSHOVELT2STEELSHOVEL. CHANGE TAGS. -->
+	<set xpath="/items/item[@name='meleeToolShovelT2SteelShovel']/property[@name='Tags']/@value">T2,melee,grunting,medium,tool,longShaft,shovel,attStrength,perkMiner69r,perkMotherLode,canHaveCosmetic,harvestingSkill,terrainLeveler</set>
+
+
+
+	<!-- 4. ITEM MELEETOOLPICKT3AUGER. CHANGE TAGS. ADD ACTION1. -->
+	<set xpath="/items/item[@name='meleeToolPickT3Auger']/property[@name='Tags']/@value">T3,melee,heavy,tool,motorTool,attStrength,perkMiner69r,perkMotherLode,miningTool,canHaveCosmetic,harvestingSkill,terrainLeveler</set>
+
+	<append xpath="/items/item[@name='meleeToolPickT3Auger']">
+		<property class="Action1">
+			<property name="Class" value="ShovelsPlus.ItemActionShovelsPlus, ShovelsPlus"/>
+			<property name="Sound_start" value="Auger_Fire_Start"/>
+		</property>
+	</append>
+
+</AGF-TerrainLeveler>

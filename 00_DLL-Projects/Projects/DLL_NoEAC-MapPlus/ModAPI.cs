@@ -2,6 +2,7 @@ using System;
 using System.Reflection;
 using HarmonyLib;
 
+// Map Plus entry point: applies the patches and saves visits when the world closes.
 namespace MapPlus
 {
 	public class ModAPI : IModApi

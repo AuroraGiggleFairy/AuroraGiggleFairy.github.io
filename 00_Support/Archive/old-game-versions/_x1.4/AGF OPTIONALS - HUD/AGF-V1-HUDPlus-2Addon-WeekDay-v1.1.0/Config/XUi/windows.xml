@@ -1,0 +1,10 @@
+<AGF-HUDPlus-Weekday>
+
+
+		
+
+<!--Thanks to DragonTander, we now can easily add days of the week!-->
+	<set xpath="/windows/window[@name='windowCompass']/rect[@name='hud']/label[@name='daycounter']/@text">[{daycolor}]{day}, {# localization('daycount_' + day%7)}[-]</set>
+
+
+</AGF-HUDPlus-Weekday>

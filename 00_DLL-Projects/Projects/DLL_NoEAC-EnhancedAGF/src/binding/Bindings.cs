@@ -1,4 +1,4 @@
-﻿/*Copyright 2021 Christopher Beda
+/*Copyright 2021 Christopher Beda
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
@@ -33,6 +33,12 @@ namespace StatControllers
             AddNewBinding(new CharacterZombieKills(3, "PlayerZombieKills"));
             AddNewBinding(new CharacterPlayerKills(4, "PlayerPvPKills"));
             AddNewBinding(new CharacterDeaths(5, "PlayerDeaths"));
+            AddNewBinding(new KillHudVisible(410, "PlayerKillHudPlayerVisible", 0));
+            AddNewBinding(new KillHudVisible(411, "PlayerKillHudZombieVisible", 1));
+            AddNewBinding(new KillHudVisible(412, "PlayerKillHudDeathVisible", 2));
+            AddNewBinding(new BmKillCount(413, "PlayerBmKillCount"));
+            AddNewBinding(new BmKillRecord(414, "PlayerBmKillRecord"));
+            AddNewBinding(new BmKillOn(415, "PlayerBmKillOn"));
             AddNewBinding(new CharacterTravelled(6, "PlayerTravelled"));
             AddNewBinding(new CharacterItemsCrafted(7, "PlayerItemsCrafted"));
             AddNewBinding(new CharacterLongestLife(8, "PlayerLongestLife"));
@@ -112,6 +118,79 @@ namespace StatControllers
                     AddNewBinding(new PlayerCurrentAmmoIcon(404, "PlayerCurrentAmmoIcon"));
                     AddNewBinding(new PlayerCurrentAmmoCount(405, "PlayerCurrentAmmoCount"));
                     AddNewBinding(new PlayerCurrentAmmoVisible(407, "PlayerCurrentAmmoVisible"));
+                    AddNewBinding(new HeldItemIcon(408, "HeldItemIcon"));
+                    AddNewBinding(new HeldItemIconColor(409, "HeldItemIconColor"));
+                    AddNewBinding(new HeldItemClusterVisible(410, "HeldItemClusterVisible"));
+                    AddNewBinding(new HeldItemMagazineFill(411, "HeldItemMagazineFill"));
+                    AddNewBinding(new HeldItemSpareAmmo(412, "HeldItemSpareAmmo"));
+                    AddNewBinding(new HeldItemSpareClipFill(413, "HeldItemSpareClipFill"));
+                    AddNewBinding(new HeldItemSpareClips(417, "HeldItemSpareClips"));
+                    AddNewBinding(new HeldItemSpareVisible(414, "HeldItemSpareVisible"));
+                    AddNewBinding(new HeldItemDurabilityFill(415, "HeldItemDurabilityFill"));
+                    AddNewBinding(new HeldItemDurabilityColor(416, "HeldItemDurabilityColor"));
+                    AddNewBinding(new HeldItemAltAmmoVisible(418, "HeldItemAltAmmoVisible"));
+                    AddNewBinding(new HeldItemAltAmmoIcon(419, "HeldItemAltAmmo1Icon", 0));
+                    AddNewBinding(new HeldItemAltAmmoCount(420, "HeldItemAltAmmo1Count", 0));
+                    AddNewBinding(new HeldItemAltAmmoSlotVisible(421, "HeldItemAltAmmo1Visible", 0));
+                    AddNewBinding(new HeldItemAltAmmoIcon(422, "HeldItemAltAmmo2Icon", 1));
+                    AddNewBinding(new HeldItemAltAmmoCount(423, "HeldItemAltAmmo2Count", 1));
+                    AddNewBinding(new HeldItemAltAmmoSlotVisible(424, "HeldItemAltAmmo2Visible", 1));
+                    AddNewBinding(new HeldItemAltAmmoIcon(425, "HeldItemAltAmmo3Icon", 2));
+                    AddNewBinding(new HeldItemAltAmmoCount(426, "HeldItemAltAmmo3Count", 2));
+                    AddNewBinding(new HeldItemAltAmmoSlotVisible(427, "HeldItemAltAmmo3Visible", 2));
+                    AddNewBinding(new HeldItemAltAmmoIcon(428, "HeldItemAltAmmo4Icon", 3));
+                    AddNewBinding(new HeldItemAltAmmoCount(429, "HeldItemAltAmmo4Count", 3));
+                    AddNewBinding(new HeldItemAltAmmoSlotVisible(430, "HeldItemAltAmmo4Visible", 3));
+                    AddNewBinding(new HeldItemAltAmmoIcon(434, "HeldItemAltAmmo5Icon", 4));
+                    AddNewBinding(new HeldItemAltAmmoCount(435, "HeldItemAltAmmo5Count", 4));
+                    AddNewBinding(new HeldItemAltAmmoSlotVisible(436, "HeldItemAltAmmo5Visible", 4));
+                    AddNewBinding(new HeldItemAltAmmoSelected(437, "HeldItemAltAmmo1Selected", 0));
+                    AddNewBinding(new HeldItemAltAmmoSelected(438, "HeldItemAltAmmo2Selected", 1));
+                    AddNewBinding(new HeldItemAltAmmoSelected(439, "HeldItemAltAmmo3Selected", 2));
+                    AddNewBinding(new HeldItemAltAmmoSelected(440, "HeldItemAltAmmo4Selected", 3));
+                    AddNewBinding(new HeldItemAltAmmoSelected(441, "HeldItemAltAmmo5Selected", 4));
+                    AddNewBinding(new HeldItemAltAmmoIcon(465, "HeldItemAltAmmo6Icon", 5));
+                    AddNewBinding(new HeldItemAltAmmoCount(466, "HeldItemAltAmmo6Count", 5));
+                    AddNewBinding(new HeldItemAltAmmoSlotVisible(467, "HeldItemAltAmmo6Visible", 5));
+                    AddNewBinding(new HeldItemAltAmmoSelected(468, "HeldItemAltAmmo6Selected", 5));
+                    AddNewBinding(new HeldItemAltAmmoIcon(469, "HeldItemAltAmmo7Icon", 6));
+                    AddNewBinding(new HeldItemAltAmmoCount(470, "HeldItemAltAmmo7Count", 6));
+                    AddNewBinding(new HeldItemAltAmmoSlotVisible(471, "HeldItemAltAmmo7Visible", 6));
+                    AddNewBinding(new HeldItemAltAmmoSelected(472, "HeldItemAltAmmo7Selected", 6));
+                    AddNewBinding(new HeldItemAltAmmoIcon(473, "HeldItemAltAmmo8Icon", 7));
+                    AddNewBinding(new HeldItemAltAmmoCount(474, "HeldItemAltAmmo8Count", 7));
+                    AddNewBinding(new HeldItemAltAmmoSlotVisible(475, "HeldItemAltAmmo8Visible", 7));
+                    AddNewBinding(new HeldItemAltAmmoSelected(476, "HeldItemAltAmmo8Selected", 7));
+                    AddNewBinding(new HeldItemAltAmmoIcon(477, "HeldItemAltAmmo9Icon", 8));
+                    AddNewBinding(new HeldItemAltAmmoCount(478, "HeldItemAltAmmo9Count", 8));
+                    AddNewBinding(new HeldItemAltAmmoSlotVisible(479, "HeldItemAltAmmo9Visible", 8));
+                    AddNewBinding(new HeldItemAltAmmoSelected(480, "HeldItemAltAmmo9Selected", 8));
+                    AddNewBinding(new HeldItemAmmoTypeCount(442, "HeldItemAmmoTypeCount"));
+                    AddNewBinding(new HeldItemLoadedCount(443, "HeldItemLoadedCount"));
+                    AddNewBinding(new HeldItemLoadedVisible(444, "HeldItemLoadedVisible"));
+                    AddNewBinding(new HeldItemLoadedIcon(445, "HeldItemLoadedIcon"));
+                    AddNewBinding(new HeldItemDamageVisible(446, "HeldItemDamageVisible"));
+                    AddNewBinding(new HeldItemEntityDamage(431, "HeldItemEntityDamage"));
+                    AddNewBinding(new HeldItemBlockDamage(432, "HeldItemBlockDamage"));
+                    AddNewBinding(new HeldItemWeaponIcon(433, "HeldItemWeaponIcon"));
+                    AddNewBinding(new HeldItemStatusCount(447, "HeldItemStatusCount"));
+                    AddNewBinding(new HeldItemStatusText(448, "HeldItemStatus1Text", 0));
+                    AddNewBinding(new HeldItemStatusIcon(449, "HeldItemStatus1Icon", 0));
+                    AddNewBinding(new HeldItemStatusVisible(450, "HeldItemStatus1Visible", 0));
+                    AddNewBinding(new HeldItemStatusText(451, "HeldItemStatus2Text", 1));
+                    AddNewBinding(new HeldItemStatusIcon(452, "HeldItemStatus2Icon", 1));
+                    AddNewBinding(new HeldItemStatusVisible(453, "HeldItemStatus2Visible", 1));
+                    AddNewBinding(new HeldItemStatusText(454, "HeldItemStatus3Text", 2));
+                    AddNewBinding(new HeldItemStatusIcon(455, "HeldItemStatus3Icon", 2));
+                    AddNewBinding(new HeldItemStatusVisible(456, "HeldItemStatus3Visible", 2));
+                    AddNewBinding(new HeldItemStatusAtlas(459, "HeldItemStatus1Atlas", 0));
+                    AddNewBinding(new HeldItemStatusAtlas(460, "HeldItemStatus2Atlas", 1));
+                    AddNewBinding(new HeldItemStatusAtlas(461, "HeldItemStatus3Atlas", 2));
+                    AddNewBinding(new HeldItemStatusColor(462, "HeldItemStatus1Color", 0));
+                    AddNewBinding(new HeldItemStatusColor(463, "HeldItemStatus2Color", 1));
+                    AddNewBinding(new HeldItemStatusColor(464, "HeldItemStatus3Color", 2));
+                    AddNewBinding(new HeldItemPaintColor(457, "HeldItemPaintColor"));
+                    AddNewBinding(new HeldItemPaintVisible(458, "HeldItemPaintVisible"));
     }
 
         /// <summary>

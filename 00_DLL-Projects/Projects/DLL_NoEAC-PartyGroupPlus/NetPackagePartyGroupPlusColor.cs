@@ -1,5 +1,6 @@
 using UnityEngine.Scripting;
 
+// Network messages for party colors, such as asking for, syncing and releasing a color.
 namespace PartyGroupPlus
 {
 	[Preserve]

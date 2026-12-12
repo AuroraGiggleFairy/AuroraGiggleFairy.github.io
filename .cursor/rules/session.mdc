@@ -1,0 +1,18 @@
+---
+description: Say Doom, Doom Work, Hosted, or Manda to open that file. An exception-list or Steam Mods placement request opens game-folder-exceptions.csv.
+alwaysApply: true
+---
+
+# Session words
+
+Say **Doom** or **Doom Work**. Read `.cursor/rules/doom.mdc` once. Do not search for paths or list Mods folders.
+
+Say **Hosted** (or hosted site, hosted dedicated, Giggles, or update my hosted server). Read `.cursor/rules/handoff-hosted.mdc` once. Do not open FileZilla to hunt for another site. Do not list Aarons, Gasms, Gma, Kualija, or MandaPanda.
+
+Say **Manda**. Read `.cursor/rules/handoff-manda.mdc` once.
+
+A mod on the exception list, or where a mod is put or kept in the Steam Mods folder. Read `.cursor/rules/game-folder-exceptions.mdc` once. Do not search for another exceptions file.
+
+Doom, Hosted, and Manda stay on their own files.
+
+If they ask what the word does, one fact then a sample. Do not recite paths, hosts, or passwords unless they ask you to do the update.

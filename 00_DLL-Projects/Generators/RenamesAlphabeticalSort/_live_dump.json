@@ -1591,7 +1591,7 @@
 },
 {
 "key": "ammoShotgunBreachingSlug",
-"live": "[dddd07][-][eeee03][-][FFA94D][Ammo][-] Shotgun, Slug, Breaching",
+"live": "[dddd07][-][eeee03][-][FFA94D][Ammo][-] Shotgun, Breaching Slug",
 "cat": "Ammo",
 "table": "Ammo"
 },
@@ -1603,7 +1603,7 @@
 },
 {
 "key": "ammoShotgunSlug",
-"live": "[dddd07][-][eeee02][-][FFA94D][Ammo][-] Shotgun, Slug, AP",
+"live": "[dddd07][-][eeee02][-][FFA94D][Ammo][-] Shotgun, AP Slug",
 "cat": "Ammo",
 "table": "Ammo"
 },
@@ -3787,7 +3787,7 @@
 },
 {
 "key": "resourceElectricParts",
-"live": "[dddd04][-][eeee13][-][FFA94D][Resource][-] Electrical Parts",
+"live": "[de0000][-][dddd04][-][eeee13][-][FFA94D][Resource][-] Electrical Parts",
 "cat": "Resource",
 "table": "Resource"
 },
@@ -3799,7 +3799,7 @@
 },
 {
 "key": "resourceMechanicalParts",
-"live": "[dddd04][-][eeee12][-][FFA94D][Resource][-] Mechanical Parts",
+"live": "[de0000][-][dddd04][-][eeee12][-][FFA94D][Resource][-] Mechanical Parts",
 "cat": "Resource",
 "table": "Resource"
 },
@@ -4735,151 +4735,151 @@
 },
 {
 "key": "ammoBundle44MagnumBulletAP",
-"live": "[dddd01][-][eeee03][-][FFA94D][Ammo][-] .44 Magnum, AP [DECEA3](100)[-]",
+"live": "[dddd01][-][eeee13][-][FFA94D][Ammo][-] Box of .44 Magnum, AP [DECEA3](100)[-]",
 "cat": "Ammo",
 "table": "Ammo"
 },
 {
 "key": "ammoBundle44MagnumBulletBall",
-"live": "[dddd01][-][eeee01][-][FFA94D][Ammo][-] .44 Magnum [DECEA3](100)[-]",
+"live": "[dddd01][-][eeee11][-][FFA94D][Ammo][-] Box of .44 Magnum [DECEA3](100)[-]",
 "cat": "Ammo",
 "table": "Ammo"
 },
 {
 "key": "ammoBundle44MagnumBulletHP",
-"live": "[dddd01][-][eeee02][-][FFA94D][Ammo][-] .44 Magnum, HiPower [DECEA3](100)[-]",
+"live": "[dddd01][-][eeee12][-][FFA94D][Ammo][-] Box of .44 Magnum, HiPower [DECEA3](100)[-]",
 "cat": "Ammo",
 "table": "Ammo"
 },
 {
 "key": "ammoBundle762mmBulletAP",
-"live": "[dddd02][-][eeee03][-][FFA94D][Ammo][-] 7.62mm, AP [DECEA3](100)[-]",
+"live": "[dddd02][-][eeee13][-][FFA94D][Ammo][-] Box of 7.62mm, AP [DECEA3](100)[-]",
 "cat": "Ammo",
 "table": "Ammo"
 },
 {
 "key": "ammoBundle762mmBulletBall",
-"live": "[dddd02][-][eeee01][-][FFA94D][Ammo][-] 7.62mm [DECEA3](100)[-]",
+"live": "[dddd02][-][eeee11][-][FFA94D][Ammo][-] Box of 7.62mm [DECEA3](100)[-]",
 "cat": "Ammo",
 "table": "Ammo"
 },
 {
 "key": "ammoBundle762mmBulletHP",
-"live": "[dddd02][-][eeee02][-][FFA94D][Ammo][-] 7.62mm, HiPower [DECEA3](100)[-]",
+"live": "[dddd02][-][eeee12][-][FFA94D][Ammo][-] Box of 7.62mm, HiPower [DECEA3](100)[-]",
 "cat": "Ammo",
 "table": "Ammo"
 },
 {
 "key": "ammoBundle9mmBulletAP",
-"live": "[dddd03][-][eeee03][-][FFA94D][Ammo][-] 9mm, AP [DECEA3](100)[-]",
+"live": "[dddd03][-][eeee13][-][FFA94D][Ammo][-] Box of 9mm, AP [DECEA3](100)[-]",
 "cat": "Ammo",
 "table": "Ammo"
 },
 {
 "key": "ammoBundle9mmBulletBall",
-"live": "[dddd03][-][eeee01][-][FFA94D][Ammo][-] 9mm [DECEA3](100)[-]",
+"live": "[dddd03][-][eeee11][-][FFA94D][Ammo][-] Box of 9mm [DECEA3](100)[-]",
 "cat": "Ammo",
 "table": "Ammo"
 },
 {
 "key": "ammoBundle9mmBulletHP",
-"live": "[dddd03][-][eeee02][-][FFA94D][Ammo][-] 9mm, HiPower [DECEA3](100)[-]",
+"live": "[dddd03][-][eeee12][-][FFA94D][Ammo][-] Box of 9mm, HiPower [DECEA3](100)[-]",
 "cat": "Ammo",
 "table": "Ammo"
 },
 {
 "key": "ammoBundleArrowExploding",
-"live": "[dddd04][-][eeee05][-][FFA94D][Ammo][-] Arrow, Exploding [DECEA3](75)[-]",
+"live": "[dddd04][-][eeee15][-][FFA94D][Ammo][-] Box of Arrow, Exploding [DECEA3](75)[-]",
 "cat": "Ammo",
 "table": "Ammo"
 },
 {
 "key": "ammoBundleArrowFlaming",
-"live": "[dddd04][-][eeee04][-][FFA94D][Ammo][-] Arrow, Flaming [DECEA3](100)[-]",
+"live": "[dddd04][-][eeee14][-][FFA94D][Ammo][-] Box of Arrow, Flaming [DECEA3](100)[-]",
 "cat": "Ammo",
 "table": "Ammo"
 },
 {
 "key": "ammoBundleArrowIron",
-"live": "[dddd04][-][eeee02][-][FFA94D][Ammo][-] Arrow, Iron [DECEA3](100)[-]",
+"live": "[dddd04][-][eeee12][-][FFA94D][Ammo][-] Box of Arrow, Iron [DECEA3](100)[-]",
 "cat": "Ammo",
 "table": "Ammo"
 },
 {
 "key": "ammoBundleArrowSteelAP",
-"live": "[dddd04][-][eeee03][-][FFA94D][Ammo][-] Arrow, Steel [DECEA3](100)[-]",
+"live": "[dddd04][-][eeee13][-][FFA94D][Ammo][-] Box of Arrow, Steel [DECEA3](100)[-]",
 "cat": "Ammo",
 "table": "Ammo"
 },
 {
 "key": "ammoBundleArrowStone",
-"live": "[dddd04][-][eeee01][-][FFA94D][Ammo][-] Arrow, Stone [DECEA3](100)[-]",
+"live": "[dddd04][-][eeee11][-][FFA94D][Ammo][-] Box of Arrow, Stone [DECEA3](100)[-]",
 "cat": "Ammo",
 "table": "Ammo"
 },
 {
 "key": "ammoBundleCrossbowBoltExploding",
-"live": "[dddd05][-][eeee05][-][FFA94D][Ammo][-] Bolt, Exploding [DECEA3](75)[-]",
+"live": "[dddd05][-][eeee15][-][FFA94D][Ammo][-] Box of Bolt, Exploding [DECEA3](75)[-]",
 "cat": "Ammo",
 "table": "Ammo"
 },
 {
 "key": "ammoBundleCrossbowBoltFlaming",
-"live": "[dddd05][-][eeee04][-][FFA94D][Ammo][-] Bolt, Flaming [DECEA3](100)[-]",
+"live": "[dddd05][-][eeee14][-][FFA94D][Ammo][-] Box of Bolt, Flaming [DECEA3](100)[-]",
 "cat": "Ammo",
 "table": "Ammo"
 },
 {
 "key": "ammoBundleCrossbowBoltIron",
-"live": "[dddd05][-][eeee02][-][FFA94D][Ammo][-] Bolt, Iron [DECEA3](100)[-]",
+"live": "[dddd05][-][eeee12][-][FFA94D][Ammo][-] Box of Bolt, Iron [DECEA3](100)[-]",
 "cat": "Ammo",
 "table": "Ammo"
 },
 {
 "key": "ammoBundleCrossbowBoltSteelAP",
-"live": "[dddd05][-][eeee03][-][FFA94D][Ammo][-] Bolt, Steel [DECEA3](100)[-]",
+"live": "[dddd05][-][eeee13][-][FFA94D][Ammo][-] Box of Bolt, Steel [DECEA3](100)[-]",
 "cat": "Ammo",
 "table": "Ammo"
 },
 {
 "key": "ammoBundleCrossbowBoltStone",
-"live": "[dddd05][-][eeee01][-][FFA94D][Ammo][-] Bolt, Stone [DECEA3](100)[-]",
+"live": "[dddd05][-][eeee11][-][FFA94D][Ammo][-] Box of Bolt, Stone [DECEA3](100)[-]",
 "cat": "Ammo",
 "table": "Ammo"
 },
 {
 "key": "ammoBundleJunkTurretAP",
-"live": "[dddd08][-][eeee03][-][FFA94D][Ammo][-] Robotic Turret, AP [DECEA3](1000)[-]",
+"live": "[dddd08][-][eeee13][-][FFA94D][Ammo][-] Box of Robotic Turret, AP [DECEA3](1000)[-]",
 "cat": "Ammo",
 "table": "Ammo"
 },
 {
 "key": "ammoBundleJunkTurretRegular",
-"live": "[dddd08][-][eeee01][-][FFA94D][Ammo][-] Robotic Turret [DECEA3](1000)[-]",
+"live": "[dddd08][-][eeee11][-][FFA94D][Ammo][-] Box of Robotic Turret [DECEA3](1000)[-]",
 "cat": "Ammo",
 "table": "Ammo"
 },
 {
 "key": "ammoBundleJunkTurretShell",
-"live": "[dddd08][-][eeee02][-][FFA94D][Ammo][-] Robotic Turret, Shells [DECEA3](1000)[-]",
+"live": "[dddd08][-][eeee12][-][FFA94D][Ammo][-] Box of Robotic Turret, Shells [DECEA3](1000)[-]",
 "cat": "Ammo",
 "table": "Ammo"
 },
 {
 "key": "ammoBundleShotgunBreachingSlug",
-"live": "[dddd07][-][eeee03][-][FFA94D][Ammo][-] Shotgun, Slug, Breaching [DECEA3](100)[-]",
+"live": "[dddd07][-][eeee13][-][FFA94D][Ammo][-] Box of Shotgun, Breaching Slug [DECEA3](100)[-]",
 "cat": "Ammo",
 "table": "Ammo"
 },
 {
 "key": "ammoBundleShotgunShell",
-"live": "[dddd07][-][eeee01][-][FFA94D][Ammo][-] Shotgun, Shell [DECEA3](100)[-]",
+"live": "[dddd07][-][eeee11][-][FFA94D][Ammo][-] Box of Shotgun, Shell [DECEA3](100)[-]",
 "cat": "Ammo",
 "table": "Ammo"
 },
 {
 "key": "ammoBundleShotgunSlug",
-"live": "[dddd07][-][eeee02][-][FFA94D][Ammo][-] Shotgun, Slug, AP [DECEA3](100)[-]",
+"live": "[dddd07][-][eeee12][-][FFA94D][Ammo][-] Box of Shotgun, AP Slug [DECEA3](100)[-]",
 "cat": "Ammo",
 "table": "Ammo"
 },
@@ -4891,7 +4891,7 @@
 },
 {
 "key": "resourceCoalBundle",
-"live": "[dddd02][-][eeee09][-][FFA94D][Ore][-] Coal Bundle [DECEA3](6000)[-]",
+"live": "[de0000][-][dddd02][-][eeee09][-][FFA94D][Ore][-] Coal Bundle [DECEA3](6000)[-]",
 "cat": "Bundle",
 "table": "Resource"
 },
@@ -4903,7 +4903,7 @@
 },
 {
 "key": "resourceLeadBundle",
-"live": "[dddd02][-][eeee06][-][FFA94D][Ore][-] Lead Bundle [DECEA3](6000)[-]",
+"live": "[de0000][-][dddd02][-][eeee06][-][FFA94D][Ore][-] Lead Bundle [DECEA3](6000)[-]",
 "cat": "Bundle",
 "table": "Resource"
 },
@@ -4915,85 +4915,85 @@
 },
 {
 "key": "resourceOilShaleBundle",
-"live": "[dddd02][-][eeee10][-][FFA94D][Ore][-] Oil Shale Bundle [DECEA3](6000)[-]",
+"live": "[de0000][-][dddd02][-][eeee10][-][FFA94D][Ore][-] Oil Shale Bundle [DECEA3](6000)[-]",
 "cat": "Bundle",
 "table": "Resource"
 },
 {
 "key": "resourcePotassiumNitratePowderBundle",
-"live": "[dddd02][-][eeee08][-][FFA94D][Ore][-] Nitrate Powder Bundle [DECEA3](6000)[-]",
+"live": "[de0000][-][dddd02][-][eeee08][-][FFA94D][Ore][-] Nitrate Powder Bundle [DECEA3](6000)[-]",
 "cat": "Bundle",
 "table": "Resource"
 },
 {
 "key": "resourceRockSmallBundle",
-"live": "[dddd02][-][eeee02][-][FFA94D][Ore][-] Small Stone Bundle [DECEA3](6000)[-]",
+"live": "[de0000][-][dddd02][-][eeee02][-][FFA94D][Ore][-] Small Stone Bundle [DECEA3](6000)[-]",
 "cat": "Bundle",
 "table": "Resource"
 },
 {
 "key": "resourceScrapIronBundle",
-"live": "[dddd02][-][eeee05][-][FFA94D][Ore][-] Iron Bundle [DECEA3](6000)[-]",
+"live": "[de0000][-][dddd02][-][eeee05][-][FFA94D][Ore][-] Iron Bundle [DECEA3](6000)[-]",
 "cat": "Bundle",
 "table": "Resource"
 },
 {
 "key": "resourceWoodBundle",
-"live": "[dddd01][-][eeee01][-][FFA94D][Build][-] Wood Bundle [DECEA3](6000)[-]",
+"live": "[de0000][-][dddd01][-][eeee01][-][FFA94D][Build][-] Wood Bundle [DECEA3](6000)[-]",
 "cat": "Bundle",
 "table": "Resource"
 },
 {
 "key": "toolBeaker",
-"live": "[FFA94D][Station][-][dddd01][-][eeee03][-] Beaker [DECEA3](Campfire)[-]",
+"live": "[e00001][-][dddd01][-][eeee03][-][FFA94D][Campfire][-] Beaker",
 "cat": "Station-C",
 "table": "Station"
 },
 {
 "key": "toolCookingGrill",
-"live": "[FFA94D][Station][-][dddd01][-][eeee02][-] Cooking Grill [DECEA3](Campfire)[-]",
+"live": "[e00001][-][dddd01][-][eeee02][-][FFA94D][Campfire][-] Cooking Grill",
 "cat": "Station-C",
 "table": "Station"
 },
 {
 "key": "toolCookingPot",
-"live": "[FFA94D][Station][-][dddd01][-][eeee01][-] Cooking Pot [DECEA3](Campfire)[-]",
+"live": "[e00001][-][dddd01][-][eeee01][-][FFA94D][Campfire][-] Cooking Pot",
 "cat": "Station-C",
 "table": "Station"
 },
 {
 "key": "toolDewFilter",
-"live": "[FFA94D][Station][-][dddd03][-][eeee03][-] Water Filter [DECEA3](Dew Collector)[-]",
+"live": "[e00001][-][dddd03][-][eeee03][-][FFA94D][Dew Collector][-] Water Filter",
 "cat": "Station-D",
 "table": "Station"
 },
 {
 "key": "toolDewGatherer",
-"live": "[FFA94D][Station][-][dddd03][-][eeee01][-] Gatherer [DECEA3](Dew Collector)[-]",
+"live": "[e00001][-][dddd03][-][eeee01][-][FFA94D][Dew Collector][-] Gatherer",
 "cat": "Station-D",
 "table": "Station"
 },
 {
 "key": "toolDewTarp",
-"live": "[FFA94D][Station][-][dddd03][-][eeee02][-] Tarp [DECEA3](Dew Collector)[-]",
+"live": "[e00001][-][dddd03][-][eeee02][-][FFA94D][Dew Collector][-] Tarp",
 "cat": "Station-D",
 "table": "Station"
 },
 {
 "key": "toolAnvil",
-"live": "[FFA94D][Station][-][dddd02][-][eeee02][-] Anvil [DECEA3](Forge)[-]",
+"live": "[e00001][-][dddd02][-][eeee02][-][FFA94D][Forge][-] Anvil",
 "cat": "Station-F",
 "table": "Station"
 },
 {
 "key": "toolBellows",
-"live": "[FFA94D][Station][-][dddd02][-][eeee01][-] Advanced Bellows [DECEA3](Forge)[-]",
+"live": "[e00001][-][dddd02][-][eeee01][-][FFA94D][Forge][-] Advanced Bellows",
 "cat": "Station-F",
 "table": "Station"
 },
 {
 "key": "toolForgeCrucible",
-"live": "[FFA94D][Station][-][dddd02][-][eeee03][-] Crucible [DECEA3](Forge)[-]",
+"live": "[e00001][-][dddd02][-][eeee03][-][FFA94D][Forge][-] Crucible",
 "cat": "Station-F",
 "table": "Station"
 },
@@ -5401,19 +5401,19 @@
 },
 {
 "key": "toolApiarySmoker",
-"live": "[FFA94D][Station][-][dddd04][-][eeee03][-] Smoker [DECEA3](Apiary)[-]",
+"live": "[e00001][-][dddd04][-][eeee03][-][FFA94D][Apiary][-] Smoker",
 "cat": "Station-A",
 "table": "Station"
 },
 {
 "key": "toolApiaryBroodBox",
-"live": "[FFA94D][Station][-][dddd04][-][eeee02][-] Brood Box [DECEA3](Apiary)[-]",
+"live": "[e00001][-][dddd04][-][eeee02][-][FFA94D][Apiary][-] Brood Box",
 "cat": "Station-A",
 "table": "Station"
 },
 {
 "key": "toolApiaryExtractor",
-"live": "[FFA94D][Station][-][dddd04][-][eeee01][-] Honey Extractor [DECEA3](Apiary)[-]",
+"live": "[e00001][-][dddd04][-][eeee01][-][FFA94D][Apiary][-] Honey Extractor",
 "cat": "Station-A",
 "table": "Station"
 },
@@ -5521,373 +5521,373 @@
 },
 {
 "key": "vehicleWheels",
-"live": "[dddd06][-][eeee01][-][FFA94D][Vehicle][-] Wheel",
+"live": "[de0000][-][dddd06][-][eeee01][-][FFA94D][Vehicle][-] Wheel",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "smallEngine",
-"live": "[dddd06][-][eeee05][-][FFA94D][Vehicle][-] Engine",
+"live": "[de0000][-][dddd06][-][eeee05][-][FFA94D][Vehicle][-] Engine",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "carBattery",
-"live": "[dddd06][-][eeee06][-][FFA94D][Vehicle][-] Car Battery",
+"live": "[de0000][-][dddd06][-][eeee06][-][FFA94D][Vehicle][-] Car Battery",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "vehicleBicycleChassis",
-"live": "[dddd06][-][eeee07][-][FFA94D][Vehicle][-] Bicycle Chassis",
+"live": "[de0000][-][dddd06][-][eeee07][-][FFA94D][Vehicle][-] Bicycle Chassis",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "vehicleBicycleHandlebars",
-"live": "[dddd06][-][eeee08][-][FFA94D][Vehicle][-] Bicycle Handlebars",
+"live": "[de0000][-][dddd06][-][eeee08][-][FFA94D][Vehicle][-] Bicycle Handlebars",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "vehicleMinibikeChassis",
-"live": "[dddd06][-][eeee09][-][FFA94D][Vehicle][-] Minibike Chassis",
+"live": "[de0000][-][dddd06][-][eeee09][-][FFA94D][Vehicle][-] Minibike Chassis",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "vehicleMinibikeHandlebars",
-"live": "[dddd06][-][eeee10][-][FFA94D][Vehicle][-] Minibike Handlebars",
+"live": "[de0000][-][dddd06][-][eeee10][-][FFA94D][Vehicle][-] Minibike Handlebars",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "vehicleMotorcycleChassis",
-"live": "[dddd06][-][eeee11][-][FFA94D][Vehicle][-] Motorcycle Chassis",
+"live": "[de0000][-][dddd06][-][eeee11][-][FFA94D][Vehicle][-] Motorcycle Chassis",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "vehicleMotorcycleHandlebars",
-"live": "[dddd06][-][eeee12][-][FFA94D][Vehicle][-] Motorcycle Handlebars",
+"live": "[de0000][-][dddd06][-][eeee12][-][FFA94D][Vehicle][-] Motorcycle Handlebars",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "vehicleTruck4x4Chassis",
-"live": "[dddd06][-][eeee13][-][FFA94D][Vehicle][-] 4x4 Truck Chassis",
+"live": "[de0000][-][dddd06][-][eeee13][-][FFA94D][Vehicle][-] 4x4 Truck Chassis",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "vehicleTruck4x4Accessories",
-"live": "[dddd06][-][eeee14][-][FFA94D][Vehicle][-] 4x4 Truck Accessories",
+"live": "[de0000][-][dddd06][-][eeee14][-][FFA94D][Vehicle][-] 4x4 Truck Accessories",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "vehicleGyroCopterChassis",
-"live": "[dddd06][-][eeee15][-][FFA94D][Vehicle][-] Gyrocopter Chassis",
+"live": "[de0000][-][dddd06][-][eeee15][-][FFA94D][Vehicle][-] Gyrocopter Chassis",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "vehicleGyroCopterAccessories",
-"live": "[dddd06][-][eeee16][-][FFA94D][Vehicle][-] Gyrocopter Accessories",
+"live": "[de0000][-][dddd06][-][eeee16][-][FFA94D][Vehicle][-] Gyrocopter Accessories",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "vehicleBicyclePlaceable",
-"live": "[dddd06][-][eeee17][-][FFA94D][Vehicle][-] Bicycle",
+"live": "[de0000][-][dddd06][-][eeee17][-][FFA94D][Vehicle][-] Bicycle",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "vehicleMinibikePlaceable",
-"live": "[dddd06][-][eeee18][-][FFA94D][Vehicle][-] Minibike",
+"live": "[de0000][-][dddd06][-][eeee18][-][FFA94D][Vehicle][-] Minibike",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "vehicleMotorcyclePlaceable",
-"live": "[dddd06][-][eeee19][-][FFA94D][Vehicle][-] Motorcycle",
+"live": "[de0000][-][dddd06][-][eeee19][-][FFA94D][Vehicle][-] Motorcycle",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "vehicleTruck4x4Placeable",
-"live": "[dddd06][-][eeee20][-][FFA94D][Vehicle][-] 4x4 Truck",
+"live": "[de0000][-][dddd06][-][eeee20][-][FFA94D][Vehicle][-] 4x4 Truck",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "vehicleGyrocopterPlaceable",
-"live": "[dddd06][-][eeee21][-][FFA94D][Vehicle][-] Gyrocopter",
+"live": "[de0000][-][dddd06][-][eeee21][-][FFA94D][Vehicle][-] Gyrocopter",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "solarCell",
-"live": "[dddd07][-][eeee01][-][FFA94D][Electric][-] Solar Cell",
+"live": "[de0000][-][dddd07][-][eeee01][-][FFA94D][Electric][-] Solar Cell",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "generatorbank",
-"live": "[dddd07][-][eeee02][-][FFA94D][Electric][-] Generator Bank",
+"live": "[de0000][-][dddd07][-][eeee02][-][FFA94D][Electric][-] Generator Bank",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "batterybank",
-"live": "[dddd07][-][eeee03][-][FFA94D][Electric][-] Battery Bank",
+"live": "[de0000][-][dddd07][-][eeee03][-][FFA94D][Electric][-] Battery Bank",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "carBatteryCharge",
-"live": "[dddd07][-][eeee03][-][FFA94D][Electric][-] Rechargeable Battery",
+"live": "[de0000][-][dddd07][-][eeee03][-][FFA94D][Electric][-] Rechargeable Battery",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "solarbank",
-"live": "[dddd07][-][eeee04][-][FFA94D][Electric][-] Solar Bank",
+"live": "[de0000][-][dddd07][-][eeee04][-][FFA94D][Electric][-] Solar Bank",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "ceilingLight01_player",
-"live": "[dddd07][-][eeee05][-][FFA94D][Electric][-] Basic Light Bulb",
+"live": "[de0000][-][dddd07][-][eeee05][-][FFA94D][Electric][-] Basic Light Bulb",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "ceilingLight07_player",
-"live": "[dddd07][-][eeee06][-][FFA94D][Electric][-] Fluorescent Light",
+"live": "[de0000][-][dddd07][-][eeee06][-][FFA94D][Electric][-] Fluorescent Light",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "spotlightPlayer",
-"live": "[dddd07][-][eeee07][-][FFA94D][Electric][-] Spotlight",
+"live": "[de0000][-][dddd07][-][eeee07][-][FFA94D][Electric][-] Spotlight",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "switch",
-"live": "[dddd07][-][eeee08][-][FFA94D][Electric][-] Switch",
+"live": "[de0000][-][dddd07][-][eeee08][-][FFA94D][Electric][-] Switch",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "electricwirerelay",
-"live": "[dddd07][-][eeee09][-][FFA94D][Electric][-] Electric Wire Relay",
+"live": "[de0000][-][dddd07][-][eeee09][-][FFA94D][Electric][-] Electric Wire Relay",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "electrictimerrelay",
-"live": "[dddd07][-][eeee10][-][FFA94D][Electric][-] Electric Timer Relay",
+"live": "[de0000][-][dddd07][-][eeee10][-][FFA94D][Electric][-] Electric Timer Relay",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "motionsensor",
-"live": "[dddd07][-][eeee11][-][FFA94D][Electric][-] Motion Sensor",
+"live": "[de0000][-][dddd07][-][eeee11][-][FFA94D][Electric][-] Motion Sensor",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "pressureplate",
-"live": "[dddd07][-][eeee12][-][FFA94D][Electric][-] Trigger Plate 1x1",
+"live": "[de0000][-][dddd07][-][eeee12][-][FFA94D][Electric][-] Trigger Plate 1x1",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "pressureplateLong",
-"live": "[dddd07][-][eeee13][-][FFA94D][Electric][-] Trigger Plate 1x5",
+"live": "[de0000][-][dddd07][-][eeee13][-][FFA94D][Electric][-] Trigger Plate 1x5",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "tripwirepost",
-"live": "[dddd07][-][eeee14][-][FFA94D][Electric][-] Tripwire Post",
+"live": "[de0000][-][dddd07][-][eeee14][-][FFA94D][Electric][-] Tripwire Post",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "speaker",
-"live": "[dddd07][-][eeee15][-][FFA94D][Electric][-] Speaker",
+"live": "[de0000][-][dddd07][-][eeee15][-][FFA94D][Electric][-] Speaker",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "electricfencepost",
-"live": "[dddd07][-][eeee16][-][FFA94D][Electric][-] Electric Fence Post",
+"live": "[de0000][-][dddd07][-][eeee16][-][FFA94D][Electric][-] Electric Fence Post",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "dartTrap",
-"live": "[dddd07][-][eeee17][-][FFA94D][Electric][-] Dart Trap",
+"live": "[de0000][-][dddd07][-][eeee17][-][FFA94D][Electric][-] Dart Trap",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "bladeTrap",
-"live": "[dddd07][-][eeee18][-][FFA94D][Electric][-] Blade Trap",
+"live": "[de0000][-][dddd07][-][eeee18][-][FFA94D][Electric][-] Blade Trap",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "autoTurret",
-"live": "[dddd07][-][eeee19][-][FFA94D][Electric][-] SMG Auto Turret",
+"live": "[de0000][-][dddd07][-][eeee19][-][FFA94D][Electric][-] SMG Auto Turret",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "shotgunTurret",
-"live": "[dddd07][-][eeee20][-][FFA94D][Electric][-] Shotgun Auto Turret",
+"live": "[de0000][-][dddd07][-][eeee20][-][FFA94D][Electric][-] Shotgun Auto Turret",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "m60Turret",
-"live": "[dddd07][-][eeee21][-][FFA94D][Electric][-] M60 Auto Turret",
+"live": "[de0000][-][dddd07][-][eeee21][-][FFA94D][Electric][-] M60 Auto Turret",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "resourceAcid",
-"live": "[dddd06][-][eeee02][-][FFA94D][Vehicle][-] Acid",
+"live": "[de0000][-][dddd06][-][eeee02][-][FFA94D][Vehicle][-] Acid",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "resourceBeeswax",
-"live": "[FFA94D][Station][-][dddd04][-][eeee00][-] Beeswax [DECEA3](Apiary)[-]",
+"live": "[e00001][-][dddd04][-][eeee00][-][FFA94D][Apiary][-] Beeswax",
 "cat": "Station-A",
 "table": "Station"
 },
 {
 "key": "resourceBone",
-"live": "[dddd04][-][eeee04][-][FFA94D][Resource][-] Bone",
+"live": "[de0000][-][dddd04][-][eeee04][-][FFA94D][Resource][-] Bone",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "resourceBrokenGlass",
-"live": "[dddd08][-][eeee05][-][FFA94D][Smelt][-] Broken Glass",
+"live": "[de0000][-][dddd08][-][eeee05][-][FFA94D][Smelt][-] Broken Glass",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "resourceCandleStick",
-"live": "[dddd08][-][eeee01][-][FFA94D][Smelt][-] Brass Candlestick",
+"live": "[de0000][-][dddd08][-][eeee01][-][FFA94D][Smelt][-] Brass Candlestick",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "resourceCement",
-"live": "[dddd02][-][eeee04][-][FFA94D][Ore][-] Cement",
+"live": "[de0000][-][dddd02][-][eeee04][-][FFA94D][Ore][-] Cement",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "resourceChickenFeed",
-"live": "[FFA94D][Station][-][dddd05][-][eeee00][-] Chicken Feed [DECEA3](Chicken Coop)[-]",
+"live": "[e00001][-][dddd05][-][eeee00][-][FFA94D][Chicken Coop][-] Chicken Feed",
 "cat": "Station-H",
 "table": "Station"
 },
 {
 "key": "resourceClayLump",
-"live": "[dddd02][-][eeee01][-][FFA94D][Ore][-] Clay Soil",
+"live": "[de0000][-][dddd02][-][eeee01][-][FFA94D][Ore][-] Clay Soil",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "resourceCloth",
-"live": "[dddd04][-][eeee02][-][FFA94D][Resource][-] Cloth Fragment",
+"live": "[de0000][-][dddd04][-][eeee02][-][FFA94D][Resource][-] Cloth Fragment",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "resourceCoal",
-"live": "[dddd02][-][eeee09][-][FFA94D][Ore][-] Coal",
+"live": "[de0000][-][dddd02][-][eeee09][-][FFA94D][Ore][-] Coal",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "resourceCobblestones",
-"live": "[dddd01][-][eeee02][-][FFA94D][Build][-] Cobblestone Rocks",
+"live": "[de0000][-][dddd01][-][eeee02][-][FFA94D][Build][-] Cobblestone Rocks",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "resourceConcreteMix",
-"live": "[dddd01][-][eeee03][-][FFA94D][Build][-] Concrete Mix",
+"live": "[de0000][-][dddd01][-][eeee03][-][FFA94D][Build][-] Concrete Mix",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "resourceCrushedSand",
-"live": "[dddd02][-][eeee03][-][FFA94D][Ore][-] Crushed Sand",
+"live": "[de0000][-][dddd02][-][eeee03][-][FFA94D][Ore][-] Crushed Sand",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "resourceDoorKnob",
-"live": "[dddd08][-][eeee02][-][FFA94D][Smelt][-] Brass Door Knob",
+"live": "[de0000][-][dddd08][-][eeee02][-][FFA94D][Smelt][-] Brass Door Knob",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "resourceDuctTape",
-"live": "[dddd04][-][eeee06][-][FFA94D][Resource][-] Duct Tape",
+"live": "[de0000][-][dddd04][-][eeee06][-][FFA94D][Resource][-] Duct Tape",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "resourceFishingWeight",
-"live": "[dddd08][-][eeee08][-][FFA94D][Smelt][-] Lead Fishing Weight",
+"live": "[de0000][-][dddd08][-][eeee08][-][FFA94D][Smelt][-] Lead Fishing Weight",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "resourceForgedIron",
-"live": "[dddd01][-][eeee04][-][FFA94D][Build][-] Forged Iron",
+"live": "[de0000][-][dddd01][-][eeee04][-][FFA94D][Build][-] Forged Iron",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "resourceForgedSteel",
-"live": "[dddd01][-][eeee05][-][FFA94D][Build][-] Forged Steel",
+"live": "[de0000][-][dddd01][-][eeee05][-][FFA94D][Build][-] Forged Steel",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "resourceGlue",
-"live": "[dddd04][-][eeee05][-][FFA94D][Resource][-] Glue",
+"live": "[de0000][-][dddd04][-][eeee05][-][FFA94D][Resource][-] Glue",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "resourceGoldNugget",
-"live": "[dddd03][-][eeee02][-][FFA94D][Gem][-] Gold Nugget",
+"live": "[de0000][-][dddd03][-][eeee02][-][FFA94D][Gem][-] Gold Nugget",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "resourceHeadlight",
-"live": "[dddd06][-][eeee04][-][FFA94D][Vehicle][-] Headlight",
+"live": "[de0000][-][dddd06][-][eeee04][-][FFA94D][Vehicle][-] Headlight",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "resourceLeather",
-"live": "[dddd04][-][eeee03][-][FFA94D][Resource][-] Leather",
+"live": "[de0000][-][dddd04][-][eeee03][-][FFA94D][Resource][-] Leather",
 "cat": "Resource",
 "table": "Resource"
 },
@@ -5899,25 +5899,25 @@
 },
 {
 "key": "resourceMetalPipe",
-"live": "[dddd04][-][eeee09][-][FFA94D][Resource][-] Short Iron Pipe",
+"live": "[de0000][-][dddd04][-][eeee09][-][FFA94D][Resource][-] Short Iron Pipe",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "resourceNail",
-"live": "[dddd04][-][eeee10][-][FFA94D][Resource][-] Nails",
+"live": "[de0000][-][dddd04][-][eeee10][-][FFA94D][Resource][-] Nails",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "resourceOil",
-"live": "[dddd06][-][eeee03][-][FFA94D][Vehicle][-] Oil",
+"live": "[de0000][-][dddd06][-][eeee03][-][FFA94D][Vehicle][-] Oil",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "resourceOilShale",
-"live": "[dddd02][-][eeee10][-][FFA94D][Ore][-] Oil Shale",
+"live": "[de0000][-][dddd02][-][eeee10][-][FFA94D][Ore][-] Oil Shale",
 "cat": "Resource",
 "table": "Resource"
 },
@@ -5929,19 +5929,19 @@
 },
 {
 "key": "resourcePotassiumNitratePowder",
-"live": "[dddd02][-][eeee08][-][FFA94D][Ore][-] Nitrate Powder",
+"live": "[de0000][-][dddd02][-][eeee08][-][FFA94D][Ore][-] Nitrate Powder",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "resourceRadiator",
-"live": "[dddd08][-][eeee03][-][FFA94D][Smelt][-] Brass Radiator",
+"live": "[de0000][-][dddd08][-][eeee03][-][FFA94D][Smelt][-] Brass Radiator",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "resourceRawDiamond",
-"live": "[dddd03][-][eeee03][-][FFA94D][Gem][-] Raw Diamond",
+"live": "[de0000][-][dddd03][-][eeee03][-][FFA94D][Gem][-] Raw Diamond",
 "cat": "Resource",
 "table": "Resource"
 },
@@ -5953,67 +5953,67 @@
 },
 {
 "key": "resourceRockSmall",
-"live": "[dddd02][-][eeee02][-][FFA94D][Ore][-] Small Stone",
+"live": "[de0000][-][dddd02][-][eeee02][-][FFA94D][Ore][-] Small Stone",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "resourceScopeLens",
-"live": "[dddd04][-][eeee14][-][FFA94D][Resource][-] Lens",
+"live": "[de0000][-][dddd04][-][eeee14][-][FFA94D][Resource][-] Lens",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "resourceScrapBrass",
-"live": "[dddd02][-][eeee07][-][FFA94D][Ore][-] Brass",
+"live": "[de0000][-][dddd02][-][eeee07][-][FFA94D][Ore][-] Brass",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "resourceScrapBrassBundle",
-"live": "[dddd02][-][eeee07][-][FFA94D][Ore][-] Brass Bundle [DECEA3](6000)[-]",
+"live": "[de0000][-][dddd02][-][eeee07][-][FFA94D][Ore][-] Brass Bundle [DECEA3](6000)[-]",
 "cat": "Bundle",
 "table": "Resource"
 },
 {
 "key": "resourceScrapIron",
-"live": "[dddd02][-][eeee05][-][FFA94D][Ore][-] Iron",
+"live": "[de0000][-][dddd02][-][eeee05][-][FFA94D][Ore][-] Iron",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "resourceScrapLead",
-"live": "[dddd02][-][eeee06][-][FFA94D][Ore][-] Lead",
+"live": "[de0000][-][dddd02][-][eeee06][-][FFA94D][Ore][-] Lead",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "resourceScrapPolymers",
-"live": "[dddd04][-][eeee08][-][FFA94D][Resource][-] Scrap Polymers",
+"live": "[de0000][-][dddd04][-][eeee08][-][FFA94D][Resource][-] Scrap Polymers",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "resourceSewingKit",
-"live": "[dddd04][-][eeee07][-][FFA94D][Resource][-] Sewing Kit",
+"live": "[de0000][-][dddd04][-][eeee07][-][FFA94D][Resource][-] Sewing Kit",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "resourceSilverNugget",
-"live": "[dddd03][-][eeee01][-][FFA94D][Gem][-] Silver Nugget",
+"live": "[de0000][-][dddd03][-][eeee01][-][FFA94D][Gem][-] Silver Nugget",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "resourceSnowBall",
-"live": "[dddd04][-][eeee15][-][FFA94D][Resource][-] Snowball",
+"live": "[de0000][-][dddd04][-][eeee15][-][FFA94D][Resource][-] Snowball",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "resourceSpring",
-"live": "[dddd04][-][eeee11][-][FFA94D][Resource][-] Spring",
+"live": "[de0000][-][dddd04][-][eeee11][-][FFA94D][Resource][-] Spring",
 "cat": "Resource",
 "table": "Resource"
 },
@@ -6025,55 +6025,73 @@
 },
 {
 "key": "resourceTrophy1",
-"live": "[dddd08][-][eeee04][-][FFA94D][Smelt][-] Brass Trophy",
+"live": "[de0000][-][dddd08][-][eeee04][-][FFA94D][Smelt][-] Brass Trophy",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "resourceTrophy2",
-"live": "[dddd08][-][eeee09][-][FFA94D][Smelt][-] Lead Trophy",
+"live": "[de0000][-][dddd08][-][eeee09][-][FFA94D][Smelt][-] Lead Trophy",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "resourceWood",
-"live": "[dddd01][-][eeee01][-][FFA94D][Build][-] Wood",
+"live": "[de0000][-][dddd01][-][eeee01][-][FFA94D][Build][-] Wood",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "resourceYuccaFibers",
-"live": "[dddd04][-][eeee01][-][FFA94D][Resource][-] Plant Fibers",
+"live": "[de0000][-][dddd04][-][eeee01][-][FFA94D][Resource][-] Plant Fibers",
 "cat": "Resource",
 "table": "Resource"
 },
 {
+"key": "toolChickenCoopLamp",
+"live": "[e00001][-][dddd05][-][eeee01][-][FFA94D][Chicken Coop][-] Brooding Lamp",
+"cat": "Station-H",
+"table": "Station"
+},
+{
+"key": "toolChickenCoopRun",
+"live": "[e00001][-][dddd05][-][eeee02][-][FFA94D][Chicken Coop][-] Chicken Run",
+"cat": "Station-H",
+"table": "Station"
+},
+{
+"key": "toolChickenCoopNestingBox",
+"live": "[e00001][-][dddd05][-][eeee03][-][FFA94D][Chicken Coop][-] Nesting Box",
+"cat": "Station-H",
+"table": "Station"
+},
+{
 "key": "resourceClayLumpBundle",
-"live": "[dddd02][-][eeee01][-][FFA94D][Ore][-] Clay Soil Bundle [DECEA3](6000)[-]",
+"live": "[de0000][-][dddd02][-][eeee01][-][FFA94D][Ore][-] Clay Soil Bundle [DECEA3](6000)[-]",
 "cat": "Bundle",
 "table": "Resource"
 },
 {
 "key": "resourceCrushedSandBundle",
-"live": "[dddd02][-][eeee03][-][FFA94D][Ore][-] Crushed Sand Bundle [DECEA3](6000)[-]",
+"live": "[de0000][-][dddd02][-][eeee03][-][FFA94D][Ore][-] Crushed Sand Bundle [DECEA3](6000)[-]",
 "cat": "Bundle",
 "table": "Resource"
 },
 {
 "key": "resourceScrapIronAdvSmelt",
-"live": "[dddd02][-][eeee05][-][FFA94D][Ore][-] Iron [DECEA3](Smelting 1:5)[-]",
+"live": "[de0000][-][dddd02][-][eeee05][-][FFA94D][Ore][-] Iron [DECEA3](Smelting 1:5)[-]",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "resourceScrapLeadAdvSmelt",
-"live": "[dddd02][-][eeee06][-][FFA94D][Ore][-] Lead [DECEA3](Smelting 1:5)[-]",
+"live": "[de0000][-][dddd02][-][eeee06][-][FFA94D][Ore][-] Lead [DECEA3](Smelting 1:5)[-]",
 "cat": "Resource",
 "table": "Resource"
 },
 {
 "key": "resourceScrapBrassAdvSmelt",
-"live": "[dddd02][-][eeee07][-][FFA94D][Ore][-] Brass [DECEA3](Smelting 1:5)[-]",
+"live": "[de0000][-][dddd02][-][eeee07][-][FFA94D][Ore][-] Brass [DECEA3](Smelting 1:5)[-]",
 "cat": "Resource",
 "table": "Resource"
 }

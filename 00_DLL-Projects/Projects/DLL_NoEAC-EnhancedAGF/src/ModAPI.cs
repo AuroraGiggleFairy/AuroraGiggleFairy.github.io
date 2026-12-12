@@ -8,8 +8,11 @@ public class ModAPI : IModApi
         try
         {
             DoomHudGate.Resolve();
+            ExpandedInteractionPrompts.LockableStationsGate.Resolve();
             Harmony harmony = new Harmony("com.agfprojects.enhancedagf");
             harmony.PatchAll();
+            MenuBackgroundColor.Install(harmony);
+            InventoryZoom.TryInstall(harmony);
             if (DoomHudGate.IsLoaded)
             {
                 StatControllers.Bindings.RegisterDoomHudBindings();
@@ -26,9 +29,13 @@ public class ModAPI : IModApi
                 }
 
                 ScreamerAlertEnhancedCapabilityHello.TrySendForLocalPlayerSpawn(data.EntityId);
+                EnhancedAGF.SortingCart.SortingCartChat.Reset();
+                MenuBackgroundColor.ApplyToLoadedUi();
+                TrackerMode.ReapplySaved();
             });
             ModEvents.GameUpdate.RegisterHandler((ref ModEvents.SGameUpdateData _) =>
             {
+                EnhancedAGF.SortingCart.SortingCartClient.TickCartScan();
                 ExpandedInteractionPrompts.GrowthStagePrompt.ServerTick();
                 ScreamerAlertEnhancedCapabilityHello.TickRetry();
                 if (ScreamerAlertEnhancedGate.IsScreamerInPlay())
@@ -49,8 +56,13 @@ public class ModAPI : IModApi
     private static void LogConnections()
     {
         bool lockable = ExpandedInteractionPrompts.LockableStationsClient.IsAvailable;
+        bool lockableInstalled = ExpandedInteractionPrompts.LockableStationsGate.IsLoaded;
         bool screamer = ScreamerAlertEnhancedGate.IsScreamerPresentLocally();
-        string lockableText = lockable ? "linked" : "not on this PC";
+        string lockableText = lockable
+            ? "linked on this PC"
+            : lockableInstalled
+                ? "will follow the server when Lockable Stations answers"
+                : "not loaded";
         string screamerText = screamer ? "linked" : "not on this PC";
 
         if (GameManager.IsDedicatedServer)

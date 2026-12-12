@@ -19,7 +19,22 @@ public static class PlayerBindingInjectorPatches
     {
         "PlayerIsDay",
         "PlayerIsNight",
-        "PlayerCurrentAmmoVisible"
+        "PlayerCurrentAmmoVisible",
+        "HeldItemClusterVisible",
+        "HeldItemSpareVisible",
+        "HeldItemAltAmmoVisible",
+        "HeldItemAltAmmo1Visible",
+        "HeldItemAltAmmo2Visible",
+        "HeldItemAltAmmo3Visible",
+        "HeldItemAltAmmo4Visible",
+        "HeldItemAltAmmo5Visible",
+        "HeldItemLoadedVisible",
+        "HeldItemDamageVisible",
+        "HeldItemAltAmmo1Selected",
+        "HeldItemAltAmmo2Selected",
+        "HeldItemAltAmmo3Selected",
+        "HeldItemAltAmmo4Selected",
+        "HeldItemAltAmmo5Selected"
     };
 
     private static readonly ConditionalWeakTable<XUiController, Tracker> Trackers = new ConditionalWeakTable<XUiController, Tracker>();
@@ -41,6 +56,22 @@ public static class PlayerBindingInjectorPatches
     private static bool HudStatBarPrefix(XUiC_HUDStatBar __instance, ref bool __result, ref string _value, string _bindingName)
     {
         return !TryHandle(__instance, _bindingName, ref _value, ref __result);
+    }
+
+    // The fill eases toward the real stat. A tiny eased value is written in scientific notation, and Round throws on that.
+    [HarmonyPatch(typeof(XUiC_HUDStatBar), "GetBindingValueInternal")]
+    [HarmonyPostfix]
+    private static void StatFillPlainPostfix(ref string _value, string _bindingName)
+    {
+        if (!string.Equals(_bindingName, "statfill", StringComparison.OrdinalIgnoreCase) || string.IsNullOrEmpty(_value))
+        {
+            return;
+        }
+
+        if (_value.IndexOf('E') >= 0 || _value.IndexOf('e') >= 0)
+        {
+            _value = "0";
+        }
     }
 
     [HarmonyPatch(typeof(XUiC_Location), "GetBindingValueInternal")]
@@ -122,9 +153,21 @@ public static class PlayerBindingInjectorPatches
             {
                 value = BagEncumbrance.ColorNormal;
             }
+            else if (IsColorBinding(bindingName))
+            {
+                value = "255,255,255,255";
+            }
+            else if (IsAtlasBinding(bindingName))
+            {
+                value = "UIAtlas";
+            }
+            else if (IsIconBinding(bindingName))
+            {
+                value = "ui_game_symbol_hammer";
+            }
             else
             {
-                value = FalseWhenNoPlayerBindings.Contains(bindingName) ? "false" : "0";
+                value = IsFalseBinding(bindingName) ? "false" : "0";
             }
 
             result = true;
@@ -134,11 +177,53 @@ public static class PlayerBindingInjectorPatches
         value = binding.GetCurrentValue(player);
         if (string.IsNullOrEmpty(value))
         {
-            value = FalseWhenNoPlayerBindings.Contains(bindingName) ? "false" : "0";
+            if (IsFalseBinding(bindingName))
+            {
+                value = "false";
+            }
+            else if (IsColorBinding(bindingName))
+            {
+                value = "255,255,255,255";
+            }
+            else if (IsAtlasBinding(bindingName))
+            {
+                value = "UIAtlas";
+            }
+            else if (IsIconBinding(bindingName))
+            {
+                value = "ui_game_symbol_hammer";
+            }
+            else
+            {
+                value = "0";
+            }
         }
 
         result = true;
         return true;
+    }
+
+    private static bool IsFalseBinding(string bindingName)
+    {
+        return FalseWhenNoPlayerBindings.Contains(bindingName)
+            || bindingName.EndsWith("Visible", StringComparison.OrdinalIgnoreCase)
+            || bindingName.EndsWith("Selected", StringComparison.OrdinalIgnoreCase);
+    }
+
+    private static bool IsColorBinding(string bindingName)
+    {
+        return bindingName.EndsWith("Color", StringComparison.OrdinalIgnoreCase);
+    }
+
+    private static bool IsAtlasBinding(string bindingName)
+    {
+        return bindingName.EndsWith("Atlas", StringComparison.OrdinalIgnoreCase);
+    }
+
+    private static bool IsIconBinding(string bindingName)
+    {
+        return HeldItemClusterUtil.IsSpriteBinding(bindingName)
+            || bindingName.EndsWith("Icon", StringComparison.OrdinalIgnoreCase);
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -149,7 +234,13 @@ public static class PlayerBindingInjectorPatches
             return false;
         }
 
-        // Player* and Inventory* are EnhancedAGF. Names starting with D are Dan's HUD only.
+        // HeldItem* is the right-side cluster. Player* and Inventory* are the other EnhancedAGF names.
+        // Names starting with D are Dan's HUD only.
+        if (bindingName.StartsWith("HeldItem", StringComparison.OrdinalIgnoreCase))
+        {
+            return true;
+        }
+
         char c = bindingName[0];
         if (c == 'D' || c == 'd')
         {

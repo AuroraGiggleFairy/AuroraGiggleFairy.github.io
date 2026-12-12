@@ -1,0 +1,17 @@
+<AGF-2RemoveEnteringPopUp>
+
+
+
+	<!-- 1. REMOVING THE ENTERING AREA X THING. -->
+	<conditional>
+		<if cond="mod_loaded('AGF-1HUDPlus')">
+			<!--HUD Plus owns the entering popup.-->
+		</if>
+		<else>
+			<!--Using Vanilla HUD-->
+			<remove xpath="/windows/window[@name='windowEntering']/rect/label[@name='TextContent']"/>
+			<remove xpath="/windows/window[@name='windowEntering']/rect/grid"/>
+		</else>
+	</conditional>
+
+</AGF-2RemoveEnteringPopUp>

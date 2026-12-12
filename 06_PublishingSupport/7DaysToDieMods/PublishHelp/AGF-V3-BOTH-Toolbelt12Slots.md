@@ -1,6 +1,6 @@
-# AGF-V3-BOTH-Toolbelt12Slots v2.3.1
+# AGF-V3-BOTH-Toolbelt12Slots v2.3.2
 ### 7DaysToDieMods Details
-Generated: 2026-10-12  05:52 PM
+Generated: 2026-12-12  02:13 PM
 
 Description is for **Import**, not Edit paste.
 
@@ -47,6 +47,12 @@ Server / client / both:
 Server & Client Side
 ```
 
+Mod category (from the helper file, informational):
+
+```text
+BOTH
+```
+
 ---
 
 ## 4) Description
@@ -64,7 +70,7 @@ Server & Client Side
 <h2><span style="color:#8DB580">Mod Scope</span></h2>
 
 <ul>
-<li><span style="color:#DDCDFA"><strong>7d2d Version:</strong></span> 3</li>
+<li><span style="color:#DDCDFA"><strong>7d2d Version:</strong></span> 3.5</li>
 <li><span style="color:#DDCDFA"><strong>Languages Supported:</strong></span> All 13 game-supported languages.</li>
 <li><span style="color:#DDCDFA"><strong>Mod Type:</strong></span> Server/Client-Side (EAC Off)
 <ul>
@@ -255,13 +261,13 @@ Upload these:
 Version:
 
 ```text
-2.3.1
+2.3.2
 ```
 
 Text field (plain text only — do not copy a code fence; that becomes a code block on the site).
 The site joins a single Enter into one line. Keep the blank line between entries:
 
-Mod name overhaul.
+Updated for 7 Days to Die version 3.5.
 
 ---
 
@@ -288,7 +294,7 @@ Mod Type: Server/Client-Side (EAC Off): EAC off is required, the host and all jo
 Version of Mod:
 
 ```text
-2.3.1
+2.3.2
 ```
 
 ---

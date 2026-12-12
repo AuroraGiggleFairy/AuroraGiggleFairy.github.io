@@ -1,0 +1,89 @@
+<AGFVanillaPlus-VehiclePerformance>
+
+
+
+	<!-- 1. VEHICLES VEHICLEBICYCLE, VEHICLEMINIBIKE, VEHICLEMOTORCYCLE AND 6 MORE. CHANGE VELOCITYMAX_TURBO, MOTORTORQUE_TURBO. -->
+	<!--velocityMax: Increased Max Speed (forward max speed , backward max speed, forward SPRINT max speed, backward SPRINT max speed)-->
+	<set xpath="/vehicles/vehicle[@name='vehicleBicycle']/property[@name='velocityMax_turbo']/@value">8,4,10,4</set> <!--6,4,8.5,4 default--> <!-- Old Mod 8,4,12,4-->
+
+	<set xpath="/vehicles/vehicle[@name='vehicleMinibike']/property[@name='velocityMax_turbo']/@value">10,4,12,4</set> <!--7,4,9.2,4 default--> <!-- Old Mod 10,4,14,4-->
+
+	<set xpath="/vehicles/vehicle[@name='vehicleMotorcycle']/property[@name='velocityMax_turbo']/@value">12,8,16,10</set> <!--9.8,6,14,8 default--> <!-- Old Mod 16,9,20,11-->
+
+	<set xpath="/vehicles/vehicle[@name='vehicleTruck4x4']/property[@name='velocityMax_turbo']/@value">12,8,16,10</set> <!--10,8,14,10 default--> <!-- Old Mod 14,12,18,14-->
+
+	<set xpath="/vehicles/vehicle[@name='vehicleGyrocopter']/property[@name='velocityMax_turbo']/@value">10,4,16,6</set> <!--9,9,15,9 default--> <!-- Old Mod 18,4,24,6-->
+
+	<!--motorTorque: acceleration power, not speed (forward , backward, forward sprint, backward sprint)-->
+	<!--<set xpath="/vehicles/vehicle[@name='vehicleBicycle']/property[@name='motorTorque_turbo']/@value"></set> --> <!--500,180,750,180 default-->
+	<set xpath="/vehicles/vehicle[@name='vehicleMinibike']/property[@name='motorTorque_turbo']/@value">900,300,1150,300</set> <!--400,200,560,200 default-->
+
+	<set xpath="/vehicles/vehicle[@name='vehicleMotorcycle']/property[@name='motorTorque_turbo']/@value">5000,500,6000,650</set> <!--1400,500,2100,650 default-->
+
+	<set xpath="/vehicles/vehicle[@name='vehicleTruck4x4']/property[@name='motorTorque_turbo']/@value">6000,1500,7500,2000</set> <!--3500,1500,4500,2000 default-->
+
+	<set xpath="/vehicles/vehicle[@name='vehicleGyrocopter']/property[@name='motorTorque_turbo']/@value">10,100,10,100</set> <!--1,1,2,2 default-->
+
+
+
+	<!-- 2. BRAKETORQUE: BRAKING POWER, NOT NECESSARILY SPEED (SPACE BAR BREAKING, NOT REVERSE). -->
+	<set xpath="/vehicles/vehicle[@name='vehicleBicycle']/property[@name='brakeTorque']/@value">5000</set> <!--3000 default-->
+
+	<set xpath="/vehicles/vehicle[@name='vehicleMinibike']/property[@name='brakeTorque']/@value">6000</set> <!--3000 default-->
+
+	<set xpath="/vehicles/vehicle[@name='vehicleMotorcycle']/property[@name='brakeTorque']/@value">10000</set> <!--3000 default-->
+
+	<set xpath="/vehicles/vehicle[@name='vehicleTruck4x4']/property[@name='brakeTorque']/@value">10000</set> <!--6000 default-->
+
+	<!--<set xpath="/vehicles/vehicle[@name='vehicleGyrocopter']/property[@name='brakeTorque']/@value">10</set>--> <!--10 default-->
+
+
+
+	<!-- 3. UPANGLEMAX: HOW VERTICAL IT CAN GO AND STILL MOVE. -->
+	<set xpath="/vehicles/vehicle[@name='vehicleBicycle']/property[@name='upAngleMax']/@value">80</set> <!--70 default-->
+
+	<set xpath="/vehicles/vehicle[@name='vehicleMinibike']/property[@name='upAngleMax']/@value">80</set> <!--70 default-->
+
+	<set xpath="/vehicles/vehicle[@name='vehicleMotorcycle']/property[@name='upAngleMax']/@value">90</set> <!--70 default-->
+
+	<set xpath="/vehicles/vehicle[@name='vehicleTruck4x4']/property[@name='upAngleMax']/@value">90</set> <!--70 default-->
+
+	<!--<set xpath="/vehicles/vehicle[@name='vehicleGyrocopter']/property[@name='upAngleMax']/@value">60</set>--> <!--60 default-->
+
+
+
+	<!-- 4. TILTDAMPENING: REDUCES HOW MUCH YOU TILT, BUT ALSO REDUCES TURN AMOUNTS? -->
+	<set xpath="/vehicles/vehicle[@name='vehicleBicycle']/property[@name='tiltDampening']/@value">.5</set> <!--.22 default-->
+
+	<set xpath="/vehicles/vehicle[@name='vehicleMinibike']/property[@name='tiltDampening']/@value">.5</set> <!--.22 default-->
+
+	<set xpath="/vehicles/vehicle[@name='vehicleMotorcycle']/property[@name='tiltDampening']/@value">.5</set> <!--.22 default-->
+
+	<!--<set xpath="/vehicles/vehicle[@name='vehicleTruck4x4']/property[@name='tiltDampening']/@value">.22</set> --> <!--.22 default-->
+	<!--<set xpath="/vehicles/vehicle[@name='vehicleGyrocopter']/property[@name='tiltDampening']/@value">.01</set>--> <!--.01 default-->
+
+
+
+	<!-- 5. TILTTHRESHOLD: I DON'T REALLY KNOW. -->
+	<set xpath="/vehicles/vehicle[@name='vehicleBicycle']/property[@name='tiltThreshold']/@value">5</set> <!--3 default-->
+
+	<set xpath="/vehicles/vehicle[@name='vehicleMinibike']/property[@name='tiltThreshold']/@value">5</set> <!--3 default-->
+
+	<set xpath="/vehicles/vehicle[@name='vehicleMotorcycle']/property[@name='tiltThreshold']/@value">5</set> <!--3 default-->
+
+	<!--<set xpath="/vehicles/vehicle[@name='vehicleTruck4x4']/property[@name='tiltThreshold']/@value">3</set>--> <!--3 default-->
+	<!--<set xpath="/vehicles/vehicle[@name='vehicleGyrocopter']/property[@name='tiltThreshold']/@value">2</set>--> <!--2 default-->
+
+
+
+	<!-- 6. TILTDAMPENTHRESHOLD: ... AGAIN, I DON'T REALLY KNOW...BUT I LIKED THESE VALUES ON VEHICLE HANDLING? I THINK? -->
+	<set xpath="/vehicles/vehicle[@name='vehicleBicycle']/property[@name='tiltDampenThreshold']/@value">80</set> <!--8 default-->
+
+	<set xpath="/vehicles/vehicle[@name='vehicleMinibike']/property[@name='tiltDampenThreshold']/@value">80</set> <!--8 default-->
+
+	<set xpath="/vehicles/vehicle[@name='vehicleMotorcycle']/property[@name='tiltDampenThreshold']/@value">80</set> <!--8 default-->
+
+	<!--<set xpath="/vehicles/vehicle[@name='vehicleTruck4x4']/property[@name='tiltDampenThreshold']/@value">8</set>--> <!--0 default-->
+	<!--<set xpath="/vehicles/vehicle[@name='vehicleGyrocopter']/property[@name='tiltDampenThreshold']/@value">0</set>--> <!--0 default-->
+
+</AGFVanillaPlus-VehiclePerformance>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AGF-LawnTractorV3Simplified>
+
+
+
+	<!-- 1. IF AGF-LAWNTRACTORV3FIX LOADED. REMOVE PERK PERKLIVINGOFFTHELAND RECIPETAGUNLOCKED. -->
+	<conditional>
+		<if cond="mod_loaded('AGF-LawnTractorV3Fix')">
+			<remove xpath="/progression/perks/perk[@name='perkLivingOffTheLand']/effect_group[1]/passive_effect[@name='RecipeTagUnlocked' and @tags='modVehicleLawnTractorGrassCollector']"/>
+			<remove xpath="/progression/perks/perk[@name='perkLivingOffTheLand']/effect_group[1]/passive_effect[@name='RecipeTagUnlocked' and @tags='modVehicleLawnTractorPlantCollector']"/>
+			<remove xpath="/progression/perks/perk[@name='perkLivingOffTheLand']/effect_group[1]/passive_effect[@name='RecipeTagUnlocked' and @tags='modVehicleLawnTractorCropsCollector']"/>
+			<remove xpath="/progression/perks/perk[@name='perkAdvancedEngineering']/effect_group[1]/passive_effect[@name='RecipeTagUnlocked' and @tags='modVehicleLawnTractorCropsProtector']"/>
+			<remove xpath="/progression/perks/perk[@name='perkAdvancedEngineering']/effect_group[1]/passive_effect[@name='RecipeTagUnlocked' and @tags='modVehicleLawnTractorCropsReseeder']"/>
+			<remove xpath="/progression/perks/perk[@name='perkTheHuntsman']/effect_group[1]/passive_effect[@name='RecipeTagUnlocked' and @tags='modVehicleLawnTractorGoreCollector']"/>
+		</if>
+	</conditional>
+
+</AGF-LawnTractorV3Simplified>

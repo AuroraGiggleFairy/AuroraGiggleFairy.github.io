@@ -1,0 +1,22 @@
+# Hard block for Agent, Tab, Inline Edit, and @ mentions.
+# Archive and Decoration Block generator files stay visible so they can be opened on request.
+# Draft and ActiveBuild stay visible.
+
+# Publish mirror of ActiveBuild.
+03_ReleaseSource/
+
+# Downloaded packs.
+04_DownloadZips/
+
+# Generator snapshots of the same XML.
+00_DLL-Projects/Generators/**/_AUTOBACKUP/
+
+# Processed DoorsPlus block dumps. The generator scripts stay visible.
+00_DLL-Projects/Generators/DoorsPlus/blocks_doorsecure_agf_processed.xml
+00_DLL-Projects/Generators/DoorsPlus/blocks_doorsecure_agf_all.xml
+00_DLL-Projects/Generators/DoorsPlus/blocks_doorsecure_agf_with_helpers.xml
+
+# *.csv is on Cursor's default ignore list. Keep the helper tables readable.
+!05_ReleaseData/ReadmeSystem/HELPER_ModCompatibility.csv
+!00_DLL-Projects/Generators/DecorationBlock/helper_categories.csv
+!00_DLL-Projects/Generators/DecorationBlock/helper_look.csv

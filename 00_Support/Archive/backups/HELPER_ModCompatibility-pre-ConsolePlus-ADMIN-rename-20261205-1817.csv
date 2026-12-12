@@ -1,0 +1,149 @@
+MOD_NAME,MOD_TYPE_ID,TESTED_GAME_VERSION,SAFE_TO_INSTALL,SAFE_TO_REMOVE,UNIQUE,QUOTE_FILE,EAC_FRIENDLY,SERVER_SIDE_PLAYER,SERVER_SIDE_DEDICATED,CLIENT_SIDE,DEPENDENCIES,PREVIOUS_MOD_NAME,FOLDER_BASE
+AGF-4Modders-AntiCM,TBD,3.4,SAFE,SAFE,None,AGF-4Modders-AntiCM.txt,No,TBD,TBD,TBD,x,,AGF-4Modders-AntiCM
+AGF-4Modders-CustomWindowEnteringDuration,TBD,3.4,SAFE,SAFE,None,AGF-4Modders-CustomWindowEnteringDuration.txt,No,TBD,TBD,TBD,x,,AGF-4Modders-CustomWindowEnteringDuration
+AGF-4Modders-ItemTypeIconColor,TBD,3.4,TBD,TBD,TBD,AGF-4Modders-ItemTypeIconColor.txt,TBD,TBD,TBD,TBD,x,,AGF-4Modders-ItemTypeIconColor
+AGF-BiomePaints,TBD,3.4,TBD,TBD,TBD,AGF-BiomePaints.txt,TBD,TBD,TBD,TBD,TBD,,AGF-V3-BOTH-BiomePaints
+AGF-CombatGlitchMitigations,TBD,3.4,TBD,TBD,TBD,AGF-CombatGlitchMitigations.txt,TBD,TBD,TBD,TBD,TBD,AGF-NoEAC-CombatGlitchMitigations,AGF-V3-BOTH-CombatGlitchMitigations
+AGF-COMPAT-7DaysToAutomate,TBD,3.4,TBD,TBD,TBD,AGF-COMPAT-7DaysToAutomate.txt,TBD,TBD,TBD,TBD,TBD,,zzzzzAGF-V3-COMPAT-7DaysToAutomate
+AGF-COMPAT-VanillaPlus,TBD,3.4,TBD,TBD,TBD,AGF-COMPAT-VanillaPlus.txt,TBD,TBD,TBD,TBD,TBD,,zzzzzAGF-V3-COMPAT-VanillaPlus
+AGF-HelpfulRenamesSSPatch,TBD,3.4,TBD,TBD,TBD,AGF-HelpfulRenamesSSPatch.txt,TBD,TBD,TBD,TBD,TBD,,zzzAGF-V3-SERVER-zHelpfulRenamesSSPatch
+AGF-TerrainBlocks,TBD,3.4,TBD,TBD,TBD,AGF-TerrainBlocks.txt,TBD,TBD,TBD,TBD,TBD,,AGF-V3-BOTH-TerrainBlocks
+AGF-VP-MedicallyTreatOthers,1,3.4,SAFE,TBD,TBD,AGF-VP-MedicallyTreatOthers.txt,Yes,Yes,Yes,None,0,,AGF-VP-MedicallyTreatOthers
+AGF-VP-MedicalTreatOthersTreatedInjuries,1,3.4,SAFE,TBD,TBD,AGF-VP-MedicalTreatOthersTreatedInjuries.txt,Yes,Yes,Yes,None,0,,AGF-VP-MedicalTreatOthersTreatedInjuries
+AGF-1HUDPlus,1,3.4,SAFE,SAFE,None,AGF-1HUDPlus.txt,Yes,Yes,Yes,None,0,,AGF-V3-SERVER-1HUDPlus
+AGF-2Backpack120,1,3.5,SAFE,SAFE,Use only one backpack size mod at a time.,AGF-2Backpack120.txt,Yes,Yes,Yes,None,0,AGF-Backpack120,AGF-V3-SERVER-2Backpack120
+AGF-2Backpack192,1,3.5,SAFE,SAFE,Use only one backpack size mod at a time.,AGF-2Backpack192.txt,Yes,Yes,Yes,None,0,AGF-Backpack192,AGF-V3-SERVER-2Backpack192
+AGF-2BMCounter,1,3.4,SAFE,SAFE,None,AGF-2BMCounter.txt,Yes,Yes,Yes,None,0,,AGF-V3-SERVER-2BMCounter
+AGF-2HUDPlusColor-Brick,1,3.4,SAFE,SAFE,Use only one color at a time.,AGF-2HUDPlusColor-Brick.txt,Yes,Yes,Yes,None,AGF-1HUDPlus,,AGF-V3-SERVER-2HUDPlusColor-Brick
+AGF-2HUDPlusColor-Charcoal,1,3.4,SAFE,SAFE,Use only one color at a time.,AGF-2HUDPlusColor-Charcoal.txt,Yes,Yes,Yes,None,AGF-1HUDPlus,,AGF-V3-SERVER-2HUDPlusColor-Charcoal
+AGF-2HUDPlusColor-Copper,1,3.4,SAFE,SAFE,Use only one color at a time.,AGF-2HUDPlusColor-Copper.txt,Yes,Yes,Yes,None,AGF-1HUDPlus,,AGF-V3-SERVER-2HUDPlusColor-Copper
+AGF-2HUDPlusColor-Dusk,1,3.4,SAFE,SAFE,Use only one color at a time.,AGF-2HUDPlusColor-Dusk.txt,Yes,Yes,Yes,None,AGF-1HUDPlus,,AGF-V3-SERVER-2HUDPlusColor-Dusk
+AGF-2HUDPlusColor-Pine,1,3.4,SAFE,SAFE,Use only one color at a time.,AGF-2HUDPlusColor-Pine.txt,Yes,Yes,Yes,None,AGF-1HUDPlus,,AGF-V3-SERVER-2HUDPlusColor-Pine
+AGF-2HUDPlusColor-Plum,1,3.4,SAFE,SAFE,Use only one color at a time.,AGF-2HUDPlusColor-Plum.txt,Yes,Yes,Yes,None,AGF-1HUDPlus,,AGF-V3-SERVER-2HUDPlusColor-Plum
+AGF-2HUDPlusColor-Rose,1,3.4,SAFE,SAFE,Use only one color at a time.,AGF-2HUDPlusColor-Rose.txt,Yes,Yes,Yes,None,AGF-1HUDPlus,,AGF-V3-SERVER-2HUDPlusColor-Rose
+AGF-2HUDPlusColor-Slate,1,3.4,SAFE,SAFE,Use only one color at a time.,AGF-2HUDPlusColor-Slate.txt,Yes,Yes,Yes,None,AGF-1HUDPlus,,AGF-V3-SERVER-2HUDPlusColor-Slate
+AGF-2PurpleBook,1,3.4,SAFE,SAFE,None,AGF-2PurpleBook.txt,Yes,Yes,Yes,None,0,,AGF-V3-SERVER-2PurpleBook
+AGF-2RemoveEnteringPopUp,1,3.4,SAFE,SAFE,None,AGF-2RemoveEnteringPopUp.txt,Yes,Yes,Yes,None,0,,AGF-V3-SERVER-2RemoveEnteringPopUp
+AGF-2ShowStabilityOption,1,3.4,SAFE,SAFE,None,AGF-2ShowStabilityOption.txt,Yes,Yes,Yes,None,0,,AGF-V3-SERVER-2ShowStabilityOption
+AGF-2VisualEntityTracker,1,3.4,SAFE,SAFE,None,AGF-2VisualEntityTracker.txt,Yes,Yes,Yes,None,0,,AGF-V3-SERVER-2VisualEntityTracker
+AGF-2Weekday,1,3.4,SAFE,SAFE,None,AGF-2Weekday.txt,Yes,Yes,Yes,None,0,,AGF-V3-SERVER-2Weekday
+AGF-3VisualEntityTrackerAddon,2,3.4,SAFE,SAFE,Singleplayer and player-hosted need EAC off. Dedicated can keep EAC on.,AGF-3VisualEntityTrackerAddon.txt,Dedicated,Yes,Yes,None,x;AGF-2VisualEntityTracker,,AGF-V3-SERVER-3VisualEntityTrackerAddon
+AGF-4Modders-10IngredientSlots,1,3.4,SAFE,SAFE,None,AGF-4Modders-10IngredientSlots.txt,Yes,Yes,Yes,None,0,,AGF-4Modders-10IngredientSlots
+AGF-4Modders-Fix4RemoveItems,4,3.4,SAFE,SAFE,Requires EAC off; ignores server mod requirements and applies only to the installing player.,AGF-4Modders-Fix4RemoveItems.txt,No,N/A,N/A,Only,x,,AGF-4Modders-Fix4RemoveItems
+AGF-4Modders-SkillPointCap,3,3.4,SAFE,DANGEROUS,None,AGF-4Modders-SkillPointCap.txt,No,No,No,Required,x,,AGF-4Modders-SkillPointCap
+AGF-AdminModdingSupport,1,3.4,SAFE,DANGEROUS,None,AGF-AdminModdingSupport.txt,Yes,Yes,Yes,None,0,,AGF-V3-SERVER-AdminModdingSupport
+AGF-AlternativeRecipes,1,3.4,SAFE,SAFE,None,AGF-AlternativeRecipes.txt,Yes,Yes,Yes,None,0,,AGF-V3-SERVER-AlternativeRecipes
+AGF-AmmoDisassembly,1,3.4,SAFE,DANGEROUS,None,AGF-AmmoDisassembly.txt,Yes,Yes,Yes,None,0,,AGF-V3-SERVER-AmmoDisassembly
+AGF-AnimalTrackerAlwaysOn,1,3.4,SAFE,SAFE,None,AGF-AnimalTrackerAlwaysOn.txt,Yes,Yes,Yes,None,0,,AGF-V3-SERVER-AnimalTrackerAlwaysOn
+AGF-ArcheryFeathersChange,1,3.4,SAFE,SAFE,None,AGF-ArcheryFeathersChange.txt,Yes,Yes,Yes,None,0,,AGF-V3-SERVER-ArcheryFeathersChange
+AGF-ArcheryPlus,3,3.5,SAFE,SAFE,Host and every joining client must install this DLL.,AGF-ArcheryPlus.txt,No,No,No,Required,x,AGF-BoltsShowOnCrossbows,AGF-V3-BOTH-ArcheryPlus
+AGF-AudioOptionsPlus,4,3.4,SAFE,SAFE,Requires EAC off; ignores server mod requirements and applies only to the installing player.,AGF-AudioOptionsPlus.txt,No,N/A,N/A,Only,x,,AGF-V3-CLIENT-AudioOptionsPlus
+AGF-AutomobilesRespawn,1,3.4,SAFE,DANGEROUS,None,AGF-AutomobilesRespawn.txt,Yes,Yes,Yes,None,0,,AGF-V3-SERVER-AutomobilesRespawn
+AGF-AutoRun,4,3.4,SAFE,SAFE,"May only require client install, ignores server install.",AGF-AutoRun.txt,No,N/A,N/A,Only,x,,AGF-V3-CLIENT-AutoRun
+AGF-BackpackMin60,1,3.4,SAFE,DANGEROUS,Use only one backpack size mod at a time.,AGF-BackpackMin60.txt,Yes,Yes,Yes,None,0,,AGF-V3-SERVER-BackpackMin60
+AGF-BedrollPlus,1,3.4,SAFE,DANGEROUS,None,AGF-BedrollPlus.txt,Yes,Yes,Yes,None,0,,AGF-V3-SERVER-BedrollPlus
+AGF-BetterEggChance,1,3.4,SAFE,SAFE,None,AGF-BetterEggChance.txt,Yes,Yes,Yes,None,0,,AGF-V3-SERVER-BetterEggChance
+AGF-BMKillCounter,2,3.5,SAFE,Unknown,Singleplayer and player-hosted need EAC off.,AGF-BMKillCounter.txt,Dedicated,Yes,Yes,None,x,,AGF-V3-SERVER-BMKillCounter
+AGF-BreakItGetIt,1,3.4,SAFE,SAFE,None,AGF-BreakItGetIt.txt,Yes,Yes,Yes,None,0,,AGF-V3-SERVER-BreakItGetIt
+AGF-COMPAT-0SCore,1,3.4,SAFE,DANGEROUS,None,AGF-COMPAT-0SCore.txt,Yes,Yes,Yes,None,0,,zzzzzAGF-V3-COMPAT-0SCore
+AGF-COMPAT-BDubVehicles,1,3.4,SAFE,SAFE,None,AGF-COMPAT-BDubVehicles.txt,Yes,Yes,Yes,None,0,,zzzzzAGF-V3-COMPAT-BDubVehicles
+AGF-COMPAT-Companions,1,3.4,SAFE,DANGEROUS,None,AGF-COMPAT-Companions.txt,Yes,Yes,Yes,None,0,,zzzzzAGF-V3-COMPAT-Companions
+AGF-COMPAT-Dewtas18SlotToolbelt,1,3.4,SAFE,DANGEROUS,None,AGF-COMPAT-Dewtas18SlotToolbelt.txt,Yes,Yes,Yes,None,0,,zzzzzAGF-V3-COMPAT-Dewtas18SlotToolbelt
+AGF-COMPAT-DishongTowerChallenge,1,3.4,SAFE,DANGEROUS,None,AGF-COMPAT-DishongTowerChallenge.txt,Yes,Yes,Yes,None,0,,zzzzzAGF-V3-COMPAT-DishongTowerChallenge
+AGF-COMPAT-DoomSurvival,2,3.4,SAFE,DANGEROUS,Singleplayer and player-hosted need EAC off. Dedicated can keep EAC on.,AGF-COMPAT-DoomSurvival.txt,Dedicated,Yes,Yes,None,x,,zzzzzAGF-V3-COMPAT-DoomSurvival
+AGF-COMPAT-GBZ15SlotToolbelt,1,3.4,SAFE,DANGEROUS,None,AGF-COMPAT-GBZ15SlotToolbelt.txt,Yes,Yes,Yes,None,0,,zzzzzAGF-V3-COMPAT-GBZ15SlotToolbelt
+AGF-COMPAT-GSVanillaCookBook,1,3.4,SAFE,DANGEROUS,None,AGF-COMPAT-GSVanillaCookBook.txt,Yes,Yes,Yes,None,0,,zzzzzAGF-V3-COMPAT-GSVanillaCookBook
+AGF-COMPAT-IZYWeapons,1,3.4,SAFE,SAFE,None,AGF-COMPAT-IZYWeapons.txt,Yes,Yes,Yes,None,0,,zzzzzAGF-V3-COMPAT-IZYWeapons
+AGF-COMPAT-OakravenAmmoPress,1,3.4,SAFE,DANGEROUS,None,AGF-COMPAT-OakravenAmmoPress.txt,Yes,Yes,Yes,None,0,,zzzzzAGF-V3-COMPAT-OakravenAmmoPress
+AGF-COMPAT-OutbackRoadies,2,3.4,SAFE,DANGEROUS,Singleplayer and player-hosted need EAC off. Dedicated can keep EAC on.,AGF-COMPAT-OutbackRoadies.txt,Dedicated,Yes,Yes,None,x,,zzzzzAGF-V3-COMPAT-OutbackRoadies
+AGF-COMPAT-POIScourgeLite,2,3.4,SAFE,DANGEROUS,Singleplayer and player-hosted need EAC off. Dedicated can keep EAC on.,AGF-COMPAT-POIScourgeLite.txt,Dedicated,Yes,Yes,None,x,,zzzzzAGF-V3-COMPAT-POIScourgeLite
+AGF-COMPAT-QuickStack,1,3.4,SAFE,DANGEROUS,None,AGF-COMPAT-QuickStack.txt,Yes,Yes,Yes,None,0,,zzzzzAGF-V3-COMPAT-QuickStack
+AGF-COMPAT-WMM12SlotToolbelt,1,3.4,SAFE,DANGEROUS,None,AGF-COMPAT-WMM12SlotToolbelt.txt,Yes,Yes,Yes,None,0,,zzzzzAGF-V3-COMPAT-WMM12SlotToolbelt
+AGF-ConsolePlus,4,3.5,SAFE,SAFE,Requires EAC off; ignores server mod requirements and applies only to the installing player.,AGF-ConsolePlus.txt,No,N/A,N/A,Only,x,AGF-NoEAC-ConsoleOpacityMod,AGF-V3-CLIENT-ConsolePlus
+AGF-CosmeticLockIcon,3,3.5,SAFE,SAFE,"May only require client install, ignores server install.",AGF-CosmeticLockIcon.txt,No,No,No,Required,x,,AGF-V3-BOTH-CosmeticLockIcon
+AGF-CraftSewingKits,1,3.4,SAFE,SAFE,None,AGF-CraftSewingKits.txt,Yes,Yes,Yes,None,0,,AGF-V3-SERVER-CraftSewingKits
+AGF-CraftStackEngBattCells,1,3.4,SAFE,DANGEROUS,None,AGF-CraftStackEngBattCells.txt,Yes,Yes,Yes,None,0,,AGF-V3-SERVER-CraftStackEngBattCells
+AGF-CraftVitamins,1,3.4,SAFE,SAFE,None,AGF-CraftVitamins.txt,Yes,Yes,Yes,None,0,,AGF-V3-SERVER-CraftVitamins
+AGF-DecorationBlock,1,3.4,SAFE,DANGEROUS,None,AGF-DecorationBlock.txt,Yes,Yes,Yes,None,0,AGF-VP-DecorationBlock,AGF-V3-SERVER-DecorationBlock
+AGF-DoorsPlus,1,3.4,SAFE,DANGEROUS,None,AGF-DoorsPlus.txt,Yes,Yes,Yes,None,0,,AGF-V3-SERVER-DoorsPlus
+AGF-DrinkableAcid,1,3.4,SAFE,SAFE,None,AGF-DrinkableAcid.txt,Yes,Yes,Yes,None,0,,AGF-V3-SERVER-DrinkableAcid
+AGF-DroneBackpackMode,3,3.4,SAFE,DANGEROUS,Host and every joining client must install this DLL.,AGF-DroneBackpackMode.txt,No,No,No,Required,x,,AGF-V3-BOTH-DroneBackpackMode
+AGF-DyesPlus,1,3.4,SAFE,DANGEROUS,None,AGF-DyesPlus.txt,Yes,Yes,Yes,None,0,,AGF-V3-SERVER-DyesPlus
+AGF-EnhancedAGF,4,3.4,SAFE,SAFE,Requires EAC off; ignores server mod requirements and applies only to the installing player.,AGF-EnhancedAGF.txt,No,N/A,N/A,Only,x,,AGF-V3-CLIENT-EnhancedAGF
+AGF-ESCWindowPlus,1,3.4,SAFE,SAFE,None,AGF-ESCWindowPlus.txt,Yes,Yes,Yes,None,0,AGF-4Modders-ESCWindowPlus,AGF-V3-ADMIN-ESCWindowPlus
+AGF-FiveCraftSlots,1,3.4,SAFE,DANGEROUS,None,AGF-FiveCraftSlots.txt,Yes,Yes,Yes,None,0,,AGF-V3-SERVER-FiveCraftSlots
+AGF-Fix4DestroyBiomeBadge,4,3.4,SAFE,SAFE,Requires EAC off; ignores server mod requirements and applies only to the installing player.,AGF-Fix4DestroyBiomeBadge.txt,No,N/A,N/A,Only,x,,AGF-V3-ADMIN-Fix4DestroyBiomeBadge
+AGF-Fix4PerkPageReset,4,3.4,SAFE,SAFE,Requires EAC off; ignores server mod requirements and applies only to the installing player.,AGF-Fix4PerkPageReset.txt,No,N/A,N/A,Only,x,,AGF-V3-ADMIN-Fix4PerkPageReset
+AGF-FloraHarvester,1,3.4,SAFE,DANGEROUS,None,AGF-FloraHarvester.txt,Yes,Yes,Yes,None,0,,AGF-V3-SERVER-FloraHarvester
+AGF-FuelAutoShutOff,2,3.4,SAFE,DANGEROUS,Singleplayer and player-hosted need EAC off. Dedicated can keep EAC on.,AGF-FuelAutoShutOff.txt,Dedicated,Yes,Yes,None,x,,AGF-V3-SERVER-FuelAutoShutOff
+AGF-FuelBurnPlus,1,3.4,SAFE,DANGEROUS,None,AGF-FuelBurnPlus.txt,Yes,Yes,Yes,None,0,,AGF-V3-SERVER-FuelBurnPlus
+AGF-GlobalStormTracker,2,3.4,SAFE,SAFE,Singleplayer and player-hosted need EAC off. Dedicated can keep EAC on.,AGF-GlobalStormTracker.txt,Dedicated,Yes,Yes,None,x,,AGF-V3-SERVER-GlobalStormTracker
+AGF-GyroFlightModes,3,3.4,SAFE,DANGEROUS,Host and every joining client must install this DLL.,AGF-GyroFlightModes.txt,No,No,No,Required,x,,AGF-V3-BOTH-GyroFlightModes
+AGF-HelpfulRenames,1,3.4,SAFE,SAFE,None,AGF-HelpfulRenames.txt,Yes,Yes,Yes,None,0,,zzzAGF-V3-SERVER-HelpfulRenames
+AGF-HideDLCCosmetics,4,3.4,SAFE,Unknown,Requires EAC off; ignores server mod requirements and applies only to the installing player.,AGF-HideDLCCosmetics.txt,No,N/A,N/A,Only,x,,AGF-V3-CLIENT-HideDLCCosmetics
+AGF-HoldPickup,4,3.5,SAFE,SAFE,Requires EAC off; ignores server mod requirements and applies only to the installing player.,AGF-HoldPickup.txt,No,N/A,N/A,Only,x,,AGF-V3-CLIENT-HoldPickup
+AGF-HonkOpensYourDoors,2,3.4,SAFE,SAFE,Singleplayer and player-hosted need EAC off. Dedicated can keep EAC on.,AGF-HonkOpensYourDoors.txt,Dedicated,Yes,Yes,None,x,,AGF-V3-SERVER-HonkOpensYourDoors
+AGF-LargerStorageOption,1,3.4,SAFE,DANGEROUS,None,AGF-LargerStorageOption.txt,Yes,Yes,Yes,None,0,,AGF-V3-SERVER-LargerStorageOption
+AGF-LawnTractorPatchGuard,4,3.4,SAFE,DANGEROUS,Requires EAC off. Lets the OCB Lawn Tractor load. Applies only to the installing player.,AGF-LawnTractorPatchGuard.txt,No,N/A,N/A,Only,0,,0AGF-V3-CLIENT-LawnTractorPatchGuard
+AGF-LawnTractorV3Fix,4,3.4,SAFE,DANGEROUS,Requires EAC off. Requires OCB Lawn Mowing. Applies only to the installing player.,AGF-LawnTractorV3Fix.txt,No,N/A,N/A,Only,x;{OcbLawnMowing|2.5.0|https://www.nexusmods.com/7daystodie/mods/3312},,zzzAGF-V3-CLIENT-LawnTractorV3Fix
+AGF-LawnTractorV3Simplified,4,3.4,SAFE,DANGEROUS,Requires EAC off. Requires OCB Lawn Mowing and AGF Lawn Tractor V3 Fix. Applies only to the installing player.,AGF-LawnTractorV3Simplified.txt,No,N/A,N/A,Only,x;{OcbLawnMowing|2.5.0|https://www.nexusmods.com/7daystodie/mods/3312};AGF-LawnTractorV3Fix,,zzzAGF-V3-CLIENT-LawnTractorV3Simplified
+AGF-LockableStations,2,3.4,SAFE,DANGEROUS,Singleplayer and player-hosted need EAC off. Dedicated can keep EAC on.,AGF-LockableStations.txt,Dedicated,Yes,Yes,None,x,AGF-VPS-LockableStations,AGF-V3-SERVER-LockableStations
+AGF-LootStaysOnEmpty,1,3.4,SAFE,SAFE,None,AGF-LootStaysOnEmpty.txt,Yes,Yes,Yes,None,0,,zzzAGF-V3-SERVER-LootStaysOnEmpty
+AGF-LootTimerHolds,2,3.4,SAFE,SAFE,Singleplayer and player-hosted need EAC off. Dedicated can keep EAC on.,AGF-LootTimerHolds.txt,Dedicated,Yes,Yes,None,x,,AGF-V3-SERVER-LootTimerHolds
+AGF-MapPlus,4,3.4,SAFE,SAFE,Requires EAC off; ignores server mod requirements and applies only to the installing player.,AGF-MapPlus.txt,No,N/A,N/A,Only,x,,AGF-V3-CLIENT-MapPlus
+AGF-MasterTool,1,3.4,SAFE,DANGEROUS,None,AGF-MasterTool.txt,Yes,Yes,Yes,None,0,,AGF-V3-SERVER-MasterTool
+AGF-MaxLevel500,1,3.4,SAFE,DANGEROUS,None,AGF-MaxLevel500.txt,Yes,Yes,Yes,None,0,,AGF-V3-SERVER-MaxLevel500
+AGF-MiningPlus,1,3.4,SAFE,DANGEROUS,None,AGF-MiningPlus.txt,Yes,Yes,Yes,None,0,,AGF-V3-SERVER-MiningPlus
+AGF-Mod988,1,3.4,SAFE,SAFE,None,AGF-Mod988.txt,Yes,Yes,Yes,None,0,,AGF-V3-SERVER-Mod988
+AGF-ModSlotsPlus,1,3.4,SAFE,DANGEROUS,None,AGF-ModSlotsPlus.txt,Yes,Yes,Yes,None,0,,AGF-V3-SERVER-ModSlotsPlus
+AGF-ModSync,3,3.4,SAFE,DANGEROUS,Host and every joining client must install this DLL.,AGF-ModSync.txt,No,No,No,Required,x,AGF-NoEAC-ModSync,AGF-V3-ADMIN-ModSync
+AGF-MultiLookStorage,3,3.4,SAFE,DANGEROUS,Host and every joining client must install this DLL.,AGF-MultiLookStorage.txt,No,No,No,Required,x,AGF-NoEAC-MultiLookStorage,AGF-V3-BOTH-MultiLookStorage
+AGF-NoScrollBackpack,1,3.4,SAFE,SAFE,None,AGF-NoScrollBackpack.txt,Yes,Yes,Yes,None,0,,AGF-V3-SERVER-NoScrollBackpack
+AGF-OpenAllButton,4,3.4,SAFE,SAFE,Requires EAC off; ignores server mod requirements and applies only to the installing player.,AGF-OpenAllButton.txt,No,N/A,N/A,Only,x,,AGF-V3-CLIENT-OpenAllButton
+AGF-PaintbrushPlus,1,3.4,SAFE,SAFE,None,AGF-PaintbrushPlus.txt,Yes,Yes,Yes,None,0,,AGF-V3-SERVER-PaintbrushPlus
+AGF-PartyGroupPlus,3,3.4,SAFE,DANGEROUS,Host and every joining client must install this DLL.,AGF-PartyGroupPlus.txt,No,No,No,Required,x,,AGF-V3-BOTH-PartyGroupPlus
+AGF-PickupLanternsPlus,1,3.4,SAFE,DANGEROUS,None,AGF-PickupLanternsPlus.txt,Yes,Yes,Yes,None,0,,AGF-V3-SERVER-PickupLanternsPlus
+AGF-PlayerResetQuests,1,3.4,SAFE,SAFE,None,AGF-PlayerResetQuests.txt,Yes,Yes,Yes,None,0,,AGF-V3-SERVER-PlayerResetQuests
+AGF-POISwitchesUnlockDoors,2,3.4,SAFE,SAFE,Singleplayer and player-hosted need EAC off. Dedicated can keep EAC on.,AGF-POISwitchesUnlockDoors.txt,Dedicated,Yes,Yes,None,x,,AGF-V3-SERVER-POISwitchesUnlockDoors
+AGF-QuartermasterCrafting,3,3.5,SAFE,DANGEROUS,Host and every joining client must install this DLL.,AGF-QuartermasterCrafting.txt,No,No,No,Required,x,AGF-NoEAC-QuartermasterCrafting,AGF-V3-BOTH-QuartermasterCrafting
+AGF-QuickAdmin,4,3.5,SAFE,SAFE,Requires EAC off; ignores server mod requirements and applies only to the installing player.,AGF-QuickAdmin.txt,No,N/A,N/A,Only,x,,AGF-V3-ADMIN-QuickAdmin
+AGF-RebundleBundles,1,3.4,SAFE,DANGEROUS,None,AGF-RebundleBundles.txt,Yes,Yes,Yes,None,0,,AGF-V3-SERVER-RebundleBundles
+AGF-RecipeRottingFlesh,1,3.4,SAFE,SAFE,None,AGF-RecipeRottingFlesh.txt,Yes,Yes,Yes,None,0,,AGF-V3-SERVER-RecipeRottingFlesh
+AGF-RepairToolsPlus,3,3.5,SAFE,DANGEROUS,Host and every joining client must install this DLL.,AGF-RepairToolsPlus.txt,No,No,No,Required,x,,AGF-V3-BOTH-RepairToolsPlus
+AGF-RereadableBooks,1,3.4,SAFE,SAFE,None,AGF-RereadableBooks.txt,Yes,Yes,Yes,None,0,,AGF-V3-SERVER-RereadableBooks
+AGF-RestorePowerAnyTime,1,3.4,SAFE,SAFE,None,AGF-RestorePowerAnyTime.txt,Yes,Yes,Yes,None,0,,AGF-V3-SERVER-RestorePowerAnyTime
+AGF-ScrapBatts4Acid,1,3.4,SAFE,SAFE,None,AGF-ScrapBatts4Acid.txt,Yes,Yes,Yes,None,0,,AGF-V3-SERVER-ScrapBatts4Acid
+AGF-ScrapEquipmentFaster,1,3.4,SAFE,SAFE,None,AGF-ScrapEquipmentFaster.txt,Yes,Yes,Yes,None,0,,AGF-V3-SERVER-ScrapEquipmentFaster
+AGF-ScreamerAlert,2,3.4,SAFE,DANGEROUS,Singleplayer and player-hosted need EAC off. Dedicated can keep EAC on.,AGF-ScreamerAlert.txt,Dedicated,Yes,Yes,None,x,,AGF-V3-SERVER-ScreamerAlert
+AGF-SendLog2Admin,4,3.4,SAFE,SAFE,Requires EAC off; ignores server mod requirements and applies only to the installing player.,AGF-SendLog2Admin.txt,No,N/A,N/A,Only,None,,AGF-V3-ADMIN-SendLog2Admin
+AGF-ShovelsPlus,3,3.5,SAFE,DANGEROUS,None,AGF-ShovelsPlus.txt,No,No,No,Required,x,AGF-NoEAC-TerrainLeveler,AGF-V3-BOTH-ShovelsPlus
+AGF-SimplifiedStacks,1,3.4,SAFE,DANGEROUS,None,AGF-SimplifiedStacks.txt,Yes,Yes,Yes,None,0,,AGF-V3-SERVER-SimplifiedStacks
+AGF-SmallerInteractionPrompt,1,3.4,SAFE,SAFE,None,AGF-SmallerInteractionPrompt.txt,Yes,Yes,Yes,None,0,,AGF-V3-SERVER-SmallerInteractionPrompt
+AGF-SmeltingPlus,1,3.4,SAFE,DANGEROUS,None,AGF-SmeltingPlus.txt,Yes,Yes,Yes,None,0,,AGF-V3-SERVER-SmeltingPlus
+AGF-SmeltTimerOption,4,3.4,Safe,Unknown,None,AGF-SmeltTimerOption.txt,No,N/A,N/A,Only,x,,AGF-V3-CLIENT-SmeltTimerOption
+AGF-SortingCart,2,3.4,SAFE,DANGEROUS,Singleplayer and player-hosted need EAC off. Dedicated can keep EAC on.,AGF-SortingCart.txt,Dedicated,Yes,Yes,None,x,,AGF-V3-SERVER-SortingCart
+AGF-StayLongerAnimalCorpse,1,3.4,SAFE,SAFE,None,AGF-StayLongerAnimalCorpse.txt,Yes,Yes,Yes,None,0,,AGF-V3-SERVER-StayLongerAnimalCorpse
+AGF-StayLongerPlayerBackpack,1,3.4,SAFE,SAFE,None,AGF-StayLongerPlayerBackpack.txt,Yes,Yes,Yes,None,0,,AGF-V3-SERVER-StayLongerPlayerBackpack
+AGF-StorageLaptop,3,3.5,SAFE,DANGEROUS,Host and every joining client must install this DLL.,AGF-StorageLaptop.txt,No,No,No,Required,x,AGF-NoEAC-StorageLaptop,AGF-V3-BOTH-StorageLaptop
+AGF-StrongerStart,1,3.4,SAFE,SAFE,None,AGF-StrongerStart.txt,Yes,Yes,Yes,None,0,,AGF-V3-SERVER-StrongerStart
+AGF-TacticalRiflePlus,1,3.4,SAFE,SAFE,None,AGF-TacticalRiflePlus.txt,Yes,Yes,Yes,None,0,,AGF-V3-SERVER-TacticalRiflePlus
+AGF-TinyBuffsPopUp,1,3.4,SAFE,SAFE,None,AGF-TinyBuffsPopUp.txt,Yes,Yes,Yes,None,0,,AGF-V3-SERVER-TinyBuffsPopUp
+AGF-Toolbelt12Slots,3,3.4,SAFE,DANGEROUS,None,AGF-Toolbelt12Slots.txt,No,No,No,Required,x,,AGF-V3-BOTH-Toolbelt12Slots
+AGF-Tools,3,3.5,SAFE,SAFE,Host and every joining client must install this DLL.,AGF-Tools.txt,No,No,No,Required,x,,AGF-V3-ADMIN-Tools
+AGF-VehiclePerformance,1,3.4,SAFE,SAFE,None,AGF-VehiclePerformance.txt,Yes,Yes,Yes,None,0,,AGF-V3-SERVER-VehiclePerformance
+AGF-VehiclesExtraSeating,1,3.4,SAFE,SAFE,None,AGF-VehiclesExtraSeating.txt,Yes,Yes,Yes,None,0,,AGF-V3-SERVER-VehiclesExtraSeating
+AGF-VehicleStoragePlus,1,3.4,SAFE,DANGEROUS,None,AGF-VehicleStoragePlus.txt,Yes,Yes,Yes,None,0,,AGF-V3-SERVER-VehicleStoragePlus
+AGF-VP-ApiaryPlus,1,3.4,SAFE,DANGEROUS,None,AGF-VP-ApiaryPlus.txt,Yes,Yes,Yes,None,0,,AGF-VP-ApiaryPlus
+AGF-VP-ArmorHarvestMods,1,3.4,SAFE,DANGEROUS,None,AGF-VP-ArmorHarvestMods.txt,Yes,Yes,Yes,None,0,,AGF-VP-ArmorHarvestMods
+AGF-VP-BuyTraderVendingMachines,1,3.4,SAFE,SAFE,None,AGF-VP-BuyTraderVendingMachines.txt,Yes,Yes,Yes,None,0,,AGF-VP-BuyTraderVendingMachines
+AGF-VP-DewsPlus,1,3.4,SAFE,DANGEROUS,None,AGF-VP-DewsPlus.txt,Yes,Yes,Yes,None,0,,AGF-VP-DewsPlus
+AGF-VP-FarmingPlus,1,3.4,SAFE,DANGEROUS,None,AGF-VP-FarmingPlus.txt,Yes,Yes,Yes,None,0,,AGF-VP-FarmingPlus
+AGF-VP-MedicationNoInsectSlow,1,3.4,SAFE,DANGEROUS,None,AGF-VP-MedicationNoInsectSlow.txt,Yes,Yes,Yes,None,0,,AGF-VP-MedicationNoInsectSlow
+AGF-VP-ModBundling,1,3.4,SAFE,DANGEROUS,None,AGF-VP-ModBundling.txt,Yes,Yes,Yes,None,0,,AGF-VP-ModBundling
+AGF-VP-PlayerVendingMachinesPlus,1,3.4,SAFE,SAFE,None,AGF-VP-PlayerVendingMachinesPlus.txt,Yes,Yes,Yes,None,0,,AGF-VP-PlayerVendingMachinesPlus
+AGF-VP-PumpkinsPlus,1,3.4,SAFE,DANGEROUS,None,AGF-VP-PumpkinsPlus.txt,Yes,Yes,Yes,None,0,,AGF-VP-PumpkinsPlus
+AGF-VP-TreesPlus,1,3.4,SAFE,DANGEROUS,None,AGF-VP-TreesPlus.txt,Yes,Yes,Yes,None,0,,AGF-VP-TreesPlus
+AGF-VP-WriteStoryOnCrate,1,3.4,SAFE,DANGEROUS,None,AGF-VP-WriteStoryOnCrate.txt,Yes,Yes,Yes,None,0,,AGF-VP-WriteStoryOnCrate
+AGF-VP-XPDeathPenaltyReduction,1,3.4,SAFE,SAFE,None,AGF-VP-XPDeathPenaltyReduction.txt,Yes,Yes,Yes,None,0,,AGF-VP-XPDeathPenaltyReduction
+AGF-XuiReloadPlus,4,3.5,SAFE,SAFE,Requires EAC off; ignores server mod requirements and applies only to the installing player.,AGF-XuiReloadPlus.txt,No,N/A,N/A,Only,None,,AGF-V3-ADMIN-XuiReloadPlus
+AGF-ZombieCorpseLeaveQuicker,1,3.4,SAFE,SAFE,None,AGF-ZombieCorpseLeaveQuicker.txt,Yes,Yes,Yes,None,0,,AGF-V3-SERVER-ZombieCorpseLeaveQuicker

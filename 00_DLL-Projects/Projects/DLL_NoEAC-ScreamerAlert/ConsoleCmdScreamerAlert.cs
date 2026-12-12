@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 
+// Screamer Alert console command for admins.
 public class ConsoleCmdScreamerAlert : ConsoleCmdAbstract
 {
     public override string[] getCommands()

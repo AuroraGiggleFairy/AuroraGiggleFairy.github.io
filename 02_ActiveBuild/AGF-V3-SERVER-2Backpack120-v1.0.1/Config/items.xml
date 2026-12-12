@@ -1,0 +1,32 @@
+<AGF-Backpack120>
+
+
+
+	<!-- 1. BACKPACK SLOT ADDS. LARGE QUALITY 6 REACHES 120. EACH IS 1.25X VANILLA, ROUNDED TO WHOLE SLOTS. -->
+
+
+
+	<!-- 2. START IS 60. BACKPACK MIN60 SHOULD LOAD NOTHING WHEN THIS MOD IS INSTALLED. -->
+	<!-- backpackSmall totals: 63, 65, 68, 70, 75, 80 -->
+	<set xpath="/items/item[@name='backpackSmall']/effect_group/passive_effect[@name='BagSize']/@value">3,5,8,10,15,20</set>
+
+	<set xpath="/items/item[@name='backpackSmall']/effect_group/display_value[@name='dSlotCount']/@value">3,5,8,10,15,20</set>
+
+	<!-- backpackMedium totals: 83, 85, 88, 90, 95, 100 -->
+	<set xpath="/items/item[@name='backpackMedium']/effect_group/passive_effect[@name='BagSize']/@value">23,25,28,30,35,40</set>
+
+	<set xpath="/items/item[@name='backpackMedium']/effect_group/display_value[@name='dSlotCount']/@value">23,25,28,30,35,40</set>
+
+	<!-- backpackLarge totals: 103, 105, 108, 110, 115, 120 -->
+	<set xpath="/items/item[@name='backpackLarge']/effect_group/passive_effect[@name='BagSize']/@value">43,45,48,50,55,60</set>
+
+	<set xpath="/items/item[@name='backpackLarge']/effect_group/display_value[@name='dSlotCount']/@value">43,45,48,50,55,60</set>
+
+
+
+	<!-- 3. SHOWN NUMBERS ON STEROIDS AND CHICKEN NUGGETS. VANILLA IS 96. -->
+	<set xpath="/items/item[@name='drugSteroids']/effect_group/display_value[@name='dCarryCapacity']/@value">120</set>
+
+	<set xpath="/items/item[@name='foodChickenNuggets']/effect_group/display_value[@name='dCarryCapacity']/@value">120</set>
+
+</AGF-Backpack120>

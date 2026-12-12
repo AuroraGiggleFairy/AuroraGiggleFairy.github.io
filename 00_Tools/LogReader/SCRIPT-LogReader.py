@@ -673,6 +673,11 @@ def parse_log(path: Path, catalog: list[Knowledge]) -> Parsed:
     p.who = guess_who(text, p.sources)
     p.issues = list(issue_map.values())
 
+    if not p.version:
+        m = re.search(r":\s*game\s+(V\s*[\d.]+(?:\s*\([^)]+\))?)", text, re.I)
+        if m:
+            p.version = m.group(1).strip()
+
     gp_eac = re.search(r"GamePref\.EACEnabled\s*=\s*(True|False)", text)
     if gp_eac:
         p.eac = "off" if gp_eac.group(1) == "False" else "on"
@@ -732,6 +737,69 @@ def short_head(text: str, limit: int = 90) -> str:
     if len(head) > limit:
         return head[: limit - 3] + "..."
     return head
+
+
+def named_loaded_mods(text: str, mods: list[ModTry]) -> list[str]:
+    found: list[str] = []
+    blob = (text or "").lower()
+    for mod in mods:
+        if mod.status != "loaded":
+            continue
+        for label in (mod.name, mod.folder):
+            if not label:
+                continue
+            if label.lower() in blob and label not in found:
+                found.append(label)
+    return found
+
+
+def mod_error_summary(p: Parsed) -> str:
+    parts: list[str] = []
+    failed = [m for m in p.mods if m.status == "failed"]
+    if failed:
+        names = ", ".join((m.name or m.folder) for m in failed[:4])
+        parts.append(f"{len(failed)} failed load ({names})")
+
+    noinfo = [m for m in p.mods if m.status == "ignored-no-modinfo"]
+    if noinfo:
+        parts.append(f"{len(noinfo)} no ModInfo")
+
+    dups = [m for m in p.mods if m.status == "ignored-duplicate"]
+    if dups:
+        parts.append(f"{len(dups)} duplicate folder")
+
+    conflicts = [i for i in p.issues if i.severity == "conflict"]
+    if conflicts:
+        n = sum(i.count for i in conflicts)
+        parts.append(f"{n} xpath miss")
+
+    inits = [i for i in p.issues if "Failed initializing ModAPI" in i.text]
+    if inits:
+        parts.append(f"{len(inits)} InitMod fail")
+
+    named: list[str] = []
+    for issue in p.issues:
+        if issue.severity != "error":
+            continue
+        if issue_kind(issue) in {"Xbox Live", "EOS"}:
+            continue
+        if "Failed initializing ModAPI" in issue.text:
+            continue
+        hits = named_loaded_mods(issue.text, p.mods)
+        if hits:
+            named.append(hits[0])
+
+    if named:
+        uniq: list[str] = []
+        for name in named:
+            if name not in uniq:
+                uniq.append(name)
+        parts.append(f"{len(named)} exception ({', '.join(uniq[:3])})")
+
+    if xui_mismatch_total(p.issues) >= XUI_MISMATCH_MIN:
+        parts.append("XUi mismatch storm")
+
+    return "; ".join(parts) if parts else "none"
 
 
 def file_stem(p: Parsed) -> str:
@@ -796,7 +864,8 @@ AGF_NAME_ALIASES = {
     "AGF-NoEAC-AudioOptionsPlus": "AGF-AudioOptionsPlus",
     "AGF-NoEAC-AutoRun": "AGF-AutoRun",
     "AGF-NoEAC-CombatGlitchMitigations": "AGF-CombatGlitchMitigations",
-    "AGF-NoEAC-ConsoleOpacityMod": "AGF-ConsoleOpacityMod",
+    "AGF-NoEAC-ConsoleOpacityMod": "AGF-ConsolePlus",
+    "AGF-ConsoleOpacityMod": "AGF-ConsolePlus",
     "AGF-NoEAC-CosmeticLockIcon": "AGF-CosmeticLockIcon",
     "AGF-NoEAC-EnhancedAGF": "AGF-EnhancedAGF",
     "AGF-NoEAC-FuelAutoShutOff": "AGF-FuelAutoShutOff",
@@ -1467,6 +1536,13 @@ def write_record(p: Parsed, catalog: list[Knowledge] | None = None) -> Path:
     else:
         lines.append("- none")
 
+    notices = by_sev.get("notice", [])
+    if notices:
+        lines += ["", "## Notices"]
+        for issue in notices:
+            title = issue.text.splitlines()[0].strip() or "Notice"
+            name_then_block(title, issue.meaning or issue.text, paint=color_warn)
+
     unknown = by_sev.get("unknown", [])
     xui_total = xui_mismatch_total(p.issues)
     xui_significant = xui_total >= XUI_MISMATCH_MIN
@@ -1537,6 +1613,30 @@ def write_record(p: Parsed, catalog: list[Knowledge] | None = None) -> Path:
         for mod, kids in replaced:
             lines.append("")
             lines.extend(discord_replaced_lines(mod, kids))
+    if conflicts:
+        discord_section("## Mod Conflict")
+        grouped: dict[str, list[Issue]] = {}
+        for issue in conflicts:
+            cm = re.search(r'from mod "([^"]+)"', issue.text)
+            name = cm.group(1) if cm else "Unknown mod"
+            grouped.setdefault(name, []).append(issue)
+        for name, items in grouped.items():
+            files: list[str] = []
+            for issue in items:
+                fm = re.search(r'XML patch for "([^"]+)"', issue.text)
+                if fm and fm.group(1) not in files:
+                    files.append(fm.group(1))
+            where_files = ", ".join(files) if files else "config XML"
+            lines.append(
+                f"- **{name}** — {len(items)} XML patch(es) did not apply ({where_files})."
+            )
+    if notices:
+        discord_section("## Notices")
+        for issue in notices:
+            head = issue.text.splitlines()[0].strip()
+            lines.append(f"- {issue.meaning or head}")
+            if issue.meaning:
+                lines.append(f"  - `{head}`")
     if xui_significant and not first_error:
         discord_section("## XUi")
         named = xui_mismatch_mods(p.mods)
@@ -1602,6 +1702,8 @@ def rebuild_index() -> None:
 def main() -> int:
     ap = argparse.ArgumentParser(description="Summarize a 7D2D Player.log into a short MD record.")
     ap.add_argument("log", help="Path to Player.log / output_log")
+    ap.add_argument("--who", help="Override player/user name")
+    ap.add_argument("--game", help="Override game version")
     args = ap.parse_args()
     log_path = Path(args.log).expanduser().resolve()
     if not log_path.is_file():
@@ -1609,16 +1711,26 @@ def main() -> int:
         return 1
     catalog = load_knowledge()
     parsed = parse_log(log_path, catalog)
+    if args.who:
+        parsed.who = args.who
+    if args.game:
+        parsed.version = args.game
     dest = write_record(parsed, catalog)
     rebuild_index()
     loaded = sum(1 for m in parsed.mods if m.status == "loaded")
     bad = sum(1 for m in parsed.mods if m.status != "loaded")
     xui_significant = xui_mismatch_total(parsed.issues) >= XUI_MISMATCH_MIN
-    unknown = sum(
-        1
-        for i in parsed.issues
-        if i.severity == "unknown" and not (xui_significant and is_xui_mismatch(i.text))
-    )
+    errors = sorted([i for i in parsed.issues if i.severity == "error"], key=lambda i: i.first_ts or "9999")
+    first_error = errors[0] if errors else None
+    later = later_issues(first_error, parsed.issues) if first_error else []
+    later_ids = {id(i) for i in later}
+    unknown_issues = [
+        i for i in parsed.issues
+        if i.severity == "unknown"
+        and not (xui_significant and is_xui_mismatch(i.text))
+        and (not first_error or id(i) not in later_ids)
+    ]
+    unknown = len(unknown_issues)
     print(f"Who: {parsed.who}")
     print(f"When: {nice_ts(parsed.first_ts)}")
     print(f"Game: {parsed.version}")

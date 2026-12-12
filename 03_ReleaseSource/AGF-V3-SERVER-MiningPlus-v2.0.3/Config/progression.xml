@@ -1,0 +1,8 @@
+<AGFVanillaPlus-MiningPlus>
+
+
+
+	<!-- 1. MINING PLUS, ADDS CLAY AND SAND TO MINING BUNDLE PERK (BRASS IS VANILLA NOW). -->
+	<append xpath="/progression/perks/book[@name='perkArtOfMiningPallets']/effect_group/passive_effect[@name='RecipeTagUnlocked']/@tags">,resourceClayLumpBundle,resourceCrushedSandBundle</append>
+
+</AGFVanillaPlus-MiningPlus>

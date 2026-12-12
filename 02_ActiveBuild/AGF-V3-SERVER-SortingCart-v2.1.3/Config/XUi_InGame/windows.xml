@@ -1,0 +1,23 @@
+<AGF-SortingCart>
+
+	<!-- 3.3 loot grid is 9 x 10 (90 cells). The window needs one cell per cart slot or moving an item throws. -->
+
+
+
+	<!-- 1. THE CART ITSELF IS 8 X 12. 8 X 21 IS ONLY FOR THE TALLER CART USED WITH LARGER STORAGE. -->
+	<conditional>
+		<if cond="game_version() &gt;= version(1,3,30) and mod_loaded('AGF-LargerStorageOption')">
+			<set xpath="/windows/window[@name='windowLooting']/rect[@name='content']/scrollview/grid[@name='queue']/@cols">8</set>
+			<set xpath="/windows/window[@name='windowLooting']/rect[@name='content']/scrollview/grid[@name='queue']/@rows">21</set>
+		</if>
+		<else>
+			<conditional>
+				<if cond="game_version() &gt;= version(1,3,30)">
+					<set xpath="/windows/window[@name='windowLooting']/rect[@name='content']/scrollview/grid[@name='queue']/@cols">8</set>
+					<set xpath="/windows/window[@name='windowLooting']/rect[@name='content']/scrollview/grid[@name='queue']/@rows">12</set>
+				</if>
+			</conditional>
+		</else>
+	</conditional>
+
+</AGF-SortingCart>

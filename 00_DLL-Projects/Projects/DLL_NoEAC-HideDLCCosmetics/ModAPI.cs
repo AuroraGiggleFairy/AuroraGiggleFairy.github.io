@@ -1,6 +1,7 @@
 using System;
 using HarmonyLib;
 
+// Hide DLC Cosmetics entry point: loads settings and applies the Harmony patches.
 public class ModAPI : IModApi
 {
 	public void InitMod(Mod _modInstance)

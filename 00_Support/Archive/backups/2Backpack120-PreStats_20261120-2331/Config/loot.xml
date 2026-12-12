@@ -1,0 +1,6 @@
+<AGF-Backpack120>
+
+	<!-- Death backpack. Vanilla is 8 x 15 (120): 96 bag + 10 toolbelt + 13 gear = 119. Here: 120 bag + 24 toolbelt + 13 gear (4 armor, 4 clothing, 4 biome, 1 backpack) = 157. 8 x 20 = 160. -->
+	<set xpath="/lootcontainers/lootcontainer[@name='playerBackpack']/@size">8,20</set>
+
+</AGF-Backpack120>

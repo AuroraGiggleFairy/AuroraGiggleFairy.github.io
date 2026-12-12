@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 
+// Visual Entity Tracker Addon chat commands: lets players and admins change tracker options in chat.
 namespace VisualEntityTrackerAddon
 {
     public static class ChatCmdVisualEntityTrackerAddon

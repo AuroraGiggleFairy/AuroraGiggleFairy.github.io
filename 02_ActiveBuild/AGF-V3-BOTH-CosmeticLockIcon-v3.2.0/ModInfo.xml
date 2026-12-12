@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<xml>
+  <Name value="AGF-CosmeticLockIcon" />
+  <DisplayName value="AGF - Cosmetic Lock Icon - V3.5" />
+  <Version value="3.2.0" />
+  <Description value="Shows a scrap icon on armor whose cosmetics are locked." />
+  <Author value="AuroraGiggleFairy (AGF)" />
+  <Website value="https://discord.gg/Vm5eyW6N4r" />
+  <SkipWithAntiCheat value="true" />
+</xml>

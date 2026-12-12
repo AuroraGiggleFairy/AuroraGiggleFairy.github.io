@@ -1,0 +1,24 @@
+{
+	"name": "AGF Increased Clutter Stacks",
+	"description": "\"AGF Increased Clutter Stacks\" increases stack limits on low-stack items to reduce inventory clutter:\r\n\r\n- Ingredient bundles now stack to 50.\r\n- Potions, wraps, and kits now stack to 50.\r\n- Trophies, taxidermy pieces, heads, and carcasses now stack to 100.\r\n- Readables and unlock-type items (knowledge items, scrolls, etc.) now stack to 50.\r\n- Glass Flask, Water-filled Glass Flask, and Sacrificial Blood now stack to 100.\r\n- Most plants already stacked to 1,000; aloe, mushrooms, and volcanic flowers now do as well.\r\n- Putrid Meat, Handful of Insects, and Fat Grubs now stack to 1,000.\r\n\r\nDesign note:\r\nThis mod directly edits base stack values for selected low-stack items. It does not use a global stack multiplier, so it is generally compatible with broad multiplier mods.\r\n\r\n(last edited 06/18/2026)",
+	"changeNote": "FINALLY, this no longer overwrites the entire row of data and ONLY the stack sizes. My bad.",
+	"author": "AuroraGiggleFairy",
+	"authorUrl": "",
+	"versionMajor": 1,
+	"versionMinor": 0,
+	"versionBuild": 4,
+	"bRequiresLoadOnStartup": false,
+	"steamPublishedFileId": "",
+	"steamTestLivePublishedFileId": "",
+	"steamWorkshopFileIds":
+	{
+		"mainClient": "3724713084",
+		"publicBetaClient": "3724729182"
+	},
+	"steamVisibility": 0,
+	"folderName": "AGF_ClutterStacks",
+	"devkitRevisionNumber": 1001,
+	"devkitSnapshotId": 0,
+	"fileSize": 0,
+	"minimumVersion": "Enhanced"
+}

@@ -10,7 +10,7 @@ MOD SCOPE
 ------------------------------------------------------------------------
 
   - Mod Version: 0.0.1
-  - 7d2d Version: TBD
+  - 7d2d Version: 3.4
   - Website: https://auroragigglefairy.github.io/
   - Languages Supported: All 13 game-supported languages.
   - Mod Type: TBD

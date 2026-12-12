@@ -1,0 +1,11 @@
+<AGF-7DaysToAutomate>
+	<conditional>
+		<if cond="mod_loaded('7D2A')">
+			<conditional>
+				<if cond="mod_loaded('OcbLawnMowing')">
+					<set xpath="/recipes/recipe[@name='modVehicleLawnTractorGrassCollector']/@tags">workbenchCrafting</set>
+				</if>
+			</conditional>
+		</if>
+	</conditional>
+</AGF-7DaysToAutomate>

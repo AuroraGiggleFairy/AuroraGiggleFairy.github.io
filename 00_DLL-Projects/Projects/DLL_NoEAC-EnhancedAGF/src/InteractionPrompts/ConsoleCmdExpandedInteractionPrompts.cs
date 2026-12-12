@@ -18,12 +18,12 @@ namespace ExpandedInteractionPrompts
 
         public override string getDescription()
         {
-            return "Set Expanded Interaction Prompts HUD mode: full, partial, or off.";
+            return "Set Expanded Interaction Prompts HUD mode: vanilla, background, or details.";
         }
 
         public override string getHelp()
         {
-            return "Usage:\n  agfep full\n  agfep partial\n  agfep off\n  agfep status\n";
+            return "Usage:\n  agfep vanilla\n  agfep background\n  agfep details\n  agfep status\n";
         }
 
         public override void Execute(List<string> _params, CommandSenderInfo _senderInfo)
@@ -32,17 +32,17 @@ namespace ExpandedInteractionPrompts
             string mode = (_params != null && _params.Count > 0 ? _params[0] : "status")?.Trim().ToLowerInvariant();
             switch (mode)
             {
-                case "full":
+                case "details":
                     PromptHudMode.Set(PromptHudMode.Full);
-                    SdtdConsole.Instance.Output("[AGF-EP] HUD mode: full");
+                    SdtdConsole.Instance.Output("[AGF-EP] HUD mode: details");
                     return;
-                case "partial":
+                case "background":
                     PromptHudMode.Set(PromptHudMode.Partial);
-                    SdtdConsole.Instance.Output("[AGF-EP] HUD mode: partial (header only)");
+                    SdtdConsole.Instance.Output("[AGF-EP] HUD mode: background (header only)");
                     return;
-                case "off":
+                case "vanilla":
                     PromptHudMode.Set(PromptHudMode.Off);
-                    SdtdConsole.Instance.Output("[AGF-EP] HUD mode: off");
+                    SdtdConsole.Instance.Output("[AGF-EP] HUD mode: vanilla");
                     return;
                 default:
                     SdtdConsole.Instance.Output("[AGF-EP] HUD mode: " + PromptHudMode.Name(PromptHudMode.Current));
@@ -72,11 +72,11 @@ namespace ExpandedInteractionPrompts
             switch (mode)
             {
                 case Partial:
-                    return "partial";
+                    return "background";
                 case Off:
-                    return "off";
+                    return "vanilla";
                 default:
-                    return "full";
+                    return "details";
             }
         }
     }

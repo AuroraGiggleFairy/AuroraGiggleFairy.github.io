@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using Platform;
 using UnityEngine;
 
+// Finds stations near a player or inside land claims, for bulk locking.
 namespace LockableWorkstations
 {
 	internal static class NearbyStationScanner
@@ -19,7 +20,9 @@ namespace LockableWorkstations
 			int radius = GetLandClaimRadius();
 			var seen = new HashSet<string>();
 			int count = 0;
-
+			LockableWorkstationHelpers.BeginDeferredSave();
+			try
+			{
 			int minCx = min.x >> 4;
 			int maxCx = max.x >> 4;
 			int minCz = min.z >> 4;
@@ -52,17 +55,21 @@ namespace LockableWorkstations
 						if (!seen.Add(key))
 							continue;
 
-						if (!LockableWorkstationHelpers.TryGetAdapter(world, 0, pos, out TileEntity tileEntity, out TileEntityLockAdapter adapter))
+						if (!LockableWorkstationHelpers.TryGetAdapter(world, 0, pos, out _, out TileEntityLockAdapter adapter, createIfMissing: true))
 							continue;
 
 						adapter.SetLocked(lockNow);
-						tileEntity.SetModified();
 						count++;
 					}
 				}
 			}
 
 			return count;
+			}
+			finally
+			{
+				LockableWorkstationHelpers.EndDeferredSave();
+			}
 		}
 
 		private static bool TryGetBounds(Vector3i origin, out Vector3i min, out Vector3i max, out List<Vector3i> containingClaims)

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using VisualEntityTrackerAddon;
 
+// Visual Entity Tracker Addon console command for admins.
 public class ConsoleCmdVisualEntityTrackerAddon : ConsoleCmdAbstract
 {
     public override string[] getCommands()

@@ -68,10 +68,18 @@ Zips produced in `04_DownloadZips/`:
 |---|---|---|
 | Individual mod zips | `AGF-{Category}-{ModName}.zip` | One mod folder each |
 | Category zips | `00_{Category}_All.zip` | All mods in that category |
-| GigglePack canonical | `00_GigglePack_All.zip` | Root mods + all `.Optionals-{Category}` subfolders |
-| GigglePack versioned | `AGF-GigglePack-v{X}.{Y}.{Z}.zip` | Same as canonical, named for this release |
+| GigglePack: Server Side, EAC Friendly | `00_GigglePack_ServerEACFriendly.zip` | SERVER mods with no DLL in the root; XML-only `.Optionals-Requested` / `.Optionals-Compat` / `.Optionals-Pre3.3` |
+| GigglePack: Server Side, EAC Off | `00_GigglePack_ServerEACOff.zip` | All SERVER mods (XML + DLL) in the root; `.Optionals-Requested` / `.Optionals-Compat` / `.Optionals-Admin` / `.Optionals-Pre3.3` |
+| GigglePack canonical: Server & Client, EAC Off | `00_GigglePack_All.zip` | Every mod: SERVER + CLIENT + BOTH in the root; Lawn Tractor + COMPAT in `.Optionals-Compat`, ADMIN in `.Optionals-Admin`, requested in `.Optionals-Requested`, `.Optionals-Pre3.3` |
+| GigglePack versioned | `AGF-GigglePack-v{X}.{Y}.{Z}.zip`, `AGF-GigglePack-ServerEACFriendly-v{X}.{Y}.{Z}.zip`, `AGF-GigglePack-ServerEACOff-v{X}.{Y}.{Z}.zip` | Copies of the three variant zips, named for this release (one shared version) |
 
 Old versioned GigglePack zips from previous releases are **not** deleted automatically — they accumulate. Manual cleanup only.
+
+Optional files in `05_ReleaseData\GigglePack` that the next GigglePack finalize (F) uses and then deletes:
+- `gigglepack-major-bump.txt`: if present, the version becomes the next major (1.1.0 -> 2.0.0).
+- `gigglepack-custom-notes.txt`: one changelog bullet per line; used instead of the automatic mod lists. A dry run leaves both files in place.
+
+The README shows only the newest GigglePack release; `gigglepack-release-history.md` keeps every release.
 
 ---
 

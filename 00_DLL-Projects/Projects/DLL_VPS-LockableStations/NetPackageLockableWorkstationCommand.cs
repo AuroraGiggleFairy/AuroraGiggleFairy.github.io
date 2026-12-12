@@ -1,6 +1,7 @@
 using System.IO;
 using UnityEngine;
 
+// Network message for a lock or unlock command from a player.
 namespace LockableWorkstations
 {
 	public class NetPackageLockableWorkstationCommand : NetPackage
@@ -40,22 +41,24 @@ namespace LockableWorkstations
 		{
 			_ = callbacks;
 			ConnectionManager manager = SingletonMonoBehaviour<ConnectionManager>.Instance;
-			if (manager == null || !manager.IsServer)
+			if (manager == null || !manager.IsServer || Sender == null || Sender.entityId < 0)
 			{
 				return;
 			}
 
+			int entityId = Sender.entityId;
 			if (string.Equals(_command, "lock", System.StringComparison.Ordinal) || string.Equals(_command, "unlock", System.StringComparison.Ordinal))
 			{
-				if (!LockableWorkstationHelpers.TryGetAdapter(world, 0, _blockPos, out _, out TileEntityLockAdapter lockAdapter))
+				bool create = string.Equals(_command, "lock", System.StringComparison.Ordinal);
+				if (!LockableWorkstationHelpers.TryGetAdapter(world, 0, _blockPos, out _, out TileEntityLockAdapter lockAdapter, createIfMissing: create))
 				{
 					return;
 				}
 
-				PlatformUserIdentifierAbs lockUser = LockableWorkstationHelpers.ResolveUserIdentifier(world, _entityId);
-				bool isAdmin = LockableWorkstationHelpers.IsAdminEntityId(_entityId);
-				bool canChangeLock = lockAdapter.IsOwner(lockUser) || lockAdapter.GetOwner() == null || isAdmin;
-				if (!canChangeLock)
+				PlatformUserIdentifierAbs lockUser = LockableWorkstationHelpers.ResolveUserIdentifier(world, entityId);
+				bool isAdmin = LockableWorkstationHelpers.IsAdminEntityId(entityId);
+				bool lockNow = string.Equals(_command, "lock", System.StringComparison.Ordinal);
+				if (!LockableWorkstationHelpers.CanChangeLock(world, lockAdapter, lockUser, isAdmin, lockNow))
 				{
 					return;
 				}
@@ -74,9 +77,15 @@ namespace LockableWorkstations
 				return;
 			}
 
-			PlatformUserIdentifierAbs user = LockableWorkstationHelpers.ResolveUserIdentifier(world, _entityId);
+			PlatformUserIdentifierAbs user = LockableWorkstationHelpers.ResolveUserIdentifier(world, entityId);
 			if (string.Equals(_command, "lw-setcode", System.StringComparison.Ordinal))
 			{
+				bool isAdmin = LockableWorkstationHelpers.IsAdminEntityId(entityId);
+				if (!adapter.IsOwner(user) && (adapter.GetOwner() != null || !isAdmin))
+				{
+					return;
+				}
+
 				adapter.SetPasswordHash(_payload, user);
 			}
 			else if (string.Equals(_command, "lw-allow", System.StringComparison.Ordinal))
@@ -88,9 +97,5 @@ namespace LockableWorkstations
 			}
 		}
 
-		public override int GetLength()
-		{
-			return 16 + (_command?.Length ?? 0) * 2 + (_payload?.Length ?? 0) * 2;
-		}
 	}
 }

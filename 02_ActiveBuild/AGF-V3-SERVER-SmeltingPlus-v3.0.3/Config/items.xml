@@ -1,0 +1,117 @@
+<AGFVanillaPlus-SmeltingPlus>
+
+
+
+	<!-- 1. MAKE CRUSHED SAND SMELTING AMOUNT EQUAL TO STONES AND CLAY. 1 FULL STACK OF 6,000 WILL FILL IT. -->
+	<set xpath="/items/item[@name='resourceCrushedSand']/property[@name='Weight']/@value">5</set>
+
+
+
+	<!-- 2. THESE WE CAN CRAFT FOR OCD PURPOSES. ALSO, MAKES THEM MORE APPARENT WHEN YOU PICK UP A FORGE. -->
+	<append xpath="/items/item[@name='unit_glass']">
+		<!--<property name="CustomIconTint" value="525354"/>-->
+		<property name="ItemTypeIcon" value="forge"/>
+		<property name="EconomicValue" value="1"/>
+		<property name="EconomicBundleSize" value="6000"/>
+	</append>
+
+	<append xpath="/items/item[@name='unit_stone']">
+		<!--<property name="CustomIconTint" value="525354"/>	-->
+		<property name="ItemTypeIcon" value="forge"/>
+		<property name="EconomicValue" value="1"/>
+		<property name="EconomicBundleSize" value="6000"/>
+	</append>
+
+	<append xpath="/items/item[@name='unit_clay']">
+		<!--<property name="CustomIconTint" value="525354"/>	-->
+		<property name="ItemTypeIcon" value="forge"/>
+		<property name="EconomicValue" value="1"/>
+		<property name="EconomicBundleSize" value="6000"/>
+	</append>
+
+	<!--These you don't craft as the ratio is already 1 to 1. But you can still tell them apart when dropped by a pickedup forge-->
+	<append xpath="/items/item[@name='unit_iron']">
+		<!--<property name="CustomIconTint" value="525354"/>-->
+		<property name="ItemTypeIcon" value="forge"/>
+		<property name="EconomicValue" value="1"/>
+		<property name="EconomicBundleSize" value="6000"/>
+	</append>
+
+	<append xpath="/items/item[@name='unit_brass']">
+		<!--<property name="CustomIconTint" value="525354"/>-->
+		<property name="ItemTypeIcon" value="forge"/>
+		<property name="EconomicValue" value="1"/>
+		<property name="EconomicBundleSize" value="6000"/>
+	</append>
+
+	<append xpath="/items/item[@name='unit_lead']">
+		<!--<property name="CustomIconTint" value="525354"/>-->
+		<property name="ItemTypeIcon" value="forge"/>
+		<property name="EconomicValue" value="1"/>
+		<property name="EconomicBundleSize" value="6000"/>
+	</append>
+
+
+
+	<!-- 3. ADVANCE SMELT FOR METALS... A STACK OF 6,000 SMELTS 5:1 LIKE STONE. -->
+	<append xpath="/items">
+		<item name="resourceScrapIronAdvSmelt">
+			<property name="CustomIcon" value="resourceScrapIron"/>
+			<property name="CustomIconTint" value="f77307"/>
+			<property name="ItemTypeIcon" value="forge"/>
+			<property name="UnlockedBy" value="craftingWorkstations"/>
+			<property name="HoldType" value="45"/>
+			<property name="Meshfile" value="@:Other/Items/Misc/sackPrefab.prefab"/>
+			<property name="DropMeshfile" value="@:Other/Items/Misc/sack_droppedPrefab.prefab"/>
+			<property name="Material" value="MresourceScrapIron"/>
+			<property name="Weight" value="5"/>
+			<property name="Stacknumber" value="6000"/>
+			<property name="EconomicValue" value="50"/>
+			<property name="EconomicBundleSize" value="10"/>
+			<property name="Group" value="Resources"/>
+			<property name="CraftingIngredientTime" value=".2"/>
+			<property name="SoundPickup" value="scrapiron_grab"/>
+			<property name="SoundPlace" value="scrapiron_place"/>
+		</item>
+		<item name="resourceScrapBrassAdvSmelt">
+			<property name="CustomIcon" value="resourceScrapBrass"/>
+			<property name="CustomIconTint" value="f77307"/>
+			<property name="ItemTypeIcon" value="forge"/>
+			<property name="UnlockedBy" value="craftingWorkstations"/>
+			<property name="Tags" value="brass"/>
+			<property name="HoldType" value="45"/>
+			<property name="Meshfile" value="@:Other/Items/Misc/sackPrefab.prefab"/>
+			<property name="DropMeshfile" value="@:Other/Items/Misc/sack_droppedPrefab.prefab"/>
+			<property name="Material" value="MresourceScrapBrassSmall"/>
+			<property name="MeltTimePerUnit" value=".4"/>
+			<property name="Stacknumber" value="6000"/>
+			<property name="Weight" value="5"/>
+			<property name="EconomicValue" value="100"/>
+			<property name="EconomicBundleSize" value="10"/>
+			<property name="Group" value="Resources"/>
+			<property name="CraftingIngredientTime" value=".2"/>
+			<property name="SoundPickup" value="brass_grab"/>
+			<property name="SoundPlace" value="brass_place"/>
+		</item>
+		<item name="resourceScrapLeadAdvSmelt">
+			<property name="CustomIcon" value="resourceScrapLead"/>
+			<property name="CustomIconTint" value="f77307"/>
+			<property name="ItemTypeIcon" value="forge"/>
+			<property name="UnlockedBy" value="craftingWorkstations"/>
+			<property name="Tags" value="lead"/>
+			<property name="HoldType" value="45"/>
+			<property name="Meshfile" value="@:Other/Items/Misc/sackPrefab.prefab"/>
+			<property name="DropMeshfile" value="@:Other/Items/Misc/sack_droppedPrefab.prefab"/>
+			<property name="Material" value="MresourceScrapLeadSmall"/>
+			<property name="Stacknumber" value="6000"/>
+			<property name="Weight" value="5"/>
+			<property name="EconomicValue" value="50"/>
+			<property name="EconomicBundleSize" value="10"/>
+			<property name="Group" value="Resources"/>
+			<property name="CraftingIngredientTime" value=".2"/>
+			<property name="SoundPickup" value="lead_grab"/>
+			<property name="SoundPlace" value="lead_place"/>
+		</item>
+	</append>
+
+</AGFVanillaPlus-SmeltingPlus>

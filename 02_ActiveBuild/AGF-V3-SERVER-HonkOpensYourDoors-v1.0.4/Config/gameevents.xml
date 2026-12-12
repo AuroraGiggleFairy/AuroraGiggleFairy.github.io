@@ -1,0 +1,16 @@
+<AGF-HonkOpensYourDoors>
+
+
+
+	<!-- 1. GAME EVENT HONK_TRADER_DOORS. ADD BLOCKDOORSTATE. -->
+	<append xpath="/gameevents/action_sequence[@name='honk_trader_doors']">
+		<action class="BlockDoorState">
+			<property name="min_offset" value="-7,0,-7" />
+			<property name="max_offset" value="7,3,7" />
+			<property name="set_open" value="Toggle" />
+			<property name="trader_only" value="false" />
+			<property name="block_tags" value="door" />
+		</action>
+	</append>
+
+</AGF-HonkOpensYourDoors>

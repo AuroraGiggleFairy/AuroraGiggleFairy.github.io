@@ -1,0 +1,175 @@
+<AGF-Backpack192>
+	<!-- Loot window needs one cell per death bag slot (8 x 29 = 232). Raises rows only, so the width stays as other mods set it. -->
+	<set xpath="/windows/window[@name='windowLooting']/rect[@name='content']/scrollview/grid[@name='queue']/@rows">29</set>
+
+
+	<!--
+	1. NO SCROLL BACKPACK AND HUD PLUS ARE INSTALLED. 16 COLUMNS BY 12 ROWS OF 50PX CELLS. THE HEIGHT DOES NOT CHANGE. THE COLUMN IS 400 WIDER.
+	2. NO SCROLL BACKPACK IS INSTALLED WITHOUT HUD PLUS. 24 COLUMNS BY 8 ROWS OF 50PX CELLS, SO THE BAG STAYS ABOVE THE TOOLBELT. EVERY INSPECT PANEL GROWS TO THE SAME 1210 WIDTH.
+	WITHOUT NO SCROLL BACKPACK, ONLY THE LOOT ROWS LINE ABOVE RUNS. THE SCROLL GRIDS ALREADY HAVE 192 CELLS.
+	-->
+
+	<conditional>
+		<if cond="mod_loaded('AGF-NoScrollBackpack') and game_version() &gt;= version(1,3,30)">
+			<conditional>
+				<if cond="mod_loaded('AGF-1HUDPlus') or mod_loaded('AGF-HUDPlus-1Main')">
+
+					<!-- 1. NO SCROLL BACKPACK AND HUD PLUS ARE INSTALLED. 16 BY 12, 50PX CELLS. CONTENT 806 WIDE (16 X 50 + 6), SAME 607 HEIGHT. -->
+					<set xpath="/windows/window[@name='windowBackpack']/@width">1274</set>
+					<set xpath="/windows/window[@name='windowBackpack']/sprite[@name='columnCardEdge']/@width">846</set>
+					<set xpath="/windows/window[@name='windowBackpack']/sprite[@name='columnCard']/@width">838</set>
+
+					<!-- Header. The right side icons move 400 right. -->
+					<set xpath="/windows/window[@name='windowBackpack']/rect[@name='header']/@width">806</set>
+					<set xpath="/windows/window[@name='windowBackpack']/rect[@name='header']/label[@text='{currencyamount}']/@pos">690,-8</set>
+					<set xpath="/windows/window[@name='windowBackpack']/rect[@name='header']/sprite[@name='costIcon']/@pos">776,-10</set>
+					<set xpath="/windows/window[@name='windowBackpack']/rect[@name='header']/button[@name='btnClearInventory']/@pos">650,-22</set>
+					<conditional>
+						<if cond="mod_loaded('AGF-DroneBackpackMode')">
+							<set xpath="/windows/window[@name='windowBackpack']/rect[@name='header']/button[@name='btnAGFDroneDialog']/@pos">614,-22</set>
+						</if>
+					</conditional>
+
+					<!-- Control rows. Fills and borders are as wide as the column. Buttons, filters, and search move 200 right to stay centered. -->
+					<set xpath="/windows/window[@name='windowBackpack']/rect[@name='actions']/@width">806</set>
+					<set xpath="/windows/window[@name='windowBackpack']/rect[@name='actions']/sprite[@name='rowFill']/@width">806</set>
+					<set xpath="/windows/window[@name='windowBackpack']/rect[@name='actions']/sprite[@name='actionBorder']/@width">806</set>
+					<set xpath="/windows/window[@name='windowBackpack']/rect[@name='actions']/iconbutton[@name='btnToggleLockMode']/@pos">323,-22</set>
+					<set xpath="/windows/window[@name='windowBackpack']/rect[@name='actions']/button[@name='btnSort']/@pos">363,-22</set>
+					<set xpath="/windows/window[@name='windowBackpack']/rect[@name='actions']/button[@name='btnMoveFillAndSmart']/@pos">403,-22</set>
+					<set xpath="/windows/window[@name='windowBackpack']/rect[@name='actions']/button[@name='btnMoveAll']/@pos">443,-22</set>
+					<set xpath="/windows/window[@name='windowBackpack']/rect[@name='actions']/button[@name='btnSortingCartSort']/@pos">483,-22</set>
+					<set xpath="/windows/window[@name='windowBackpack']/rect[@name='actions']/rect[@name='categoryFiltersArea']/rect[@name='filters']/@width">806</set>
+					<set xpath="/windows/window[@name='windowBackpack']/rect[@name='actions']/rect[@name='categoryFiltersArea']/rect[@name='filters']/grid/@pos">223,-22</set>
+					<set xpath="/windows/window[@name='windowBackpack']/rect[@name='actions']/rect[@name='categoryFiltersArea']/rect[@name='textSearchArea']/@pos">248,-94</set>
+
+					<!-- Inventory. Solid fill and black border are as wide as the grid area. -->
+					<set xpath="/windows/window[@name='windowBackpack']/rect[@name='content']/@width">806</set>
+					<set xpath="/windows/window[@name='windowBackpack']/rect[@name='content']/sprite[@name='sprBackground']/@width">806</set>
+					<set xpath="/windows/window[@name='windowBackpack']/rect[@name='content']/sprite[@name='inventoryBorder']/@width">806</set>
+					<set xpath="/windows/window[@name='windowBackpack']/rect[@name='content']/grid[@name='inventory']/@cols">16</set>
+					<set xpath="/windows/window[@name='windowBackpack']/rect[@name='content']/grid[@name='inventory']/@rows">12</set>
+
+				</if>
+				<else>
+
+					<!-- 2. NO SCROLL BACKPACK IS INSTALLED WITHOUT HUD PLUS. 24 BY 8, 50PX CELLS. WINDOW 1210 WIDE (24 X 50 + 10). CONTENT 406 TALL (8 X 50 + 6). -->
+					<set xpath="/windows/window[@name='windowBackpack']/@width">1210</set>
+					<set xpath="/windows/window[@name='windowBackpack']/@height">489</set>
+					<set xpath="/windows/window[@name='windowBackpack']/rect[@name='header']/label[@text='{currencyamount}']/@pos">1096,-8</set>
+					<set xpath="/windows/window[@name='windowBackpack']/rect[@name='header']/sprite[@name='costIcon']/@pos">1182,-10</set>
+					<set xpath="/windows/window[@name='windowBackpack']/rect[@name='content']/@height">406</set>
+					<set xpath="/windows/window[@name='windowBackpack']/rect[@name='content']/grid[@name='inventory']/@cols">24</set>
+					<set xpath="/windows/window[@name='windowBackpack']/rect[@name='content']/grid[@name='inventory']/@rows">8</set>
+					<set xpath="/windows/window[@name='windowBackpack']/rect[@name='content']/grid[@name='inventory']/@cell_width">50</set>
+					<set xpath="/windows/window[@name='windowBackpack']/rect[@name='content']/grid[@name='inventory']/@cell_height">50</set>
+					<remove xpath="/windows/window[@name='windowBackpack']/rect[@name='content']/grid[@name='inventory']/item_stack_noscroll"/>
+					<append xpath="/windows/window[@name='windowBackpack']/rect[@name='content']/grid[@name='inventory']">
+						<item_stack_agf192 name="0"/>
+					</append>
+
+					<!-- INSPECT PANELS SIT ABOVE THE BAG IN THE SAME COLUMN. EVERY VARIANT IS 1210 WIDE TO MATCH THE BAG. NO SCROLL MADE THEM 646, SO EACH WIDTH GROWS BY 564 AND THE RIGHT SIDE MOVES 564 RIGHT. HEIGHTS DO NOT CHANGE. -->
+
+					<!-- Empty inspect panel. -->
+					<setattribute xpath="/windows/window[@name='emptyInfoPanel']" name="width">1210</setattribute>
+					<setattribute xpath="/windows/window[@name='emptyInfoPanel']/rect[@name='contentCraftingInfo']/sprite[@name='backgroundMain']" name="width">1210</setattribute>
+					<setattribute xpath="/windows/window[@name='emptyInfoPanel']/rect[@name='contentCraftingInfo']/label[@name='descriptionText']" name="width">1164</setattribute>
+
+					<!-- Item inspect panel. Right column, tabs, stat rows, and compare notice grow 564. Price and coin move 564 right. -->
+					<setattribute xpath="/windows/window[@name='itemInfoPanel']" name="width">1210</setattribute>
+					<setattribute xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/sprite[@depth='5']" name="width">1210</setattribute>
+					<setattribute xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@name='searchControls']" name="width">1057</setattribute>
+					<setattribute xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@name='searchControls']/sprite" name="width">1057</setattribute>
+					<setattribute xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@visible='{showonlydescription}']" name="width">1057</setattribute>
+					<setattribute xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@visible='{showonlydescription}']/sprite[@name='backgroundMain']" name="width">1060</setattribute>
+					<setattribute xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@visible='{showonlydescription}']/label[@name='descriptionText']" name="width">1044</setattribute>
+					<setattribute xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@visible='{showstatanddescription}'][@name='description']" name="width">1057</setattribute>
+					<setattribute xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@visible='{showstatanddescription}'][@name='description']/sprite[@name='backgroundMain']" name="width">1060</setattribute>
+					<setattribute xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@visible='{showstatanddescription}'][@name='description']/rect[@visible='{showdescription}']/label[@name='descriptionText']" name="width">1044</setattribute>
+					<setattribute xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@visible='{showstatanddescription}'][@name='description']/rect[@visible='{showstats}']" name="width">1057</setattribute>
+					<setattribute xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@visible='{showstatanddescription}'][@name='description']/rect[@visible='{showstats}']/rect[1]" name="width">1060</setattribute>
+					<setattribute xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@visible='{showstatanddescription}'][@name='description']/rect[@visible='{showstats}']/rect[1]/sprite[@depth='8']" name="width">1060</setattribute>
+					<setattribute xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@visible='{showstatanddescription}'][@name='description']/rect[@visible='{showstats}']/rect[1]/sprite[@depth='1']" name="width">1060</setattribute>
+					<setattribute xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@visible='{showstatanddescription}'][@name='description']/rect[@visible='{showstats}']/rect[1]/label[1]" name="width">1040</setattribute>
+					<setattribute xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@visible='{showstatanddescription}'][@name='description']/rect[@visible='{showstats}']/rect[1]/label[2]" name="width">1040</setattribute>
+					<setattribute xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@visible='{showstatanddescription}'][@name='description']/rect[@visible='{showstats}']/rect[2]" name="width">1060</setattribute>
+					<setattribute xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@visible='{showstatanddescription}'][@name='description']/rect[@visible='{showstats}']/rect[2]/sprite[@depth='8']" name="width">1060</setattribute>
+					<setattribute xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@visible='{showstatanddescription}'][@name='description']/rect[@visible='{showstats}']/rect[2]/sprite[@depth='1']" name="width">1060</setattribute>
+					<setattribute xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@visible='{showstatanddescription}'][@name='description']/rect[@visible='{showstats}']/rect[2]/label[1]" name="width">1040</setattribute>
+					<setattribute xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@visible='{showstatanddescription}'][@name='description']/rect[@visible='{showstats}']/rect[2]/label[2]" name="width">1040</setattribute>
+					<setattribute xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@visible='{showstatanddescription}'][@name='description']/rect[@visible='{showstats}']/rect[3]" name="width">1060</setattribute>
+					<setattribute xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@visible='{showstatanddescription}'][@name='description']/rect[@visible='{showstats}']/rect[3]/sprite[@depth='8']" name="width">1060</setattribute>
+					<setattribute xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@visible='{showstatanddescription}'][@name='description']/rect[@visible='{showstats}']/rect[3]/sprite[@depth='1']" name="width">1060</setattribute>
+					<setattribute xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@visible='{showstatanddescription}'][@name='description']/rect[@visible='{showstats}']/rect[3]/label[1]" name="width">1040</setattribute>
+					<setattribute xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@visible='{showstatanddescription}'][@name='description']/rect[@visible='{showstats}']/rect[3]/label[2]" name="width">1040</setattribute>
+					<setattribute xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@visible='{showstatanddescription}'][@name='description']/rect[@visible='{showstats}']/rect[4]" name="width">1060</setattribute>
+					<setattribute xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@visible='{showstatanddescription}'][@name='description']/rect[@visible='{showstats}']/rect[4]/sprite[@depth='8']" name="width">1060</setattribute>
+					<setattribute xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@visible='{showstatanddescription}'][@name='description']/rect[@visible='{showstats}']/rect[4]/sprite[@depth='1']" name="width">1060</setattribute>
+					<setattribute xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@visible='{showstatanddescription}'][@name='description']/rect[@visible='{showstats}']/rect[4]/label[1]" name="width">1040</setattribute>
+					<setattribute xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@visible='{showstatanddescription}'][@name='description']/rect[@visible='{showstats}']/rect[4]/label[2]" name="width">1040</setattribute>
+					<setattribute xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@visible='{showstatanddescription}'][@name='description']/rect[@visible='{showstats}']/rect[5]" name="width">1060</setattribute>
+					<setattribute xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@visible='{showstatanddescription}'][@name='description']/rect[@visible='{showstats}']/rect[5]/sprite[@depth='8']" name="width">1060</setattribute>
+					<setattribute xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@visible='{showstatanddescription}'][@name='description']/rect[@visible='{showstats}']/rect[5]/sprite[@depth='1']" name="width">1060</setattribute>
+					<setattribute xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@visible='{showstatanddescription}'][@name='description']/rect[@visible='{showstats}']/rect[5]/label[1]" name="width">1040</setattribute>
+					<setattribute xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@visible='{showstatanddescription}'][@name='description']/rect[@visible='{showstats}']/rect[5]/label[2]" name="width">1040</setattribute>
+					<setattribute xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@visible='{showstatanddescription}'][@name='description']/rect[@visible='{showstats}']/rect[6]" name="width">1060</setattribute>
+					<setattribute xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@visible='{showstatanddescription}'][@name='description']/rect[@visible='{showstats}']/rect[6]/sprite[@depth='8']" name="width">1060</setattribute>
+					<setattribute xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@visible='{showstatanddescription}'][@name='description']/rect[@visible='{showstats}']/rect[6]/sprite[@depth='1']" name="width">1060</setattribute>
+					<setattribute xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@visible='{showstatanddescription}'][@name='description']/rect[@visible='{showstats}']/rect[6]/label[1]" name="width">1040</setattribute>
+					<setattribute xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@visible='{showstatanddescription}'][@name='description']/rect[@visible='{showstats}']/rect[6]/label[2]" name="width">1040</setattribute>
+					<setattribute xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@visible='{showstatanddescription}'][@name='description']/rect[@visible='{showstats}']/rect[7]" name="width">1060</setattribute>
+					<setattribute xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@visible='{showstatanddescription}'][@name='description']/rect[@visible='{showstats}']/rect[7]/sprite[@depth='8']" name="width">1060</setattribute>
+					<setattribute xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@visible='{showstatanddescription}'][@name='description']/rect[@visible='{showstats}']/rect[7]/sprite[@depth='1']" name="width">1060</setattribute>
+					<setattribute xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@visible='{showstatanddescription}'][@name='description']/rect[@visible='{showstats}']/rect[7]/label[1]" name="width">1040</setattribute>
+					<setattribute xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@visible='{showstatanddescription}'][@name='description']/rect[@visible='{showstats}']/rect[7]/label[2]" name="width">1040</setattribute>
+					<setattribute xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@visible='{iscomparing}']" name="width">1057</setattribute>
+					<setattribute xpath="/windows/window[@name='itemInfoPanel']/rect[@name='header']/label[@pivot='topright']" name="pos">1179,-8</setattribute>
+					<setattribute xpath="/windows/window[@name='itemInfoPanel']/rect[@name='header']/sprite[@name='costIcon']" name="pos">1182,-10</setattribute>
+					<!-- Mod slot row: 17 slots of 62px fill the 1054px row edge to edge. Empty slots show as empty boxes, like vanilla. -->
+					<setattribute xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/grid[@name='parts']" name="cols">17</setattribute>
+					<setattribute xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/grid[@name='parts']" name="cell_width">62</setattribute>
+					<setattribute xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/grid[@name='parts']" name="cell_height">62</setattribute>
+					<setattribute xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/grid[@name='parts']/item_stack" name="cell_size">62</setattribute>
+
+					<!-- Crafting inspect panel (crafting menu and every workstation). Tabs, description, ingredients, and unlocked by grow 564. -->
+					<setattribute xpath="/windows/window[@name='craftingInfoPanel']" name="width">1210</setattribute>
+					<setattribute xpath="/windows/window[@name='craftingInfoPanel']/rect[@name='contentCraftingInfo']/sprite[@depth='5']" name="width">1210</setattribute>
+					<setattribute xpath="/windows/window[@name='craftingInfoPanel']/rect[@name='contentCraftingInfo']/rect[@name='searchControls']" name="width">1057</setattribute>
+					<setattribute xpath="/windows/window[@name='craftingInfoPanel']/rect[@name='contentCraftingInfo']/rect[@name='searchControls']/sprite" name="width">1057</setattribute>
+					<setattribute xpath="/windows/window[@name='craftingInfoPanel']/rect[@name='contentCraftingInfo']/rect[@name='description']" name="width">1057</setattribute>
+					<setattribute xpath="/windows/window[@name='craftingInfoPanel']/rect[@name='contentCraftingInfo']/rect[@name='description']/sprite[@name='backgroundMain']" name="width">1060</setattribute>
+					<setattribute xpath="/windows/window[@name='craftingInfoPanel']/rect[@name='contentCraftingInfo']/rect[@name='description']/rect" name="width">1057</setattribute>
+					<setattribute xpath="/windows/window[@name='craftingInfoPanel']/rect[@name='contentCraftingInfo']/rect[@name='description']/rect/sprite[@depth='1']" name="width">1057</setattribute>
+					<setattribute xpath="/windows/window[@name='craftingInfoPanel']/rect[@name='contentCraftingInfo']/rect[@name='description']/rect/label[@name='descriptionText']" name="width">1044</setattribute>
+					<setattribute xpath="/windows/window[@name='craftingInfoPanel']/rect[@name='contentCraftingInfo']/rect[@name='ingredients']" name="width">1057</setattribute>
+					<setattribute xpath="/windows/window[@name='craftingInfoPanel']/rect[@name='contentCraftingInfo']/rect[@name='ingredients']/grid" name="width">1057</setattribute>
+					<setattribute xpath="/windows/window[@name='craftingInfoPanel']/rect[@name='contentCraftingInfo']/rect[@name='ingredients']/grid" name="cell_width">1057</setattribute>
+					<setattribute xpath="/windows/window[@name='craftingInfoPanel']/rect[@name='contentCraftingInfo']/rect[@name='unlockedBy']" name="width">1057</setattribute>
+					<setattribute xpath="/windows/window[@name='craftingInfoPanel']/rect[@name='contentCraftingInfo']/rect[@name='unlockedBy']/grid" name="width">1057</setattribute>
+					<setattribute xpath="/windows/window[@name='craftingInfoPanel']/rect[@name='contentCraftingInfo']/rect[@name='unlockedBy']/grid" name="cell_width">1057</setattribute>
+
+					<!-- Buff inspect panel (character screen). Status and description grow 564. -->
+					<setattribute xpath="/windows/window[@name='buffInfoPanel']" name="width">1210</setattribute>
+					<setattribute xpath="/windows/window[@name='buffInfoPanel']/rect[@name='header']/label[@name='status']" name="width">1202</setattribute>
+					<setattribute xpath="/windows/window[@name='buffInfoPanel']/rect[@name='contentBuffInfo']/rect/sprite[@depth='5']" name="width">1210</setattribute>
+					<setattribute xpath="/windows/window[@name='buffInfoPanel']/rect[@name='contentBuffInfo']/rect/rect[@name='description']" name="width">1057</setattribute>
+					<setattribute xpath="/windows/window[@name='buffInfoPanel']/rect[@name='contentBuffInfo']/rect/rect[@name='description']/sprite[@name='backgroundMain']" name="width">1060</setattribute>
+					<setattribute xpath="/windows/window[@name='buffInfoPanel']/rect[@name='contentBuffInfo']/rect/rect[@name='description']/rect/label[@name='descriptionText']" name="width">1044</setattribute>
+
+					<!-- Trader service inspect panel. No Scroll leaves it at vanilla 603, so it grows 607. Price and coin line up with the bag coin at 1182. -->
+					<setattribute xpath="/windows/window[@name='serviceInfoPanel']" name="width">1210</setattribute>
+					<setattribute xpath="/windows/window[@name='serviceInfoPanel']/rect[@name='header']/label[@text='{pricelabel} {servicecost}']" name="pos">955,-8</setattribute>
+					<setattribute xpath="/windows/window[@name='serviceInfoPanel']/rect[@name='header']/sprite[@name='costIcon']" name="pos">1182,-10</setattribute>
+					<setattribute xpath="/windows/window[@name='serviceInfoPanel']/rect[@name='contentInfo']/sprite[@depth='5'][@name='backgroundMain']" name="width">1210</setattribute>
+					<setattribute xpath="/windows/window[@name='serviceInfoPanel']/rect[@name='contentInfo']/rect[@name='description'][@pos='153,0']" name="width">1054</setattribute>
+					<setattribute xpath="/windows/window[@name='serviceInfoPanel']/rect[@name='contentInfo']/rect[@name='description'][@pos='153,0']/sprite[@name='backgroundMain']" name="width">1060</setattribute>
+					<setattribute xpath="/windows/window[@name='serviceInfoPanel']/rect[@name='contentInfo']/rect[@name='description'][@pos='153,-200']" name="width">1054</setattribute>
+					<setattribute xpath="/windows/window[@name='serviceInfoPanel']/rect[@name='contentInfo']/rect[@name='description'][@pos='153,-200']/sprite[@name='backgroundMain']" name="width">1060</setattribute>
+					<setattribute xpath="/windows/window[@name='serviceInfoPanel']/rect[@name='contentInfo']/rect[@name='description'][@pos='153,-200']/label[@name='descriptionText']" name="width">1047</setattribute>
+
+				</else>
+			</conditional>
+		</if>
+	</conditional>
+
+</AGF-Backpack192>

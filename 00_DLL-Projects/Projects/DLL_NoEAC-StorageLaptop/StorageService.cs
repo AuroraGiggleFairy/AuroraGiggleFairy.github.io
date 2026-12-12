@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 
+// Storage Laptop server service: finds storage in reach and claims or releases it safely.
 namespace StorageLaptop
 {
 	public sealed class StorageRow
@@ -15,6 +17,8 @@ namespace StorageLaptop
 		public Vector3i ChestPos;
 		public string ChestBlock;
 		public int Distance;
+		public int Slot = -1;
+		public ItemValue Display;
 	}
 
 	public static class StorageService
@@ -23,12 +27,17 @@ namespace StorageLaptop
 		public const byte StatusBagFull = 1;
 		public const byte StatusNoPower = 2;
 		public const byte StatusInUse = 3;
+		public const byte StatusTooFar = 4;
+		public const byte StatusWait = 5;
+
+		// Far enough for a player standing at the laptop, including a lagging dedicated-server position.
+		public const float MaxUseDistance = 16f;
 
 		private static readonly Dictionary<Vector3i, int> occupants = new Dictionary<Vector3i, int>();
+		private static readonly Dictionary<int, List<Delivery>> deliveries = new Dictionary<int, List<Delivery>>();
+		private static readonly FastTags<TagGroup.Global> LandClaimTag = FastTags<TagGroup.Global>.Parse("landclaim");
 
-		private const int YMin = 0;
-		private const int YMax = 253;
-		private static readonly FastTags<TagGroup.Global> CartTag = FastTags<TagGroup.Global>.Parse("sortingcart");
+		private const int MaxPendingDeliveries = 3;
 
 		private struct SlotRef
 		{
@@ -37,14 +46,40 @@ namespace StorageLaptop
 			public int Slot;
 			public Vector3i Pos;
 			public int Distance;
-			public bool Locked;
 			public ItemStack Stack;
+		}
+
+		private struct ContainerRef
+		{
+			public TileEntity Tile;
+			public TEFeatureStorage Storage;
+			public Vector3i Pos;
+			public int Distance;
+			public bool InUse;
+		}
+
+		private sealed class Delivery
+		{
+			public int RequestId;
+			public Vector3i Origin;
+			public List<ItemStack> Items;
 		}
 
 		public static bool IsServer()
 		{
 			ConnectionManager manager = SingletonMonoBehaviour<ConnectionManager>.Instance;
 			return manager != null && manager.IsServer;
+		}
+
+		public static bool WithinReach(EntityPlayer player, Vector3i origin)
+		{
+			if (player == null)
+			{
+				return false;
+			}
+
+			Vector3 center = origin.ToVector3() + new Vector3(0.5f, 0.5f, 0.5f);
+			return (player.position - center).sqrMagnitude <= MaxUseDistance * MaxUseDistance;
 		}
 
 		public static bool TryClaim(World world, Vector3i pos, int entityId)
@@ -114,92 +149,141 @@ namespace StorageLaptop
 				occupants.Remove(drop[i]);
 				SetBusy(world, drop[i], false);
 			}
-		}
 
-		private static bool IsOnline(World world, int entityId)
-		{
-			return world != null && entityId >= 0 && world.GetEntity(entityId) != null;
-		}
-
-		private static void SetBusy(World world, Vector3i pos, bool busy)
-		{
-			if (world?.GetTileEntity(pos) is TileEntity tile)
+			// The client is gone, so a delivery it never confirmed goes back into storage.
+			if (deliveries.TryGetValue(entityId, out List<Delivery> pending))
 			{
-				tile.SetUserAccessing(busy);
+				deliveries.Remove(entityId);
+				EntityPlayer player = world != null ? world.GetEntity(entityId) as EntityPlayer : null;
+				for (int i = 0; i < pending.Count; i++)
+				{
+					PutBack(world, pending[i].Origin, player, pending[i].Items);
+				}
 			}
 		}
 
-		public static List<StorageRow> Scan(World world, Vector3i origin, EntityPlayer player)
+		public static int PendingCount(int entityId)
 		{
+			return deliveries.TryGetValue(entityId, out List<Delivery> pending) ? pending.Count : 0;
+		}
+
+		public static bool DeliveryBusy(int entityId)
+		{
+			return PendingCount(entityId) >= MaxPendingDeliveries;
+		}
+
+		public static void HoldDelivery(int entityId, int requestId, Vector3i origin, List<ItemStack> items)
+		{
+			if (entityId < 0 || items == null || items.Count == 0)
+			{
+				return;
+			}
+
+			if (!deliveries.TryGetValue(entityId, out List<Delivery> pending))
+			{
+				pending = new List<Delivery>();
+				deliveries[entityId] = pending;
+			}
+
+			var copy = new List<ItemStack>(items.Count);
+			for (int i = 0; i < items.Count; i++)
+			{
+				if (items[i] != null && !items[i].IsEmpty())
+				{
+					copy.Add(items[i].Clone());
+				}
+			}
+
+			if (copy.Count == 0)
+			{
+				return;
+			}
+
+			pending.Add(new Delivery
+			{
+				RequestId = requestId,
+				Origin = origin,
+				Items = copy
+			});
+		}
+
+		public static void AckDelivery(World world, EntityPlayer player, int requestId, ItemStack[] leftovers)
+		{
+			if (player == null || !deliveries.TryGetValue(player.entityId, out List<Delivery> pending))
+			{
+				return;
+			}
+
+			Delivery held = null;
+			for (int i = 0; i < pending.Count; i++)
+			{
+				if (pending[i].RequestId == requestId)
+				{
+					held = pending[i];
+					pending.RemoveAt(i);
+					break;
+				}
+			}
+
+			if (pending.Count == 0)
+			{
+				deliveries.Remove(player.entityId);
+			}
+
+			if (held == null)
+			{
+				return;
+			}
+
+			PutBack(world, held.Origin, player, TakeMatching(held.Items, leftovers));
+		}
+
+		public static List<StorageRow> Scan(World world, Vector3i origin, EntityPlayer player, out int accessible, out int owned)
+		{
+			accessible = 0;
+			owned = 0;
 			var rows = new List<StorageRow>();
 			if (world == null || player == null || !TryGetBounds(origin, out Vector3i min, out Vector3i max, out List<Vector3i> claims))
 			{
 				return rows;
 			}
 
-			List<SlotRef> slots = Collect(world, origin, min, max, claims, player);
-			Console.WriteLine("[StorageLaptop] Scan slots=" + slots.Count);
+			List<ContainerRef> containers = FindContainers(world, origin, min, max, claims, player);
 			var groups = new Dictionary<string, StorageRow>();
-			foreach (SlotRef slot in slots)
+			for (int c = 0; c < containers.Count; c++)
 			{
-				ItemStack stack = slot.Stack;
-				if (StackAccess.Value(stack)?.ItemClass == null)
+				ContainerRef container = containers[c];
+				owned++;
+				if (container.InUse)
 				{
 					continue;
 				}
 
-				string name = StackAccess.Value(stack).ItemClass.GetItemName();
-				int quality = StackAccess.Value(stack).Quality;
-				ItemClass itemClass = StackAccess.Value(stack).ItemClass;
-				bool showBar = itemClass != null && itemClass.ShowQualityBar;
-				float durability = 1f;
-				if (showBar && StackAccess.Value(stack).MaxUseTimesUI > 0)
+				accessible++;
+				ItemStack[] items = StorageAccess.Items(container.Storage);
+				if (items == null)
 				{
-					durability = Mathf.Clamp01((StackAccess.Value(stack).MaxUseTimes - StackAccess.Value(stack).UseTimes) / StackAccess.Value(stack).MaxUseTimesUI);
-				}
-				string key = slot.Locked
-					? name + "|" + quality + "|L|" + slot.Pos.x + "," + slot.Pos.y + "," + slot.Pos.z
-					: name + "|" + quality + "|U";
-				if (!groups.TryGetValue(key, out StorageRow row))
-				{
-					row = new StorageRow
-					{
-						ItemName = name,
-						Quality = quality,
-						Locked = slot.Locked,
-						HasDurability = showBar,
-						DurabilityFill = durability,
-						ChestPos = slot.Locked ? slot.Pos : Vector3i.zero,
-						ChestBlock = slot.Locked ? slot.Tile.blockValue.Block.GetBlockName() : string.Empty,
-						Distance = slot.Distance
-					};
-					groups[key] = row;
-					rows.Add(row);
+					continue;
 				}
 
-				if (showBar)
+				for (int i = 0; i < items.Length; i++)
 				{
-					if (!row.HasDurability || durability < row.DurabilityFill)
+					if (!TryRead(items[i], out ItemValue value, out int count))
 					{
-						row.DurabilityFill = durability;
+						continue;
 					}
 
-					row.HasDurability = true;
-				}
-
-				row.Count += StackAccess.Count(stack);
-				if (slot.Distance < row.Distance)
-				{
-					row.Distance = slot.Distance;
+					AddRow(rows, groups, container, i, value, count);
 				}
 			}
 
 			return rows;
 		}
 
-		public static byte Pull(World world, Vector3i origin, EntityPlayer player, string itemName, int quality, bool locked, Vector3i chestPos, bool takeAll, int amount)
+		public static byte Pull(World world, Vector3i origin, EntityPlayer player, string itemName, int quality, Vector3i chestPos, int slot, int amount, out List<ItemStack> grants)
 		{
-			if (world == null || player?.bag == null || string.IsNullOrEmpty(itemName))
+			grants = new List<ItemStack>();
+			if (world == null || player == null || string.IsNullOrEmpty(itemName))
 			{
 				return StatusOk;
 			}
@@ -214,68 +298,53 @@ namespace StorageLaptop
 				return StatusOk;
 			}
 
-			int want = takeAll && !locked ? int.MaxValue : Math.Max(1, amount);
+			int want = Math.Max(1, Math.Min(amount, 100000));
 			List<SlotRef> slots = Collect(world, origin, min, max, claims, player);
-			slots.Sort((a, b) => a.Distance.CompareTo(b.Distance));
-			int moved = 0;
-			bool hadMatch = false;
-			foreach (SlotRef slot in slots)
+			slots.Sort((a, b) =>
 			{
-				if (want <= 0)
+				int byDistance = a.Distance.CompareTo(b.Distance);
+				return byDistance != 0 ? byDistance : a.Slot.CompareTo(b.Slot);
+			});
+
+			for (int i = 0; i < slots.Count && want > 0; i++)
+			{
+				SlotRef found = slots[i];
+				if (!TryRead(found.Stack, out ItemValue value, out int count))
+				{
+					continue;
+				}
+
+				if (!string.Equals(value.ItemClass.GetItemName(), itemName, StringComparison.Ordinal) || value.Quality != quality)
+				{
+					continue;
+				}
+
+				if (slot >= 0)
+				{
+					if (found.Slot != slot || found.Pos != chestPos)
+					{
+						continue;
+					}
+				}
+				else if (!IsPlainStack(value))
+				{
+					continue;
+				}
+
+				int take = Math.Min(want, count);
+				grants.Add(new ItemStack(value.Clone(), take));
+				ApplyCount(found, count - take);
+				want -= take;
+				if (slot >= 0)
 				{
 					break;
 				}
-
-				if (slot.Locked != locked)
-				{
-					continue;
-				}
-
-				if (locked && slot.Pos != chestPos)
-				{
-					continue;
-				}
-
-				ItemStack stack = slot.Stack;
-				if (StackAccess.Value(stack)?.ItemClass == null || StackAccess.Count(stack) <= 0)
-				{
-					continue;
-				}
-
-				if (!string.Equals(StackAccess.Value(stack).ItemClass.GetItemName(), itemName, StringComparison.Ordinal) || StackAccess.Value(stack).Quality != quality)
-				{
-					continue;
-				}
-
-				hadMatch = true;
-				int take = Math.Min(want, StackAccess.Count(stack));
-				int gave = GiveToBag(player, StackAccess.Value(stack), take);
-				if (gave <= 0)
-				{
-					break;
-				}
-
-				StackAccess.SetCount(stack, StackAccess.Count(stack) - (gave));
-				if (StackAccess.Count(stack) <= 0)
-				{
-					StorageAccess.Items(slot.Storage)[slot.Slot] = ItemStack.Empty.Clone();
-				}
-
-				slot.Storage.UpdateSlot(slot.Slot, StorageAccess.Items(slot.Storage)[slot.Slot]);
-				Mark(slot.Tile, slot.Storage);
-				moved += gave;
-				want -= gave;
-			}
-
-			if (moved <= 0 && hadMatch)
-			{
-				return StatusBagFull;
 			}
 
 			return StatusOk;
 		}
 
-		public static byte Consume(World world, Vector3i origin, EntityPlayer player, string itemName, int quality, bool locked, Vector3i chestPos, int amount)
+		public static byte Consume(World world, Vector3i origin, EntityPlayer player, string itemName, int quality, Vector3i chestPos, int slot, int amount)
 		{
 			if (world == null || player == null || string.IsNullOrEmpty(itemName))
 			{
@@ -292,117 +361,449 @@ namespace StorageLaptop
 				return StatusOk;
 			}
 
-			int want = Math.Max(1, amount);
+			int want = Math.Max(1, Math.Min(amount, 100000));
 			List<SlotRef> slots = Collect(world, origin, min, max, claims, player);
-			slots.Sort((a, b) => a.Distance.CompareTo(b.Distance));
-			foreach (SlotRef slot in slots)
+			slots.Sort((a, b) =>
 			{
-				if (want <= 0)
+				int byDistance = a.Distance.CompareTo(b.Distance);
+				return byDistance != 0 ? byDistance : a.Slot.CompareTo(b.Slot);
+			});
+
+			for (int i = 0; i < slots.Count && want > 0; i++)
+			{
+				SlotRef found = slots[i];
+				if (!TryRead(found.Stack, out ItemValue value, out int count))
+				{
+					continue;
+				}
+
+				if (!string.Equals(value.ItemClass.GetItemName(), itemName, StringComparison.Ordinal) || value.Quality != quality)
+				{
+					continue;
+				}
+
+				if (slot >= 0)
+				{
+					if (found.Slot != slot || found.Pos != chestPos)
+					{
+						continue;
+					}
+				}
+				else if (!IsPlainStack(value))
+				{
+					continue;
+				}
+
+				int take = Math.Min(want, count);
+				ApplyCount(found, count - take);
+				want -= take;
+				if (slot >= 0)
 				{
 					break;
 				}
-
-				if (slot.Locked != locked || (locked && slot.Pos != chestPos))
-				{
-					continue;
-				}
-
-				ItemStack stack = slot.Stack;
-				if (StackAccess.Value(stack)?.ItemClass == null || StackAccess.Count(stack) <= 0)
-				{
-					continue;
-				}
-
-				if (!string.Equals(StackAccess.Value(stack).ItemClass.GetItemName(), itemName, StringComparison.Ordinal) || StackAccess.Value(stack).Quality != quality)
-				{
-					continue;
-				}
-
-				int take = Math.Min(want, StackAccess.Count(stack));
-				StackAccess.SetCount(stack, StackAccess.Count(stack) - take);
-				if (StackAccess.Count(stack) <= 0)
-				{
-					StorageAccess.Items(slot.Storage)[slot.Slot] = ItemStack.Empty.Clone();
-				}
-
-				slot.Storage.UpdateSlot(slot.Slot, StorageAccess.Items(slot.Storage)[slot.Slot]);
-				Mark(slot.Tile, slot.Storage);
-				want -= take;
 			}
 
 			return StatusOk;
 		}
 
-		private static int GiveToBag(EntityPlayer player, ItemValue sourceValue, int count)
+		private static void AddRow(List<StorageRow> rows, Dictionary<string, StorageRow> groups, ContainerRef container, int slot, ItemValue value, int count)
 		{
-			if (count <= 0 || sourceValue == null)
+			ItemClass itemClass = value.ItemClass;
+			string name = itemClass.GetItemName();
+			bool plain = IsPlainStack(value);
+			string key = plain
+				? name + "|" + value.Quality
+				: name + "|" + value.Quality + "|" + container.Pos.x + "," + container.Pos.y + "," + container.Pos.z + "|" + slot;
+
+			bool showBar = itemClass.ShowQualityBar;
+			float durability = 1f;
+			if (showBar && value.MaxUseTimesUI > 0f)
 			{
-				return 0;
+				durability = Mathf.Clamp01((value.MaxUseTimes - value.UseTimes) / value.MaxUseTimesUI);
 			}
 
-			ItemStack[] slots = StorageAccess.BagSlots(player.bag);
-			if (slots == null)
+			if (!groups.TryGetValue(key, out StorageRow row))
 			{
-				return 0;
+				row = new StorageRow
+				{
+					ItemName = name,
+					Quality = value.Quality,
+					HasDurability = showBar,
+					DurabilityFill = durability,
+					ChestPos = plain ? Vector3i.zero : container.Pos,
+					ChestBlock = string.Empty,
+					Distance = container.Distance,
+					Slot = plain ? -1 : slot,
+					Display = plain ? null : value.Clone()
+				};
+				groups[key] = row;
+				rows.Add(row);
 			}
 
-			ItemValue iv = sourceValue.Clone();
-			int max = iv.ItemClass != null ? iv.ItemClass.Stacknumber.Value : 1;
+			row.Count += count;
+			if (container.Distance < row.Distance)
+			{
+				row.Distance = container.Distance;
+			}
+		}
+
+		private static bool TryRead(ItemStack stack, out ItemValue value, out int count)
+		{
+			value = stack?.itemValue;
+			count = stack == null ? 0 : stack.count;
+			return value?.ItemClass != null && count > 0 && !stack.IsEmpty();
+		}
+
+		private static void ApplyCount(SlotRef slot, int remaining)
+		{
+			ItemStack[] items = StorageAccess.Items(slot.Storage);
+			if (items == null || slot.Slot < 0 || slot.Slot >= items.Length)
+			{
+				return;
+			}
+
+			if (remaining <= 0)
+			{
+				items[slot.Slot] = ItemStack.Empty.Clone();
+			}
+			else
+			{
+				items[slot.Slot].count = remaining;
+			}
+
+			slot.Storage.UpdateSlot(slot.Slot, items[slot.Slot]);
+			Mark(slot.Tile, slot.Storage);
+		}
+
+		private static List<ItemStack> TakeMatching(List<ItemStack> held, ItemStack[] claimed)
+		{
+			var returning = new List<ItemStack>();
+			if (held == null || claimed == null || claimed.Length == 0)
+			{
+				return returning;
+			}
+
+			var pool = new List<ItemStack>(held.Count);
+			for (int i = 0; i < held.Count; i++)
+			{
+				if (held[i] != null && !held[i].IsEmpty())
+				{
+					pool.Add(held[i].Clone());
+				}
+			}
+
+			for (int c = 0; c < claimed.Length; c++)
+			{
+				ItemStack claim = claimed[c];
+				if (claim == null || claim.IsEmpty() || claim.itemValue == null)
+				{
+					continue;
+				}
+
+				int need = claim.count;
+				for (int i = 0; i < pool.Count && need > 0; i++)
+				{
+					ItemStack have = pool[i];
+					if (have == null || have.IsEmpty() || have.itemValue == null)
+					{
+						continue;
+					}
+
+					if (have.itemValue.type != claim.itemValue.type || have.itemValue.Quality != claim.itemValue.Quality)
+					{
+						continue;
+					}
+
+					int take = Math.Min(need, have.count);
+					returning.Add(new ItemStack(have.itemValue.Clone(), take));
+					have.count -= take;
+					need -= take;
+				}
+			}
+
+			return returning;
+		}
+
+		private static void PutBack(World world, Vector3i origin, EntityPlayer player, List<ItemStack> stacks)
+		{
+			if (stacks == null || stacks.Count == 0)
+			{
+				return;
+			}
+
+			List<ContainerRef> containers = null;
+			if (world != null && TryGetBounds(origin, out Vector3i min, out Vector3i max, out List<Vector3i> claims))
+			{
+				containers = FindContainers(world, origin, min, max, claims, player);
+			}
+
+			for (int i = 0; i < stacks.Count; i++)
+			{
+				ItemStack stack = stacks[i] == null ? ItemStack.Empty.Clone() : stacks[i].Clone();
+				if (stack.IsEmpty())
+				{
+					continue;
+				}
+
+				if (containers != null)
+				{
+					Deposit(containers, stack);
+				}
+
+				if (!stack.IsEmpty())
+				{
+					Drop(player, origin, stack);
+				}
+			}
+		}
+
+		private static void Deposit(List<ContainerRef> containers, ItemStack stack)
+		{
+			ItemClass itemClass = stack.itemValue?.ItemClass;
+			int max = itemClass != null ? itemClass.Stacknumber.Value : 1;
 			if (max < 1)
 			{
 				max = 1;
 			}
 
-			int moved = 0;
-			int want = count;
-			for (int i = 0; i < slots.Length && want > 0; i++)
+			if (IsPlainStack(stack.itemValue))
 			{
-				if (IsBagLocked(player.bag, i) || slots[i] == null || slots[i].IsEmpty())
+				for (int c = 0; c < containers.Count && stack.count > 0; c++)
+				{
+					MergeInto(containers[c], stack, max);
+				}
+			}
+
+			for (int c = 0; c < containers.Count && stack.count > 0; c++)
+			{
+				PlaceIntoEmpty(containers[c], stack, max);
+			}
+		}
+
+		private static void MergeInto(ContainerRef container, ItemStack stack, int max)
+		{
+			if (container.InUse)
+			{
+				return;
+			}
+
+			ItemStack[] items = StorageAccess.Items(container.Storage);
+			if (items == null)
+			{
+				return;
+			}
+
+			bool changed = false;
+			for (int i = 0; i < items.Length && stack.count > 0; i++)
+			{
+				if (StorageAccess.SlotLocked(container.Storage, i) || items[i] == null || items[i].IsEmpty() || items[i].itemValue == null)
 				{
 					continue;
 				}
 
-				if (StackAccess.Value(slots[i]).type != iv.type || StackAccess.Value(slots[i]).Quality != iv.Quality)
+				if (items[i].itemValue.type != stack.itemValue.type || items[i].itemValue.Quality != stack.itemValue.Quality || !IsPlainStack(items[i].itemValue))
 				{
 					continue;
 				}
 
-				int space = max - StackAccess.Count(slots[i]);
+				int space = max - items[i].count;
 				if (space <= 0)
 				{
 					continue;
 				}
 
-				int add = Math.Min(space, want);
-				StackAccess.SetCount(slots[i], StackAccess.Count(slots[i]) + (add));
-				want -= add;
-				moved += add;
+				int add = Math.Min(space, stack.count);
+				items[i].count += add;
+				stack.count -= add;
+				container.Storage.UpdateSlot(i, items[i]);
+				changed = true;
 			}
 
-			for (int i = 0; i < slots.Length && want > 0; i++)
+			if (changed)
 			{
-				if (IsBagLocked(player.bag, i) || (slots[i] != null && !slots[i].IsEmpty()))
+				Mark(container.Tile, container.Storage);
+			}
+		}
+
+		private static void PlaceIntoEmpty(ContainerRef container, ItemStack stack, int max)
+		{
+			if (container.InUse)
+			{
+				return;
+			}
+
+			ItemStack[] items = StorageAccess.Items(container.Storage);
+			if (items == null)
+			{
+				return;
+			}
+
+			bool changed = false;
+			for (int i = 0; i < items.Length && stack.count > 0; i++)
+			{
+				if (StorageAccess.SlotLocked(container.Storage, i) || (items[i] != null && !items[i].IsEmpty()))
 				{
 					continue;
 				}
 
-				int add = Math.Min(max, want);
-				slots[i] = new ItemStack(iv.Clone(), add);
-				want -= add;
-				moved += add;
+				int add = Math.Min(max, stack.count);
+				items[i] = new ItemStack(stack.itemValue.Clone(), add);
+				stack.count -= add;
+				container.Storage.UpdateSlot(i, items[i]);
+				changed = true;
 			}
 
-			if (moved > 0)
+			if (changed)
 			{
-				StorageAccess.SetBagSlots(player.bag, slots);
+				Mark(container.Tile, container.Storage);
+			}
+		}
+
+		private static void Drop(EntityPlayer player, Vector3i origin, ItemStack stack)
+		{
+			if (stack == null || stack.IsEmpty() || GameManager.Instance == null)
+			{
+				return;
 			}
 
-			return moved;
+			Vector3 pos = player != null ? player.GetPosition() : origin.ToVector3() + new Vector3(0.5f, 1f, 0.5f);
+			int entityId = player != null ? player.entityId : -1;
+			GameManager.Instance.ItemDropServer(stack, pos, Vector3.zero, entityId, 120f, false);
+		}
+
+		private static bool IsPlainStack(ItemValue value)
+		{
+			ItemClass itemClass = value?.ItemClass;
+			if (itemClass == null || itemClass.ShowQualityBar || itemClass.Stacknumber.Value <= 1 || value.UseTimes > 0.001f)
+			{
+				return false;
+			}
+
+			if (HasAnyMod(value))
+			{
+				return false;
+			}
+
+			return true;
+		}
+
+		private static bool HasAnyMod(ItemValue value)
+		{
+			GameVersion.Initialize();
+			return GameVersion.UseV33 ? HasAnyModV33(value) : HasAnyModV32(value);
+		}
+
+		[MethodImpl(MethodImplOptions.NoInlining)]
+		private static bool HasAnyModV33(ItemValue value)
+		{
+			int count = value.ModificationCount;
+			for (int i = 0; i < count; i++)
+			{
+				ItemValue mod = value.GetModification(i);
+				if (mod != null && !mod.IsEmpty())
+				{
+					return true;
+				}
+			}
+
+			int cosmetics = value.CosmeticModCount;
+			for (int i = 0; i < cosmetics; i++)
+			{
+				ItemValue mod = value.GetCosmeticMod(i);
+				if (mod != null && !mod.IsEmpty())
+				{
+					return true;
+				}
+			}
+
+			return false;
+		}
+
+		private static bool HasAnyModV32(ItemValue value)
+		{
+			return HasModArray(value, "Modifications") || HasModArray(value, "CosmeticMods");
+		}
+
+		private static bool HasModArray(ItemValue value, string fieldName)
+		{
+			return GameVersion.Member(typeof(ItemValue), value, fieldName) is ItemValue[] mods && HasMods(mods);
+		}
+
+		private static bool HasMods(ItemValue[] mods)
+		{
+			if (mods == null)
+			{
+				return false;
+			}
+
+			for (int i = 0; i < mods.Length; i++)
+			{
+				if (mods[i] != null && !mods[i].IsEmpty())
+				{
+					return true;
+				}
+			}
+
+			return false;
+		}
+
+		private static bool IsOnline(World world, int entityId)
+		{
+			return world != null && entityId >= 0 && world.GetEntity(entityId) != null;
+		}
+
+		private static void SetBusy(World world, Vector3i pos, bool busy)
+		{
+			if (world?.GetTileEntity(pos) is TileEntity tile)
+			{
+				tile.SetUserAccessing(busy);
+			}
 		}
 
 		private static List<SlotRef> Collect(World world, Vector3i origin, Vector3i min, Vector3i max, List<Vector3i> claims, EntityPlayer player)
 		{
 			var results = new List<SlotRef>();
+			List<ContainerRef> containers = FindContainers(world, origin, min, max, claims, player);
+			for (int c = 0; c < containers.Count; c++)
+			{
+				ContainerRef container = containers[c];
+				if (container.InUse)
+				{
+					continue;
+				}
+
+				ItemStack[] items = StorageAccess.Items(container.Storage);
+				if (items == null)
+				{
+					continue;
+				}
+
+				for (int i = 0; i < items.Length; i++)
+				{
+					ItemStack stack = items[i];
+					if (stack == null || stack.IsEmpty())
+					{
+						continue;
+					}
+
+					results.Add(new SlotRef
+					{
+						Tile = container.Tile,
+						Storage = container.Storage,
+						Slot = i,
+						Pos = container.Pos,
+						Distance = container.Distance,
+						Stack = stack
+					});
+				}
+			}
+
+			return results;
+		}
+
+		private static List<ContainerRef> FindContainers(World world, Vector3i origin, Vector3i min, Vector3i max, List<Vector3i> claims, EntityPlayer player)
+		{
+			var results = new List<ContainerRef>();
 			int radius = GetLandClaimRadius();
 			int minCx = min.x >> 4;
 			int maxCx = max.x >> 4;
@@ -447,42 +848,19 @@ namespace StorageLaptop
 							continue;
 						}
 
-						string blockName = te.blockValue.Block != null ? te.blockValue.Block.GetBlockName() : string.Empty;
-						if (!string.IsNullOrEmpty(blockName) && blockName.IndexOf("backpack", StringComparison.OrdinalIgnoreCase) >= 0)
+						if (IsHiddenContainer(te) || !CanOpen(te, player))
 						{
 							continue;
 						}
 
-						if (te.blockValue.Block != null && te.blockValue.Block.Tags.Test_AnySet(CartTag))
+						results.Add(new ContainerRef
 						{
-							continue;
-						}
-
-						if (IsInUse(te) || !CanOpen(te, player))
-						{
-							continue;
-						}
-
-						int distance = Chebyshev(origin, pos);
-						for (int i = 0; i < StorageAccess.Items(storage).Length; i++)
-						{
-							ItemStack stack = StorageAccess.Items(storage)[i];
-							if (stack == null || stack.IsEmpty() || ItemStack.Empty.Equals(stack))
-							{
-								continue;
-							}
-
-							results.Add(new SlotRef
-							{
-								Tile = te,
-								Storage = storage,
-								Slot = i,
-								Pos = pos,
-								Distance = distance,
-								Locked = IsSlotLocked(storage, i),
-								Stack = stack
-							});
-						}
+							Tile = te,
+							Storage = storage,
+							Pos = pos,
+							Distance = Chebyshev(origin, pos),
+							InUse = IsInUse(te)
+						});
 					}
 				}
 			}
@@ -524,12 +902,10 @@ namespace StorageLaptop
 				}
 			}
 
-			min.y = YMin;
-			max.y = YMax;
 			min.x = Mathf.Max(min.x, worldMin.x);
 			max.x = Mathf.Min(max.x, worldMax.x);
-			min.y = Mathf.Max(min.y, worldMin.y, YMin);
-			max.y = Mathf.Min(max.y, worldMax.y, YMax);
+			min.y = worldMin.y;
+			max.y = worldMax.y;
 			min.z = Mathf.Max(min.z, worldMin.z);
 			max.z = Mathf.Min(max.z, worldMax.z);
 			return min.x <= max.x && min.y <= max.y && min.z <= max.z;
@@ -544,14 +920,21 @@ namespace StorageLaptop
 			}
 		}
 
-		private static bool IsSlotLocked(TEFeatureStorage storage, int index)
+		private static bool IsHiddenContainer(TileEntity te)
 		{
-			return StorageAccess.SlotLocked(storage, index);
-		}
+			Block block = te?.blockValue.Block;
+			if (block == null)
+			{
+				return false;
+			}
 
-		private static bool IsBagLocked(Bag bag, int index)
-		{
-			return StorageAccess.BagSlotLocked(bag, index);
+			string blockName = block.GetBlockName();
+			if (!string.IsNullOrEmpty(blockName) && blockName.IndexOf("backpack", StringComparison.OrdinalIgnoreCase) >= 0)
+			{
+				return true;
+			}
+
+			return block.Tags.Test_AnySet(LandClaimTag);
 		}
 
 		private static bool IsPlayerContainer(TEFeatureStorage storage)
@@ -566,8 +949,7 @@ namespace StorageLaptop
 				return true;
 			}
 
-			TEFeatureStorage feature = storage as TEFeatureStorage;
-			string lootList = feature != null ? feature.lootListName : null;
+			string lootList = storage.lootListName;
 			return !string.IsNullOrEmpty(lootList) && lootList.StartsWith("player", StringComparison.OrdinalIgnoreCase);
 		}
 

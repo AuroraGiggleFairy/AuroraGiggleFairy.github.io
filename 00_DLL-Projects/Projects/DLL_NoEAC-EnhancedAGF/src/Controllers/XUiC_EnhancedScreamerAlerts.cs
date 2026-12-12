@@ -7,7 +7,15 @@ public class XUiC_EnhancedScreamerAlerts : XUiController
     {
         base.Init();
         Instance = this;
+        ScreamerAlertEnhancedState.Changed -= Refresh;
         ScreamerAlertEnhancedState.Changed += Refresh;
+    }
+    public override void Cleanup()
+    {
+        ScreamerAlertEnhancedState.Changed -= Refresh;
+        if (Instance == this)
+            Instance = null;
+        base.Cleanup();
     }
     public override void Update(float dt)
     {
@@ -27,12 +35,45 @@ public class XUiC_EnhancedScreamerAlerts : XUiController
     }
     private void Refresh()
     {
-        RefreshBindingsSelfAndChildren();
-        SetVisible();
+        try
+        {
+            if (!CanTouchHud())
+                return;
+            RefreshBindingsSelfAndChildren();
+            SetVisible();
+        }
+        catch
+        {
+        }
     }
     private void SetVisible()
     {
-        if (ViewComponent != null)
-            ViewComponent.IsVisible = !string.IsNullOrEmpty(ScreamerAlertEnhancedState.ScoutText()) || !string.IsNullOrEmpty(ScreamerAlertEnhancedState.HordeText());
+        try
+        {
+            if (!CanTouchHud())
+                return;
+            ViewComponent.IsVisible = HasAlertText();
+        }
+        catch
+        {
+        }
+    }
+    private bool CanTouchHud()
+    {
+        try
+        {
+            if (ViewComponent == null || xui == null)
+                return false;
+            return xui.playerUI != null;
+        }
+        catch
+        {
+            return false;
+        }
+    }
+    private static bool HasAlertText()
+    {
+        return !string.IsNullOrEmpty(ScreamerAlertEnhancedState.ScoutText())
+            || !string.IsNullOrEmpty(ScreamerAlertEnhancedState.HordeText());
     }
 }

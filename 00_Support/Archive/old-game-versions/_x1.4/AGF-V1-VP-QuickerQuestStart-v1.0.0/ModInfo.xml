@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xml>
+	<Name value="AGF-V1-VP-QuickerQuestStart"/>
+	<DisplayName value="AGF Quicker Quest Start"/>
+	<Version value="1.0.0"/>
+	<Description value="Load in, start with items, go redeem challenges. Done!"/>
+	<Author value="AuroraGiggleFairy (AGF)"/>
+	<Website value="https://auroragigglefairy.github.io/"/>
+</xml>

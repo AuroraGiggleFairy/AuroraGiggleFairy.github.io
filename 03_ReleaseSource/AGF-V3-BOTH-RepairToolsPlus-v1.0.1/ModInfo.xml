@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xml>
+    <Name value="AGF-RepairToolsPlus"/>
+    <DisplayName value="AGF - Repair Tools Plus - V3.5"/>
+    <Version value="1.0.1"/>
+    <Description value="Repair up to three blocks deep, see damaged blocks, and cap upgrades."/>
+    <Author value="AuroraGiggleFairy (AGF)"/>
+    <Website value="https://auroragigglefairy.github.io/"/>
+    <SkipWithAntiCheat value="true"/>
+</xml>

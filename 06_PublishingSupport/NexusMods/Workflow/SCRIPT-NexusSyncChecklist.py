@@ -661,7 +661,7 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument(
         "--include-beta",
         action="store_true",
-        help="Include mods with BETA = yes (skipped by default unless explicitly named)",
+        help="Include mods marked beta in the helper file BETA column (X), via the checklist (skipped by default unless explicitly named)",
     )
     ap.add_argument(
         "--dry-run",

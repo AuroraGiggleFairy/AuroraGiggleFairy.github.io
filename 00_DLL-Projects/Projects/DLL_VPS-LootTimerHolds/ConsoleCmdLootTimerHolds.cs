@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 
+// Loot Timer Holds console command for admins.
 namespace LootTimerHolds
 {
     public class ConsoleCmdLootTimerHolds : ConsoleCmdAbstract

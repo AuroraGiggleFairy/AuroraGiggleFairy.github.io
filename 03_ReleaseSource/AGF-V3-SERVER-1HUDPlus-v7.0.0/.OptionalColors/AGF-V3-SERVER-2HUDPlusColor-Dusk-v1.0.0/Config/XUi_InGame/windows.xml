@@ -1,0 +1,8 @@
+﻿<configs>
+  <!-- HUDPlus column cards: Dusk. HUDPlus default is Moss (62,76,50). EnhancedAGF can still override per player. -->
+  <conditional>
+    <if cond="mod_loaded('AGF-1HUDPlus')">
+      <set xpath="//sprite[@name='columnCard']/@color">60,72,91,255</set>
+    </if>
+  </conditional>
+</configs>

@@ -2,6 +2,7 @@ using System;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 
+// Reads and writes backpack slots across game versions.
 namespace SortingCart
 {
 	internal static class BagAccess
@@ -60,6 +61,23 @@ namespace SortingCart
 			return GameVersion.UseV33 ? BagV33.LockedSlots(bag) : BagV32.LockedSlots(bag);
 		}
 
+		public static void OnBackpackChanged(Bag bag)
+		{
+			if (bag == null)
+			{
+				return;
+			}
+
+			if (GameVersion.UseV33)
+			{
+				BagV33.OnBackpackChanged(bag);
+			}
+			else
+			{
+				BagV32.OnBackpackChanged(bag);
+			}
+		}
+
 		private static class BagV33
 		{
 			[MethodImpl(MethodImplOptions.NoInlining)]
@@ -71,6 +89,8 @@ namespace SortingCart
 			[MethodImpl(MethodImplOptions.NoInlining)]
 			public static void SetSlot(Bag bag, int index, ItemStack stack)
 			{
+				// SlotChanged would push a vehicle/drone bag sync for every
+				// slot. That sync replaces the bag the open window is using.
 				bag.SetSlot(index, stack);
 			}
 
@@ -78,12 +98,19 @@ namespace SortingCart
 			public static void SetSlots(Bag bag, ItemStack[] slots)
 			{
 				bag.SetSlots(slots);
+				bag.ItemGrid?.NotifyUnlockedSlotsChanged();
 			}
 
 			[MethodImpl(MethodImplOptions.NoInlining)]
 			public static PackedBoolArray LockedSlots(Bag bag)
 			{
 				return bag.LockedSlots;
+			}
+
+			[MethodImpl(MethodImplOptions.NoInlining)]
+			public static void OnBackpackChanged(Bag bag)
+			{
+				bag.onBackpackChanged();
 			}
 		}
 
@@ -92,6 +119,7 @@ namespace SortingCart
 			private static MethodInfo getSlots;
 			private static MethodInfo setSlot;
 			private static MethodInfo setSlots;
+			private static MethodInfo onBackpackChanged;
 			private static bool resolved;
 
 			[MethodImpl(MethodImplOptions.NoInlining)]
@@ -121,6 +149,20 @@ namespace SortingCart
 				return MemberAccess.Get(bag, "LockedSlots") as PackedBoolArray;
 			}
 
+			[MethodImpl(MethodImplOptions.NoInlining)]
+			public static void OnBackpackChanged(Bag bag)
+			{
+				Resolve(bag);
+				if (onBackpackChanged != null)
+				{
+					onBackpackChanged.Invoke(bag, null);
+				}
+				else
+				{
+					bag.onBackpackChanged();
+				}
+			}
+
 			private static void Resolve(Bag bag)
 			{
 				if (resolved || bag == null)
@@ -133,6 +175,7 @@ namespace SortingCart
 				getSlots = type.GetMethod("GetSlots", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, Type.EmptyTypes, null);
 				setSlot = type.GetMethod("SetSlot", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, new[] { typeof(int), typeof(ItemStack), typeof(bool) }, null);
 				setSlots = type.GetMethod("SetSlots", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, new[] { typeof(ItemStack[]) }, null);
+				onBackpackChanged = type.GetMethod("onBackpackChanged", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, Type.EmptyTypes, null);
 			}
 		}
 	}

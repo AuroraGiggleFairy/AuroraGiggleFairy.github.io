@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xml>
+    <Name value="AGF-RereadableBooks"/>
+    <DisplayName value="AGF - Rereadable Books - V3.5"/>
+    <Version value="1.0.0"/>
+    <Description value="Keep your books after reading them (not magazines or schematics)."/>
+    <Author value="AuroraGiggleFairy (AGF)"/>
+    <Website value="https://auroragigglefairy.github.io/"/>
+</xml>

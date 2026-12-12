@@ -1,3 +1,4 @@
+// One DLC cosmetic pack: its key, name and items.
 public sealed class HideDlcPack
 {
 	public readonly string Key;

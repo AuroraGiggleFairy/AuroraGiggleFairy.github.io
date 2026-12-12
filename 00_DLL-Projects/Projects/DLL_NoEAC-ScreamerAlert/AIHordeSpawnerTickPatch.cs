@@ -5,12 +5,15 @@ using System.Collections.Generic;
 [HarmonyPatch(typeof(AIHordeSpawner), "Tick")]
 public class AIHordeSpawnerTickPatch
 {
+    // Looked up once: finding the private hordeList field by name on every spawner tick was slow.
+    private static readonly System.Reflection.FieldInfo HordeListField = typeof(AIHordeSpawner).GetField("hordeList", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+
     static void Postfix(AIHordeSpawner __instance, double _dt)
     {
         if (ScreamerAlertManager.Instance == null)
             return;
 
-        var hordeListField = __instance.GetType().GetField("hordeList", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+        var hordeListField = HordeListField;
         var hordeList = hordeListField?.GetValue(__instance) as System.Collections.IList;
         int count = 0, added = 0, screamers = 0;
         if (hordeList != null)

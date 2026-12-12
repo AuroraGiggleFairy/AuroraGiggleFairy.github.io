@@ -2,7 +2,7 @@
 Create a new Draft mod folder.
 
 You type the token, the scope, and whether it loads early, normal, or late.
-The script fills AGF, V3, the folder, the ModInfo name, and the display name.
+The script fills AGF, the folder, the ModInfo name, and the display name (the V# comes from the helper file).
 """
 import csv
 import argparse
@@ -43,8 +43,48 @@ def fail(message: str) -> None:
     raise SystemExit(1)
 
 
+# Names the automatic spacing cannot get right. Key = ModInfo Name.
+DISPLAY_NAME_OVERRIDES = {
+    "AGF-2Backpack120": "Backpack 120",
+    "AGF-2Backpack192": "Backpack 192",
+    "AGF-2BackpackMin60": "Backpack Min 60",
+    "AGF-BMKillCounter": "BM Kill Counter",
+    "AGF-LawnTractorV3Simplified": "Lawn Tractor V3 Simplified",
+}
+
+
 def spaced_token(token: str) -> str:
-    return re.sub(r"(?<=[a-z])(?=[A-Z])", " ", token).strip()
+    """Split a token into words: Min60 -> Min 60, BMKill -> BM Kill."""
+    token = re.sub(r"(?<=[a-z])(?=[A-Z])", " ", token)
+    token = re.sub(r"(?<=[A-Z])(?=[A-Z][a-z])", " ", token)
+    token = re.sub(r"(?<=[A-Za-z])(?=\d)", " ", token)
+    token = re.sub(r"(?<=\d)(?=[A-Za-z])", " ", token)
+    return token.replace("-", " ").strip()
+
+
+def pretty_display_name(modinfo_name: str, token: str) -> str:
+    if modinfo_name in DISPLAY_NAME_OVERRIDES:
+        return DISPLAY_NAME_OVERRIDES[modinfo_name]
+    return spaced_token(token)
+
+
+def display_game_line(modinfo_name: str) -> str:
+    """V# from helper TESTED_GAME_VERSION. V3 if there is no row, or the value is blank, MISSINGDATA, or TBD."""
+    value = ""
+    if os.path.exists(COMPAT_CSV_PATH):
+        try:
+            with open(COMPAT_CSV_PATH, "r", encoding="utf-8-sig", newline="") as handle:
+                for row in csv.DictReader(handle):
+                    if (row.get("MOD_NAME") or "").strip() == modinfo_name:
+                        value = (row.get("TESTED_GAME_VERSION") or "").strip()
+                        break
+        except Exception:
+            value = ""
+    if not value or value.upper() in {"MISSINGDATA", "TBD"}:
+        return "V3"
+    if re.fullmatch(r"\d+(?:\.\d+)?", value):
+        return f"V{value}"
+    return "V3"
 
 
 def normalize_scope(value: str) -> str:
@@ -71,13 +111,16 @@ def build_mod_identity(token: str, scope: str, load: str, version: str) -> tuple
     prefix = load_prefix(scope, load)
     folder_base = f"{prefix}AGF-{GAME_LINE}-{scope}-{token}"
     folder_name = f"{folder_base}-v{version}"
-    pretty = spaced_token(token)
     if scope == "COMPAT":
         modinfo_name = f"AGF-COMPAT-{token}"
-        display_name = f"AGF COMPAT {pretty}"
     else:
         modinfo_name = f"AGF-{token}"
-        display_name = f"AGF {pretty}"
+    pretty = pretty_display_name(modinfo_name, token)
+    game_line = display_game_line(modinfo_name)
+    if scope == "COMPAT":
+        display_name = f"AGF - COMPAT {pretty} - {game_line}"
+    else:
+        display_name = f"AGF - {pretty} - {game_line}"
     return folder_base, folder_name, modinfo_name, display_name
 
 
@@ -318,7 +361,7 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
-def append_compatibility_row(mod_name: str, folder_base: str) -> None:
+def append_compatibility_row(mod_name: str, folder_base: str, scope: str = "") -> None:
     if not os.path.exists(COMPAT_CSV_PATH):
         return
 
@@ -355,6 +398,13 @@ def append_compatibility_row(mod_name: str, folder_base: str) -> None:
         new_row[fieldnames.index("PREVIOUS_MOD_NAME")] = ""
     if "FOLDER_BASE" in fieldnames:
         new_row[fieldnames.index("FOLDER_BASE")] = folder_base
+    if "BETA" in fieldnames:
+        # Blank means not beta. Do not write TBD into this column.
+        new_row[fieldnames.index("BETA")] = ""
+    if "SCOPE_OVERRIDE" in fieldnames:
+        # SERVER, CLIENT and BOTH come from MOD_TYPE_ID, so the override stays blank (never TBD).
+        # Only ADMIN and COMPAT are written as overrides.
+        new_row[fieldnames.index("SCOPE_OVERRIDE")] = scope if scope in ("ADMIN", "COMPAT") else ""
 
     with open(COMPAT_CSV_PATH, "a", encoding="utf-8", newline="") as f:
         writer = csv.writer(f, quoting=csv.QUOTE_MINIMAL)
@@ -415,7 +465,7 @@ def main():
     mod_path = os.path.join(INPROGRESS_DIR, folder_name)
 
     if os.path.exists(mod_path):
-        append_compatibility_row(modinfo_name, folder_base)
+        append_compatibility_row(modinfo_name, folder_base, scope)
         ensure_quote_file(modinfo_name)
         print(f"Folder {folder_name} already exists in {INPROGRESS_DIR}.")
         print("Compatibility CSV row and quote file were verified/backfilled.")
@@ -426,7 +476,10 @@ def main():
 
     # Add entry to 05_ReleaseData/ReadmeSystem/HELPER_ModCompatibility.csv
     # (without duplicating existing MOD_NAME rows)
-    append_compatibility_row(modinfo_name, folder_base)
+    append_compatibility_row(modinfo_name, folder_base, scope)
+    # New rows start as TBD for TESTED_GAME_VERSION, which falls back to V3.
+    # Existing rows are read after this append so the display name uses the helper value.
+    folder_base, folder_name, modinfo_name, display_name = build_mod_identity(token, scope, load, version)
     # Create default quote file in ReadmeSystem/Quotes if it does not exist yet
     ensure_quote_file(modinfo_name)
 

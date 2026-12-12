@@ -1,3 +1,4 @@
+// Shared capability flags that tell AGF mods what the other side supports.
 public static class AgfCapabilityContract
 {
     public const string ContractName = "agf.capability";

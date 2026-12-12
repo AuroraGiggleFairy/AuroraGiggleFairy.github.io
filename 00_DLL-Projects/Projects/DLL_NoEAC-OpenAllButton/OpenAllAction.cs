@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Reflection;
 
+// Open All Button: adds an Open All action that opens a whole stack of bundles one by one.
 public class OpenAllActionInit : IModApi
 {
     public void InitMod(Mod _modInstance)
@@ -13,6 +14,7 @@ public class OpenAllActionInit : IModApi
     }
 }
 
+// Adds the Open All entry to the item action list.
 [HarmonyPatch(typeof(XUiC_ItemActionList), "AddActionListEntry")]
 public static class XUiC_ItemActionList_AddActionListEntry_OpenAllPatch
 {
@@ -55,6 +57,7 @@ public static class XUiC_ItemActionList_AddActionListEntry_OpenAllPatch
     }
 }
 
+// Runs the Open All queue while the item action list updates.
 [HarmonyPatch(typeof(XUiC_ItemActionList), "Update")]
 public static class XUiC_ItemActionList_Update_OpenAllQueuePatch
 {
@@ -64,6 +67,7 @@ public static class XUiC_ItemActionList_Update_OpenAllQueuePatch
     }
 }
 
+// Backup hook that runs the Open All queue if the list update patch is skipped.
 [HarmonyPatch(typeof(XUiController), "Update")]
 public static class XUiController_Update_OpenAllQueueFallbackPatch
 {
@@ -76,6 +80,7 @@ public static class XUiController_Update_OpenAllQueueFallbackPatch
     }
 }
 
+// Cancels Open All when the item action list closes.
 [HarmonyPatch(typeof(XUiController), "OnClose")]
 public static class XUiController_OnClose_OpenAllQueueCancelPatch
 {
@@ -93,6 +98,7 @@ public static class XUiController_OnClose_OpenAllQueueCancelPatch
     }
 }
 
+// Cancels Open All when the player clicks something else.
 [HarmonyPatch(typeof(XUiController), "Pressed")]
 public static class XUiController_Pressed_OpenAllQueueCancelPatch
 {
@@ -127,6 +133,7 @@ public static class XUiController_Pressed_OpenAllQueueCancelPatch
     }
 }
 
+// Cancels Open All when another item action is used.
 [HarmonyPatch(typeof(BaseItemActionEntry), "OnActivated")]
 public static class BaseItemActionEntry_OnActivated_OpenAllQueueCancelPatch
 {
@@ -151,6 +158,7 @@ public static class BaseItemActionEntry_OnActivated_OpenAllQueueCancelPatch
     }
 }
 
+// Cancels Open All when a container is sorted.
 [HarmonyPatch(typeof(XUiC_ContainerStandardControls), "Sort")]
 public static class XUiC_ContainerStandardControls_Sort_OpenAllQueueCancelPatch
 {
@@ -160,6 +168,7 @@ public static class XUiC_ContainerStandardControls_Sort_OpenAllQueueCancelPatch
     }
 }
 
+// Cancels Open All when the backpack is sorted.
 [HarmonyPatch(typeof(XUiC_BackpackWindow), "BtnSort_OnPress")]
 public static class XUiC_BackpackWindow_BtnSort_OnPress_OpenAllQueueCancelPatch
 {
@@ -169,6 +178,7 @@ public static class XUiC_BackpackWindow_BtnSort_OnPress_OpenAllQueueCancelPatch
     }
 }
 
+// Cancels Open All when a bag is sorted.
 [HarmonyPatch(typeof(XUiC_BagContainer), "btnSort_OnPress")]
 public static class XUiC_BagContainer_btnSort_OnPress_OpenAllQueueCancelPatch
 {
@@ -287,7 +297,7 @@ public static class OpenAllActionQueue
             ActionList = actionList,
             FallbackOpenEntry = fallbackOpenEntry,
             StackController = stackController,
-            ItemType = StackCompat.Value(stackController.ItemStack)?.type ?? 0
+            ItemType = StackCompat.ItemType(stackController.ItemStack)
         };
 
         return true;
@@ -343,7 +353,7 @@ public static class OpenAllActionQueue
             return false;
         }
 
-        return session.ItemType == (StackCompat.Value(stackController.ItemStack)?.type ?? 0);
+        return session.ItemType == StackCompat.ItemType(stackController.ItemStack);
     }
 
     public static bool IsActiveFor(XUiC_ItemActionList actionList)
@@ -1008,7 +1018,7 @@ public static class OpenAllActionHelpers
                 continue;
             }
 
-            if ((StackCompat.Value(slot)?.type ?? 0) != (StackCompat.Value(output)?.type ?? 0))
+            if (StackCompat.ItemType(slot) != StackCompat.ItemType(output))
             {
                 continue;
             }
@@ -1064,6 +1074,11 @@ public static class OpenAllActionHelpers
 
     private static int GetMaxStackSize(ItemValue itemValue)
     {
+        if (itemValue == null)
+        {
+            return -1;
+        }
+
         try
         {
             ItemClass itemClass = itemValue.ItemClass;

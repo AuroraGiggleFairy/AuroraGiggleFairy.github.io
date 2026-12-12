@@ -14,12 +14,15 @@ MOD SCOPE
 ------------------------------------------------------------------------
 
   - Mod Version: 1.0.1-BETA
-  - 7d2d Version: 3
+  - 7d2d Version: 3.4
   - Website: https://auroragigglefairy.github.io/
   - Languages Supported: All 13 game-supported languages.
-  - Mod Type: TBD
+  - Mod Type: Client-Side (EAC Off)
+    - EAC off required.
+    - Each player installs it on their own game.
+    - Also works in singleplayer.
   - Safe to install on existing game: Yes (Safe)
-  - Safe to remove from existing game: Unknown
+  - Safe to remove from existing game: Yes (Safe)
   - Dependencies:
     - MOD 1: 0_TFP_Harmony (built-in game mod)
       - To check, explore Installed Files and confirm Mods/0_TFP_Harmony

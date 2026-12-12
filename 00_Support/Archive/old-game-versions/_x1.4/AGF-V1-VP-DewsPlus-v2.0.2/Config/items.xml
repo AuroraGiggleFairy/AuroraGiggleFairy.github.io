@@ -1,0 +1,31 @@
+<AGFVanillaPlus-DewsPlus>
+
+
+
+<append xpath="/items">
+	<item name="drinkJarRiverWaterx5">
+		<property name="Extends" value="resourceRockSmallBundle"/>
+		<property name="CustomIconTint" value="dbfc53"/>
+		<property name="CustomIcon" value="cntWaterCoolerBottle"/>
+		<property name="DescriptionKey" value="drinkJarBoiledWaterDescx5"/>
+		<property class="Action0">
+			<property name="Create_item" value="drinkJarRiverWater"/>
+			<property name="Create_item_count" value="5"/>
+		</property>
+	</item>
+</append>
+
+<append xpath="/items">
+	<item name="drinkJarBoiledWaterx5">
+		<property name="Extends" value="resourceRockSmallBundle"/>
+		<property name="CustomIconTint" value="ddcdfa"/>
+		<property name="CustomIcon" value="cntWaterCoolerBottle"/>
+		<property name="DescriptionKey" value="drinkJarBoiledWaterDescx5"/>
+		<property class="Action0">
+			<property name="Create_item" value="drinkJarBoiledWater"/>
+			<property name="Create_item_count" value="5"/>
+		</property>
+	</item>
+</append>
+
+</AGFVanillaPlus-DewsPlus>

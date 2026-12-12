@@ -1,0 +1,12 @@
+<AGF-7DaysToAutomate>
+	<conditional>
+		<if cond="mod_loaded('7D2A')">
+			<conditional>
+				<if cond="mod_loaded('OcbLawnMowing')">
+					<remove xpath="/lootcontainers/lootcontainer[@name='LawnTractor']/item[@name='modVehicleLawnTractorGrassCollectorSchematic']"/>
+					<remove xpath="//lootgroup[@name='vehicleModSchematics01']/item[@name='modVehicleLawnTractorGrassCollectorSchematic']"/>
+				</if>
+			</conditional>
+		</if>
+	</conditional>
+</AGF-7DaysToAutomate>

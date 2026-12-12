@@ -1,0 +1,16 @@
+<AGF-2Backpack192>
+
+
+
+	<!-- 1. PERK PERKPACKMULE. CHANGE CARRYCAPACITY. -->
+	<!-- Pack Mule free slots, total per rank. Vanilla is 4, 12, 24, 40, 56 (max 32 + 56 = 88, 8 short of the 96 bag). Here max is 64 + 120 = 184, 8 short of 192. -->
+	<set xpath="/progression/perks/perk[@name='perkPackMule']/effect_group/passive_effect[@name='CarryCapacity']/@value">9,26,52,86,120</set>
+
+
+
+	<!-- 2. BOOK PERKS THAT REMOVE THE SLOWDOWN. VANILLA IS 96. FIREMAN'S ALMANAC HAS 2 LINES; BOTH ARE SET. -->
+	<set xpath="/progression/perks/book[@name='perkFiremansAlmanacComplete']/effect_group/passive_effect[@name='CarryCapacity']/@value">192</set>
+
+	<set xpath="/progression/perks/book[@name='perkNightStalkerThiefAdrenaline']/effect_group/passive_effect[@name='CarryCapacity']/@value">192</set>
+
+</AGF-2Backpack192>

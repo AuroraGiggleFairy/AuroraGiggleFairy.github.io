@@ -1,0 +1,18 @@
+{
+	"name": "AGF_ProgressionPlus",
+	"description": "What this does:\n- Raises max level cap to 1,000 (yes, really!)\n- Feat points stop at level 150 (enough to purchase all feats)\n- Attribute points still stop at level 60\n- XP required per level keeps scaling upward, so higher levels take progressively longer to earn\n\nWhy:\n- You get a huge level climb for long-term play and bragging rights\n- You still keep a vanilla-style attributes\n- You stop stressing over feat choices once you hit the feat cap",
+	"changeNote": "",
+	"author": "AuroraGiggleFairy",
+	"authorUrl": "",
+	"versionMajor": 1,
+	"versionMinor": 0,
+	"versionBuild": 0,
+	"bRequiresLoadOnStartup": false,
+	"steamPublishedFileId": "3724018818",
+	"steamTestLivePublishedFileId": "",
+	"steamVisibility": 0,
+	"folderName": "AGF_MoreKnowledgePoints",
+	"revisionNumber": 1891197,
+	"snapshotId": 44838,
+	"fileSize": 0
+}

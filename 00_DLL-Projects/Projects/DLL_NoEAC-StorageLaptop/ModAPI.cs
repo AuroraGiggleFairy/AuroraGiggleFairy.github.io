@@ -1,6 +1,7 @@
 using System;
 using UnityEngine.Scripting;
 
+// Storage Laptop entry point: applies the Harmony patches when the game starts.
 namespace StorageLaptop
 {
 	[Preserve]

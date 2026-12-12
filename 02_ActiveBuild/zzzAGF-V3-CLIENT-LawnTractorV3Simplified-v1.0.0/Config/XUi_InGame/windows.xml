@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AGF-LawnTractorV3Simplified>
+
+
+
+	<!-- 1. PURPLE BOOK: COLLECTOR ON VEHICLES 20, AFTER THE V3FIX TRACTOR PARTS. -->
+	<conditional>
+		<if cond="mod_loaded('AGF-2PurpleBook') and mod_loaded('AGF-LawnTractorV3Fix')">
+			<set xpath="/windows/window[@name='Schematics']/rect[@name='tabs']/rect[@name='tabsContents']/rect[@name='craftinglistTab']/rect[@name='tabs']/rect[@name='tabsContents']/rect[@name='zoomedVehicles']/label[@name='checklistVehiclesMagName']/@pos">310,-225</set>
+			<set xpath="/windows/window[@name='Schematics']/rect[@name='tabs']/rect[@name='tabsContents']/rect[@name='craftinglistTab']/rect[@name='tabs']/rect[@name='tabsContents']/rect[@name='zoomedVehicles']/grid[@name='checklistVehiclesTitle']/@pos">310,-255</set>
+			<set xpath="/windows/window[@name='Schematics']/rect[@name='tabs']/rect[@name='tabsContents']/rect[@name='craftinglistTab']/rect[@name='tabs']/rect[@name='tabsContents']/rect[@name='zoomedVehicles']/grid[@name='checklistVehicles']/@pos">610,-165</set>
+			<set xpath="/windows/window[@name='Schematics']/rect[@name='tabs']/rect[@name='tabsContents']/rect[@name='craftinglistTab']/rect[@name='tabs']/rect[@name='tabsContents']/rect[@name='zoomedVehicles']/grid[@name='checklistVehicles']/@cell_width">470</set>
+			<set xpath="/windows/window[@name='Schematics']/rect[@name='tabs']/rect[@name='tabsContents']/rect[@name='craftinglistTab']/rect[@name='tabs']/rect[@name='tabsContents']/rect[@name='zoomedVehicles']/grid[@name='checklistVehicles']/entry/sprite[@name='backgroundSection']/@width">470</set>
+			<set xpath="/windows/window[@name='Schematics']/rect[@name='tabs']/rect[@name='tabsContents']/rect[@name='craftinglistTab']/rect[@name='tabs']/rect[@name='tabsContents']/rect[@name='zoomedVehicles']/grid[@name='checklistVehicles']/entry/sprite[@name='backgroundBorderSection']/@width">470</set>
+			<set xpath="/windows/window[@name='Schematics']/rect[@name='tabs']/rect[@name='tabsContents']/rect[@name='craftinglistTab']/rect[@name='tabs']/rect[@name='tabsContents']/rect[@name='zoomedVehicles']/grid[@name='checklistVehicles']/entry/filledsprite[@name='yesUnlocked']/@width">470</set>
+			<insertafter xpath="/windows/window[@name='Schematics']/rect[@name='tabs']/rect[@name='tabsContents']/rect[@name='craftinglistTab']/rect[@name='tabs']/rect[@name='tabsContents']/rect[@name='zoomedVehicles']/grid[@name='checklistVehicles']/entry[sprite[@sprite='vehicleMinibikeChassis']]/sprite[@sprite='vehicleLawnTractorAccessories']">
+				<sprite name="itemIcon" depth="3" pos="395,-40" size="50,50" foregroundlayer="true" atlas="ItemIconAtlas" sprite="modVehicleLawnTractorGrassCollector" color="" tooltip_key="modVehicleLawnTractorGrassCollector" />
+			</insertafter>
+		</if>
+	</conditional>
+
+	<conditional>
+		<if cond="mod_loaded('AGF-2PurpleBook') and mod_loaded('AGF-LawnTractorV3Fix') and game_version() &gt;= version(1,3,30)">
+			<!-- 3.3+ (24 columns, 46px column width, 19x19 icon size) -->
+			<insertafter xpath="/windows/window[@name='Schematics']/rect[@name='tabs']/rect[@name='tabsContents']/rect[@name='craftinglistTab']/rect[@name='tabs']/rect[@name='tabsContents']/rect[@name='allChecklists']/rect[@name='checklistVehicles']/rect[sprite[@sprite='vehicleMinibikeChassis']]/sprite[@sprite='vehicleLawnTractorAccessories']">
+				<sprite name="itemIcon" depth="3" pos="24,-85" size="19,19" foregroundlayer="true" atlas="ItemIconAtlas" sprite="modVehicleLawnTractorGrassCollector" color="" tooltip_key="modVehicleLawnTractorGrassCollector" />
+			</insertafter>
+		</if>
+		<if cond="mod_loaded('AGF-2PurpleBook') and mod_loaded('AGF-LawnTractorV3Fix') and game_version() &lt; version(1,3,30)">
+			<!-- Pre-3.3 (23 columns, 50px column width, 21x21 icon size) -->
+			<insertafter xpath="/windows/window[@name='Schematics']/rect[@name='tabs']/rect[@name='tabsContents']/rect[@name='craftinglistTab']/rect[@name='tabs']/rect[@name='tabsContents']/rect[@name='allChecklists']/rect[@name='checklistVehicles']/rect[sprite[@sprite='vehicleMinibikeChassis']]/sprite[@sprite='vehicleLawnTractorAccessories']">
+				<sprite name="itemIcon" depth="3" pos="26,-85" size="21,21" foregroundlayer="true" atlas="ItemIconAtlas" sprite="modVehicleLawnTractorGrassCollector" color="" tooltip_key="modVehicleLawnTractorGrassCollector" />
+			</insertafter>
+		</if>
+	</conditional>
+
+</AGF-LawnTractorV3Simplified>

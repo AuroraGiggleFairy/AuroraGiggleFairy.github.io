@@ -1,0 +1,19 @@
+<AGFVanillaPlus-FarmingPlus>
+
+
+
+
+		<append xpath="/lootcontainers/lootgroup[@name='seeds']">
+			<item name="birdsNestEmpty" prob="0.2"/>
+			<item name="beeFlower" prob="0.2"/>
+		</append>
+
+		<append xpath="/lootcontainers/lootgroup[@name='seedsNoFlowers']">
+			<item name="birdsNestEmpty" prob="0.2" count="1,2"/>
+			<item name="beeFlower" prob="0.2" count="1,2"/>
+		</append>
+
+
+		
+		
+</AGFVanillaPlus-FarmingPlus>

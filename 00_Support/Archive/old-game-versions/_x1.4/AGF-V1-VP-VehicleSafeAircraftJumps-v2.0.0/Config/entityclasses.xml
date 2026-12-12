@@ -1,0 +1,12 @@
+<AGFVanillaPlus-VehicleSafeAircraftJumps>
+
+
+<!--Creates a tag specific for flying vehicles
+	<append xpath="/entity_classes/entity_class[@name='vehicleGyrocopter']/property[@name='Tags']/@value">,aircraft</append>
+	<append xpath="/entity_classes/entity_class[@name='vehicleGyrocopter']">
+		<property name="Buffs" value="buffAircraftCheck"/>
+	</append>-->
+
+</AGFVanillaPlus-VehicleSafeAircraftJumps>
+
+

@@ -326,7 +326,7 @@
       "github_repo": "AGF-VP-LargerStorageOption",
       "site_mod_id": "01M26M9K6HXY9XR7BEV9X07NJ1",
       "site_slug": "agf-v3-vp-largerstorageoption",
-      "last_release_tag": "1.2.1",
+      "last_release_tag": "1.2.2",
       "site_title": "AGF - Larger Storage Option - V3",
       "last_published_title": "AGF - Larger Storage Option - V3"
     },
@@ -566,7 +566,9 @@
       "github_repo": "AGF-V3-ADMIN-Fix4PerkPageReset",
       "site_title": "AGF - Fix 4 Perk Page Reset - V3",
       "site_mod_id": "01M4RBY25T3EN0R32SHZTBQ44D",
-      "site_slug": "agf-fix-4-perk-page-reset-v3"
+      "site_slug": "agf-fix-4-perk-page-reset-v3",
+      "last_release_tag": "1.0.1",
+      "last_published_title": "AGF - Fix 4 Perk Page Reset - V3"
     },
     "AGF-V3-BOTH-CosmeticLockIcon": {
       "github_repo": "AGF-V3-BOTH-CosmeticLockIcon",
@@ -588,7 +590,9 @@
       "github_repo": "AGF-V3-BOTH-PartyGroupPlus",
       "site_mod_id": "01M4R0VPDT4HJ1MQBX394F70A2",
       "site_slug": "beta-agf-party-group-plus-v3",
-      "site_title": "BETA - AGF - Party Group Plus - V3"
+      "site_title": "BETA - AGF - Party Group Plus - V3",
+      "last_release_tag": "1.2.2",
+      "last_published_title": "BETA - AGF - Party Group Plus - V3"
     },
     "AGF-V3-BOTH-Toolbelt12Slots": {
       "github_repo": "AGF-V3-BOTH-Toolbelt12Slots",
@@ -614,9 +618,9 @@
       "last_release_tag": "2.2.1",
       "last_published_title": "AGF - Auto Run - V3"
     },
-    "AGF-V3-CLIENT-ConsoleOpacityMod": {
-      "github_repo": "AGF-V3-CLIENT-ConsoleOpacityMod",
-      "site_title": "AGF - V3 - CLIENT - ConsoleOpacityMod"
+    "AGF-V3-ADMIN-ConsolePlus": {
+      "github_repo": "AGF-V3-ADMIN-ConsolePlus",
+      "site_title": "AGF - Console Plus - V3"
     },
     "AGF-V3-CLIENT-EnhancedAGF": {
       "github_repo": "AGF-V3-CLIENT-EnhancedAGF",
@@ -666,7 +670,7 @@
       "last_release_tag": "6.6.2",
       "last_published_title": "AGF - HUD Plus - V3"
     },
-    "AGF-V3-SERVER-2BMCounter": {
+    "AGF-V3-SERVER-2BMCountdown": {
       "github_repo": "AGF-V3-SERVER-2BMCounter",
       "site_mod_id": "01M1V3K07GPP5SMPHMDE7DF2W1",
       "site_title": "AGF - BM Counter - V3",
@@ -694,7 +698,9 @@
       "github_repo": "AGF-V3-SERVER-2ShowStabilityOption",
       "site_title": "AGF - Show Stability Option - V3",
       "site_mod_id": "01M4RC1W4B08CWT2BVZS525J10",
-      "site_slug": "agf-show-stability-option-v3"
+      "site_slug": "agf-show-stability-option-v3",
+      "last_release_tag": "1.0.0",
+      "last_published_title": "AGF - Show Stability Option - V3"
     },
     "AGF-V3-SERVER-2VisualEntityTracker": {
       "github_repo": "AGF-V3-SERVER-2VisualEntityTracker",
@@ -716,7 +722,9 @@
       "github_repo": "AGF-V3-SERVER-3VisualEntityTrackerAddon",
       "site_title": "AGF - Visual Entity Tracker Addon - V3",
       "site_mod_id": "01M4RC38JZVF31ZPZTT675G0SX",
-      "site_slug": "agf-visual-entity-tracker-addon-v3"
+      "site_slug": "agf-visual-entity-tracker-addon-v3",
+      "last_release_tag": "1.0.2",
+      "last_published_title": "AGF - Visual Entity Tracker Addon - V3"
     },
     "AGF-V3-SERVER-AdminModdingSupport": {
       "github_repo": "AGF-V3-SERVER-AdminModdingSupport",
@@ -746,7 +754,9 @@
       "github_repo": "AGF-V3-SERVER-AnimalTrackerAlwaysOn",
       "site_title": "AGF - Animal Tracker Always On - V3",
       "site_mod_id": "01M4RC4KX84C5GEWA17KXESV4N",
-      "site_slug": "agf-animal-tracker-always-on-v3"
+      "site_slug": "agf-animal-tracker-always-on-v3",
+      "last_release_tag": "1.0.1",
+      "last_published_title": "AGF - Animal Tracker Always On - V3"
     },
     "AGF-V3-SERVER-ArcheryFeathersChange": {
       "github_repo": "AGF-V3-SERVER-ArcheryFeathersChange",
@@ -885,14 +895,16 @@
       "site_mod_id": "01M26M9K6HXY9XR7BEV9X07NJ1",
       "site_title": "AGF - Larger Storage Option - V3",
       "site_slug": "agf-v3-vp-largerstorageoption",
-      "last_release_tag": "1.2.1",
+      "last_release_tag": "1.2.2",
       "last_published_title": "AGF - Larger Storage Option - V3"
     },
     "AGF-V3-SERVER-LootTimerHolds": {
       "github_repo": "AGF-V3-SERVER-LootTimerHolds",
       "site_title": "AGF - Loot Timer Holds - V3",
       "site_mod_id": "01M4RC5YV38NJW6667GMTCS4WY",
-      "site_slug": "agf-loot-timer-holds-v3"
+      "site_slug": "agf-loot-timer-holds-v3",
+      "last_release_tag": "1.0.1",
+      "last_published_title": "AGF - Loot Timer Holds - V3"
     },
     "AGF-V3-SERVER-MasterTool": {
       "github_repo": "AGF-V3-SERVER-MasterTool",
@@ -938,13 +950,17 @@
       "github_repo": "AGF-V3-SERVER-POISwitchesUnlockDoors",
       "site_title": "AGF - POISwitches Unlock Doors - V3",
       "site_mod_id": "01M4RC79VX760QDYWJE449B1TK",
-      "site_slug": "agf-poiswitches-unlock-doors-v3"
+      "site_slug": "agf-poiswitches-unlock-doors-v3",
+      "last_release_tag": "1.0.0",
+      "last_published_title": "AGF - POISwitches Unlock Doors - V3"
     },
     "AGF-V3-SERVER-PaintbrushPlus": {
       "github_repo": "AGF-V3-SERVER-PaintbrushPlus",
       "site_title": "AGF - Paintbrush Plus - V3",
       "site_mod_id": "01M4RC8MK0GE8VB8YG220K05AV",
-      "site_slug": "agf-paintbrush-plus-v3"
+      "site_slug": "agf-paintbrush-plus-v3",
+      "last_release_tag": "3.0.1",
+      "last_published_title": "AGF - Paintbrush Plus - V3"
     },
     "AGF-V3-SERVER-PickupLanternsPlus": {
       "github_repo": "AGF-V3-SERVER-PickupLanternsPlus",
@@ -1022,7 +1038,9 @@
       "github_repo": "AGF-V3-SERVER-SmallerInteractionPrompt",
       "site_title": "AGF - Smaller Interaction Prompt - V3",
       "site_mod_id": "01M4RCA04388XWG8JKQWB953A0",
-      "site_slug": "agf-smaller-interaction-prompt-v3"
+      "site_slug": "agf-smaller-interaction-prompt-v3",
+      "last_release_tag": "2.0.1",
+      "last_published_title": "AGF - Smaller Interaction Prompt - V3"
     },
     "AGF-V3-SERVER-SmeltingPlus": {
       "github_repo": "AGF-V3-SERVER-SmeltingPlus",
@@ -1036,7 +1054,9 @@
       "github_repo": "AGF-V3-SERVER-SortingCart",
       "site_title": "AGF - Sorting Cart - V3",
       "site_mod_id": "01M4RCBEXAABB1ESSB4N3HV38G",
-      "site_slug": "agf-sorting-cart-v3"
+      "site_slug": "agf-sorting-cart-v3",
+      "last_release_tag": "2.1.1",
+      "last_published_title": "AGF - Sorting Cart - V3"
     },
     "AGF-V3-SERVER-StayLongerAnimalCorpse": {
       "github_repo": "AGF-V3-SERVER-StayLongerAnimalCorpse",
@@ -1066,13 +1086,17 @@
       "github_repo": "AGF-V3-SERVER-TinyBuffsPopUp",
       "site_title": "AGF - Tiny Buffs Pop Up - V3",
       "site_mod_id": "01M4RCCSK51VJ1NGF9MCJEMW50",
-      "site_slug": "agf-tiny-buffs-pop-up-v3"
+      "site_slug": "agf-tiny-buffs-pop-up-v3",
+      "last_release_tag": "2.0.1",
+      "last_published_title": "AGF - Tiny Buffs Pop Up - V3"
     },
     "AGF-V3-SERVER-VehiclePerformance": {
       "github_repo": "AGF-V3-SERVER-VehiclePerformance",
       "site_title": "AGF - Vehicle Performance - V3",
       "site_mod_id": "01M4RCE87BW44ACJ6WMRRD6WVD",
-      "site_slug": "agf-vehicle-performance-v3"
+      "site_slug": "agf-vehicle-performance-v3",
+      "last_release_tag": "2.1.2",
+      "last_published_title": "AGF - Vehicle Performance - V3"
     },
     "AGF-V3-SERVER-VehicleStoragePlus": {
       "github_repo": "AGF-V3-SERVER-VehicleStoragePlus",
@@ -1114,7 +1138,72 @@
       "github_repo": "zzzAGF-V3-SERVER-LootStaysOnEmpty",
       "site_title": "AGF - Loot Stays On Empty - V3",
       "site_mod_id": "01M4RCFM3CNHF8HN3YBJQSZ6G9",
-      "site_slug": "agf-loot-stays-on-empty-v3"
+      "site_slug": "agf-loot-stays-on-empty-v3",
+      "last_release_tag": "1.0.5",
+      "last_published_title": "AGF - Loot Stays On Empty - V3"
+    },
+    "AGF-V3-SERVER-2BackpackMin60": {
+      "github_repo": "AGF-V3-SERVER-BackpackMin60"
+    },
+    "AGF-V3-SERVER-LockableStations": {
+      "github_repo": "AGF-V3-SERVER-LockableStations"
+    },
+    "AGF-V3-SERVER-RereadableBooks": {
+      "github_repo": "AGF-V3-SERVER-RereadableBooks"
+    },
+    "AGF-V3-ADMIN-QuickAdmin": {
+      "github_repo": "AGF-V3-ADMIN-QuickAdmin"
+    },
+    "AGF-V3-ADMIN-XuiReloadPlus": {
+      "github_repo": "AGF-V3-ADMIN-XuiReloadPlus"
+    },
+    "AGF-V3-ADMIN-Tools": {
+      "github_repo": "AGF-V3-ADMIN-Tools"
+    },
+    "AGF-V3-BOTH-ArcheryPlus": {
+      "github_repo": "AGF-V3-BOTH-ArcheryPlus"
+    },
+    "AGF-V3-BOTH-QuartermasterCrafting": {
+      "github_repo": "AGF-V3-BOTH-QuartermasterCrafting"
+    },
+    "AGF-V3-BOTH-RepairToolsPlus": {
+      "github_repo": "AGF-V3-BOTH-RepairToolsPlus"
+    },
+    "AGF-V3-BOTH-ShovelsPlus": {
+      "github_repo": "AGF-V3-BOTH-ShovelsPlus"
+    },
+    "AGF-V3-BOTH-StorageLaptop": {
+      "github_repo": "AGF-V3-BOTH-StorageLaptop"
+    },
+    "AGF-V3-CLIENT-HoldPickup": {
+      "github_repo": "AGF-V3-CLIENT-HoldPickup"
+    },
+    "AGF-V3-SERVER-2Backpack120": {
+      "github_repo": "AGF-V3-SERVER-2Backpack120"
+    },
+    "AGF-V3-SERVER-2Backpack192": {
+      "github_repo": "AGF-V3-SERVER-2Backpack192"
+    },
+    "AGF-V3-BOTH-DronesPlus": {
+      "github_repo": "AGF-V3-BOTH-DronesPlus"
+    },
+    "AGF-V3-SERVER-BMKillCounter": {
+      "github_repo": "AGF-V3-SERVER-BMKillCounter"
+    },
+    "AGF-V3-SERVER-2FiveCraftSlots": {
+      "github_repo": "AGF-V3-SERVER-FiveCraftSlots"
+    },
+    "AGF-V3-SERVER-2NoScrollBackpack": {
+      "github_repo": "AGF-V3-SERVER-NoScrollBackpack"
+    },
+    "AGF-V3-SERVER-StrongerStart": {
+      "github_repo": "AGF-V3-SERVER-StrongerStart"
+    },
+    "zzzAGF-V3-CLIENT-LawnTractorV3Simplified": {
+      "github_repo": "zzzAGF-V3-CLIENT-LawnTractorV3Simplified"
+    },
+    "zzzAGF-V3-SERVER-zHelpfulRenamesSSPatch": {
+      "github_repo": "zzzAGF-V3-SERVER-zHelpfulRenamesSSPatch"
     }
   }
 }

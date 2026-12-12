@@ -6,75 +6,99 @@ public class InventoryZoomTestInit : IModApi
 {
     public void InitMod(Mod _modInstance)
     {
-        Log.Out("[InventoryZoomTest] Loaded. Pick a base width in AGF Mods. Ctrl+wheel over the inventory list changes column count.");
-        InventoryZoom.LoadSavedPreset();
-        new Harmony("agf.inventoryzoom.test").PatchAll();
+        Log.Out("[InventoryZoomTest] Retired. Inventory zoom is in EnhancedAGF.");
     }
 }
 
 public static class InventoryZoom
 {
-    const string PrefKey = "AGF.InventoryZoomTest.Preset";
-    const int VanillaWindow = 603;
-    const int Chrome = 19;
+    const string PrefKey = "AGF.InventoryZoomTest.Offset";
+    const int MinCols = 2;
+    const int MinCell = 32;
 
-    public struct Preset
-    {
-        public int Cols;
-        public int Cell;
-        public int WindowWidth { get { return Cols * Cell + Chrome; } }
-    }
+    public static readonly int[] Offsets = { -4, -2, 0, 2, 4, 6 };
 
-    public static readonly Preset[] Presets = new Preset[]
-    {
-        new Preset { Cols = 8, Cell = 73 },
-        new Preset { Cols = 10, Cell = 64 },
-        new Preset { Cols = 12, Cell = 56 }
-    };
-
-    static readonly int[] Steps = { 4, 6, 8, 10, 12, 16 };
-    static readonly Dictionary<XUiView, int> originX = new Dictionary<XUiView, int>();
-    static readonly Dictionary<XUiView, int> originW = new Dictionary<XUiView, int>();
-    static int stepIndex = -1;
     static int originCols = -1;
     static int originCell = -1;
-    public static int PresetIndex { get; private set; }
+    public static int Offset { get; private set; }
+    public static bool HasStandard { get { return originCols > 0; } }
+    public static int StandardCols { get { return originCols; } }
+    public static int StandardCell { get { return originCell; } }
 
-    public static void LoadSavedPreset()
+    public static void LoadSavedOffset()
     {
-        int index = Mathf.Clamp(PlayerPrefs.GetInt(PrefKey, 0), 0, Presets.Length - 1);
-        ApplyPresetNumbers(index);
+        int saved = PlayerPrefs.GetInt(PrefKey, 0);
+        Offset = System.Array.IndexOf(Offsets, saved) >= 0 ? saved : 0;
     }
 
-    public static void SetPreset(int index, XUi xui)
+    public static string StandardText()
     {
-        index = Mathf.Clamp(index, 0, Presets.Length - 1);
-        ApplyPresetNumbers(index);
-        PlayerPrefs.SetInt(PrefKey, index);
-        PlayerPrefs.Save();
-        if (xui == null)
+        if (originCols <= 0)
+        {
+            return Localization.Get("xuiAGFInvZoomStandardPending");
+        }
+
+        return string.Format(Localization.Get("xuiAGFInvZoomStandard"), originCols, originCell);
+    }
+
+    public static string OffsetCaption(int offset)
+    {
+        if (offset == 0)
+        {
+            return "S";
+        }
+
+        return (offset > 0 ? "+" : "") + offset + "S";
+    }
+
+    public static bool IsOffsetAllowed(int offset)
+    {
+        if (System.Array.IndexOf(Offsets, offset) < 0)
+        {
+            return false;
+        }
+
+        if (originCols <= 0)
+        {
+            return true;
+        }
+
+        int cols = originCols + offset;
+        if (cols < MinCols)
+        {
+            return false;
+        }
+
+        return CellFor(cols) >= MinCell;
+    }
+
+    public static void NoteOpened(XUi xui)
+    {
+        XUiC_Backpack backpack = xui != null ? xui.GetChildByType<XUiC_Backpack>() : null;
+        XUiV_Grid grid = FindGrid(backpack);
+        if (grid != null)
+        {
+            Capture(grid);
+        }
+    }
+
+    public static void SetOffset(int offset, XUi xui)
+    {
+        if (System.Array.IndexOf(Offsets, offset) < 0)
         {
             return;
         }
 
-        ApplyChrome(xui);
-        XUiC_Backpack backpack = xui.GetChildByType<XUiC_Backpack>();
-        XUiV_Grid grid = backpack != null ? backpack.ViewComponent as XUiV_Grid : null;
-        if (grid != null)
+        NoteOpened(xui);
+        if (originCols > 0 && !IsOffsetAllowed(offset))
         {
-            Apply(grid, backpack.Parent != null ? backpack.Parent.ViewComponent as XUiV_ScrollView : null);
+            return;
         }
 
-        Log.Out("[InventoryZoomTest] Base " + Presets[index].Cols + " columns, cell " + Presets[index].Cell + ".");
-    }
-
-    static void ApplyPresetNumbers(int index)
-    {
-        PresetIndex = index;
-        Preset preset = Presets[index];
-        originCols = preset.Cols;
-        originCell = preset.Cell;
-        stepIndex = IndexExact(preset.Cols);
+        Offset = offset;
+        PlayerPrefs.SetInt(PrefKey, Offset);
+        PlayerPrefs.Save();
+        ApplyOpen(xui);
     }
 
     public static bool TryZoom(XUiV_ScrollView scroll, float delta)
@@ -84,84 +108,118 @@ public static class InventoryZoom
             return false;
         }
 
-        XUiC_Backpack backpack = scroll.Controller != null ? scroll.Controller.GetChildByType<XUiC_Backpack>() : null;
-        XUiV_Grid grid = backpack != null ? backpack.ViewComponent as XUiV_Grid : null;
+        XUiC_Backpack backpack = BackpackFromScroll(scroll);
+        XUiV_Grid grid = FindGrid(backpack);
         if (grid == null)
         {
             return false;
         }
 
         Capture(grid);
-        if (stepIndex < 0)
+        if (originCols <= 0)
         {
-            stepIndex = IndexNearest(originCols);
+            return false;
         }
 
-        int direction = delta > 0f ? -1 : 1;
-        int next = Mathf.Clamp(stepIndex + direction, 0, Steps.Length - 1);
-        if (next == stepIndex)
+        int next = NextOffset(Offset, delta > 0f ? -1 : 1);
+        if (next == Offset)
         {
             return true;
         }
 
-        stepIndex = next;
+        Offset = next;
+        PlayerPrefs.SetInt(PrefKey, Offset);
+        PlayerPrefs.Save();
         Apply(grid, scroll);
         return true;
     }
 
     public static void Reapply(XUiC_Backpack backpack)
     {
-        if (backpack == null)
-        {
-            return;
-        }
-
-        ApplyChrome(backpack.xui);
-        if (stepIndex < 0)
-        {
-            return;
-        }
-
-        XUiV_Grid grid = backpack.ViewComponent as XUiV_Grid;
+        XUiV_Grid grid = FindGrid(backpack);
         if (grid == null)
         {
             return;
         }
 
         Capture(grid);
-        Apply(grid, backpack.Parent != null ? backpack.Parent.ViewComponent as XUiV_ScrollView : null);
+        if (originCols <= 0)
+        {
+            return;
+        }
+
+        if (!IsOffsetAllowed(Offset))
+        {
+            Offset = 0;
+        }
+
+        if (Offset == 0 && sizedCell < 0 && grid.Columns == originCols && grid.CellWidth == originCell)
+        {
+            return;
+        }
+
+        Apply(grid, FindScroll(backpack, grid));
     }
 
     public static void KeepScale(XUiV_Grid grid)
     {
-        if (grid == null || !(grid.Controller is XUiC_Backpack backpack))
+        if (!IsInventoryGrid(grid))
+        {
+            return;
+        }
+
+        Capture(grid);
+        if (originCols <= 0 || (Offset == 0 && sizedCell < 0))
         {
             return;
         }
 
         ResetGridScale(grid);
-        if (stepIndex < 0 || originCell <= 0)
-        {
-            return;
-        }
-
-        ResizeSlots(backpack, CurrentCell(), false);
+        ResizeSlots(BackpackFromGrid(grid), grid, CurrentCell(), false);
     }
 
     static void Capture(XUiV_Grid grid)
     {
-        if (originCols > 0)
+        if (originCols > 0 || grid == null || grid.Columns <= 0 || grid.CellWidth <= 0)
         {
             return;
         }
 
-        originCols = Mathf.Max(1, grid.Columns);
-        originCell = Mathf.Max(1, grid.CellWidth);
+        originCols = grid.Columns;
+        originCell = grid.CellWidth;
+        if (!IsOffsetAllowed(Offset))
+        {
+            Offset = 0;
+        }
+
+        Log.Out("[InventoryZoomTest] Standard " + originCols + " columns, cell " + originCell + ".");
+    }
+
+    static void ApplyOpen(XUi xui)
+    {
+        if (xui == null || originCols <= 0)
+        {
+            return;
+        }
+
+        XUiC_Backpack backpack = xui.GetChildByType<XUiC_Backpack>();
+        XUiV_Grid grid = FindGrid(backpack);
+        if (grid == null)
+        {
+            return;
+        }
+
+        Apply(grid, FindScroll(backpack, grid));
     }
 
     static void Apply(XUiV_Grid grid, XUiV_ScrollView scroll)
     {
-        int cols = Steps[stepIndex];
+        if (grid == null || originCols <= 0)
+        {
+            return;
+        }
+
+        int cols = originCols + Offset;
         int cell = CurrentCell();
 
         grid.Columns = cols;
@@ -179,14 +237,15 @@ public static class InventoryZoom
         }
 
         ResetGridScale(grid);
-        if (grid.Controller is XUiC_Backpack backpack)
+        XUiC_Backpack backpack = BackpackFromGrid(grid);
+        if (backpack != null)
         {
-            ResizeSlots(backpack, cell, true);
+            ResizeSlots(backpack, grid, cell, true);
         }
 
         ScheduleScroll(scroll);
 
-        Log.Out("[InventoryZoomTest] Inventory columns " + cols + ", cell " + cell + ".");
+        Log.Out("[InventoryZoomTest] " + OffsetCaption(Offset) + " is " + cols + " columns, cell " + cell + ".");
     }
 
     static XUiV_ScrollView trackedScroll;
@@ -219,12 +278,12 @@ public static class InventoryZoom
 
     public static bool ContentFits(XUiV_ScrollView scroll)
     {
-        if (stepIndex < 0 || scroll == null || scroll.scrollView == null)
+        if (scroll == null || scroll.scrollView == null || originCols <= 0)
         {
             return false;
         }
 
-        if (scroll.Controller == null || scroll.Controller.GetChildByType<XUiC_Backpack>() == null)
+        if (BackpackFromScroll(scroll) == null || (Offset == 0 && sizedCell < 0))
         {
             return false;
         }
@@ -254,8 +313,145 @@ public static class InventoryZoom
 
     static int CurrentCell()
     {
-        int cols = Steps[stepIndex];
+        int cols = originCols + Offset;
+        if (cols < 1)
+        {
+            cols = 1;
+        }
+
+        return CellFor(cols);
+    }
+
+    static int CellFor(int cols)
+    {
+        if (cols < 1 || originCols <= 0)
+        {
+            return 1;
+        }
+
         return Mathf.Max(1, (originCols * originCell) / cols);
+    }
+
+    static int NextOffset(int current, int direction)
+    {
+        int index = System.Array.IndexOf(Offsets, current);
+        if (index < 0)
+        {
+            index = System.Array.IndexOf(Offsets, 0);
+        }
+
+        int next = index;
+        while (true)
+        {
+            int candidate = next + direction;
+            if (candidate < 0 || candidate >= Offsets.Length)
+            {
+                return current;
+            }
+
+            next = candidate;
+            if (IsOffsetAllowed(Offsets[next]))
+            {
+                return Offsets[next];
+            }
+        }
+    }
+
+    static bool IsInventoryGrid(XUiV_Grid grid)
+    {
+        if (grid == null)
+        {
+            return false;
+        }
+
+        if (grid.Controller is XUiC_Backpack)
+        {
+            return true;
+        }
+
+        return grid.ID == "inventory" && BackpackFromGrid(grid) != null;
+    }
+
+    static XUiC_Backpack BackpackFromScroll(XUiV_ScrollView scroll)
+    {
+        if (scroll == null)
+        {
+            return null;
+        }
+
+        XUiC_Backpack backpack = BackpackFrom(scroll.Controller);
+        if (backpack != null)
+        {
+            return backpack;
+        }
+
+        return scroll.Controller != null ? scroll.Controller.GetChildByType<XUiC_Backpack>() : null;
+    }
+
+    static XUiC_Backpack BackpackFromGrid(XUiV_Grid grid)
+    {
+        return grid != null ? BackpackFrom(grid.Controller) : null;
+    }
+
+    static XUiC_Backpack BackpackFrom(XUiController node)
+    {
+        while (node != null)
+        {
+            if (node is XUiC_Backpack backpack)
+            {
+                return backpack;
+            }
+
+            node = node.Parent;
+        }
+
+        return null;
+    }
+
+    static XUiV_Grid FindGrid(XUiC_Backpack backpack)
+    {
+        if (backpack == null)
+        {
+            return null;
+        }
+
+        if (backpack.ViewComponent is XUiV_Grid own)
+        {
+            return own;
+        }
+
+        XUiV_Grid found = null;
+        Visit(backpack, delegate (XUiController node)
+        {
+            if (found == null && node.ViewComponent is XUiV_Grid grid && grid.ID == "inventory")
+            {
+                found = grid;
+            }
+        });
+        return found;
+    }
+
+    static XUiV_ScrollView FindScroll(XUiC_Backpack backpack, XUiV_Grid grid)
+    {
+        if (grid != null && grid.Controller != null && grid.Controller.Parent != null && grid.Controller.Parent.ViewComponent is XUiV_ScrollView gridScroll)
+        {
+            return gridScroll;
+        }
+
+        if (backpack != null && backpack.Parent != null && backpack.Parent.ViewComponent is XUiV_ScrollView parentScroll)
+        {
+            return parentScroll;
+        }
+
+        XUiV_ScrollView found = null;
+        Visit(backpack, delegate (XUiController node)
+        {
+            if (found == null && node.ViewComponent is XUiV_ScrollView scroll)
+            {
+                found = scroll;
+            }
+        });
+        return found;
     }
 
     const int TemplateCell = 73;
@@ -280,9 +476,19 @@ public static class InventoryZoom
         }
     }
 
-    static void ResizeSlots(XUiC_Backpack backpack, int cell, bool force)
+    static void ResizeSlots(XUiC_Backpack backpack, XUiV_Grid grid, int cell, bool force)
     {
-        XUiC_ItemStack[] slots = backpack.GetItemStackControllers();
+        XUiC_ItemStack[] slots = null;
+        if (grid != null && grid.Controller != null && !(grid.Controller is XUiC_Backpack))
+        {
+            slots = CollectSlots(grid.Controller);
+        }
+
+        if (slots == null || slots.Length == 0)
+        {
+            slots = backpack != null ? backpack.GetItemStackControllers() : null;
+        }
+
         if (slots == null || slots.Length == 0)
         {
             return;
@@ -299,6 +505,20 @@ public static class InventoryZoom
         }
 
         sizedCell = cell;
+    }
+
+    static XUiC_ItemStack[] CollectSlots(XUiController root)
+    {
+        List<XUiC_ItemStack> slots = new List<XUiC_ItemStack>();
+        Visit(root, delegate (XUiController node)
+        {
+            XUiC_ItemStack slot = node as XUiC_ItemStack;
+            if (slot != null)
+            {
+                slots.Add(slot);
+            }
+        });
+        return slots.ToArray();
     }
 
     static void ResizeSlot(XUiC_ItemStack slot, int cell)
@@ -439,161 +659,6 @@ public static class InventoryZoom
         }
     }
 
-    static int IndexNearest(int cols)
-    {
-        int best = 0;
-        int bestDist = int.MaxValue;
-        for (int i = 0; i < Steps.Length; i++)
-        {
-            int dist = Mathf.Abs(Steps[i] - cols);
-            if (dist < bestDist)
-            {
-                bestDist = dist;
-                best = i;
-            }
-        }
-
-        return best;
-    }
-
-    static int IndexExact(int cols)
-    {
-        for (int i = 0; i < Steps.Length; i++)
-        {
-            if (Steps[i] == cols)
-            {
-                return i;
-            }
-        }
-
-        return IndexNearest(cols);
-    }
-
-    static void ApplyChrome(XUi xui)
-    {
-        if (xui == null || originCols <= 0)
-        {
-            return;
-        }
-
-        int delta = (originCols * originCell + Chrome) - VanillaWindow;
-        XUiC_BackpackWindow backpackWindow = xui.GetChildByType<XUiC_BackpackWindow>();
-        if (backpackWindow != null)
-        {
-            GrowView(backpackWindow.ViewComponent, delta);
-            ShiftDirect(backpackWindow.GetChildById("header"), 280, delta);
-            XUiController content = backpackWindow.GetChildById("content");
-            if (content != null)
-            {
-                ShiftDirect(content, 400, delta);
-            }
-
-            XUiC_Backpack backpack = backpackWindow.GetChildByType<XUiC_Backpack>();
-            XUiV_ScrollView scroll = backpack != null && backpack.Parent != null ? backpack.Parent.ViewComponent as XUiV_ScrollView : null;
-            GrowView(scroll, delta);
-        }
-
-        GrowTree(xui.GetChildByType<XUiC_ItemInfoWindow>(), delta, 540);
-        GrowTree(xui.GetChildByType<XUiC_EmptyInfoWindow>(), delta, 540);
-        ShiftDirect(xui.GetChildByType<XUiC_ItemInfoWindow>() != null ? xui.GetChildByType<XUiC_ItemInfoWindow>().GetChildById("header") : null, 400, delta);
-    }
-
-    static void ShiftDirect(XUiController parent, int minX, int delta)
-    {
-        if (parent == null || parent.Children == null)
-        {
-            return;
-        }
-
-        foreach (XUiController child in parent.Children)
-        {
-            XUiView view = child.ViewComponent;
-            if (view == null)
-            {
-                continue;
-            }
-
-            if (!originX.ContainsKey(view))
-            {
-                originX[view] = view.Position.x;
-            }
-
-            if (originX[view] < minX)
-            {
-                continue;
-            }
-
-            Vector2i pos = view.Position;
-            view.Position = new Vector2i(originX[view] + delta, pos.y);
-            view.SetDirty();
-        }
-    }
-
-    static void GrowTree(XUiController root, int delta, int minWidth)
-    {
-        if (root == null)
-        {
-            return;
-        }
-
-        GrowIfWide(root.ViewComponent, delta, minWidth);
-        if (root.Children == null)
-        {
-            return;
-        }
-
-        foreach (XUiController child in root.Children)
-        {
-            GrowTree(child, delta, minWidth);
-        }
-    }
-
-    static void GrowIfWide(XUiView view, int delta, int minWidth)
-    {
-        if (view == null)
-        {
-            return;
-        }
-
-        if (!originW.ContainsKey(view))
-        {
-            if (view.Size.x <= 0)
-            {
-                return;
-            }
-
-            originW[view] = view.Size.x;
-        }
-
-        if (originW[view] < minWidth)
-        {
-            return;
-        }
-
-        view.Size = new Vector2i(originW[view] + delta, view.Size.y);
-        view.SetDirty();
-    }
-
-    static void GrowView(XUiView view, int delta)
-    {
-        if (view == null)
-        {
-            return;
-        }
-
-        if (!originW.ContainsKey(view))
-        {
-            if (view.Size.x <= 0)
-            {
-                return;
-            }
-
-            originW[view] = view.Size.x;
-        }
-
-        view.Size = new Vector2i(originW[view] + delta, view.Size.y);
-        view.SetDirty();
-    }
 }
 
 [HarmonyPatch(typeof(XUiV_ScrollView), "OnScrolled")]

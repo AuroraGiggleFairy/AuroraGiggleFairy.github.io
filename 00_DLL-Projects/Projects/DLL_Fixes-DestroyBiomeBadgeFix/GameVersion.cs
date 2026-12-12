@@ -1,6 +1,7 @@
 using System;
 using System.Reflection;
 
+// Reads the game version once, so the fix uses the right code path for 3.3 and newer or older builds.
 namespace AGFProjects.DestroyBiomeBadgeFix
 {
 	internal static class GameVersion

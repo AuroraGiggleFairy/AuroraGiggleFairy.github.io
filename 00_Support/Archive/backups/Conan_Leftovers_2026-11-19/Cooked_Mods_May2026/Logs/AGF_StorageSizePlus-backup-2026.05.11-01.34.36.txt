@@ -1,0 +1,1484 @@
+﻿Log file open, 05/11/26 01:17:42
+LogInit: Using libcurl 7.55.1
+LogInit:  - built for x86_64-pc-win32
+LogInit:  - supports SSL with OpenSSL/1.0.2u
+LogInit:  - supports HTTP deflate (compression) using libz 1.2.8
+LogInit:  - other features:
+LogInit:      CURL_VERSION_SSL
+LogInit:      CURL_VERSION_LIBZ
+LogInit:      CURL_VERSION_IPV6
+LogInit:      CURL_VERSION_ASYNCHDNS
+LogInit:      CURL_VERSION_LARGEFILE
+LogInit:      CURL_VERSION_IDN
+LogInit:  CurlRequestOptions (configurable via config and command line):
+LogInit:  - bVerifyPeer = true  - Libcurl will verify peer certificate
+LogInit:  - bUseHttpProxy = false  - Libcurl will NOT use HTTP proxy
+LogInit:  - bDontReuseConnections = false  - Libcurl will reuse connections
+LogInit:  - CertBundlePath = nullptr  - Libcurl will use whatever was configured at build time.
+LogOnline:Warning: OSS: No Id specified for Login, one will be generated.
+LogInit: WinSock: version 1.1 (2.2), MaxSocks=32767, MaxUdp=65467
+LogOnline:Display: OSS: Logging in user "AGF-Top-44F000D94BD8CE792A083F8B003F5CE1-DefaultInstance".
+LogTemp: Using NVIDIAGfeSDKPlugin version 1.0.0
+LogModManager: Starting mod devkit init module.
+LogModManager: Installing ModPlatformFile.
+LogInit: Build: ue415-dw-osl-CL-1891197.0
+LogInit: Engine Version: 4.15.3-1891197+ue415-dw-osl
+LogInit: Compatible Engine Version: 4.15.0-1891197+ue415-dw-osl
+LogInit: Net CL: 1891197
+LogDevObjectVersion: Number of dev versions registered: 14
+LogDevObjectVersion:   Dev-Blueprints (B0D832E4-1F89-4F0D-ACCF-7EB736FD4AA2): 8
+LogDevObjectVersion:   Dev-Build (E1C64328-A22C-4D53-A36C-8E866417BD8C): 0
+LogDevObjectVersion:   Dev-Core (375EC13C-06E4-48FB-B500-84F0262A717E): 2
+LogDevObjectVersion:   Dev-Editor (E4B068ED-F494-42E9-A231-DA0B2E46BB41): 15
+LogDevObjectVersion:   Dev-Framework (CFFC743F-43B0-4480-9391-14DF171D2073): 23
+LogDevObjectVersion:   Dev-Mobile (B02B49B5-BB20-44E9-A304-32B752E40360): 0
+LogDevObjectVersion:   Dev-Networking (A4E4105C-59A1-49B5-A7C5-40C4547EDFEE): 0
+LogDevObjectVersion:   Dev-Online (39C831C9-5AE6-47DC-9A44-9C173E1C8E7C): 0
+LogDevObjectVersion:   Dev-Physics (78F01B33-EBEA-4F98-B9B4-84EACCB95AA2): 0
+LogDevObjectVersion:   Dev-Platform (6631380F-2D4D-43E0-8009-CF276956A95A): 0
+LogDevObjectVersion:   Dev-Rendering (12F88B9F-8875-4AFC-A67C-D90C383ABD29): 12
+LogDevObjectVersion:   Dev-Sequencer (7B5AE74C-D270-4C10-A958-57980B212A5A): 3
+LogDevObjectVersion:   Dev-VR (D7296918-1DD6-4BDD-9DE2-64A83CC13884): 0
+LogDevObjectVersion:   Dev-LoadTimes (C2A15278-BFE7-4AFE-6C17-90FF531DF755): 1
+LogInit: Compiled (64-bit): Mar 26 2026 19:59:22
+LogInit: Compiled with Visual C++: 19.00.24215.01
+LogInit: Build Configuration: Development
+LogInit: Branch Name: ue415-dw-osl
+LogInit: Command line: "C:/ConanDevKit/ConanExilesDevKit/Games/ConanSandbox/ConanSandbox.uproject" -installed -ModDevKit -run=cookmod targetplatform=WindowsNoEditor -iterate -compressed -stdout -unattended -fileopenlog -abslog="C:/Users/rft30/AppData/Local/ConanSandbox/Saved//Mods/Logs/AGF_StorageSizePlus.txt"
+LogInit: Base directory: C:/ConanDevKit/ConanExilesDevKit/Engine/Binaries/Win64/
+LogInit: Installed Engine Build: 1
+LogInit: Nativized: No
+LogInit: Presizing for max 10000000 objects, including 0 objects not considered by GC, pre-allocating 0 bytes for permanent pool.
+LogInit: Object subsystem initialized
+[2026.05.11-05.17.43:557][  0]LogInit: Applying CVar settings loaded from the selected device profile: [Windows]
+[2026.05.11-05.17.43:565][  0]LogInit: Setting Device Profile CVar: [[r.DynamicRes.FrameTimeBudget:33.3 -> 33.3]]
+[2026.05.11-05.17.43:566][  0]LogInit: Computer: AGF-TOP
+[2026.05.11-05.17.43:566][  0]LogInit: User: rft30
+[2026.05.11-05.17.43:566][  0]LogInit: CPU Page size=65536, Cores=24
+[2026.05.11-05.17.43:566][  0]LogInit: High frequency timer resolution =10.000000 MHz
+[2026.05.11-05.17.43:566][  0]LogMemory: Memory total: Physical=63.7GB (64GB approx)
+[2026.05.11-05.17.43:566][  0]LogMemory: Platform Memory Stats for Windows
+[2026.05.11-05.17.43:566][  0]LogMemory: Process Physical Memory: 101.28 MB used, 101.28 MB peak
+[2026.05.11-05.17.43:566][  0]LogMemory: Process Virtual Memory: 94.52 MB used, 94.52 MB peak
+[2026.05.11-05.17.43:566][  0]LogMemory: Physical Memory: 39063.18 MB used,  26201.05 MB free, 65264.23 MB total
+[2026.05.11-05.17.43:566][  0]LogMemory: Virtual Memory: 4672.14 MB used,  26201.05 MB free, 134217728.00 MB total
+[2026.05.11-05.17.43:786][  0]LogTextLocalizationManager: No specific translations for ('en-US') exist, so ('en') translations will be used.
+[2026.05.11-05.17.44:196][  0]LogShaderCompilers: Guid format shader working directory is 4 characters bigger than the processId version (C:/Users/rft30/AppData/Local/ConanSandbox/Intermediate/Shaders/WorkingDirectory/79704/).
+[2026.05.11-05.17.44:197][  0]LogShaderCompilers: Cleaned the shader compiler working directory 'C:/Users/rft30/AppData/Local/Temp/UnrealShaderWorkingDir/97C37056463D57D8045398A0042E60DF/'.
+[2026.05.11-05.17.45:066][  0]LogTemp:Display: Loaded TP AllDesktopTargetPlatform
+[2026.05.11-05.17.45:165][  0]LogTemp:Display: Loaded TP MacClientTargetPlatform
+[2026.05.11-05.17.45:262][  0]LogTemp:Display: Loaded TP MacNoEditorTargetPlatform
+[2026.05.11-05.17.45:372][  0]LogTemp:Display: Loaded TP MacServerTargetPlatform
+[2026.05.11-05.17.45:504][  0]LogTemp:Display: Loaded TP MacTargetPlatform
+[2026.05.11-05.17.45:638][  0]LogTemp:Display: Loaded TP WindowsClientTargetPlatform
+[2026.05.11-05.17.45:742][  0]LogTemp:Display: Loaded TP WindowsNoEditorTargetPlatform
+[2026.05.11-05.17.45:852][  0]LogTemp:Display: Loaded TP WindowsServerTargetPlatform
+[2026.05.11-05.17.45:959][  0]LogTemp:Display: Loaded TP WindowsTargetPlatform
+[2026.05.11-05.17.46:066][  0]LogTemp:Display: Loaded TP AndroidTargetPlatform
+[2026.05.11-05.17.46:170][  0]LogTemp:Display: Loaded TP Android_ASTCTargetPlatform
+[2026.05.11-05.17.46:283][  0]LogTemp:Display: Loaded TP Android_ATCTargetPlatform
+[2026.05.11-05.17.46:391][  0]LogTemp:Display: Loaded TP Android_DXTTargetPlatform
+[2026.05.11-05.17.46:492][  0]LogTemp:Display: Loaded TP Android_ETC1TargetPlatform
+[2026.05.11-05.17.46:597][  0]LogTemp:Display: Loaded TP Android_ETC2TargetPlatform
+[2026.05.11-05.17.46:816][  0]LogTemp:Display: Loaded TP Android_MultiTargetPlatform
+[2026.05.11-05.17.46:816][  0]LogTemp:Display: Loaded TP Android_PVRTCTargetPlatform
+[2026.05.11-05.17.46:919][  0]LogTemp:Display: Failed to get target platform HTML5TargetPlatform
+[2026.05.11-05.17.47:139][  0]LogTemp:Display: Loaded TP IOSTargetPlatform
+[2026.05.11-05.17.47:209][  0]LogTemp:Display: Loaded TP TVOSTargetPlatform
+[2026.05.11-05.17.47:325][  0]LogTemp:Display: Loaded TP LinuxClientTargetPlatform
+[2026.05.11-05.17.47:420][  0]LogTemp:Display: Loaded TP LinuxNoEditorTargetPlatform
+[2026.05.11-05.17.47:521][  0]LogTemp:Display: Loaded TP LinuxServerTargetPlatform
+[2026.05.11-05.17.47:632][  0]LogTemp:Display: Loaded TP LinuxTargetPlatform
+[2026.05.11-05.17.47:632][  0]LogTargetPlatformManager:Display: Building Assets For WindowsNoEditor
+[2026.05.11-05.17.48:860][  0]LogShaderCompilers:Warning: Cannot use SNDBS Shader Compiler as it is not installed on this machine.
+[2026.05.11-05.17.48:860][  0]LogShaderCompilers:Display: Using Local Shader Compiler.
+[2026.05.11-05.17.48:872][  0]GraniteRenderLog: Using embedded Granite SDK in 'C:/ConanDevKit/ConanExilesDevKit/Engine/Source/ThirdParty/GraniteSDK'
+[2026.05.11-05.17.49:706][  0]LogDerivedDataCache:Display: Max Cache Size: 512 MB
+[2026.05.11-05.17.49:752][  0]LogDerivedDataCache: Loaded boot cache 0.05s 58MB C:/Users/rft30/AppData/Local/UnrealEngine/4.15/DerivedDataCache/Boot.ddc.
+[2026.05.11-05.17.49:752][  0]LogDerivedDataCache:Display: Loaded Boot cache: C:/Users/rft30/AppData/Local/UnrealEngine/4.15/DerivedDataCache/Boot.ddc
+[2026.05.11-05.17.49:752][  0]LogDerivedDataCache: FDerivedDataBackendGraph:  Pak pak cache file ../../../Games/ConanSandbox/DerivedDataCache/DDC.ddp not found, will not use a pak cache.
+[2026.05.11-05.17.49:752][  0]LogDerivedDataCache: Unable to find inner node Pak for hierarchical cache Hierarchy.
+[2026.05.11-05.17.49:905][  0]LogDerivedDataCache:Display: Pak cache opened for reading ../../../Games/ConanSandbox/DerivedDataCache/Compressed.ddp.
+[2026.05.11-05.17.49:905][  0]LogDerivedDataCache: FDerivedDataBackendGraph:  EnginePak pak cache file ../../../Engine/DerivedDataCache/Compressed.ddp not found, will not use a pak cache.
+[2026.05.11-05.17.49:905][  0]LogDerivedDataCache: Unable to find inner node EnginePak for hierarchical cache Hierarchy.
+[2026.05.11-05.17.49:917][  0]LogDerivedDataCache: Using Local data cache path C:/Users/rft30/AppData/Local/UnrealEngine/Common/DerivedDataCache: Writable
+[2026.05.11-05.17.50:099][  0]LogConsoleManager:Warning: Console object named 'dp.Override.Restore' already exists but is being registered again, but we weren't expected it to be! (FConsoleManager::AddConsoleObject)
+[2026.05.11-05.17.50:396][  0]LogMeshUtilities: Using QuadricMeshReduction for automatic static mesh reduction
+[2026.05.11-05.17.50:496][  0]LogSimplygon: Simplygon DLL not present - disabling.
+[2026.05.11-05.17.50:601][  0]LogMeshUtilities: Using SimplygonSwarm for distributed automatic mesh merging
+[2026.05.11-05.17.50:601][  0]LogMeshUtilities: No automatic skeletal mesh reduction module available
+[2026.05.11-05.17.50:601][  0]LogMeshUtilities: No automatic mesh merging module available
+[2026.05.11-05.17.51:492][  0]LogNetVersion: GetLocalNetworkVersion: CL: 1891197, ProjectName: conansandbox, ProjectVersion: , EngineNetworkVersion: 2, GameNetworkVersion: 0, NetworkChecksum: 4291281655
+[2026.05.11-05.17.51:704][  0]Network: Info Created UDreamworldHandlerComponentFactory @         85f361c0
+[2026.05.11-05.17.51:839][  0]LogDreamworld:Display: Dreamworld project: ConanSandbox
+[2026.05.11-05.17.51:839][  0]LogDreamworld:Display: Dreamworld configuration: ConanSandbox.Client.VS2015.Release.Win64
+[2026.05.11-05.17.51:839][  0]LogDreamworld:Display: Dreamworld platform: x64
+[2026.05.11-05.17.51:839][  0]LogDreamworld:Display: Dreamworld revision: 1891197
+[2026.05.11-05.17.51:839][  0]LogDreamworld:Display: Dreamworld snapshot: 44838
+[2026.05.11-05.17.51:839][  0]LogDreamworld:Display: Dreamworld branch: exiles-stable
+[2026.05.11-05.17.51:840][  0]LogDreamworld:Display: Platform (.ini): <unknown>
+[2026.05.11-05.17.51:840][  0]LogDreamworld:Display: Platform: Windows
+[2026.05.11-05.17.51:840][  0]LogDreamworld:Display: .ini sub-platform prefix: WindowsSteam
+[2026.05.11-05.17.51:840][  0]Persistence:Warning: Warning Code: Game database compression is not available on this platform: Platform does not have database compression.
+[2026.05.11-05.17.51:924][  0]LogSilentEventsWorker:Warning: Failed move operation on SilentEvents log when attempting upload.
+[2026.05.11-05.17.51:924][  0]LogAssetRegistry: FAssetRegistry took 0.0001 seconds to start up
+[2026.05.11-05.17.51:964][  0]LogPackageLocalizationCache: Processed 6 localized package path(s) for 2 prioritized culture(s) in 0.039544 seconds
+[2026.05.11-05.17.55:810][  0]LogMaterial: Uniform references updated for custom material expression Custom.
+[2026.05.11-05.17.56:634][  0]LogStats: UGameplayTagsManager::ConstructGameplayTagTree: Construct from data asset -  0.002 s
+[2026.05.11-05.17.56:634][  0]LogStats: UGameplayTagsManager::ConstructGameplayTagTree: GameplayTagTreeChangedEvent.Broadcast -  0.000 s
+[2026.05.11-05.17.57:183][  0]LogMaterial: Uniform references updated for custom material expression Custom.
+[2026.05.11-05.17.57:252][  0]LogMaterial: Uniform references updated for custom material expression TemporalAA SampleID.
+[2026.05.11-05.17.57:585][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeVisit'
+[2026.05.11-05.17.57:585][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeVisit': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeVisit'
+[2026.05.11-05.17.57:585][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeVisit'
+[2026.05.11-05.17.57:585][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeVisit': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeVisit'
+[2026.05.11-05.17.57:585][  0]LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengeVisit.DT_BattlePassChallengeVisit'
+[2026.05.11-05.17.57:585][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeKill'
+[2026.05.11-05.17.57:585][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeKill': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeKill'
+[2026.05.11-05.17.57:585][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeKill'
+[2026.05.11-05.17.57:585][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeKill': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeKill'
+[2026.05.11-05.17.57:585][  0]LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengeKill.DT_BattlePassChallengeKill'
+[2026.05.11-05.17.57:585][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeBuff'
+[2026.05.11-05.17.57:585][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeBuff': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeBuff'
+[2026.05.11-05.17.57:585][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeBuff'
+[2026.05.11-05.17.57:585][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeBuff': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeBuff'
+[2026.05.11-05.17.57:585][  0]LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengeBuff.DT_BattlePassChallengeBuff'
+[2026.05.11-05.17.57:585][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeItem'
+[2026.05.11-05.17.57:585][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeItem': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeItem'
+[2026.05.11-05.17.57:585][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeItem'
+[2026.05.11-05.17.57:585][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeItem': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeItem'
+[2026.05.11-05.17.57:585][  0]LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengeItem.DT_BattlePassChallengeItem'
+[2026.05.11-05.17.57:586][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeHarvest'
+[2026.05.11-05.17.57:586][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeHarvest': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeHarvest'
+[2026.05.11-05.17.57:586][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeHarvest'
+[2026.05.11-05.17.57:586][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeHarvest': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeHarvest'
+[2026.05.11-05.17.57:586][  0]LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengeHarvest.DT_BattlePassChallengeHarvest'
+[2026.05.11-05.17.57:586][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeCraft'
+[2026.05.11-05.17.57:586][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeCraft': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeCraft'
+[2026.05.11-05.17.57:586][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeCraft'
+[2026.05.11-05.17.57:586][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeCraft': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeCraft'
+[2026.05.11-05.17.57:586][  0]LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengeCraft.DT_BattlePassChallengeCraft'
+[2026.05.11-05.17.57:586][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeEvent'
+[2026.05.11-05.17.57:586][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeEvent': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeEvent'
+[2026.05.11-05.17.57:586][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeEvent'
+[2026.05.11-05.17.57:586][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeEvent': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeEvent'
+[2026.05.11-05.17.57:586][  0]LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengeEvent.DT_BattlePassChallengeEvent'
+[2026.05.11-05.17.57:586][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeBounty'
+[2026.05.11-05.17.57:586][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeBounty': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeBounty'
+[2026.05.11-05.17.57:586][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeBounty'
+[2026.05.11-05.17.57:586][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeBounty': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeBounty'
+[2026.05.11-05.17.57:586][  0]LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengeBounty.DT_BattlePassChallengeBounty'
+[2026.05.11-05.17.57:586][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeRitual'
+[2026.05.11-05.17.57:586][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeRitual': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeRitual'
+[2026.05.11-05.17.57:586][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeRitual'
+[2026.05.11-05.17.57:586][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeRitual': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeRitual'
+[2026.05.11-05.17.57:586][  0]LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengeRitual.DT_BattlePassChallengeRitual'
+[2026.05.11-05.17.57:586][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeEmblem'
+[2026.05.11-05.17.57:586][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeEmblem': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeEmblem'
+[2026.05.11-05.17.57:586][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeEmblem'
+[2026.05.11-05.17.57:586][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeEmblem': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeEmblem'
+[2026.05.11-05.17.57:586][  0]LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengeEmblem.DT_BattlePassChallengeEmblem'
+[2026.05.11-05.17.57:586][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeCoffer'
+[2026.05.11-05.17.57:586][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeCoffer': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeCoffer'
+[2026.05.11-05.17.57:586][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeCoffer'
+[2026.05.11-05.17.57:586][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeCoffer': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeCoffer'
+[2026.05.11-05.17.57:586][  0]LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengeCoffer.DT_BattlePassChallengeCoffer'
+[2026.05.11-05.17.57:586][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengePurge'
+[2026.05.11-05.17.57:588][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengePurge': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengePurge'
+[2026.05.11-05.17.57:588][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengePurge'
+[2026.05.11-05.17.57:588][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengePurge': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengePurge'
+[2026.05.11-05.17.57:588][  0]LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengePurge.DT_BattlePassChallengePurge'
+[2026.05.11-05.17.57:588][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengePlaceable'
+[2026.05.11-05.17.57:588][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengePlaceable': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengePlaceable'
+[2026.05.11-05.17.57:588][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengePlaceable'
+[2026.05.11-05.17.57:588][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengePlaceable': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengePlaceable'
+[2026.05.11-05.17.57:588][  0]LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengePlaceable.DT_BattlePassChallengePlaceable'
+[2026.05.11-05.17.57:588][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeRescue'
+[2026.05.11-05.17.57:588][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeRescue': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeRescue'
+[2026.05.11-05.17.57:588][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeRescue'
+[2026.05.11-05.17.57:588][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeRescue': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeRescue'
+[2026.05.11-05.17.57:588][  0]LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengeRescue.DT_BattlePassChallengeRescue'
+[2026.05.11-05.17.57:588][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengePatron'
+[2026.05.11-05.17.57:588][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengePatron': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengePatron'
+[2026.05.11-05.17.57:588][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengePatron'
+[2026.05.11-05.17.57:588][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengePatron': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengePatron'
+[2026.05.11-05.17.57:588][  0]LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengePatron.DT_BattlePassChallengePatron'
+[2026.05.11-05.17.57:621][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/UI/W_DataCollectionPolicyAcceptanceSettings'
+[2026.05.11-05.17.57:621][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/UI/W_DataCollectionPolicyAcceptanceSettings': Can't find file '/Game/DLC/Special/UI/W_DataCollectionPolicyAcceptanceSettings'
+[2026.05.11-05.17.57:621][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/UI/W_DataCollectionPolicyAcceptanceSettings'
+[2026.05.11-05.17.57:621][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/UI/W_DataCollectionPolicyAcceptanceSettings': Can't find file '/Game/DLC/Special/UI/W_DataCollectionPolicyAcceptanceSettings'
+[2026.05.11-05.17.57:621][  0]LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/UI/W_DataCollectionPolicyAcceptanceSettings.W_DataCollectionPolicyAcceptanceSettings_C'
+[2026.05.11-05.17.57:621][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/UI/W_AccountSettings'
+[2026.05.11-05.17.57:621][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/UI/W_AccountSettings': Can't find file '/Game/DLC/Special/UI/W_AccountSettings'
+[2026.05.11-05.17.57:622][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/UI/W_AccountSettings'
+[2026.05.11-05.17.57:622][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/UI/W_AccountSettings': Can't find file '/Game/DLC/Special/UI/W_AccountSettings'
+[2026.05.11-05.17.57:622][  0]LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/UI/W_AccountSettings.W_AccountSettings_C'
+[2026.05.11-05.17.57:694][  0]LogGameplayTags:Warning: Invalid GameplayTag Item.Iron found while loading property /Script/ConanSandbox.ItemTableRow:GameplayTags.
+[2026.05.11-05.17.57:695][  0]LogGameplayTags:Warning: Invalid GameplayTag Item.Iron found while loading property /Script/ConanSandbox.ItemTableRow:GameplayTags.
+[2026.05.11-05.17.57:709][  0]LogGameplayTags:Warning: Invalid GameplayTag Item.Sorcery. Tome found while loading property /Script/ConanSandbox.ItemTableRow:GameplayTags.
+[2026.05.11-05.17.57:957][  0]LogGameplayTags:Warning: Invalid GameplayTag Culture.BlackCorsairs found while loading property /Script/ConanSandbox.ItemTableRow:GameplayTags.
+[2026.05.11-05.17.57:957][  0]LogGameplayTags:Warning: Invalid GameplayTag Culture.BlackCorsairs found while loading property /Script/ConanSandbox.ItemTableRow:GameplayTags.
+[2026.05.11-05.17.57:957][  0]LogGameplayTags:Warning: Invalid GameplayTag Culture.BlackCorsairs found while loading property /Script/ConanSandbox.ItemTableRow:GameplayTags.
+[2026.05.11-05.17.57:957][  0]LogGameplayTags:Warning: Invalid GameplayTag Culture.BlackCorsairs found while loading property /Script/ConanSandbox.ItemTableRow:GameplayTags.
+[2026.05.11-05.17.57:957][  0]LogGameplayTags:Warning: Invalid GameplayTag Culture.BlackCorsairs found while loading property /Script/ConanSandbox.ItemTableRow:GameplayTags.
+[2026.05.11-05.17.57:957][  0]LogGameplayTags:Warning: Invalid GameplayTag Culture.BlackCorsairs found while loading property /Script/ConanSandbox.ItemTableRow:GameplayTags.
+[2026.05.11-05.17.57:957][  0]LogGameplayTags:Warning: Invalid GameplayTag Culture.BlackCorsairs found while loading property /Script/ConanSandbox.ItemTableRow:GameplayTags.
+[2026.05.11-05.17.58:360][  0]LogLinker:Warning: Can't find file '/Game/Items/DT_GameItemVersionData'
+[2026.05.11-05.17.58:360][  0]LogUObjectGlobals:Warning: Failed to load '/Game/Items/DT_GameItemVersionData': Can't find file '/Game/Items/DT_GameItemVersionData'
+[2026.05.11-05.17.58:360][  0]LogLinker:Warning: Can't find file '/Game/Items/DT_GameItemVersionData'
+[2026.05.11-05.17.58:360][  0]LogUObjectGlobals:Warning: Failed to load '/Game/Items/DT_GameItemVersionData': Can't find file '/Game/Items/DT_GameItemVersionData'
+[2026.05.11-05.17.58:360][  0]LogUObjectGlobals:Warning: Failed to find object 'Object /Game/Items/DT_GameItemVersionData.DT_GameItemVersionData'
+[2026.05.11-05.17.58:375][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/RewardsTable'
+[2026.05.11-05.17.58:375][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/RewardsTable': Can't find file '/Game/DLC/Special/RewardsTable'
+[2026.05.11-05.17.58:375][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/RewardsTable'
+[2026.05.11-05.17.58:375][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/RewardsTable': Can't find file '/Game/DLC/Special/RewardsTable'
+[2026.05.11-05.17.58:375][  0]LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/RewardsTable.RewardsTable'
+[2026.05.11-05.17.58:383][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/BattlePass/BattlePassChallengesTable'
+[2026.05.11-05.17.58:383][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/BattlePass/BattlePassChallengesTable': Can't find file '/Game/DLC/Special/BattlePass/BattlePassChallengesTable'
+[2026.05.11-05.17.58:383][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/BattlePass/BattlePassChallengesTable'
+[2026.05.11-05.17.58:383][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/BattlePass/BattlePassChallengesTable': Can't find file '/Game/DLC/Special/BattlePass/BattlePassChallengesTable'
+[2026.05.11-05.17.58:383][  0]LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/BattlePass/BattlePassChallengesTable.BattlePassChallengesTable'
+[2026.05.11-05.17.58:387][  0]LogGameplayTags:Warning: Invalid GameplayTag Building.CastleCeiling found while loading property /Script/ConanSandbox.GameplayTagsOrderTableRow:Tag.
+[2026.05.11-05.17.58:387][  0]LogGameplayTags:Warning: Invalid GameplayTag Building.CastleWall found while loading property /Script/ConanSandbox.GameplayTagsOrderTableRow:Tag.
+[2026.05.11-05.17.59:064][  0]LogGameplayTags:Warning: Invalid GameplayTag Resource.Head found while loading property /Script/GameplayTags.GameplayTagQuery:TagDictionary.
+[2026.05.11-05.17.59:554][  0]UserSettings:Display: User's IP Country Code is --
+[2026.05.11-05.18.00:382][  0]SourceControl: Info Source control is disabled
+[2026.05.11-05.18.00:437][  0]SourceControl: Info Source control is disabled
+[2026.05.11-05.18.00:547][  0]SourceControl: Info Source control is disabled
+[2026.05.11-05.18.00:651][  0]SourceControl: Info Source control is disabled
+[2026.05.11-05.18.00:866][  0]LogVSAccessor:Display: Unable to create Visual Studio setup instance: 800401f0
+[2026.05.11-05.18.00:866][  0]LogVSAccessor:Display: Unable to create Visual Studio setup instance: 800401f0
+[2026.05.11-05.18.00:866][  0]LogVSAccessor:Display: Unable to create Visual Studio setup instance: 800401f0
+[2026.05.11-05.18.02:559][  0]LogCollectionManager: Loaded 0 collections in 0.000899 seconds
+[2026.05.11-05.18.02:583][  0]LogFileCache: Scanning file cache for directory 'C:/Users/rft30/AppData/Local/ConanSandbox/Saved/Collections/' took 0.01s
+[2026.05.11-05.18.02:583][  0]LogFileCache: Scanning file cache for directory 'C:/ConanDevKit/ConanExilesDevKit/Games/ConanSandbox/Content/Developers/rft30/Collections/' took 0.01s
+[2026.05.11-05.18.02:583][  0]LogDirectoryWatcher:Warning: Failed to begin reading directory changes for C:/ConanDevKit/ConanExilesDevKit/Games/ConanSandbox/Content/Developers/rft30/Collections/. Error: The system cannot find the path specified. (0x00000003)
+[2026.05.11-05.18.02:595][  0]LogDirectoryWatcher:Warning: Failed to begin reading directory changes for C:/ConanDevKit/ConanExilesDevKit/Games/ConanSandbox/Content/Collections/. Error: The system cannot find the file specified. (0x00000002)
+[2026.05.11-05.18.02:595][  0]LogFileCache: Scanning file cache for directory 'C:/ConanDevKit/ConanExilesDevKit/Games/ConanSandbox/Content/Collections/' took 0.01s
+[2026.05.11-05.18.02:595][  0]LogCollectionManager: Rebuilt the object cache for 0 collections in 0.000001 seconds (found 0 objects)
+[2026.05.11-05.18.02:595][  0]LogCollectionManager: Fixed up redirectors for 0 collections in 0.000012 seconds (updated 0 objects)
+[2026.05.11-05.18.03:549][  0]LogOnline:Display: STEAM: Loading Steam SDK 1.57
+[2026.05.11-05.18.03:897][  0]LogHoudiniEngine: Starting the Houdini Engine module.
+[2026.05.11-05.18.03:898][  0]LogHoudiniEngine: Failed locating or loading libHAPIL.dll
+[2026.05.11-05.18.04:157][  0]LogAnsel: Tried to load ../../../Engine/Plugins/Runtime/Nvidia/Ansel/Binaries/ThirdParty/AnselSDK64.dll : success=1
+[2026.05.11-05.18.05:119][  0]LogModManager: Starting mod devkit main module.
+[2026.05.11-05.18.05:119][  0]LogModManager: ModDevKit Debug Mode = false.
+[2026.05.11-05.18.05:250][  0]LogModManager: Not setting up mod runtime, not running as game/server.
+[2026.05.11-05.18.05:260][  0]LogStats: UGameplayTagsManager::ConstructGameplayTagTree: Construct from data asset -  0.003 s
+[2026.05.11-05.18.05:260][  0]LogStats: UGameplayTagsManager::ConstructGameplayTagTree: GameplayTagTreeChangedEvent.Broadcast -  0.000 s
+[2026.05.11-05.18.05:675][  0]VivoxCore: FVivoxCoreModule::StartupModule
+[2026.05.11-05.18.05:684][  0]VivoxCore: Loaded Library (../../../Games/ConanSandbox/Plugins/VivoxCoreUE4Plugin/Source/ThirdParty/VivoxCoreLibrary/Windows/vivoxsdk/x64/Release/ortp.dll)
+[2026.05.11-05.18.05:722][  0]VivoxCore: Loaded Library (../../../Games/ConanSandbox/Plugins/VivoxCoreUE4Plugin/Source/ThirdParty/VivoxCoreLibrary/Windows/vivoxsdk/x64/Release/vivoxsdk.dll)
+[2026.05.11-05.18.05:735][  0]LogUObjectArray: 75899 objects as part of root set at end of initial load.
+[2026.05.11-05.18.05:735][  0]LogUObjectAllocator: 17531112 out of 0 bytes used by permanent object pool.
+[2026.05.11-05.18.05:735][  0]LogUObjectArray: CloseDisregardForGC: 0/0 objects in disregard for GC pool
+[2026.05.11-05.18.05:747][  0]LogInit: Executing Class /Script/DWModDevKit.CookModCommandlet
+[2026.05.11-05.18.05:747][  0]LogInit: Initializing Editor Engine...
+[2026.05.11-05.18.05:747][  0]LogEngine: Initializing Engine...
+[2026.05.11-05.18.06:166][  0]LogAIModule: Creating AISystem for world Untitled
+[2026.05.11-05.18.06:209][  0]LogDerivedDataCache: Saved boot cache 0.04s 58MB C:/Users/rft30/AppData/Local/UnrealEngine/4.15/DerivedDataCache/Boot.ddc.
+[2026.05.11-05.18.06:217][  0]LogInit: Texture streaming: Disabled
+[2026.05.11-05.18.06:438][  0]LogInit: Initializing Editor Engine Completed
+[2026.05.11-05.18.08:024][  0]LogHoudiniEngineEditor: Starting the Houdini Engine Editor module.
+[2026.05.11-05.18.08:026][  0]LogCook:Warning: Unable to read previous cook inisettings for platform WindowsNoEditor invalidating cook
+[2026.05.11-05.18.08:026][  0]LogCook:Warning: Cook invalidated for platform WindowsNoEditor ini settings don't match from last cook, clearing all cooked content
+[2026.05.11-05.18.08:026][  0]LogCook:Warning: Clearing platform cooked data for WindowsNoEditor.
+[2026.05.11-05.18.16:646][  0]LogFileServer:Warning: Unreal Network File Server starting up...
+[2026.05.11-05.18.16:648][  0]LogInit: WinSock: I am AGF-Top (192.168.0.161:0)
+[2026.05.11-05.18.16:660][  0]LogFileServer:Display: Unreal Network File Server is ready for client connections on 0.0.0.0:65358!
+[2026.05.11-05.19.06:058][  0]LogNavMesh: dtNavMesh allocations: dtMeshTile (176) x m_maxTiles (50000) = 8800000 bytes, lut: dtMeshTile* (8) x m_tileLutSize (16384) = 131072 bytes
+[2026.05.11-05.19.08:833][  0]LogAnimationCompression: Building Anim DDC data for AnimSequence /Game/Characters/humans/animations/movement/male/normal/A_normal_additive_3rd_lean_L.A_normal_additive_3rd_lean_L
+[2026.05.11-05.19.13:513][  0]LogK2Compiler:Warning: ValidateVariableNames name ScrollIntoView (used in /Game/UI/MainMenu/Settings/W_ServerSettingsPresets.W_ServerSettingsPresets) is already taken by /Script/ConanSandbox.RootWidget:ScrollIntoView
+[2026.05.11-05.19.44:562][  0]LogNavMesh: dtNavMesh allocations: dtMeshTile (176) x m_maxTiles (50000) = 8800000 bytes, lut: dtMeshTile* (8) x m_tileLutSize (16384) = 131072 bytes
+[2026.05.11-05.19.45:801][  0]LogMaterial: Missing cached shader map for material M_Ghost_Master, compiling. 
+[2026.05.11-05.19.45:803][  0]LogTemp:Display: Added material ShaderMap 0x0000017C99CF3800 with Material 0x0000017C9A533880 to ShaderMapsBeingCompiled
+[2026.05.11-05.19.45:862][  0]LogTemp:Display: Kicking off shader compilation for M_Ghost_Master, GameThreadShaderMap 0x0000017C99CF3800
+[2026.05.11-05.19.45:923][  0]LogMaterial: Missing cached shader map for material M_flowers, compiling. 
+[2026.05.11-05.19.45:925][  0]LogTemp:Display: Added material ShaderMap 0x0000017CA00EBC00 with Material 0x0000017C9F9C4280 to ShaderMapsBeingCompiled
+[2026.05.11-05.19.45:966][  0]LogTemp:Display: Kicking off shader compilation for M_flowers, GameThreadShaderMap 0x0000017CA00EBC00
+[2026.05.11-05.19.45:968][  0]LogMaterial: Missing cached shader map for material M_flowers, compiling. 
+[2026.05.11-05.19.45:971][  0]LogTemp:Display: Added material ShaderMap 0x0000017C99CF2000 with Material 0x0000017C9F9C4400 to ShaderMapsBeingCompiled
+[2026.05.11-05.19.46:009][  0]LogTemp:Display: Kicking off shader compilation for M_flowers, GameThreadShaderMap 0x0000017C99CF2000
+[2026.05.11-05.19.46:012][  0]LogMaterial: Missing cached shader map for material M_flowers, compiling. 
+[2026.05.11-05.19.46:015][  0]LogTemp:Display: Added material ShaderMap 0x0000017C99CF3000 with Material 0x0000017C9F9C4580 to ShaderMapsBeingCompiled
+[2026.05.11-05.19.46:051][  0]LogTemp:Display: Kicking off shader compilation for M_flowers, GameThreadShaderMap 0x0000017C99CF3000
+[2026.05.11-05.19.46:066][  0]LogMaterial: Missing cached shader map for material M_Master_Speed_Tree_Sway, compiling. 
+[2026.05.11-05.19.46:068][  0]LogTemp:Display: Added material ShaderMap 0x0000017C9F9E1000 with Material 0x0000017CA0521D80 to ShaderMapsBeingCompiled
+[2026.05.11-05.19.46:137][  0]LogTemp:Display: Kicking off shader compilation for M_Master_Speed_Tree_Sway, GameThreadShaderMap 0x0000017C9F9E1000
+[2026.05.11-05.19.46:140][  0]LogMaterial: Missing cached shader map for material M_Master_Speed_Tree_Sway, compiling. 
+[2026.05.11-05.19.46:142][  0]LogTemp:Display: Added material ShaderMap 0x0000017C99CF1800 with Material 0x0000017CA10B1A80 to ShaderMapsBeingCompiled
+[2026.05.11-05.19.46:216][  0]LogTemp:Display: Kicking off shader compilation for M_Master_Speed_Tree_Sway, GameThreadShaderMap 0x0000017C99CF1800
+[2026.05.11-05.19.46:218][  0]LogMaterial: Missing cached shader map for material Billboard, compiling. 
+[2026.05.11-05.19.46:219][  0]LogTemp:Display: Added material ShaderMap 0x0000017CA20C7000 with Material 0x0000017CA1CF5A80 to ShaderMapsBeingCompiled
+[2026.05.11-05.19.46:260][  0]LogTemp:Display: Kicking off shader compilation for Billboard, GameThreadShaderMap 0x0000017CA20C7000
+[2026.05.11-05.19.46:282][  0]LogMaterial: Missing cached shader map for material M_flowers, compiling. 
+[2026.05.11-05.19.46:284][  0]LogTemp:Display: Added material ShaderMap 0x0000017CA20C5C00 with Material 0x0000017CA10B0D00 to ShaderMapsBeingCompiled
+[2026.05.11-05.19.46:323][  0]LogTemp:Display: Kicking off shader compilation for M_flowers, GameThreadShaderMap 0x0000017CA20C5C00
+[2026.05.11-05.19.46:326][  0]LogMaterial: Missing cached shader map for material M_flowers, compiling. 
+[2026.05.11-05.19.46:327][  0]LogTemp:Display: Added material ShaderMap 0x0000017CA20C4800 with Material 0x0000017CA10B0E80 to ShaderMapsBeingCompiled
+[2026.05.11-05.19.46:371][  0]LogTemp:Display: Kicking off shader compilation for M_flowers, GameThreadShaderMap 0x0000017CA20C4800
+[2026.05.11-05.19.46:372][  0]LogMaterial: Missing cached shader map for material M_flowers, compiling. 
+[2026.05.11-05.19.46:374][  0]LogTemp:Display: Added material ShaderMap 0x0000017CA30CAC00 with Material 0x0000017CA10B1600 to ShaderMapsBeingCompiled
+[2026.05.11-05.19.46:401][  0]LogTemp:Display: Kicking off shader compilation for M_flowers, GameThreadShaderMap 0x0000017CA30CAC00
+[2026.05.11-05.19.46:401][  0]LogMeshUtilities: (Simplygon) Saved DDC data into SourceModels (Grass05)
+[2026.05.11-05.19.46:418][  0]LogTemp:Display: Added shader map 0x0000017CA20C5C00 from material 0x0000017CA30EA500
+[2026.05.11-05.19.46:419][  0]LogTemp:Display: Found existing compiling shader for material M_flowers, linking to other GameThreadShaderMap 0x0000017CA20C5C00
+[2026.05.11-05.19.46:419][  0]LogTemp:Display: Added shader map 0x0000017CA20C4800 from material 0x0000017CA30EA200
+[2026.05.11-05.19.46:420][  0]LogTemp:Display: Found existing compiling shader for material M_flowers, linking to other GameThreadShaderMap 0x0000017CA20C4800
+[2026.05.11-05.19.46:421][  0]LogTemp:Display: Added shader map 0x0000017CA30CAC00 from material 0x0000017CA30E9D80
+[2026.05.11-05.19.46:421][  0]LogTemp:Display: Found existing compiling shader for material M_flowers, linking to other GameThreadShaderMap 0x0000017CA30CAC00
+[2026.05.11-05.19.46:498][  0]LogMaterial: Missing cached shader map for material M_Master_Stone_Rock, compiling. 
+[2026.05.11-05.19.46:504][  0]LogTemp:Display: Added material ShaderMap 0x0000017CA4D7D800 with Material 0x0000017CA4CBF880 to ShaderMapsBeingCompiled
+[2026.05.11-05.19.46:608][  0]LogTemp:Display: Kicking off shader compilation for M_Master_Stone_Rock, GameThreadShaderMap 0x0000017CA4D7D800
+[2026.05.11-05.19.46:905][  0]LogMaterial: Missing cached shader map for material M_MiasmaSmoke, compiling. 
+[2026.05.11-05.19.46:908][  0]LogTemp:Display: Added material ShaderMap 0x0000017CA8EEF400 with Material 0x0000017CA819C880 to ShaderMapsBeingCompiled
+[2026.05.11-05.19.46:937][  0]LogTemp:Display: Kicking off shader compilation for M_MiasmaSmoke, GameThreadShaderMap 0x0000017CA8EEF400
+[2026.05.11-05.19.46:939][  0]LogTemp:Display: Added shader map 0x0000017CA8EEF400 from material 0x0000017CA96CF280
+[2026.05.11-05.19.46:940][  0]LogTemp:Display: Found existing compiling shader for material M_MiasmaSmoke, linking to other GameThreadShaderMap 0x0000017CA8EEF400
+[2026.05.11-05.19.47:224][  0]LogMaterial: Missing cached shader map for material M_creature_Legacy_copy_of_weapon_rebuilt_2K, compiling. 
+[2026.05.11-05.19.47:226][  0]LogTemp:Display: Added material ShaderMap 0x0000017CAACB3400 with Material 0x0000017CAACAB280 to ShaderMapsBeingCompiled
+[2026.05.11-05.19.47:349][  0]LogTemp:Display: Kicking off shader compilation for M_creature_Legacy_copy_of_weapon_rebuilt_2K, GameThreadShaderMap 0x0000017CAACB3400
+[2026.05.11-05.19.47:353][  0]LogMaterial: Missing cached shader map for material M_creature_Legacy_copy_of_weapon_rebuilt_2K, compiling. 
+[2026.05.11-05.19.47:355][  0]LogTemp:Display: Added material ShaderMap 0x0000017CAAD36400 with Material 0x0000017CAC82C400 to ShaderMapsBeingCompiled
+[2026.05.11-05.19.47:485][  0]LogTemp:Display: Kicking off shader compilation for M_creature_Legacy_copy_of_weapon_rebuilt_2K, GameThreadShaderMap 0x0000017CAAD36400
+[2026.05.11-05.19.48:161][  0]LogMaterial: Missing cached shader map for material M_Ghost_Master, compiling. 
+[2026.05.11-05.19.48:164][  0]LogTemp:Display: Added material ShaderMap 0x0000017CADF2D000 with Material 0x0000017CAE477D00 to ShaderMapsBeingCompiled
+[2026.05.11-05.19.48:268][  0]LogTemp:Display: Kicking off shader compilation for M_Ghost_Master, GameThreadShaderMap 0x0000017CADF2D000
+[2026.05.11-05.19.48:269][  0]LogTemp:Display: Added shader map 0x0000017C99CF3800 from material 0x0000017CAFE90100
+[2026.05.11-05.19.48:269][  0]LogTemp:Display: Found existing compiling shader for material M_Ghost_Master, linking to other GameThreadShaderMap 0x0000017C99CF3800
+[2026.05.11-05.19.48:271][  0]LogTemp:Display: Added shader map 0x0000017C99CF3800 from material 0x0000017CAE49A980
+[2026.05.11-05.19.48:271][  0]LogTemp:Display: Found existing compiling shader for material M_Ghost_Master, linking to other GameThreadShaderMap 0x0000017C99CF3800
+[2026.05.11-05.19.48:272][  0]LogTemp:Display: Added shader map 0x0000017CADF2D000 from material 0x0000017CAE499480
+[2026.05.11-05.19.48:272][  0]LogTemp:Display: Found existing compiling shader for material M_Ghost_Master, linking to other GameThreadShaderMap 0x0000017CADF2D000
+[2026.05.11-05.19.48:285][  0]LogTemp:Display: Added shader map 0x0000017C99CF3800 from material 0x0000017CB0AC0A00
+[2026.05.11-05.19.48:285][  0]LogTemp:Display: Found existing compiling shader for material M_Ghost_Master, linking to other GameThreadShaderMap 0x0000017C99CF3800
+[2026.05.11-05.19.48:287][  0]LogTemp:Display: Added shader map 0x0000017C99CF3800 from material 0x0000017C35D33400
+[2026.05.11-05.19.48:287][  0]LogTemp:Display: Found existing compiling shader for material M_Ghost_Master, linking to other GameThreadShaderMap 0x0000017C99CF3800
+[2026.05.11-05.19.48:294][  0]LogMaterial: Missing cached shader map for material M_Armor_ver2_Rebuilt_2K, compiling. 
+[2026.05.11-05.19.48:301][  0]LogTemp:Display: Added material ShaderMap 0x0000017CB0A6A400 with Material 0x0000017CB0A66380 to ShaderMapsBeingCompiled
+[2026.05.11-05.19.48:439][  0]LogTemp:Display: Kicking off shader compilation for M_Armor_ver2_Rebuilt_2K, GameThreadShaderMap 0x0000017CB0A6A400
+[2026.05.11-05.19.48:454][  0]LogTemp:Display: Added shader map 0x0000017C99CF3800 from material 0x0000017CB1231300
+[2026.05.11-05.19.48:454][  0]LogTemp:Display: Found existing compiling shader for material M_Ghost_Master, linking to other GameThreadShaderMap 0x0000017C99CF3800
+[2026.05.11-05.19.48:487][  0]LogMaterial: Missing cached shader map for material M_human_eye, compiling. 
+[2026.05.11-05.19.48:488][  0]LogTemp:Display: Added material ShaderMap 0x0000017CB0A9D000 with Material 0x0000017CB0AC3A00 to ShaderMapsBeingCompiled
+[2026.05.11-05.19.48:553][  0]LogTemp:Display: Kicking off shader compilation for M_human_eye, GameThreadShaderMap 0x0000017CB0A9D000
+[2026.05.11-05.19.48:554][  0]LogTemp:Display: Added shader map 0x0000017CB0A9D000 from material 0x0000017C9FC64E80
+[2026.05.11-05.19.48:554][  0]LogTemp:Display: Found existing compiling shader for material M_human_eye, linking to other GameThreadShaderMap 0x0000017CB0A9D000
+[2026.05.11-05.19.48:819][  0]LogTemp:Display: Added shader map 0x0000017C99CF3800 from material 0x0000017CA08FE380
+[2026.05.11-05.19.48:819][  0]LogTemp:Display: Found existing compiling shader for material M_Ghost_Master, linking to other GameThreadShaderMap 0x0000017C99CF3800
+[2026.05.11-05.19.48:821][  0]LogTemp:Display: Added shader map 0x0000017CB0A6A400 from material 0x0000017CA08FCE80
+[2026.05.11-05.19.48:821][  0]LogTemp:Display: Found existing compiling shader for material M_Armor_ver2_Rebuilt_2K, linking to other GameThreadShaderMap 0x0000017CB0A6A400
+[2026.05.11-05.19.48:824][  0]LogMaterial: Missing cached shader map for material M_Armor_Legacy_Material_Rebuilt_1K_v2, compiling. 
+[2026.05.11-05.19.48:831][  0]LogTemp:Display: Added material ShaderMap 0x0000017CB2286800 with Material 0x0000017CB2237880 to ShaderMapsBeingCompiled
+[2026.05.11-05.19.48:939][  0]LogTemp:Display: Kicking off shader compilation for M_Armor_Legacy_Material_Rebuilt_1K_v2, GameThreadShaderMap 0x0000017CB2286800
+[2026.05.11-05.19.48:976][  0]LogTemp:Display: Added shader map 0x0000017C99CF3800 from material 0x0000017CB2236380
+[2026.05.11-05.19.48:976][  0]LogTemp:Display: Found existing compiling shader for material M_Ghost_Master, linking to other GameThreadShaderMap 0x0000017C99CF3800
+[2026.05.11-05.19.48:978][  0]LogTemp:Display: Added shader map 0x0000017C99CF3800 from material 0x0000017CA15A7D00
+[2026.05.11-05.19.48:978][  0]LogTemp:Display: Found existing compiling shader for material M_Ghost_Master, linking to other GameThreadShaderMap 0x0000017C99CF3800
+[2026.05.11-05.19.49:236][  0]LogMaterial: Missing cached shader map for material M_Conan_Legacy_Material_Rebuilt_4K, compiling. 
+[2026.05.11-05.19.49:242][  0]LogTemp:Display: Added material ShaderMap 0x0000017CB4B57000 with Material 0x0000017CB0A65C00 to ShaderMapsBeingCompiled
+[2026.05.11-05.19.49:393][  0]LogTemp:Display: Kicking off shader compilation for M_Conan_Legacy_Material_Rebuilt_4K, GameThreadShaderMap 0x0000017CB4B57000
+[2026.05.11-05.19.49:450][  0]LogMaterial: Missing cached shader map for material M_Conan_emissive, compiling. 
+[2026.05.11-05.19.49:451][  0]LogTemp:Display: Added material ShaderMap 0x0000017CB4BFA000 with Material 0x0000017CB538CE80 to ShaderMapsBeingCompiled
+[2026.05.11-05.19.49:553][  0]LogTemp:Display: Kicking off shader compilation for M_Conan_emissive, GameThreadShaderMap 0x0000017CB4BFA000
+[2026.05.11-05.19.49:629][  0]LogMaterial: Missing cached shader map for material M_Master_Lore_Tablet, compiling. 
+[2026.05.11-05.19.49:638][  0]LogTemp:Display: Added material ShaderMap 0x0000017CB72F8800 with Material 0x0000017CB6BDC400 to ShaderMapsBeingCompiled
+[2026.05.11-05.19.49:748][  0]LogTemp:Display: Kicking off shader compilation for M_Master_Lore_Tablet, GameThreadShaderMap 0x0000017CB72F8800
+[2026.05.11-05.19.49:794][  0]LogMaterial: Missing cached shader map for material M_Master_Stone_Rock, compiling. 
+[2026.05.11-05.19.49:801][  0]LogTemp:Display: Added material ShaderMap 0x0000017CB6845000 with Material 0x0000017CB8FAAB00 to ShaderMapsBeingCompiled
+[2026.05.11-05.19.49:925][  0]LogTemp:Display: Kicking off shader compilation for M_Master_Stone_Rock, GameThreadShaderMap 0x0000017CB6845000
+[2026.05.11-05.19.49:963][  0]LogMaterial: Missing cached shader map for material M_Water_edge_opacity, compiling. 
+[2026.05.11-05.19.49:964][  0]LogTemp:Display: Added material ShaderMap 0x0000017CB9759400 with Material 0x0000017CBABC0280 to ShaderMapsBeingCompiled
+[2026.05.11-05.19.49:986][  0]LogTemp:Display: Kicking off shader compilation for M_Water_edge_opacity, GameThreadShaderMap 0x0000017CB9759400
+[2026.05.11-05.19.50:012][  0]LogMaterial: Missing cached shader map for material M_River, compiling. 
+[2026.05.11-05.19.50:014][  0]LogTemp:Display: Added material ShaderMap 0x0000017CBA3CEC00 with Material 0x0000017CB8FA9D80 to ShaderMapsBeingCompiled
+[2026.05.11-05.19.50:050][  0]LogTemp:Display: Kicking off shader compilation for M_River, GameThreadShaderMap 0x0000017CBA3CEC00
+[2026.05.11-05.19.50:052][  0]LogMaterial: Missing cached shader map for material M_River, compiling. 
+[2026.05.11-05.19.50:056][  0]LogTemp:Display: Added material ShaderMap 0x0000017CBBC07400 with Material 0x0000017CB8FA9600 to ShaderMapsBeingCompiled
+[2026.05.11-05.19.50:087][  0]LogTemp:Display: Kicking off shader compilation for M_River, GameThreadShaderMap 0x0000017CBBC07400
+[2026.05.11-05.19.50:088][  0]LogTemp:Display: Added shader map 0x0000017CBBC07400 from material 0x0000017CB8FA9A80
+[2026.05.11-05.19.50:088][  0]LogTemp:Display: Found existing compiling shader for material M_River, linking to other GameThreadShaderMap 0x0000017CBBC07400
+[2026.05.11-05.19.50:205][  0]LogMaterial: Missing cached shader map for material M_riverflow_expensive, compiling. 
+[2026.05.11-05.19.50:207][  0]LogTemp:Display: Added material ShaderMap 0x0000017CBB307C00 with Material 0x0000017CBA319300 to ShaderMapsBeingCompiled
+[2026.05.11-05.19.50:220][  0]LogTemp:Display: Kicking off shader compilation for M_riverflow_expensive, GameThreadShaderMap 0x0000017CBB307C00
+[2026.05.11-05.19.50:221][  0]LogTemp:Display: Added shader map 0x0000017CBB307C00 from material 0x0000017CA143A800
+[2026.05.11-05.19.50:221][  0]LogTemp:Display: Found existing compiling shader for material M_riverflow_expensive, linking to other GameThreadShaderMap 0x0000017CBB307C00
+[2026.05.11-05.19.50:223][  0]LogMaterial: Missing cached shader map for material M_Sandstorm_test, compiling. 
+[2026.05.11-05.19.50:225][  0]LogTemp:Display: Added material ShaderMap 0x0000017CBB306C00 with Material 0x0000017CA1438B80 to ShaderMapsBeingCompiled
+[2026.05.11-05.19.50:236][  0]LogTemp:Display: Kicking off shader compilation for M_Sandstorm_test, GameThreadShaderMap 0x0000017CBB306C00
+[2026.05.11-05.19.50:240][  0]LogMaterial: Missing cached shader map for material M_Master_Lore_Tablet, compiling. 
+[2026.05.11-05.19.50:246][  0]LogTemp:Display: Added material ShaderMap 0x0000017CBB305800 with Material 0x0000017C66EFE800 to ShaderMapsBeingCompiled
+[2026.05.11-05.19.50:357][  0]LogTemp:Display: Kicking off shader compilation for M_Master_Lore_Tablet, GameThreadShaderMap 0x0000017CBB305800
+[2026.05.11-05.19.50:361][  0]LogMaterial: Missing cached shader map for material M_Master_Lore_Tablet, compiling. 
+[2026.05.11-05.19.50:368][  0]LogTemp:Display: Added material ShaderMap 0x0000017CBB399C00 with Material 0x0000017CBC434100 to ShaderMapsBeingCompiled
+[2026.05.11-05.19.50:492][  0]LogTemp:Display: Kicking off shader compilation for M_Master_Lore_Tablet, GameThreadShaderMap 0x0000017CBB399C00
+[2026.05.11-05.19.50:498][  0]LogMaterial: Missing cached shader map for material M_Master_Lore_Tablet, compiling. 
+[2026.05.11-05.19.50:504][  0]LogTemp:Display: Added material ShaderMap 0x0000017CBB3E6C00 with Material 0x0000017CBDC0BE80 to ShaderMapsBeingCompiled
+[2026.05.11-05.19.50:614][  0]LogTemp:Display: Kicking off shader compilation for M_Master_Lore_Tablet, GameThreadShaderMap 0x0000017CBB3E6C00
+[2026.05.11-05.19.50:619][  0]LogMaterial: Missing cached shader map for material M_Master_Lore_Tablet, compiling. 
+[2026.05.11-05.19.50:625][  0]LogTemp:Display: Added material ShaderMap 0x0000017CBE3A1400 with Material 0x0000017CBF414880 to ShaderMapsBeingCompiled
+[2026.05.11-05.19.50:726][  0]LogTemp:Display: Kicking off shader compilation for M_Master_Lore_Tablet, GameThreadShaderMap 0x0000017CBE3A1400
+[2026.05.11-05.19.50:728][  0]LogMaterial: Missing cached shader map for material M_Master_Lore_Tablet, compiling. 
+[2026.05.11-05.19.50:734][  0]LogTemp:Display: Added material ShaderMap 0x0000017CC033A400 with Material 0x0000017CC1BDC880 to ShaderMapsBeingCompiled
+[2026.05.11-05.19.50:839][  0]LogTemp:Display: Kicking off shader compilation for M_Master_Lore_Tablet, GameThreadShaderMap 0x0000017CC033A400
+[2026.05.11-05.19.50:843][  0]LogMaterial: Missing cached shader map for material M_Master_Lore_Tablet, compiling. 
+[2026.05.11-05.19.50:849][  0]LogTemp:Display: Added material ShaderMap 0x0000017CC232F400 with Material 0x0000017CBE3A7A00 to ShaderMapsBeingCompiled
+[2026.05.11-05.19.50:954][  0]LogTemp:Display: Kicking off shader compilation for M_Master_Lore_Tablet, GameThreadShaderMap 0x0000017CC232F400
+[2026.05.11-05.19.50:957][  0]LogMaterial: Missing cached shader map for material M_Master_Lore_Tablet, compiling. 
+[2026.05.11-05.19.50:963][  0]LogTemp:Display: Added material ShaderMap 0x0000017CC232C800 with Material 0x0000017CC4C48D00 to ShaderMapsBeingCompiled
+[2026.05.11-05.19.51:068][  0]LogTemp:Display: Kicking off shader compilation for M_Master_Lore_Tablet, GameThreadShaderMap 0x0000017CC232C800
+[2026.05.11-05.19.51:071][  0]LogMaterial: Missing cached shader map for material M_Master_Lore_Tablet, compiling. 
+[2026.05.11-05.19.51:079][  0]LogTemp:Display: Added material ShaderMap 0x0000017CC46FD400 with Material 0x0000017CC57AC880 to ShaderMapsBeingCompiled
+[2026.05.11-05.19.51:187][  0]LogTemp:Display: Kicking off shader compilation for M_Master_Lore_Tablet, GameThreadShaderMap 0x0000017CC46FD400
+[2026.05.11-05.19.51:190][  0]LogMaterial: Missing cached shader map for material M_Master_Lore_Tablet, compiling. 
+[2026.05.11-05.19.51:197][  0]LogTemp:Display: Added material ShaderMap 0x0000017CC7853800 with Material 0x0000017CC5FAFD00 to ShaderMapsBeingCompiled
+[2026.05.11-05.19.51:308][  0]LogTemp:Display: Kicking off shader compilation for M_Master_Lore_Tablet, GameThreadShaderMap 0x0000017CC7853800
+[2026.05.11-05.19.51:310][  0]LogMaterial: Missing cached shader map for material M_Obelisk_skybeam, compiling. 
+[2026.05.11-05.19.51:313][  0]LogTemp:Display: Added material ShaderMap 0x0000017CC7850C00 with Material 0x0000017CC8810100 to ShaderMapsBeingCompiled
+[2026.05.11-05.19.51:339][  0]LogTemp:Display: Kicking off shader compilation for M_Obelisk_skybeam, GameThreadShaderMap 0x0000017CC7850C00
+[2026.05.11-05.19.51:341][  0]LogMaterial: Missing cached shader map for material M_Obelisk_skybeam, compiling. 
+[2026.05.11-05.19.51:343][  0]LogTemp:Display: Added material ShaderMap 0x0000017CC8FDBC00 with Material 0x0000017CBE3A7E80 to ShaderMapsBeingCompiled
+[2026.05.11-05.19.51:366][  0]LogTemp:Display: Kicking off shader compilation for M_Obelisk_skybeam, GameThreadShaderMap 0x0000017CC8FDBC00
+[2026.05.11-05.19.51:369][  0]LogMaterial: Missing cached shader map for material M_Obelisk_skybeam, compiling. 
+[2026.05.11-05.19.51:371][  0]LogTemp:Display: Added material ShaderMap 0x0000017CC8FDB000 with Material 0x0000017CC9B46500 to ShaderMapsBeingCompiled
+[2026.05.11-05.19.51:395][  0]LogTemp:Display: Kicking off shader compilation for M_Obelisk_skybeam, GameThreadShaderMap 0x0000017CC8FDB000
+[2026.05.11-05.19.51:397][  0]LogMaterial: Missing cached shader map for material M_Obelisk_skybeam, compiling. 
+[2026.05.11-05.19.51:400][  0]LogTemp:Display: Added material ShaderMap 0x0000017CC8FDAC00 with Material 0x0000017CC9B44B80 to ShaderMapsBeingCompiled
+[2026.05.11-05.19.51:422][  0]LogTemp:Display: Kicking off shader compilation for M_Obelisk_skybeam, GameThreadShaderMap 0x0000017CC8FDAC00
+[2026.05.11-05.19.51:424][  0]LogMaterial: Missing cached shader map for material M_Obelisk_skybeam, compiling. 
+[2026.05.11-05.19.51:427][  0]LogTemp:Display: Added material ShaderMap 0x0000017CC8FDA800 with Material 0x0000017CC9F83D00 to ShaderMapsBeingCompiled
+[2026.05.11-05.19.51:450][  0]LogTemp:Display: Kicking off shader compilation for M_Obelisk_skybeam, GameThreadShaderMap 0x0000017CC8FDA800
+[2026.05.11-05.19.51:455][  0]LogMaterial: Missing cached shader map for material M_Obelisk_skybeam, compiling. 
+[2026.05.11-05.19.51:457][  0]LogTemp:Display: Added material ShaderMap 0x0000017CC9F6F400 with Material 0x0000017CC9F82200 to ShaderMapsBeingCompiled
+[2026.05.11-05.19.51:480][  0]LogTemp:Display: Kicking off shader compilation for M_Obelisk_skybeam, GameThreadShaderMap 0x0000017CC9F6F400
+[2026.05.11-05.19.51:483][  0]LogMaterial: Missing cached shader map for material M_Obelisk_skybeam, compiling. 
+[2026.05.11-05.19.51:484][  0]LogTemp:Display: Added material ShaderMap 0x0000017CC9F6F000 with Material 0x0000017CC9F80880 to ShaderMapsBeingCompiled
+[2026.05.11-05.19.51:509][  0]LogTemp:Display: Kicking off shader compilation for M_Obelisk_skybeam, GameThreadShaderMap 0x0000017CC9F6F000
+[2026.05.11-05.19.51:511][  0]LogMaterial: Missing cached shader map for material M_Obelisk_skybeam, compiling. 
+[2026.05.11-05.19.51:513][  0]LogTemp:Display: Added material ShaderMap 0x0000017CC9F6EC00 with Material 0x0000017CCA452500 to ShaderMapsBeingCompiled
+[2026.05.11-05.19.51:536][  0]LogTemp:Display: Kicking off shader compilation for M_Obelisk_skybeam, GameThreadShaderMap 0x0000017CC9F6EC00
+[2026.05.11-05.19.51:538][  0]LogMaterial: Missing cached shader map for material M_Obelisk_skybeam, compiling. 
+[2026.05.11-05.19.51:540][  0]LogTemp:Display: Added material ShaderMap 0x0000017CC9F6E800 with Material 0x0000017CCA450B80 to ShaderMapsBeingCompiled
+[2026.05.11-05.19.51:564][  0]LogTemp:Display: Kicking off shader compilation for M_Obelisk_skybeam, GameThreadShaderMap 0x0000017CC9F6E800
+[2026.05.11-05.19.51:565][  0]LogMaterial: Missing cached shader map for material M_Obelisk_skybeam, compiling. 
+[2026.05.11-05.19.51:567][  0]LogTemp:Display: Added material ShaderMap 0x0000017CCBC1B400 with Material 0x0000017CA2173B80 to ShaderMapsBeingCompiled
+[2026.05.11-05.19.51:594][  0]LogTemp:Display: Kicking off shader compilation for M_Obelisk_skybeam, GameThreadShaderMap 0x0000017CCBC1B400
+[2026.05.11-05.19.51:599][  0]LogMaterial: Missing cached shader map for material M_URock_Master, compiling. 
+[2026.05.11-05.19.51:601][  0]LogTemp:Display: Added material ShaderMap 0x0000017CCBC1B000 with Material 0x0000017CCB7A6500 to ShaderMapsBeingCompiled
+[2026.05.11-05.19.51:632][  0]LogTemp:Display: Kicking off shader compilation for M_URock_Master, GameThreadShaderMap 0x0000017CCBC1B000
+[2026.05.11-05.19.51:644][  0]LogTemp:Display: Added shader map 0x0000017CCBC1B000 from material 0x0000017CCB7A6080
+[2026.05.11-05.19.51:644][  0]LogTemp:Display: Found existing compiling shader for material M_URock_Master, linking to other GameThreadShaderMap 0x0000017CCBC1B000
+[2026.05.11-05.19.51:657][  0]LogTemp:Display: Added shader map 0x0000017CCBC1B000 from material 0x0000017CA1D6AB00
+[2026.05.11-05.19.51:658][  0]LogTemp:Display: Found existing compiling shader for material M_URock_Master, linking to other GameThreadShaderMap 0x0000017CCBC1B000
+[2026.05.11-05.19.51:672][  0]LogTemp:Display: Added shader map 0x0000017CCBC1B000 from material 0x0000017CA1D69600
+[2026.05.11-05.19.51:672][  0]LogTemp:Display: Found existing compiling shader for material M_URock_Master, linking to other GameThreadShaderMap 0x0000017CCBC1B000
+[2026.05.11-05.19.51:684][  0]LogTemp:Display: Added shader map 0x0000017CCBC1B000 from material 0x0000017CA1D68100
+[2026.05.11-05.19.51:684][  0]LogTemp:Display: Found existing compiling shader for material M_URock_Master, linking to other GameThreadShaderMap 0x0000017CCBC1B000
+[2026.05.11-05.19.51:829][  0]LogMaterial: Missing cached shader map for material M_Master_Speed_Tree_Sway, compiling. 
+[2026.05.11-05.19.51:833][  0]LogTemp:Display: Added material ShaderMap 0x0000017CA1CB8400 with Material 0x0000017CA2170400 to ShaderMapsBeingCompiled
+[2026.05.11-05.19.51:929][  0]LogTemp:Display: Kicking off shader compilation for M_Master_Speed_Tree_Sway, GameThreadShaderMap 0x0000017CA1CB8400
+[2026.05.11-05.19.51:933][  0]LogMaterial: Missing cached shader map for material M_Master_Speed_Tree_Sway, compiling. 
+[2026.05.11-05.19.51:936][  0]LogTemp:Display: Added material ShaderMap 0x0000017CA1D49C00 with Material 0x0000017CA1CFE800 to ShaderMapsBeingCompiled
+[2026.05.11-05.19.52:028][  0]LogTemp:Display: Kicking off shader compilation for M_Master_Speed_Tree_Sway, GameThreadShaderMap 0x0000017CA1D49C00
+[2026.05.11-05.19.52:044][  0]LogTemp:Display: Added shader map 0x0000017CA1CB8400 from material 0x0000017CCDF14100
+[2026.05.11-05.19.52:044][  0]LogTemp:Display: Found existing compiling shader for material M_Master_Speed_Tree_Sway, linking to other GameThreadShaderMap 0x0000017CA1CB8400
+[2026.05.11-05.19.52:046][  0]LogTemp:Display: Added shader map 0x0000017CA1D49C00 from material 0x0000017CCEB3FE80
+[2026.05.11-05.19.52:046][  0]LogTemp:Display: Found existing compiling shader for material M_Master_Speed_Tree_Sway, linking to other GameThreadShaderMap 0x0000017CA1D49C00
+[2026.05.11-05.19.52:060][  0]LogTemp:Display: Added shader map 0x0000017CA1CB8400 from material 0x0000017CCEB3E800
+[2026.05.11-05.19.52:060][  0]LogTemp:Display: Found existing compiling shader for material M_Master_Speed_Tree_Sway, linking to other GameThreadShaderMap 0x0000017CA1CB8400
+[2026.05.11-05.19.52:061][  0]LogTemp:Display: Added shader map 0x0000017CA1D49C00 from material 0x0000017CCEB3D300
+[2026.05.11-05.19.52:062][  0]LogTemp:Display: Found existing compiling shader for material M_Master_Speed_Tree_Sway, linking to other GameThreadShaderMap 0x0000017CA1D49C00
+[2026.05.11-05.19.52:063][  0]LogTemp:Display: Added shader map 0x0000017CA20C7000 from material 0x0000017CCEB43D00
+[2026.05.11-05.19.52:063][  0]LogTemp:Display: Found existing compiling shader for material Billboard, linking to other GameThreadShaderMap 0x0000017CA20C7000
+[2026.05.11-05.19.52:080][  0]LogTemp:Display: Added shader map 0x0000017CA20C7000 from material 0x0000017CCEB42680
+[2026.05.11-05.19.52:080][  0]LogTemp:Display: Found existing compiling shader for material Billboard, linking to other GameThreadShaderMap 0x0000017CA20C7000
+[2026.05.11-05.19.52:085][  0]LogMaterial: Missing cached shader map for material M_Master_Speed_Tree_Sway, compiling. 
+[2026.05.11-05.19.52:091][  0]LogTemp:Display: Added material ShaderMap 0x0000017CCDF97400 with Material 0x0000017CCEB41180 to ShaderMapsBeingCompiled
+[2026.05.11-05.19.52:176][  0]LogTemp:Display: Kicking off shader compilation for M_Master_Speed_Tree_Sway, GameThreadShaderMap 0x0000017CCDF97400
+[2026.05.11-05.19.52:180][  0]LogMaterial: Missing cached shader map for material M_Master_Speed_Tree_Sway, compiling. 
+[2026.05.11-05.19.52:183][  0]LogTemp:Display: Added material ShaderMap 0x0000017CCDF95000 with Material 0x0000017CCEB40100 to ShaderMapsBeingCompiled
+[2026.05.11-05.19.52:269][  0]LogTemp:Display: Kicking off shader compilation for M_Master_Speed_Tree_Sway, GameThreadShaderMap 0x0000017CCDF95000
+[2026.05.11-05.19.52:299][  0]LogMaterial: Missing cached shader map for material M_Master_Speed_Tree_Sway, compiling. 
+[2026.05.11-05.19.52:302][  0]LogTemp:Display: Added material ShaderMap 0x0000017CCFF4D000 with Material 0x0000017CD044BD00 to ShaderMapsBeingCompiled
+[2026.05.11-05.19.52:383][  0]LogTemp:Display: Kicking off shader compilation for M_Master_Speed_Tree_Sway, GameThreadShaderMap 0x0000017CCFF4D000
+[2026.05.11-05.19.52:386][  0]LogMaterial: Missing cached shader map for material M_Master_Speed_Tree_Sway, compiling. 
+[2026.05.11-05.19.52:390][  0]LogTemp:Display: Added material ShaderMap 0x0000017CD0372000 with Material 0x0000017CD1792680 to ShaderMapsBeingCompiled
+[2026.05.11-05.19.52:486][  0]LogTemp:Display: Kicking off shader compilation for M_Master_Speed_Tree_Sway, GameThreadShaderMap 0x0000017CD0372000
+[2026.05.11-05.19.52:487][  0]LogTemp:Display: Added shader map 0x0000017CA20C7000 from material 0x0000017CD27C6B00
+[2026.05.11-05.19.52:487][  0]LogTemp:Display: Found existing compiling shader for material Billboard, linking to other GameThreadShaderMap 0x0000017CA20C7000
+[2026.05.11-05.19.52:501][  0]LogMaterial: Missing cached shader map for material M_Conan_Legacy_Material_weapon_2K_rebuilt, compiling. 
+[2026.05.11-05.19.52:505][  0]LogTemp:Display: Added material ShaderMap 0x0000017CA20C6C00 with Material 0x0000017CD27C5600 to ShaderMapsBeingCompiled
+[2026.05.11-05.19.52:669][  0]LogTemp:Display: Kicking off shader compilation for M_Conan_Legacy_Material_weapon_2K_rebuilt, GameThreadShaderMap 0x0000017CA20C6C00
+[2026.05.11-05.19.52:684][  0]LogMaterial: Missing cached shader map for material BaseMaterial, compiling. 
+[2026.05.11-05.19.52:685][  0]LogTemp:Display: Added material ShaderMap 0x0000017CD27D0400 with Material 0x0000017CD27C7D00 to ShaderMapsBeingCompiled
+[2026.05.11-05.19.52:723][  0]LogTemp:Display: Kicking off shader compilation for BaseMaterial, GameThreadShaderMap 0x0000017CD27D0400
+[2026.05.11-05.19.52:746][  0]LogMaterial: Missing cached shader map for material Flora_twoSides, compiling. 
+[2026.05.11-05.19.52:748][  0]LogTemp:Display: Added material ShaderMap 0x0000017CA20C5400 with Material 0x0000017CD4401000 to ShaderMapsBeingCompiled
+[2026.05.11-05.19.52:828][  0]LogTemp:Display: Kicking off shader compilation for Flora_twoSides, GameThreadShaderMap 0x0000017CA20C5400
+[2026.05.11-05.19.52:868][  0]LogMaterial: Missing cached shader map for material Flora_back, compiling. 
+[2026.05.11-05.19.52:870][  0]LogTemp:Display: Added material ShaderMap 0x0000017CD4FFDC00 with Material 0x0000017CD5003A00 to ShaderMapsBeingCompiled
+[2026.05.11-05.19.52:917][  0]LogTemp:Display: Kicking off shader compilation for Flora_back, GameThreadShaderMap 0x0000017CD4FFDC00
+[2026.05.11-05.19.52:921][  0]LogMaterial: Missing cached shader map for material bese_material, compiling. 
+[2026.05.11-05.19.52:923][  0]LogTemp:Display: Added material ShaderMap 0x0000017CD4FFC800 with Material 0x0000017CD67EAE00 to ShaderMapsBeingCompiled
+[2026.05.11-05.19.53:002][  0]LogTemp:Display: Kicking off shader compilation for bese_material, GameThreadShaderMap 0x0000017CD4FFC800
+[2026.05.11-05.19.53:006][  0]LogMaterial: Missing cached shader map for material Flora_twoSides, compiling. 
+[2026.05.11-05.19.53:009][  0]LogTemp:Display: Added material ShaderMap 0x0000017CD63A2000 with Material 0x0000017CD7B95D80 to ShaderMapsBeingCompiled
+[2026.05.11-05.19.53:094][  0]LogTemp:Display: Kicking off shader compilation for Flora_twoSides, GameThreadShaderMap 0x0000017CD63A2000
+[2026.05.11-05.19.53:143][  0]LogMaterial: Missing cached shader map for material M_dead_Trees, compiling. 
+[2026.05.11-05.19.53:146][  0]LogTemp:Display: Added material ShaderMap 0x0000017CD87E0800 with Material 0x0000017CD8B30700 to ShaderMapsBeingCompiled
+[2026.05.11-05.19.53:316][  0]LogTemp:Display: Kicking off shader compilation for M_dead_Trees, GameThreadShaderMap 0x0000017CD87E0800
+[2026.05.11-05.19.53:331][  0]LogMaterial: Missing cached shader map for material M_Master_Cliff_02, compiling. 
+[2026.05.11-05.19.53:338][  0]LogTemp:Display: Added material ShaderMap 0x0000017CDA716000 with Material 0x0000017CDAB52500 to ShaderMapsBeingCompiled
+[2026.05.11-05.19.53:449][  0]LogTemp:Display: Kicking off shader compilation for M_Master_Cliff_02, GameThreadShaderMap 0x0000017CDA716000
+[2026.05.11-05.19.53:452][  0]LogMaterial: Missing cached shader map for material M_Master_Cliff_02, compiling. 
+[2026.05.11-05.19.53:458][  0]LogTemp:Display: Added material ShaderMap 0x0000017CDB347000 with Material 0x0000017CD7B94E80 to ShaderMapsBeingCompiled
+[2026.05.11-05.19.53:570][  0]LogTemp:Display: Kicking off shader compilation for M_Master_Cliff_02, GameThreadShaderMap 0x0000017CDB347000
+[2026.05.11-05.19.53:584][  0]LogTemp:Display: Added shader map 0x0000017CDB347000 from material 0x0000017CDBF3BE80
+[2026.05.11-05.19.53:584][  0]LogTemp:Display: Found existing compiling shader for material M_Master_Cliff_02, linking to other GameThreadShaderMap 0x0000017CDB347000
+[2026.05.11-05.19.53:596][  0]LogTemp:Display: Added shader map 0x0000017CDB347000 from material 0x0000017CDA447A00
+[2026.05.11-05.19.53:597][  0]LogTemp:Display: Found existing compiling shader for material M_Master_Cliff_02, linking to other GameThreadShaderMap 0x0000017CDB347000
+[2026.05.11-05.19.53:598][  0]LogTemp:Display: Added shader map 0x0000017CDB347000 from material 0x0000017CDD777880
+[2026.05.11-05.19.53:598][  0]LogTemp:Display: Found existing compiling shader for material M_Master_Cliff_02, linking to other GameThreadShaderMap 0x0000017CDB347000
+[2026.05.11-05.19.53:611][  0]LogTemp:Display: Added shader map 0x0000017CDB347000 from material 0x0000017CDD776200
+[2026.05.11-05.19.53:612][  0]LogTemp:Display: Found existing compiling shader for material M_Master_Cliff_02, linking to other GameThreadShaderMap 0x0000017CDB347000
+[2026.05.11-05.19.53:628][  0]LogMaterial: Missing cached shader map for material M_Conan_Legacy_Material_Rebuilt_2K, compiling. 
+[2026.05.11-05.19.53:633][  0]LogTemp:Display: Added material ShaderMap 0x0000017CDD74FC00 with Material 0x0000017CDD774D00 to ShaderMapsBeingCompiled
+[2026.05.11-05.19.53:802][  0]LogTemp:Display: Kicking off shader compilation for M_Conan_Legacy_Material_Rebuilt_2K, GameThreadShaderMap 0x0000017CDD74FC00
+[2026.05.11-05.19.53:829][  0]LogMaterial: Missing cached shader map for material Flora_subsurface_Granite, compiling. 
+[2026.05.11-05.19.53:831][  0]LogTemp:Display: Added material ShaderMap 0x0000017CA30CB800 with Material 0x0000017CDFBA9000 to ShaderMapsBeingCompiled
+[2026.05.11-05.19.53:917][  0]LogTemp:Display: Kicking off shader compilation for Flora_subsurface_Granite, GameThreadShaderMap 0x0000017CA30CB800
+[2026.05.11-05.19.53:919][  0]LogTemp:Display: Added shader map 0x0000017CA20C7000 from material 0x0000017CE0778100
+[2026.05.11-05.19.53:919][  0]LogTemp:Display: Found existing compiling shader for material Billboard, linking to other GameThreadShaderMap 0x0000017CA20C7000
+[2026.05.11-05.19.53:934][  0]LogTemp:Display: Added shader map 0x0000017CA00EBC00 from material 0x0000017CA4936980
+[2026.05.11-05.19.53:934][  0]LogTemp:Display: Found existing compiling shader for material M_flowers, linking to other GameThreadShaderMap 0x0000017CA00EBC00
+[2026.05.11-05.19.53:934][  0]LogTemp:Display: Added shader map 0x0000017C99CF2000 from material 0x0000017CA4936800
+[2026.05.11-05.19.53:936][  0]LogTemp:Display: Found existing compiling shader for material M_flowers, linking to other GameThreadShaderMap 0x0000017C99CF2000
+[2026.05.11-05.19.53:936][  0]LogTemp:Display: Added shader map 0x0000017C99CF3000 from material 0x0000017CA4936680
+[2026.05.11-05.19.53:937][  0]LogTemp:Display: Found existing compiling shader for material M_flowers, linking to other GameThreadShaderMap 0x0000017C99CF3000
+[2026.05.11-05.19.53:952][  0]LogMaterial: Missing cached shader map for material Flora_subsurface_Joshua, compiling. 
+[2026.05.11-05.19.53:953][  0]LogTemp:Display: Added material ShaderMap 0x0000017CE001A000 with Material 0x0000017CA4934E80 to ShaderMapsBeingCompiled
+[2026.05.11-05.19.54:039][  0]LogTemp:Display: Kicking off shader compilation for Flora_subsurface_Joshua, GameThreadShaderMap 0x0000017CE001A000
+[2026.05.11-05.19.54:040][  0]LogTemp:Display: Added shader map 0x0000017CA20C7000 from material 0x0000017CE130BA00
+[2026.05.11-05.19.54:040][  0]LogTemp:Display: Found existing compiling shader for material Billboard, linking to other GameThreadShaderMap 0x0000017CA20C7000
+[2026.05.11-05.19.54:063][  0]LogMaterial: Missing cached shader map for material M_Master_Speed_Tree_Sway, compiling. 
+[2026.05.11-05.19.54:066][  0]LogTemp:Display: Added material ShaderMap 0x0000017CE134F800 with Material 0x0000017CE130A380 to ShaderMapsBeingCompiled
+[2026.05.11-05.19.54:153][  0]LogTemp:Display: Kicking off shader compilation for M_Master_Speed_Tree_Sway, GameThreadShaderMap 0x0000017CE134F800
+[2026.05.11-05.19.54:177][  0]LogTemp:Display: Added shader map 0x0000017C9F9E1000 from material 0x0000017CE3008E80
+[2026.05.11-05.19.54:177][  0]LogTemp:Display: Found existing compiling shader for material M_Master_Speed_Tree_Sway, linking to other GameThreadShaderMap 0x0000017C9F9E1000
+[2026.05.11-05.19.55:531][  0]LogLinker:Warning: Can't find file '/Game/Developers/marias/female_idle_pose_1'
+[2026.05.11-05.19.55:531][  0]LogUObjectGlobals:Warning: Failed to load '/Game/Developers/marias/female_idle_pose_1': Can't find file '/Game/Developers/marias/female_idle_pose_1'
+[2026.05.11-05.19.55:531][  0]LogLinker:Warning: Can't find file '/Game/Developers/marias/female_idle_pose_1'
+[2026.05.11-05.19.55:531][  0]LogUObjectGlobals:Warning: Failed to load '/Game/Developers/marias/female_idle_pose_1': Can't find file '/Game/Developers/marias/female_idle_pose_1'
+[2026.05.11-05.19.55:532][  0]LogUObjectGlobals:Warning: Failed to find object 'Object /Game/Developers/marias/female_idle_pose_1.female_idle_pose_1'
+[2026.05.11-05.20.00:136][  0]LogAIModule: Creating AISystem for world AlmostEmpty
+[2026.05.11-05.20.01:211][  0]LogStaticMesh: Building static mesh SM_tier3_vault...
+[2026.05.11-05.20.01:211][  0]LogStaticMesh: Begin ReCaching Item - Start Building Static Mesh
+[2026.05.11-05.20.01:354][  0]LogStaticMesh: Built static mesh [0.14s] /Game/Environment/Player_built/Meshes/SM_tier3_vault.SM_tier3_vault
+[2026.05.11-05.20.01:358][  0]LogMaterial: Missing cached shader map for material M_Conan_Legacy_Material_Rebuilt_4K, compiling. 
+[2026.05.11-05.20.01:363][  0]LogTemp:Display: Added material ShaderMap 0x0000017CA9ACF000 with Material 0x0000017CAD45A680 to ShaderMapsBeingCompiled
+[2026.05.11-05.20.01:514][  0]LogTemp:Display: Kicking off shader compilation for M_Conan_Legacy_Material_Rebuilt_4K, GameThreadShaderMap 0x0000017CA9ACF000
+[2026.05.11-05.20.08:736][  0]LogMaterial: Missing cached shader map for material M_Armor_ver2_Rebuilt_4K, compiling. 
+[2026.05.11-05.20.08:742][  0]LogTemp:Display: Added material ShaderMap 0x0000017CB0A9D800 with Material 0x0000017CF6DFE200 to ShaderMapsBeingCompiled
+[2026.05.11-05.20.08:853][  0]LogTemp:Display: Kicking off shader compilation for M_Armor_ver2_Rebuilt_4K, GameThreadShaderMap 0x0000017CB0A9D800
+[2026.05.11-05.20.08:855][  0]LogTemp:Display: Added shader map 0x0000017CB0A6A400 from material 0x0000017CF6D81C00
+[2026.05.11-05.20.08:855][  0]LogTemp:Display: Found existing compiling shader for material M_Armor_ver2_Rebuilt_2K, linking to other GameThreadShaderMap 0x0000017CB0A6A400
+[2026.05.11-05.20.08:883][  0]LogStaticMesh: Building static mesh SM_a2c1_treasure_plate_01...
+[2026.05.11-05.20.08:883][  0]LogStaticMesh: Begin ReCaching Item - Start Building Static Mesh
+[2026.05.11-05.20.08:917][  0]LogStaticMesh: Built static mesh [0.03s] /Game/Items/Treasures/Meshes/SM_a2c1_treasure_plate_01.SM_a2c1_treasure_plate_01
+[2026.05.11-05.20.08:919][  0]LogAnimationCompression: Building Anim DDC data for AnimSequence /Game/Characters/humans/animations/emotes/A_emote_arms_crossed_m.A_emote_arms_crossed_m
+[2026.05.11-05.20.08:932][  0]LogStaticMesh: Building static mesh A2C1_SM_Accounting_ledger...
+[2026.05.11-05.20.08:932][  0]LogStaticMesh: Begin ReCaching Item - Start Building Static Mesh
+[2026.05.11-05.20.08:968][  0]LogStaticMesh: Built static mesh [0.04s] /Game/Environment/Props/Meshes/A2C1_SM_Accounting_ledger.A2C1_SM_Accounting_ledger
+[2026.05.11-05.20.08:971][  0]LogMaterial: Missing cached shader map for material M_Conan_Legacy_Material_Rebuilt_2K, compiling. 
+[2026.05.11-05.20.08:977][  0]LogTemp:Display: Added material ShaderMap 0x0000017CB2330C00 with Material 0x0000017CB2235480 to ShaderMapsBeingCompiled
+[2026.05.11-05.20.09:131][  0]LogTemp:Display: Kicking off shader compilation for M_Conan_Legacy_Material_Rebuilt_2K, GameThreadShaderMap 0x0000017CB2330C00
+[2026.05.11-05.20.09:134][  0]LogStaticMesh: Building static mesh A2C1_SM_Accounting_ledger_pen...
+[2026.05.11-05.20.09:134][  0]LogStaticMesh: Begin ReCaching Item - Start Building Static Mesh
+[2026.05.11-05.20.09:138][  0]LogStaticMesh: Built static mesh [0.00s] /Game/Environment/Props/Meshes/A2C1_SM_Accounting_ledger_pen.A2C1_SM_Accounting_ledger_pen
+[2026.05.11-05.20.09:292][  0]LogAnimationCompression: Building Anim DDC data for AnimSequence /Game/Characters/humans/animations/thrall/ledger/A_human_ledger_write_loop_M.A_human_ledger_write_loop_M
+[2026.05.11-05.20.09:457][  0]LogAnimationCompression: Building Anim DDC data for AnimSequence /Game/Characters/humans/animations/thrall/ledger/A_human_ledger_stygian_cower_loop_M.A_human_ledger_stygian_cower_loop_M
+[2026.05.11-05.20.09:592][  0]LogStaticMesh: Building static mesh SM_Coffer_bin...
+[2026.05.11-05.20.09:592][  0]LogStaticMesh: Begin ReCaching Item - Start Building Static Mesh
+[2026.05.11-05.20.09:606][  0]LogStaticMesh: Built static mesh [0.01s] /Game/Environment/Player_built/Meshes/SM_Coffer_bin.SM_Coffer_bin
+[2026.05.11-05.20.09:607][  0]LogStaticMesh: Building static mesh SM_Coffer_fill...
+[2026.05.11-05.20.09:607][  0]LogStaticMesh: Begin ReCaching Item - Start Building Static Mesh
+[2026.05.11-05.20.09:608][  0]LogStaticMesh: Built static mesh [0.00s] /Game/Environment/Player_built/Meshes/SM_Coffer_fill.SM_Coffer_fill
+[2026.05.11-05.20.09:609][  0]LogStaticMesh: Building static mesh SM_Coffer_lid...
+[2026.05.11-05.20.09:609][  0]LogStaticMesh: Begin ReCaching Item - Start Building Static Mesh
+[2026.05.11-05.20.09:623][  0]LogStaticMesh: Built static mesh [0.01s] /Game/Environment/Player_built/Meshes/SM_Coffer_lid.SM_Coffer_lid
+[2026.05.11-05.20.09:746][  0]LogStaticMesh: Building static mesh SM_stygian_coffer_bin...
+[2026.05.11-05.20.09:746][  0]LogStaticMesh: Begin ReCaching Item - Start Building Static Mesh
+[2026.05.11-05.20.09:874][  0]LogStaticMesh: Built static mesh [0.13s] /Game/Environment/Player_built/Meshes/SM_stygian_coffer_bin.SM_stygian_coffer_bin
+[2026.05.11-05.20.09:990][  0]LogStaticMesh: Building static mesh SM_stygian_coffer_lid...
+[2026.05.11-05.20.09:990][  0]LogStaticMesh: Begin ReCaching Item - Start Building Static Mesh
+[2026.05.11-05.20.10:088][  0]LogStaticMesh: Built static mesh [0.10s] /Game/Environment/Player_built/Meshes/SM_stygian_coffer_lid.SM_stygian_coffer_lid
+[2026.05.11-05.20.11:439][  0]LogMaterial: Missing cached shader map for material M_Armor_Legacy_Material_Rebuilt_1K_v2, compiling. 
+[2026.05.11-05.20.11:447][  0]LogTemp:Display: Added material ShaderMap 0x0000017CB4B4AC00 with Material 0x0000017CB4A9F700 to ShaderMapsBeingCompiled
+[2026.05.11-05.20.11:567][  0]LogTemp:Display: Kicking off shader compilation for M_Armor_Legacy_Material_Rebuilt_1K_v2, GameThreadShaderMap 0x0000017CB4B4AC00
+[2026.05.11-05.20.11:572][  0]LogMaterial: Missing cached shader map for material M_Armor_Legacy_Material_Rebuilt_2K_v2, compiling. 
+[2026.05.11-05.20.11:581][  0]LogTemp:Display: Added material ShaderMap 0x0000017CB2285000 with Material 0x0000017CB4A9E200 to ShaderMapsBeingCompiled
+[2026.05.11-05.20.11:697][  0]LogTemp:Display: Kicking off shader compilation for M_Armor_Legacy_Material_Rebuilt_2K_v2, GameThreadShaderMap 0x0000017CB2285000
+[2026.05.11-05.20.11:699][  0]LogTemp:Display: Added shader map 0x0000017CB2286800 from material 0x0000017CF96F8B80
+[2026.05.11-05.20.11:699][  0]LogTemp:Display: Found existing compiling shader for material M_Armor_Legacy_Material_Rebuilt_1K_v2, linking to other GameThreadShaderMap 0x0000017CB2286800
+[2026.05.11-05.20.11:701][  0]LogTemp:Display: Added shader map 0x0000017CB2286800 from material 0x0000017CB4AD3700
+[2026.05.11-05.20.11:701][  0]LogTemp:Display: Found existing compiling shader for material M_Armor_Legacy_Material_Rebuilt_1K_v2, linking to other GameThreadShaderMap 0x0000017CB2286800
+[2026.05.11-05.20.11:703][  0]LogTemp:Display: Added shader map 0x0000017CB0A9D800 from material 0x0000017CB4A9EB00
+[2026.05.11-05.20.11:703][  0]LogTemp:Display: Found existing compiling shader for material M_Armor_ver2_Rebuilt_4K, linking to other GameThreadShaderMap 0x0000017CB0A9D800
+[2026.05.11-05.20.11:705][  0]LogTemp:Display: Added shader map 0x0000017CB0A6A400 from material 0x0000017CF95EF100
+[2026.05.11-05.20.11:705][  0]LogTemp:Display: Found existing compiling shader for material M_Armor_ver2_Rebuilt_2K, linking to other GameThreadShaderMap 0x0000017CB0A6A400
+[2026.05.11-05.20.11:846][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_NewTreasureAdded_02...
+[2026.05.11-05.20.11:897][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave coffers_ledger_open_3...
+[2026.05.11-05.20.11:911][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave coffers_ledger_open_2...
+[2026.05.11-05.20.11:925][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave coffers_chest_open_4...
+[2026.05.11-05.20.11:941][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave coffers_chest_open_3...
+[2026.05.11-05.20.11:956][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_NewTreasureAdded_05...
+[2026.05.11-05.20.11:978][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_NewTreasureAdded_06...
+[2026.05.11-05.20.12:005][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_NewTreasureAdded_04alt...
+[2026.05.11-05.20.12:031][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave coffers_chest_open_2...
+[2026.05.11-05.20.12:048][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave coffers_ledger_open_5...
+[2026.05.11-05.20.12:065][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave coffers_ledger_open_4...
+[2026.05.11-05.20.12:081][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave coffers_chest_open_1...
+[2026.05.11-05.20.12:096][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_MediumThreatPurge_04...
+[2026.05.11-05.20.12:129][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_NewTreasureAdded_01...
+[2026.05.11-05.20.12:160][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave coffers_ledger_close_2...
+[2026.05.11-05.20.12:176][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave coffers_ledger_close_1...
+[2026.05.11-05.20.12:188][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave coffers_ledger_close_3...
+[2026.05.11-05.20.12:202][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave coffers_ledger_close_5...
+[2026.05.11-05.20.12:214][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave coffers_ledger_close_4...
+[2026.05.11-05.20.12:228][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave ui_emblem_rank_select_2...
+[2026.05.11-05.20.12:246][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave ui_emblem_rank_select_1...
+[2026.05.11-05.20.12:264][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave ui_emblem_rank_select_3...
+[2026.05.11-05.20.12:282][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_Greetings_03...
+[2026.05.11-05.20.12:334][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_Greetings_01...
+[2026.05.11-05.20.12:352][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_CashOut_11alt...
+[2026.05.11-05.20.12:387][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_Greetings_02...
+[2026.05.11-05.20.12:430][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_Greetings_01alt...
+[2026.05.11-05.20.12:452][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_CashOut_01...
+[2026.05.11-05.20.12:471][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_CashOut_11...
+[2026.05.11-05.20.12:498][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_CashOut_02...
+[2026.05.11-05.20.12:518][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_CashOut_01alt...
+[2026.05.11-05.20.12:536][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_CashOut_03...
+[2026.05.11-05.20.12:560][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_CashOut_10...
+[2026.05.11-05.20.12:579][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave ui_treasurer_proclaim_wealth_accept_1...
+[2026.05.11-05.20.12:670][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave ui_treasurer_proclaim_wealth_accept_2...
+[2026.05.11-05.20.12:760][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave ui_emblem_arrow_single_1...
+[2026.05.11-05.20.12:787][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave ui_treasurer_proclaim_wealth_accept_3...
+[2026.05.11-05.20.12:866][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave ui_emblem_arrow_single_3...
+[2026.05.11-05.20.12:887][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave ui_emblem_arrow_single_2...
+[2026.05.11-05.20.12:906][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave ui_emblem_arrow_single_4...
+[2026.05.11-05.20.12:924][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave coffer_ledger_write_6...
+[2026.05.11-05.20.12:934][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave coffer_ledger_write_4...
+[2026.05.11-05.20.12:964][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave coffer_ledger_write_5...
+[2026.05.11-05.20.12:989][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave coffer_ledger_write_9...
+[2026.05.11-05.20.13:009][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave coffer_ledger_write_3...
+[2026.05.11-05.20.13:030][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave coffer_ledger_write_1...
+[2026.05.11-05.20.13:037][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave coffer_ledger_write_2...
+[2026.05.11-05.20.13:077][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave coffer_ledger_write_10...
+[2026.05.11-05.20.13:100][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave coffer_ledger_write_8...
+[2026.05.11-05.20.13:112][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave coffer_ledger_write_7...
+[2026.05.11-05.20.13:135][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_LowThreatPurge_04...
+[2026.05.11-05.20.13:158][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_LowThreatPurge_03...
+[2026.05.11-05.20.13:200][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_Idles_02...
+[2026.05.11-05.20.13:236][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_Idles_01...
+[2026.05.11-05.20.13:309][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_Idles_03...
+[2026.05.11-05.20.13:364][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_Idles_04...
+[2026.05.11-05.20.13:424][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_Idles_05ALT...
+[2026.05.11-05.20.13:472][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_Idles_05...
+[2026.05.11-05.20.13:514][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_MediumThreatPurge_02...
+[2026.05.11-05.20.13:551][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_MediumThreatPurge_01...
+[2026.05.11-05.20.13:611][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_MediumThreatPurge_03...
+[2026.05.11-05.20.13:647][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_LowThreatPurge_01...
+[2026.05.11-05.20.13:700][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_HighThreatPurge_04ALT...
+[2026.05.11-05.20.13:728][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_LowThreatPurge_02...
+[2026.05.11-05.20.13:750][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_CashOut_04...
+[2026.05.11-05.20.13:779][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_CashOut_05...
+[2026.05.11-05.20.13:796][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_CashOut_07...
+[2026.05.11-05.20.13:817][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_CashOut_06...
+[2026.05.11-05.20.13:832][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_CashOut_09...
+[2026.05.11-05.20.13:853][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_CashOut_08...
+[2026.05.11-05.20.13:870][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_CashOut_10alt...
+[2026.05.11-05.20.13:882][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_Greetings_03alt...
+[2026.05.11-05.20.13:926][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_HighThreatPurge_02...
+[2026.05.11-05.20.13:960][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_HighThreatPurge_01...
+[2026.05.11-05.20.14:018][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_HighThreatPurge_03...
+[2026.05.11-05.20.14:062][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_HighThreatPurge_02ALT...
+[2026.05.11-05.20.14:084][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_HighThreatPurge_04...
+[2026.05.11-05.20.14:117][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_VeryHighThreatPurge_04...
+[2026.05.11-05.20.14:168][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_VeryHighThreatPurge_03...
+[2026.05.11-05.20.14:209][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_VeryHighThreatPurge_02ALT...
+[2026.05.11-05.20.14:253][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_TreasureStolen_04...
+[2026.05.11-05.20.14:280][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_TreasureStolen_03...
+[2026.05.11-05.20.14:300][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_VeryHighThreatPurge_01...
+[2026.05.11-05.20.14:373][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_TreasureStolen_04alt...
+[2026.05.11-05.20.14:395][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_VeryHighThreatPurge_02...
+[2026.05.11-05.20.14:437][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_NewTreasureAdded_07alt...
+[2026.05.11-05.20.14:482][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_NewTreasureAdded_07...
+[2026.05.11-05.20.14:520][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_NewTreasureAdded_09...
+[2026.05.11-05.20.14:576][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_NewTreasureAdded_08...
+[2026.05.11-05.20.14:615][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_NoThreatPurge_01...
+[2026.05.11-05.20.14:664][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_NoThreatPurge_01ALT...
+[2026.05.11-05.20.14:716][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_NoThreatPurge_03...
+[2026.05.11-05.20.14:748][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_NoThreatPurge_02...
+[2026.05.11-05.20.14:778][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_TreasureStolen_01...
+[2026.05.11-05.20.14:798][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_NoThreatPurge_04...
+[2026.05.11-05.20.14:821][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_TreasureStolen_02...
+[2026.05.11-05.20.14:844][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave coffers_ledger_open_1...
+[2026.05.11-05.20.14:861][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave coffers_chest_close_4...
+[2026.05.11-05.20.14:882][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave coffers_chest_close_3...
+[2026.05.11-05.20.14:901][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave coffers_chest_close_1...
+[2026.05.11-05.20.14:920][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave coffers_chest_close_2...
+[2026.05.11-05.20.14:946][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_NewTreasureAdded_03...
+[2026.05.11-05.20.14:974][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_NewTreasureAdded_04...
+[2026.05.11-05.20.15:000][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_NewTreasureAdded_02alt...
+[2026.05.11-05.20.15:034][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_Cowering_03alt...
+[2026.05.11-05.20.15:056][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_Cowering_03...
+[2026.05.11-05.20.15:081][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_Cowering_02...
+[2026.05.11-05.20.15:109][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_Cowering_01...
+[2026.05.11-05.20.15:151][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_Efforts_Screams_04...
+[2026.05.11-05.20.15:179][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_Efforts_Screams_03...
+[2026.05.11-05.20.15:203][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_Efforts_Screams_02...
+[2026.05.11-05.20.15:224][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_Cowering_04...
+[2026.05.11-05.20.15:238][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave Treasurer_M_Efforts_Screams_01...
+[2026.05.11-05.20.15:869][  0]LogStaticMesh: Building static mesh SM_crate_1_quadrate_big...
+[2026.05.11-05.20.15:869][  0]LogStaticMesh: Begin ReCaching Item - Start Building Static Mesh
+[2026.05.11-05.20.15:871][  0]LogStaticMesh: Built static mesh [0.00s] /Game/Environment/Props/Meshes/SM_crate_1_quadrate_big.SM_crate_1_quadrate_big
+[2026.05.11-05.20.15:877][  0]LogMaterial: Missing cached shader map for material M_Master_Wood_Steel, compiling. 
+[2026.05.11-05.20.15:885][  0]LogTemp:Display: Added material ShaderMap 0x0000017CB4B54400 with Material 0x0000017CF2E38280 to ShaderMapsBeingCompiled
+[2026.05.11-05.20.15:979][  0]LogTemp:Display: Kicking off shader compilation for M_Master_Wood_Steel, GameThreadShaderMap 0x0000017CB4B54400
+[2026.05.11-05.20.15:980][  0]LogAnimationCompression: Building Anim DDC data for AnimSequence /Game/Characters/humans/animations/generic/A_wheel_of_pain_idle.A_wheel_of_pain_idle
+[2026.05.11-05.20.16:196][  0]LogStaticMesh: Building static mesh SM_closed_cupboard...
+[2026.05.11-05.20.16:196][  0]LogStaticMesh: Begin ReCaching Item - Start Building Static Mesh
+[2026.05.11-05.20.16:217][  0]LogStaticMesh: Built static mesh [0.02s] /Game/Items/Placeables/Meshes/SM_closed_cupboard.SM_closed_cupboard
+[2026.05.11-05.20.16:881][  0]LogMaterial: Missing cached shader map for material M_master_frost_temple_A, compiling. 
+[2026.05.11-05.20.16:885][  0]LogTemp:Display: Added material ShaderMap 0x0000017CFC797C00 with Material 0x0000017CB16CF700 to ShaderMapsBeingCompiled
+[2026.05.11-05.20.16:916][  0]LogTemp:Display: Kicking off shader compilation for M_master_frost_temple_A, GameThreadShaderMap 0x0000017CFC797C00
+[2026.05.11-05.20.16:917][  0]LogTemp:Display: Added shader map 0x0000017CFC797C00 from material 0x0000017CB16F7A00
+[2026.05.11-05.20.16:918][  0]LogTemp:Display: Found existing compiling shader for material M_master_frost_temple_A, linking to other GameThreadShaderMap 0x0000017CFC797C00
+[2026.05.11-05.20.16:919][  0]LogTemp:Display: Added shader map 0x0000017CFC797C00 from material 0x0000017CB1A2F880
+[2026.05.11-05.20.16:919][  0]LogTemp:Display: Found existing compiling shader for material M_master_frost_temple_A, linking to other GameThreadShaderMap 0x0000017CFC797C00
+[2026.05.11-05.20.16:923][  0]LogMaterial: Missing cached shader map for material M_Conan_emissive, compiling. 
+[2026.05.11-05.20.16:924][  0]LogTemp:Display: Added material ShaderMap 0x0000017CFBAC8C00 with Material 0x0000017CF2EAD600 to ShaderMapsBeingCompiled
+[2026.05.11-05.20.17:065][  0]LogTemp:Display: Kicking off shader compilation for M_Conan_emissive, GameThreadShaderMap 0x0000017CFBAC8C00
+[2026.05.11-05.20.17:066][  0]LogStaticMesh: Building static mesh SM_icebox_with_ice...
+[2026.05.11-05.20.17:066][  0]LogStaticMesh: Begin ReCaching Item - Start Building Static Mesh
+[2026.05.11-05.20.17:215][  0]LogStaticMesh: Built static mesh [0.15s] /Game/Items/Placeables/Meshes/SM_icebox_with_ice.SM_icebox_with_ice
+[2026.05.11-05.20.18:249][  0]LogTemp:Display: Added shader map 0x0000017CB2330C00 from material 0x0000017D00093700
+[2026.05.11-05.20.18:249][  0]LogTemp:Display: Found existing compiling shader for material M_Conan_Legacy_Material_Rebuilt_2K, linking to other GameThreadShaderMap 0x0000017CB2330C00
+[2026.05.11-05.20.18:249][  0]LogStaticMesh: Building static mesh SM_feeding_station_plane...
+[2026.05.11-05.20.18:249][  0]LogStaticMesh: Begin ReCaching Item - Start Building Static Mesh
+[2026.05.11-05.20.18:257][  0]LogStaticMesh: Built static mesh [0.01s] /Game/Environment/Player_built/Meshes/SM_feeding_station_plane.SM_feeding_station_plane
+[2026.05.11-05.20.18:259][  0]LogAnimationCompression: Building Anim DDC data for AnimSequence /Game/Characters/humans/animations/thrall/Generic/A_emote_eating_standing_end_F.A_emote_eating_standing_end_F
+[2026.05.11-05.20.18:276][  0]LogMaterial: Missing cached shader map for material M_Master_Stone_Rock, compiling. 
+[2026.05.11-05.20.18:280][  0]LogTemp:Display: Added material ShaderMap 0x0000017D0008F800 with Material 0x0000017D00090100 to ShaderMapsBeingCompiled
+[2026.05.11-05.20.18:392][  0]LogTemp:Display: Kicking off shader compilation for M_Master_Stone_Rock, GameThreadShaderMap 0x0000017D0008F800
+[2026.05.11-05.20.18:393][  0]LogAnimationCompression: Building Anim DDC data for AnimSequence /Game/Characters/humans/animations/thrall/Generic/A_emote_eating_standing_loop_F.A_emote_eating_standing_loop_F
+[2026.05.11-05.20.18:467][  0]LogStaticMesh: Building static mesh SM_feeding_station_plane2...
+[2026.05.11-05.20.18:467][  0]LogStaticMesh: Begin ReCaching Item - Start Building Static Mesh
+[2026.05.11-05.20.18:473][  0]LogStaticMesh: Built static mesh [0.01s] /Game/Environment/Player_built/Meshes/SM_feeding_station_plane2.SM_feeding_station_plane2
+[2026.05.11-05.20.18:475][  0]LogStaticMesh: Building static mesh SM_campfire_assets_1_Siptah...
+[2026.05.11-05.20.18:475][  0]LogStaticMesh: Begin ReCaching Item - Start Building Static Mesh
+[2026.05.11-05.20.18:478][  0]LogStaticMesh: Built static mesh [0.00s] /Game/Items/Placeables/Meshes/SM_campfire_assets_1_Siptah.SM_campfire_assets_1_Siptah
+[2026.05.11-05.20.18:479][  0]LogStaticMesh: Building static mesh SM_feeding_station...
+[2026.05.11-05.20.18:479][  0]LogStaticMesh: Begin ReCaching Item - Start Building Static Mesh
+[2026.05.11-05.20.18:529][  0]LogStaticMesh: Built static mesh [0.05s] /Game/Environment/Player_built/Meshes/SM_feeding_station.SM_feeding_station
+[2026.05.11-05.20.18:530][  0]LogStaticMesh: Building static mesh SM_A2C4_Jhebbal_Sag_Thrall_Pot...
+[2026.05.11-05.20.18:531][  0]LogStaticMesh: Begin ReCaching Item - Start Building Static Mesh
+[2026.05.11-05.20.18:650][  0]LogStaticMesh: Built static mesh [0.12s] /Game/Items/Placeables/Meshes/SM_A2C4_Jhebbal_Sag_Thrall_Pot.SM_A2C4_Jhebbal_Sag_Thrall_Pot
+[2026.05.11-05.20.18:655][  0]LogMaterial: Missing cached shader map for material M_Conan_emissive, compiling. 
+[2026.05.11-05.20.18:657][  0]LogTemp:Display: Added material ShaderMap 0x0000017D00BBE800 with Material 0x0000017CB7B7EC80 to ShaderMapsBeingCompiled
+[2026.05.11-05.20.18:780][  0]LogTemp:Display: Kicking off shader compilation for M_Conan_emissive, GameThreadShaderMap 0x0000017D00BBE800
+[2026.05.11-05.20.18:784][  0]LogMaterial: Missing cached shader map for material M_Conan_emissive, compiling. 
+[2026.05.11-05.20.18:786][  0]LogTemp:Display: Added material ShaderMap 0x0000017D0208AC00 with Material 0x0000017CB76E7700 to ShaderMapsBeingCompiled
+[2026.05.11-05.20.18:893][  0]LogTemp:Display: Kicking off shader compilation for M_Conan_emissive, GameThreadShaderMap 0x0000017D0208AC00
+[2026.05.11-05.20.18:896][  0]LogAnimationCompression: Building Anim DDC data for AnimSequence /Game/Characters/humans/animations/thrall/Generic/A_emote_eating_standing_start_M.A_emote_eating_standing_start_M
+[2026.05.11-05.20.18:909][  0]LogAnimationCompression: Building Anim DDC data for AnimSequence /Game/Characters/humans/animations/thrall/Generic/A_emote_eating_standing_loop_M.A_emote_eating_standing_loop_M
+[2026.05.11-05.20.18:979][  0]LogAnimationCompression: Building Anim DDC data for AnimSequence /Game/Characters/humans/animations/thrall/Generic/A_emote_eating_standing_end_M.A_emote_eating_standing_end_M
+[2026.05.11-05.20.18:992][  0]LogAnimationCompression: Building Anim DDC data for AnimSequence /Game/Characters/humans/animations/thrall/Generic/A_emote_eating_standing_start_F.A_emote_eating_standing_start_F
+[2026.05.11-05.20.19:228][  0]LogStaticMesh: Building static mesh SM_pet_food_tray_plane...
+[2026.05.11-05.20.19:229][  0]LogStaticMesh: Begin ReCaching Item - Start Building Static Mesh
+[2026.05.11-05.20.19:255][  0]LogStaticMesh: Built static mesh [0.03s] /Game/Environment/Player_built/Meshes/SM_pet_food_tray_plane.SM_pet_food_tray_plane
+[2026.05.11-05.20.19:258][  0]LogStaticMesh: Building static mesh SM_pet_food_tray...
+[2026.05.11-05.20.19:258][  0]LogStaticMesh: Begin ReCaching Item - Start Building Static Mesh
+[2026.05.11-05.20.19:264][  0]LogStaticMesh: Built static mesh [0.01s] /Game/Environment/Player_built/Meshes/SM_pet_food_tray.SM_pet_food_tray
+[2026.05.11-05.20.19:363][  0]LogStaticMesh: Building static mesh SM_crate_1_quadrate...
+[2026.05.11-05.20.19:363][  0]LogStaticMesh: Begin ReCaching Item - Start Building Static Mesh
+[2026.05.11-05.20.19:371][  0]LogStaticMesh: Built static mesh [0.01s] /Game/Environment/Props/Meshes/SM_crate_1_quadrate.SM_crate_1_quadrate
+[2026.05.11-05.20.19:657][  0]LogStaticMesh: Building static mesh SM_IceBox...
+[2026.05.11-05.20.19:657][  0]LogStaticMesh: Begin ReCaching Item - Start Building Static Mesh
+[2026.05.11-05.20.19:707][  0]LogStaticMesh: Built static mesh [0.05s] /Game/Items/Placeables/Meshes/SM_IceBox.SM_IceBox
+[2026.05.11-05.20.19:787][  0]LogStaticMesh: Building static mesh SM_crate_1_rectangle...
+[2026.05.11-05.20.19:788][  0]LogStaticMesh: Begin ReCaching Item - Start Building Static Mesh
+[2026.05.11-05.20.19:792][  0]LogStaticMesh: Built static mesh [0.00s] /Game/Environment/Props/Meshes/SM_crate_1_rectangle.SM_crate_1_rectangle
+[2026.05.11-05.20.28:339][  0]LogEnum:Warning: In asset 'None', there is an enum property of type 'E_CageReleaseBehavior' with an invalid value of '(INVALID)'
+[2026.05.11-05.20.29:001][  0]LogEnum:Warning: In asset 'None', there is an enum property of type 'E_CageReleaseBehavior' with an invalid value of '(INVALID)'
+[2026.05.11-05.20.30:472][  0]LogStaticMesh: Building static mesh SM_prisioner_cage_door...
+[2026.05.11-05.20.30:472][  0]LogStaticMesh: Begin ReCaching Item - Start Building Static Mesh
+[2026.05.11-05.20.30:485][  0]LogStaticMesh: Built static mesh [0.01s] /Game/Items/Placeables/Meshes/SM_prisioner_cage_door.SM_prisioner_cage_door
+[2026.05.11-05.20.30:486][  0]LogStaticMesh: Building static mesh SM_prisioner_cage...
+[2026.05.11-05.20.30:486][  0]LogStaticMesh: Begin ReCaching Item - Start Building Static Mesh
+[2026.05.11-05.20.30:541][  0]LogStaticMesh: Built static mesh [0.06s] /Game/Items/Placeables/Meshes/SM_prisioner_cage.SM_prisioner_cage
+[2026.05.11-05.20.30:551][  0]LogStaticMesh: Building static mesh SM_stygian_camp_palisade_03...
+[2026.05.11-05.20.30:551][  0]LogStaticMesh: Begin ReCaching Item - Start Building Static Mesh
+[2026.05.11-05.20.30:719][  0]LogStaticMesh: Built static mesh [0.17s] /Game/Environment/Buildings/Meshes/SM_stygian_camp_palisade_03.SM_stygian_camp_palisade_03
+[2026.05.11-05.20.30:722][  0]LogStaticMesh: Building static mesh SM_stygian_camp_pillar...
+[2026.05.11-05.20.30:722][  0]LogStaticMesh: Begin ReCaching Item - Start Building Static Mesh
+[2026.05.11-05.20.30:733][  0]LogStaticMesh: Built static mesh [0.01s] /Game/Environment/Buildings/Meshes/SM_stygian_camp_pillar.SM_stygian_camp_pillar
+[2026.05.11-05.20.30:738][  0]LogMaterial: Missing cached shader map for material M_Conan_Legacy_Material_Rebuilt_1K, compiling. 
+[2026.05.11-05.20.30:744][  0]LogTemp:Display: Added material ShaderMap 0x0000017D15DDAC00 with Material 0x0000017CBA443280 to ShaderMapsBeingCompiled
+[2026.05.11-05.20.30:890][  0]LogTemp:Display: Kicking off shader compilation for M_Conan_Legacy_Material_Rebuilt_1K, GameThreadShaderMap 0x0000017D15DDAC00
+[2026.05.11-05.20.30:891][  0]LogStaticMesh: Building static mesh torch...
+[2026.05.11-05.20.30:891][  0]LogStaticMesh: Begin ReCaching Item - Start Building Static Mesh
+[2026.05.11-05.20.30:894][  0]LogStaticMesh: Built static mesh [0.00s] /Game/Items/New-Placeables/Meshes/torch.torch
+[2026.05.11-05.20.30:896][  0]LogStaticMesh: Building static mesh SM_stygian_camp_poles_bridge...
+[2026.05.11-05.20.30:896][  0]LogStaticMesh: Begin ReCaching Item - Start Building Static Mesh
+[2026.05.11-05.20.31:019][  0]LogStaticMesh: Built static mesh [0.12s] /Game/Environment/Buildings/Meshes/SM_stygian_camp_poles_bridge.SM_stygian_camp_poles_bridge
+[2026.05.11-05.20.31:021][  0]LogStaticMesh: Building static mesh SM_stygian_camp_stair_02...
+[2026.05.11-05.20.31:021][  0]LogStaticMesh: Begin ReCaching Item - Start Building Static Mesh
+[2026.05.11-05.20.31:046][  0]LogStaticMesh: Built static mesh [0.03s] /Game/Environment/Buildings/Meshes/SM_stygian_camp_stair_02.SM_stygian_camp_stair_02
+[2026.05.11-05.20.31:048][  0]LogStaticMesh: Building static mesh SM_stygian_camp_scaffold...
+[2026.05.11-05.20.31:048][  0]LogStaticMesh: Begin ReCaching Item - Start Building Static Mesh
+[2026.05.11-05.20.31:118][  0]LogStaticMesh: Built static mesh [0.07s] /Game/Environment/Buildings/Meshes/SM_stygian_camp_scaffold.SM_stygian_camp_scaffold
+[2026.05.11-05.20.31:123][  0]LogStaticMesh: Building static mesh S2C1_SM_wall_attachments_small_metal...
+[2026.05.11-05.20.31:123][  0]LogStaticMesh: Begin ReCaching Item - Start Building Static Mesh
+[2026.05.11-05.20.31:124][  0]LogStaticMesh: Built static mesh [0.00s] /Game/Items/Placeables/Meshes/S2C1_SM_wall_attachments_small_metal.S2C1_SM_wall_attachments_small_metal
+[2026.05.11-05.20.31:125][  0]LogStaticMesh: Building static mesh SM_stygian_camp_platform...
+[2026.05.11-05.20.31:125][  0]LogStaticMesh: Begin ReCaching Item - Start Building Static Mesh
+[2026.05.11-05.20.31:192][  0]LogStaticMesh: Built static mesh [0.07s] /Game/Environment/Buildings/Meshes/SM_stygian_camp_platform.SM_stygian_camp_platform
+[2026.05.11-05.20.31:264][  0]LogStaticMesh: Building static mesh SM_a2c1_treasure_statue_01...
+[2026.05.11-05.20.31:264][  0]LogStaticMesh: Begin ReCaching Item - Start Building Static Mesh
+[2026.05.11-05.20.31:416][  0]LogStaticMesh: Built static mesh [0.15s] /Game/Items/Treasures/Meshes/SM_a2c1_treasure_statue_01.SM_a2c1_treasure_statue_01
+[2026.05.11-05.20.31:421][  0]LogStaticMesh: Building static mesh SM_loot_bag_medium...
+[2026.05.11-05.20.31:421][  0]LogStaticMesh: Begin ReCaching Item - Start Building Static Mesh
+[2026.05.11-05.20.31:456][  0]LogStaticMesh: Built static mesh [0.04s] /Game/Items/Placeables/Meshes/SM_loot_bag_medium.SM_loot_bag_medium
+[2026.05.11-05.20.31:467][  0]LogStaticMesh: Building static mesh SM_a2c1_treasure_statue_cat...
+[2026.05.11-05.20.31:467][  0]LogStaticMesh: Begin ReCaching Item - Start Building Static Mesh
+[2026.05.11-05.20.31:550][  0]LogStaticMesh: Built static mesh [0.08s] /Game/Items/Treasures/Meshes/SM_a2c1_treasure_statue_cat.SM_a2c1_treasure_statue_cat
+[2026.05.11-05.20.31:558][  0]LogStaticMesh: Building static mesh SM_a2c1_treasure_box_01...
+[2026.05.11-05.20.31:558][  0]LogStaticMesh: Begin ReCaching Item - Start Building Static Mesh
+[2026.05.11-05.20.31:666][  0]LogStaticMesh: Built static mesh [0.11s] /Game/Items/Treasures/Meshes/SM_a2c1_treasure_box_01.SM_a2c1_treasure_box_01
+[2026.05.11-05.20.31:790][  0]LogMaterial: Missing cached shader map for material M_Conan_Legacy_Material_Siptah_rebuilt_2K, compiling. 
+[2026.05.11-05.20.31:794][  0]LogTemp:Display: Added material ShaderMap 0x0000017CFE68B400 with Material 0x0000017CFE675480 to ShaderMapsBeingCompiled
+[2026.05.11-05.20.31:936][  0]LogTemp:Display: Kicking off shader compilation for M_Conan_Legacy_Material_Siptah_rebuilt_2K, GameThreadShaderMap 0x0000017CFE68B400
+[2026.05.11-05.20.31:938][  0]LogStaticMesh: Building static mesh torch_standing_1...
+[2026.05.11-05.20.31:938][  0]LogStaticMesh: Begin ReCaching Item - Start Building Static Mesh
+[2026.05.11-05.20.31:941][  0]LogStaticMesh: Built static mesh [0.00s] /Game/Items/New-Placeables/Meshes/torch_standing_1.torch_standing_1
+[2026.05.11-05.20.31:946][  0]LogStaticMesh: Building static mesh SM_A2C2_Stygian_FOBTacticsTable...
+[2026.05.11-05.20.31:946][  0]LogStaticMesh: Begin ReCaching Item - Start Building Static Mesh
+[2026.05.11-05.20.32:040][  0]LogStaticMesh: Built static mesh [0.09s] /Game/Items/Placeables/Meshes/SM_A2C2_Stygian_FOBTacticsTable.SM_A2C2_Stygian_FOBTacticsTable
+[2026.05.11-05.20.32:044][  0]LogMaterial: Missing cached shader map for material M_Conan_Legacy_Material_Rebuilt_2K, compiling. 
+[2026.05.11-05.20.32:050][  0]LogTemp:Display: Added material ShaderMap 0x0000017D1985E000 with Material 0x0000017D1949B280 to ShaderMapsBeingCompiled
+[2026.05.11-05.20.32:230][  0]LogTemp:Display: Kicking off shader compilation for M_Conan_Legacy_Material_Rebuilt_2K, GameThreadShaderMap 0x0000017D1985E000
+[2026.05.11-05.20.32:371][  0]LogMaterial: Missing cached shader map for material M_Conan_Legacy_Material_Rebuilt_2K, compiling. 
+[2026.05.11-05.20.32:376][  0]LogTemp:Display: Added material ShaderMap 0x0000017D1A9CDC00 with Material 0x0000017D1B69E380 to ShaderMapsBeingCompiled
+[2026.05.11-05.20.32:545][  0]LogTemp:Display: Kicking off shader compilation for M_Conan_Legacy_Material_Rebuilt_2K, GameThreadShaderMap 0x0000017D1A9CDC00
+[2026.05.11-05.20.32:551][  0]LogMaterial: Missing cached shader map for material M_Conan_Legacy_Material_Rebuilt_1K, compiling. 
+[2026.05.11-05.20.32:557][  0]LogTemp:Display: Added material ShaderMap 0x0000017D1C6B1400 with Material 0x0000017D1D6EA380 to ShaderMapsBeingCompiled
+[2026.05.11-05.20.32:722][  0]LogTemp:Display: Kicking off shader compilation for M_Conan_Legacy_Material_Rebuilt_1K, GameThreadShaderMap 0x0000017D1C6B1400
+[2026.05.11-05.20.32:726][  0]LogMaterial: Missing cached shader map for material M_Conan_Legacy_Material_Rebuilt_4K, compiling. 
+[2026.05.11-05.20.32:731][  0]LogTemp:Display: Added material ShaderMap 0x0000017D1E9E8C00 with Material 0x0000017D1D6EB700 to ShaderMapsBeingCompiled
+[2026.05.11-05.20.32:889][  0]LogTemp:Display: Kicking off shader compilation for M_Conan_Legacy_Material_Rebuilt_4K, GameThreadShaderMap 0x0000017D1E9E8C00
+[2026.05.11-05.20.32:890][  0]LogStaticMesh: Building static mesh SM_A2C2_Stygian_Spawner_Tent...
+[2026.05.11-05.20.32:890][  0]LogStaticMesh: Begin ReCaching Item - Start Building Static Mesh
+[2026.05.11-05.20.33:317][  0]LogStaticMesh: Built static mesh [0.43s] /Game/Environment/Buildings/Meshes/SM_A2C2_Stygian_Spawner_Tent.SM_A2C2_Stygian_Spawner_Tent
+[2026.05.11-05.20.33:406][  0]LogTemp:Display: Added shader map 0x0000017CFE68B400 from material 0x0000017D22A4E380
+[2026.05.11-05.20.33:406][  0]LogTemp:Display: Found existing compiling shader for material M_Conan_Legacy_Material_Siptah_rebuilt_2K, linking to other GameThreadShaderMap 0x0000017CFE68B400
+[2026.05.11-05.20.33:411][  0]LogMaterial: Missing cached shader map for material M_Conan_Legacy_Material_Siptah_rebuilt_1K, compiling. 
+[2026.05.11-05.20.33:418][  0]LogTemp:Display: Added material ShaderMap 0x0000017D20A2C400 with Material 0x0000017D22A4D000 to ShaderMapsBeingCompiled
+[2026.05.11-05.20.33:575][  0]LogTemp:Display: Kicking off shader compilation for M_Conan_Legacy_Material_Siptah_rebuilt_1K, GameThreadShaderMap 0x0000017D20A2C400
+[2026.05.11-05.20.33:668][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave sfx_vault_door_interior_open_end_2...
+[2026.05.11-05.20.33:682][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave sfx_vault_door_interior_open_start_1...
+[2026.05.11-05.20.33:697][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave sfx_vault_door_interior_open_start_2...
+[2026.05.11-05.20.33:712][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave sfx_vault_door_interior_open_end_1...
+[2026.05.11-05.20.33:734][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave chest_stone_storage_open_3...
+[2026.05.11-05.20.33:748][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave chest_stone_storage_open_2...
+[2026.05.11-05.20.33:767][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave chest_stone_storage_open_1...
+[2026.05.11-05.20.34:260][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave music_Purge_loop_1...
+[2026.05.11-05.20.36:261][  0]LogAudioDerivedData:Display: Building compressed audio format OGG wave purge_drum_loop_1...
+[2026.05.11-05.20.36:350][  0]LogTemp:Display: Finished compile of shader map 0x0000017C99CF3800
+[2026.05.11-05.20.36:350][  0]LogTemp:Display: Shader map M_Ghost_Master complete, GameThreadShaderMap 0x0000017C99CF3800, marking material M_Ghost_Master as finished
+[2026.05.11-05.20.36:350][  0]LogTemp:Display: Marking material as finished 0x0000017C9A533880
+[2026.05.11-05.20.36:351][  0]LogTemp:Display: Shader map M_Ghost_Master complete, GameThreadShaderMap 0x0000017C99CF3800, marking material M_Ghost_Master as finished
+[2026.05.11-05.20.36:351][  0]LogTemp:Display: Marking material as finished 0x0000017CAFE90100
+[2026.05.11-05.20.36:352][  0]LogTemp:Display: Shader map M_Ghost_Master complete, GameThreadShaderMap 0x0000017C99CF3800, marking material M_Ghost_Master as finished
+[2026.05.11-05.20.36:352][  0]LogTemp:Display: Marking material as finished 0x0000017CAE49A980
+[2026.05.11-05.20.36:353][  0]LogTemp:Display: Shader map M_Ghost_Master complete, GameThreadShaderMap 0x0000017C99CF3800, marking material M_Ghost_Master as finished
+[2026.05.11-05.20.36:353][  0]LogTemp:Display: Marking material as finished 0x0000017CB0AC0A00
+[2026.05.11-05.20.36:354][  0]LogTemp:Display: Shader map M_Ghost_Master complete, GameThreadShaderMap 0x0000017C99CF3800, marking material M_Ghost_Master as finished
+[2026.05.11-05.20.36:354][  0]LogTemp:Display: Marking material as finished 0x0000017C35D33400
+[2026.05.11-05.20.36:354][  0]LogTemp:Display: Shader map M_Ghost_Master complete, GameThreadShaderMap 0x0000017C99CF3800, marking material M_Ghost_Master as finished
+[2026.05.11-05.20.36:354][  0]LogTemp:Display: Marking material as finished 0x0000017CB1231300
+[2026.05.11-05.20.36:356][  0]LogTemp:Display: Shader map M_Ghost_Master complete, GameThreadShaderMap 0x0000017C99CF3800, marking material M_Ghost_Master as finished
+[2026.05.11-05.20.36:356][  0]LogTemp:Display: Marking material as finished 0x0000017CA08FE380
+[2026.05.11-05.20.36:357][  0]LogTemp:Display: Shader map M_Ghost_Master complete, GameThreadShaderMap 0x0000017C99CF3800, marking material M_Ghost_Master as finished
+[2026.05.11-05.20.36:357][  0]LogTemp:Display: Marking material as finished 0x0000017CB2236380
+[2026.05.11-05.20.36:358][  0]LogTemp:Display: Shader map M_Ghost_Master complete, GameThreadShaderMap 0x0000017C99CF3800, marking material M_Ghost_Master as finished
+[2026.05.11-05.20.36:358][  0]LogTemp:Display: Marking material as finished 0x0000017CA15A7D00
+[2026.05.11-05.20.36:524][  0]LogTemp:Display: Finished compile of shader map 0x0000017CA00EBC00
+[2026.05.11-05.20.36:524][  0]LogTemp:Display: Shader map M_flowers complete, GameThreadShaderMap 0x0000017CA00EBC00, marking material M_flowers as finished
+[2026.05.11-05.20.36:525][  0]LogTemp:Display: Marking material as finished 0x0000017C9F9C4280
+[2026.05.11-05.20.36:526][  0]LogTemp:Display: Shader map M_flowers complete, GameThreadShaderMap 0x0000017CA00EBC00, marking material M_flowers as finished
+[2026.05.11-05.20.36:526][  0]LogTemp:Display: Marking material as finished 0x0000017CA4936980
+[2026.05.11-05.20.36:579][  0]LogTemp:Display: Finished compile of shader map 0x0000017C99CF2000
+[2026.05.11-05.20.36:579][  0]LogTemp:Display: Shader map M_flowers complete, GameThreadShaderMap 0x0000017C99CF2000, marking material M_flowers as finished
+[2026.05.11-05.20.36:579][  0]LogTemp:Display: Marking material as finished 0x0000017C9F9C4400
+[2026.05.11-05.20.36:580][  0]LogTemp:Display: Shader map M_flowers complete, GameThreadShaderMap 0x0000017C99CF2000, marking material M_flowers as finished
+[2026.05.11-05.20.36:580][  0]LogTemp:Display: Marking material as finished 0x0000017CA4936800
+[2026.05.11-05.20.36:587][  0]LogTemp:Display: Finished compile of shader map 0x0000017C99CF3000
+[2026.05.11-05.20.36:588][  0]LogTemp:Display: Shader map M_flowers complete, GameThreadShaderMap 0x0000017C99CF3000, marking material M_flowers as finished
+[2026.05.11-05.20.36:588][  0]LogTemp:Display: Marking material as finished 0x0000017C9F9C4580
+[2026.05.11-05.20.36:589][  0]LogTemp:Display: Shader map M_flowers complete, GameThreadShaderMap 0x0000017C99CF3000, marking material M_flowers as finished
+[2026.05.11-05.20.36:589][  0]LogTemp:Display: Marking material as finished 0x0000017CA4936680
+[2026.05.11-05.20.36:619][  0]LogTemp:Display: Finished compile of shader map 0x0000017C9F9E1000
+[2026.05.11-05.20.36:619][  0]LogTemp:Display: Shader map M_Master_Speed_Tree_Sway complete, GameThreadShaderMap 0x0000017C9F9E1000, marking material M_Master_Speed_Tree_Sway as finished
+[2026.05.11-05.20.36:619][  0]LogTemp:Display: Marking material as finished 0x0000017CA0521D80
+[2026.05.11-05.20.36:621][  0]LogTemp:Display: Shader map M_Master_Speed_Tree_Sway complete, GameThreadShaderMap 0x0000017C9F9E1000, marking material M_Master_Speed_Tree_Sway as finished
+[2026.05.11-05.20.36:621][  0]LogTemp:Display: Marking material as finished 0x0000017CE3008E80
+[2026.05.11-05.20.36:632][  0]LogTemp:Display: Finished compile of shader map 0x0000017C99CF1800
+[2026.05.11-05.20.36:633][  0]LogTemp:Display: Shader map M_Master_Speed_Tree_Sway complete, GameThreadShaderMap 0x0000017C99CF1800, marking material M_Master_Speed_Tree_Sway as finished
+[2026.05.11-05.20.36:633][  0]LogTemp:Display: Marking material as finished 0x0000017CA10B1A80
+[2026.05.11-05.20.36:647][  0]LogTemp:Display: Finished compile of shader map 0x0000017CA20C7000
+[2026.05.11-05.20.36:648][  0]LogTemp:Display: Shader map Billboard complete, GameThreadShaderMap 0x0000017CA20C7000, marking material Billboard as finished
+[2026.05.11-05.20.36:648][  0]LogTemp:Display: Marking material as finished 0x0000017CA1CF5A80
+[2026.05.11-05.20.36:649][  0]LogTemp:Display: Shader map Billboard complete, GameThreadShaderMap 0x0000017CA20C7000, marking material Billboard as finished
+[2026.05.11-05.20.36:649][  0]LogTemp:Display: Marking material as finished 0x0000017CCEB43D00
+[2026.05.11-05.20.36:650][  0]LogTemp:Display: Shader map Billboard complete, GameThreadShaderMap 0x0000017CA20C7000, marking material Billboard as finished
+[2026.05.11-05.20.36:650][  0]LogTemp:Display: Marking material as finished 0x0000017CCEB42680
+[2026.05.11-05.20.36:650][  0]LogTemp:Display: Shader map Billboard complete, GameThreadShaderMap 0x0000017CA20C7000, marking material Billboard as finished
+[2026.05.11-05.20.36:650][  0]LogTemp:Display: Marking material as finished 0x0000017CD27C6B00
+[2026.05.11-05.20.36:651][  0]LogTemp:Display: Shader map Billboard complete, GameThreadShaderMap 0x0000017CA20C7000, marking material Billboard as finished
+[2026.05.11-05.20.36:651][  0]LogTemp:Display: Marking material as finished 0x0000017CE0778100
+[2026.05.11-05.20.36:652][  0]LogTemp:Display: Shader map Billboard complete, GameThreadShaderMap 0x0000017CA20C7000, marking material Billboard as finished
+[2026.05.11-05.20.36:652][  0]LogTemp:Display: Marking material as finished 0x0000017CE130BA00
+[2026.05.11-05.20.36:667][  0]LogTemp:Display: Finished compile of shader map 0x0000017CA20C5C00
+[2026.05.11-05.20.36:667][  0]LogTemp:Display: Shader map M_flowers complete, GameThreadShaderMap 0x0000017CA20C5C00, marking material M_flowers as finished
+[2026.05.11-05.20.36:667][  0]LogTemp:Display: Marking material as finished 0x0000017CA10B0D00
+[2026.05.11-05.20.36:668][  0]LogTemp:Display: Shader map M_flowers complete, GameThreadShaderMap 0x0000017CA20C5C00, marking material M_flowers as finished
+[2026.05.11-05.20.36:668][  0]LogTemp:Display: Marking material as finished 0x0000017CA30EA500
+[2026.05.11-05.20.36:691][  0]LogTemp:Display: Finished compile of shader map 0x0000017CA20C4800
+[2026.05.11-05.20.36:691][  0]LogTemp:Display: Shader map M_flowers complete, GameThreadShaderMap 0x0000017CA20C4800, marking material M_flowers as finished
+[2026.05.11-05.20.36:692][  0]LogTemp:Display: Marking material as finished 0x0000017CA10B0E80
+[2026.05.11-05.20.36:693][  0]LogTemp:Display: Shader map M_flowers complete, GameThreadShaderMap 0x0000017CA20C4800, marking material M_flowers as finished
+[2026.05.11-05.20.36:693][  0]LogTemp:Display: Marking material as finished 0x0000017CA30EA200
+[2026.05.11-05.20.36:698][  0]LogTemp:Display: Finished compile of shader map 0x0000017CA30CAC00
+[2026.05.11-05.20.36:699][  0]LogTemp:Display: Shader map M_flowers complete, GameThreadShaderMap 0x0000017CA30CAC00, marking material M_flowers as finished
+[2026.05.11-05.20.36:699][  0]LogTemp:Display: Marking material as finished 0x0000017CA10B1600
+[2026.05.11-05.20.36:700][  0]LogTemp:Display: Shader map M_flowers complete, GameThreadShaderMap 0x0000017CA30CAC00, marking material M_flowers as finished
+[2026.05.11-05.20.36:700][  0]LogTemp:Display: Marking material as finished 0x0000017CA30E9D80
+[2026.05.11-05.20.36:716][  0]LogTemp:Display: Finished compile of shader map 0x0000017CA8EEF400
+[2026.05.11-05.20.36:716][  0]LogTemp:Display: Shader map M_MiasmaSmoke complete, GameThreadShaderMap 0x0000017CA8EEF400, marking material M_MiasmaSmoke as finished
+[2026.05.11-05.20.36:716][  0]LogTemp:Display: Marking material as finished 0x0000017CA819C880
+[2026.05.11-05.20.36:717][  0]LogTemp:Display: Shader map M_MiasmaSmoke complete, GameThreadShaderMap 0x0000017CA8EEF400, marking material M_MiasmaSmoke as finished
+[2026.05.11-05.20.36:717][  0]LogTemp:Display: Marking material as finished 0x0000017CA96CF280
+[2026.05.11-05.20.36:763][  0]LogTemp:Display: Finished compile of shader map 0x0000017CA4D7D800
+[2026.05.11-05.20.36:764][  0]LogTemp:Display: Shader map M_Master_Stone_Rock complete, GameThreadShaderMap 0x0000017CA4D7D800, marking material M_Master_Stone_Rock as finished
+[2026.05.11-05.20.36:764][  0]LogTemp:Display: Marking material as finished 0x0000017CA4CBF880
+[2026.05.11-05.20.36:793][  0]LogTemp:Display: Finished compile of shader map 0x0000017CAACB3400
+[2026.05.11-05.20.36:794][  0]LogTemp:Display: Shader map M_creature_Legacy_copy_of_weapon_rebuilt_2K complete, GameThreadShaderMap 0x0000017CAACB3400, marking material M_creature_Legacy_copy_of_weapon_rebuilt_2K as finished
+[2026.05.11-05.20.36:794][  0]LogTemp:Display: Marking material as finished 0x0000017CAACAB280
+[2026.05.11-05.20.36:810][  0]LogTemp:Display: Finished compile of shader map 0x0000017CAAD36400
+[2026.05.11-05.20.36:810][  0]LogTemp:Display: Shader map M_creature_Legacy_copy_of_weapon_rebuilt_2K complete, GameThreadShaderMap 0x0000017CAAD36400, marking material M_creature_Legacy_copy_of_weapon_rebuilt_2K as finished
+[2026.05.11-05.20.36:810][  0]LogTemp:Display: Marking material as finished 0x0000017CAC82C400
+[2026.05.11-05.20.36:831][  0]LogTemp:Display: Finished compile of shader map 0x0000017CADF2D000
+[2026.05.11-05.20.36:831][  0]LogTemp:Display: Shader map M_Ghost_Master complete, GameThreadShaderMap 0x0000017CADF2D000, marking material M_Ghost_Master as finished
+[2026.05.11-05.20.36:832][  0]LogTemp:Display: Marking material as finished 0x0000017CAE477D00
+[2026.05.11-05.20.36:833][  0]LogTemp:Display: Shader map M_Ghost_Master complete, GameThreadShaderMap 0x0000017CADF2D000, marking material M_Ghost_Master as finished
+[2026.05.11-05.20.36:833][  0]LogTemp:Display: Marking material as finished 0x0000017CAE499480
+[2026.05.11-05.20.36:867][  0]LogTemp:Display: Finished compile of shader map 0x0000017CB0A6A400
+[2026.05.11-05.20.36:867][  0]LogTemp:Display: Shader map M_Armor_ver2_Rebuilt_2K complete, GameThreadShaderMap 0x0000017CB0A6A400, marking material M_Armor_ver2_Rebuilt_2K as finished
+[2026.05.11-05.20.36:867][  0]LogTemp:Display: Marking material as finished 0x0000017CB0A66380
+[2026.05.11-05.20.36:868][  0]LogTemp:Display: Shader map M_Armor_ver2_Rebuilt_2K complete, GameThreadShaderMap 0x0000017CB0A6A400, marking material M_Armor_ver2_Rebuilt_2K as finished
+[2026.05.11-05.20.36:868][  0]LogTemp:Display: Marking material as finished 0x0000017CA08FCE80
+[2026.05.11-05.20.36:870][  0]LogTemp:Display: Shader map M_Armor_ver2_Rebuilt_2K complete, GameThreadShaderMap 0x0000017CB0A6A400, marking material M_Armor_ver2_Rebuilt_2K as finished
+[2026.05.11-05.20.36:870][  0]LogTemp:Display: Marking material as finished 0x0000017CF6D81C00
+[2026.05.11-05.20.36:871][  0]LogTemp:Display: Shader map M_Armor_ver2_Rebuilt_2K complete, GameThreadShaderMap 0x0000017CB0A6A400, marking material M_Armor_ver2_Rebuilt_2K as finished
+[2026.05.11-05.20.36:871][  0]LogTemp:Display: Marking material as finished 0x0000017CF95EF100
+[2026.05.11-05.20.36:884][  0]LogTemp:Display: Finished compile of shader map 0x0000017CB0A9D000
+[2026.05.11-05.20.36:884][  0]LogTemp:Display: Shader map M_human_eye complete, GameThreadShaderMap 0x0000017CB0A9D000, marking material M_human_eye as finished
+[2026.05.11-05.20.36:885][  0]LogTemp:Display: Marking material as finished 0x0000017CB0AC3A00
+[2026.05.11-05.20.36:886][  0]LogTemp:Display: Shader map M_human_eye complete, GameThreadShaderMap 0x0000017CB0A9D000, marking material M_human_eye as finished
+[2026.05.11-05.20.36:886][  0]LogTemp:Display: Marking material as finished 0x0000017C9FC64E80
+[2026.05.11-05.20.36:911][  0]LogTemp:Display: Finished compile of shader map 0x0000017CB2286800
+[2026.05.11-05.20.36:912][  0]LogTemp:Display: Shader map M_Armor_Legacy_Material_Rebuilt_1K_v2 complete, GameThreadShaderMap 0x0000017CB2286800, marking material M_Armor_Legacy_Material_Rebuilt_1K_v2 as finished
+[2026.05.11-05.20.36:912][  0]LogTemp:Display: Marking material as finished 0x0000017CB2237880
+[2026.05.11-05.20.36:913][  0]LogTemp:Display: Shader map M_Armor_Legacy_Material_Rebuilt_1K_v2 complete, GameThreadShaderMap 0x0000017CB2286800, marking material M_Armor_Legacy_Material_Rebuilt_1K_v2 as finished
+[2026.05.11-05.20.36:913][  0]LogTemp:Display: Marking material as finished 0x0000017CF96F8B80
+[2026.05.11-05.20.36:915][  0]LogTemp:Display: Shader map M_Armor_Legacy_Material_Rebuilt_1K_v2 complete, GameThreadShaderMap 0x0000017CB2286800, marking material M_Armor_Legacy_Material_Rebuilt_1K_v2 as finished
+[2026.05.11-05.20.36:915][  0]LogTemp:Display: Marking material as finished 0x0000017CB4AD3700
+[2026.05.11-05.20.36:939][  0]LogTemp:Display: Finished compile of shader map 0x0000017CB4B57000
+[2026.05.11-05.20.36:939][  0]LogTemp:Display: Shader map M_Conan_Legacy_Material_Rebuilt_4K complete, GameThreadShaderMap 0x0000017CB4B57000, marking material M_Conan_Legacy_Material_Rebuilt_4K as finished
+[2026.05.11-05.20.36:939][  0]LogTemp:Display: Marking material as finished 0x0000017CB0A65C00
+[2026.05.11-05.20.36:962][  0]LogTemp:Display: Finished compile of shader map 0x0000017CB4BFA000
+[2026.05.11-05.20.36:962][  0]LogTemp:Display: Shader map M_Conan_emissive complete, GameThreadShaderMap 0x0000017CB4BFA000, marking material M_Conan_emissive as finished
+[2026.05.11-05.20.36:963][  0]LogTemp:Display: Marking material as finished 0x0000017CB538CE80
+[2026.05.11-05.20.36:988][  0]LogTemp:Display: Finished compile of shader map 0x0000017CB72F8800
+[2026.05.11-05.20.36:988][  0]LogTemp:Display: Shader map M_Master_Lore_Tablet complete, GameThreadShaderMap 0x0000017CB72F8800, marking material M_Master_Lore_Tablet as finished
+[2026.05.11-05.20.36:988][  0]LogTemp:Display: Marking material as finished 0x0000017CB6BDC400
+[2026.05.11-05.20.37:024][  0]LogTemp:Display: Finished compile of shader map 0x0000017CB6845000
+[2026.05.11-05.20.37:024][  0]LogTemp:Display: Shader map M_Master_Stone_Rock complete, GameThreadShaderMap 0x0000017CB6845000, marking material M_Master_Stone_Rock as finished
+[2026.05.11-05.20.37:026][  0]LogTemp:Display: Marking material as finished 0x0000017CB8FAAB00
+[2026.05.11-05.20.37:038][  0]LogTemp:Display: Finished compile of shader map 0x0000017CBB306C00
+[2026.05.11-05.20.37:038][  0]LogTemp:Display: Shader map M_Sandstorm_test complete, GameThreadShaderMap 0x0000017CBB306C00, marking material M_Sandstorm_test as finished
+[2026.05.11-05.20.37:038][  0]LogTemp:Display: Marking material as finished 0x0000017CA1438B80
+[2026.05.11-05.20.37:204][  0]LogTemp:Display: Finished compile of shader map 0x0000017CBB307C00
+[2026.05.11-05.20.37:204][  0]LogTemp:Display: Shader map M_riverflow_expensive complete, GameThreadShaderMap 0x0000017CBB307C00, marking material M_riverflow_expensive as finished
+[2026.05.11-05.20.37:206][  0]LogTemp:Display: Marking material as finished 0x0000017CBA319300
+[2026.05.11-05.20.37:207][  0]LogTemp:Display: Shader map M_riverflow_expensive complete, GameThreadShaderMap 0x0000017CBB307C00, marking material M_riverflow_expensive as finished
+[2026.05.11-05.20.37:207][  0]LogTemp:Display: Marking material as finished 0x0000017CA143A800
+[2026.05.11-05.20.38:285][  0]LogTemp:Display: Finished compile of shader map 0x0000017CBB305800
+[2026.05.11-05.20.38:285][  0]LogTemp:Display: Shader map M_Master_Lore_Tablet complete, GameThreadShaderMap 0x0000017CBB305800, marking material M_Master_Lore_Tablet as finished
+[2026.05.11-05.20.38:285][  0]LogTemp:Display: Marking material as finished 0x0000017C66EFE800
+[2026.05.11-05.20.38:402][  0]LogTemp:Display: Finished compile of shader map 0x0000017CB9759400
+[2026.05.11-05.20.38:402][  0]LogTemp:Display: Shader map M_Water_edge_opacity complete, GameThreadShaderMap 0x0000017CB9759400, marking material M_Water_edge_opacity as finished
+[2026.05.11-05.20.38:402][  0]LogTemp:Display: Marking material as finished 0x0000017CBABC0280
+[2026.05.11-05.20.42:910][  0]LogTemp:Display: Finished compile of shader map 0x0000017CBA3CEC00
+[2026.05.11-05.20.42:911][  0]LogTemp:Display: Shader map M_River complete, GameThreadShaderMap 0x0000017CBA3CEC00, marking material M_River as finished
+[2026.05.11-05.20.42:911][  0]LogTemp:Display: Marking material as finished 0x0000017CB8FA9D80
+[2026.05.11-05.20.42:938][  0]LogTemp:Display: Finished compile of shader map 0x0000017CBBC07400
+[2026.05.11-05.20.42:939][  0]LogTemp:Display: Shader map M_River complete, GameThreadShaderMap 0x0000017CBBC07400, marking material M_River as finished
+[2026.05.11-05.20.42:939][  0]LogTemp:Display: Marking material as finished 0x0000017CB8FA9600
+[2026.05.11-05.20.42:940][  0]LogTemp:Display: Shader map M_River complete, GameThreadShaderMap 0x0000017CBBC07400, marking material M_River as finished
+[2026.05.11-05.20.42:940][  0]LogTemp:Display: Marking material as finished 0x0000017CB8FA9A80
+[2026.05.11-05.20.43:476][  0]LogTemp:Display: Finished compile of shader map 0x0000017CBB399C00
+[2026.05.11-05.20.43:476][  0]LogTemp:Display: Shader map M_Master_Lore_Tablet complete, GameThreadShaderMap 0x0000017CBB399C00, marking material M_Master_Lore_Tablet as finished
+[2026.05.11-05.20.43:476][  0]LogTemp:Display: Marking material as finished 0x0000017CBC434100
+[2026.05.11-05.20.45:774][  0]LogCookModCommandlet:Display: CookStats
+[2026.05.11-05.20.45:774][  0]LogCookModCommandlet:Display: ---------
+[2026.05.11-05.20.45:774][  0]LogCookModCommandlet:Display: Cook.Profile,Path= 0,CookWallTimeSec=185.595184
+[2026.05.11-05.20.45:774][  0]LogCookModCommandlet:Display: Cook.Profile,Path= 0. 0,StartupWallTimeSec=27.845806
+[2026.05.11-05.20.45:774][  0]LogCookModCommandlet:Display: Cook.Profile,Path= 0. 0. 0,ModCookTimeSec=157.749370
+[2026.05.11-05.20.45:774][  0]LogCookModCommandlet:Display: Cook.Profile,Path= 0. 0. 0. 2,TickLoopGCTimeSec=0.000000
+[2026.05.11-05.20.45:775][  0]LogCookModCommandlet:Display: Cook.Profile,Path= 0. 0. 0. 3,TickLoopRecompileShaderRequestsTimeSec=0.000237
+[2026.05.11-05.20.45:775][  0]LogCookModCommandlet:Display: Cook.Profile,Path= 0. 0. 0. 4,TickLoopShaderProcessAsyncResultsTimeSec=0.020510
+[2026.05.11-05.20.45:775][  0]LogCookModCommandlet:Display: Cook.Profile,Path= 0. 0. 0. 5,TickLoopProcessDeferredCommandsTimeSec=0.000017
+[2026.05.11-05.20.45:775][  0]LogCookModCommandlet:Display: Cook.Profile,Path= 0. 0. 0. 6,TickLoopTickCommandletStatsTimeSec=0.000005
+[2026.05.11-05.20.45:775][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=GameThread,Call=Get,HitOrMiss=Hit,Count=5885,TimeSec=3.650253,MB=284.177603,MB/s=77.851477,Node= 0: LimitKeyLength
+[2026.05.11-05.20.45:776][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=GameThread,Call=Get,HitOrMiss=Miss,Count=331,TimeSec=0.063585,MB=0.000000,MB/s=0.000000,Node= 0: LimitKeyLength
+[2026.05.11-05.20.45:776][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=OthrThread,Call=Get,HitOrMiss=Hit,Count=29,TimeSec=0.024736,MB=2.643811,MB/s=106.879385,Node= 0: LimitKeyLength
+[2026.05.11-05.20.45:776][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=GameThread,Call=Put,HitOrMiss=Hit,Count=596,TimeSec=0.077814,MB=37.304614,MB/s=479.408718,Node= 0: LimitKeyLength
+[2026.05.11-05.20.45:776][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=GameThread,Call=Exists,HitOrMiss=Hit,Count=10,TimeSec=0.000306,MB=0.000000,MB/s=0.000000,Node= 0: LimitKeyLength
+[2026.05.11-05.20.45:776][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=GameThread,Call=Get,HitOrMiss=Hit,Count=5885,TimeSec=3.619578,MB=286.384744,MB/s=79.121027,Node= 0. 0: AsyncPut
+[2026.05.11-05.20.45:776][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=GameThread,Call=Get,HitOrMiss=Miss,Count=331,TimeSec=0.053163,MB=0.000000,MB/s=0.000000,Node= 0. 0: AsyncPut
+[2026.05.11-05.20.45:776][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=OthrThread,Call=Get,HitOrMiss=Hit,Count=29,TimeSec=0.024187,MB=2.650822,MB/s=109.597414,Node= 0. 0: AsyncPut
+[2026.05.11-05.20.45:777][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=OthrThread,Call=Put,HitOrMiss=Hit,Count=276,TimeSec=1.026512,MB=36.724606,MB/s=35.776092,Node= 0. 0: AsyncPut
+[2026.05.11-05.20.45:777][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=OthrThread,Call=Put,HitOrMiss=Miss,Count=320,TimeSec=0.043012,MB=0.000000,MB/s=0.000000,Node= 0. 0: AsyncPut
+[2026.05.11-05.20.45:778][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=GameThread,Call=Exists,HitOrMiss=Hit,Count=10,TimeSec=0.000101,MB=0.000000,MB/s=0.000000,Node= 0. 0: AsyncPut
+[2026.05.11-05.20.45:778][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=GameThread,Call=Put,HitOrMiss=Hit,Count=596,TimeSec=0.038790,MB=38.000851,MB/s=979.650806,Node= 0. 0: AsyncPutSync
+[2026.05.11-05.20.45:778][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=GameThread,Call=Get,HitOrMiss=Hit,Count=5884,TimeSec=3.614243,MB=286.339422,MB/s=79.225293,Node= 0. 0. 0: Hierarchical
+[2026.05.11-05.20.45:778][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=GameThread,Call=Get,HitOrMiss=Miss,Count=331,TimeSec=0.052245,MB=0.000000,MB/s=0.000000,Node= 0. 0. 0: Hierarchical
+[2026.05.11-05.20.45:779][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=OthrThread,Call=Get,HitOrMiss=Hit,Count=29,TimeSec=0.024117,MB=2.650822,MB/s=109.915523,Node= 0. 0. 0: Hierarchical
+[2026.05.11-05.20.45:779][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=OthrThread,Call=Put,HitOrMiss=Hit,Count=276,TimeSec=0.927506,MB=36.724606,MB/s=39.595006,Node= 0. 0. 0: Hierarchical
+[2026.05.11-05.20.45:779][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=GameThread,Call=Exists,HitOrMiss=Hit,Count=10,TimeSec=0.000064,MB=0.000000,MB/s=0.000000,Node= 0. 0. 0: Hierarchical
+[2026.05.11-05.20.45:779][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=OthrThread,Call=Exists,HitOrMiss=Hit,Count=596,TimeSec=0.079715,MB=0.000000,MB/s=0.000000,Node= 0. 0. 0: Hierarchical
+[2026.05.11-05.20.45:780][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=OthrThread,Call=Exists,HitOrMiss=Miss,Count=276,TimeSec=0.054354,MB=0.000000,MB/s=0.000000,Node= 0. 0. 0: Hierarchical
+[2026.05.11-05.20.45:780][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=GameThread,Call=Get,HitOrMiss=Hit,Count=184,TimeSec=0.001664,MB=6.249696,MB/s=3756.504044,Node= 0. 0. 0. 0. 0: MemoryBackend.C:/Users/rft30/AppData/Local/UnrealEngine/4.15/DerivedDataCache/Boot.ddc
+[2026.05.11-05.20.45:780][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=GameThread,Call=Exists,HitOrMiss=Hit,Count=184,TimeSec=0.000237,MB=0.000000,MB/s=0.000000,Node= 0. 0. 0. 0. 0: MemoryBackend.C:/Users/rft30/AppData/Local/UnrealEngine/4.15/DerivedDataCache/Boot.ddc
+[2026.05.11-05.20.45:780][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=GameThread,Call=Exists,HitOrMiss=Miss,Count=6041,TimeSec=0.000417,MB=0.000000,MB/s=0.000000,Node= 0. 0. 0. 0. 0: MemoryBackend.C:/Users/rft30/AppData/Local/UnrealEngine/4.15/DerivedDataCache/Boot.ddc
+[2026.05.11-05.20.45:781][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=OthrThread,Call=Exists,HitOrMiss=Miss,Count=901,TimeSec=0.000454,MB=0.000000,MB/s=0.000000,Node= 0. 0. 0. 0. 0: MemoryBackend.C:/Users/rft30/AppData/Local/UnrealEngine/4.15/DerivedDataCache/Boot.ddc
+[2026.05.11-05.20.45:781][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=GameThread,Call=Get,HitOrMiss=Hit,Count=1474,TimeSec=0.068361,MB=38.913396,MB/s=569.230529,Node= 0. 0. 0. 1. 0: PakFile.../../../Games/ConanSandbox/DerivedDataCache/Compressed.ddp
+[2026.05.11-05.20.45:781][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=OthrThread,Call=Get,HitOrMiss=Hit,Count=29,TimeSec=0.008387,MB=0.821095,MB/s=97.898639,Node= 0. 0. 0. 1. 0: PakFile.../../../Games/ConanSandbox/DerivedDataCache/Compressed.ddp
+[2026.05.11-05.20.45:782][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=GameThread,Call=Exists,HitOrMiss=Hit,Count=1527,TimeSec=0.002925,MB=0.000000,MB/s=0.000000,Node= 0. 0. 0. 1. 0: PakFile.../../../Games/ConanSandbox/DerivedDataCache/Compressed.ddp
+[2026.05.11-05.20.45:782][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=GameThread,Call=Exists,HitOrMiss=Miss,Count=4698,TimeSec=0.008665,MB=0.000000,MB/s=0.000000,Node= 0. 0. 0. 1. 0: PakFile.../../../Games/ConanSandbox/DerivedDataCache/Compressed.ddp
+[2026.05.11-05.20.45:782][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=OthrThread,Call=Exists,HitOrMiss=Hit,Count=29,TimeSec=0.006861,MB=0.000000,MB/s=0.000000,Node= 0. 0. 0. 1. 0: PakFile.../../../Games/ConanSandbox/DerivedDataCache/Compressed.ddp
+[2026.05.11-05.20.45:783][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=OthrThread,Call=Exists,HitOrMiss=Miss,Count=1148,TimeSec=0.006901,MB=0.000000,MB/s=0.000000,Node= 0. 0. 0. 1. 0: PakFile.../../../Games/ConanSandbox/DerivedDataCache/Compressed.ddp
+[2026.05.11-05.20.45:783][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=OthrThread,Call=Put,HitOrMiss=Miss,Count=141,TimeSec=0.025954,MB=0.000000,MB/s=0.000000,Node= 0. 0. 0. 2: AsyncPut
+[2026.05.11-05.20.45:783][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=GameThread,Call=Put,HitOrMiss=Miss,Count=141,TimeSec=0.002263,MB=0.000000,MB/s=0.000000,Node= 0. 0. 0. 2: AsyncPutSync
+[2026.05.11-05.20.45:784][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=GameThread,Call=Get,HitOrMiss=Hit,Count=4226,TimeSec=2.952182,MB=239.311795,MB/s=81.062689,Node= 0. 0. 0. 2. 0: CorruptionWrapper
+[2026.05.11-05.20.45:784][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=OthrThread,Call=Put,HitOrMiss=Hit,Count=276,TimeSec=0.924295,MB=36.724606,MB/s=39.732550,Node= 0. 0. 0. 2. 0: CorruptionWrapper
+[2026.05.11-05.20.45:784][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=GameThread,Call=Exists,HitOrMiss=Hit,Count=4226,TimeSec=0.398103,MB=0.000000,MB/s=0.000000,Node= 0. 0. 0. 2. 0: CorruptionWrapper
+[2026.05.11-05.20.45:784][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=GameThread,Call=Exists,HitOrMiss=Miss,Count=331,TimeSec=0.050539,MB=0.000000,MB/s=0.000000,Node= 0. 0. 0. 2. 0: CorruptionWrapper
+[2026.05.11-05.20.45:784][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=OthrThread,Call=Exists,HitOrMiss=Hit,Count=737,TimeSec=0.101345,MB=0.000000,MB/s=0.000000,Node= 0. 0. 0. 2. 0: CorruptionWrapper
+[2026.05.11-05.20.45:784][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=OthrThread,Call=Exists,HitOrMiss=Miss,Count=276,TimeSec=0.051923,MB=0.000000,MB/s=0.000000,Node= 0. 0. 0. 2. 0: CorruptionWrapper
+[2026.05.11-05.20.45:786][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=GameThread,Call=Get,HitOrMiss=Hit,Count=4226,TimeSec=2.832508,MB=239.376279,MB/s=84.510360,Node= 0. 0. 0. 2. 0. 0: FileSystem.C:/Users/rft30/AppData/Local/UnrealEngine/Common/DerivedDataCache
+[2026.05.11-05.20.45:786][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=OthrThread,Call=Put,HitOrMiss=Hit,Count=276,TimeSec=0.880818,MB=36.728817,MB/s=41.698512,Node= 0. 0. 0. 2. 0. 0: FileSystem.C:/Users/rft30/AppData/Local/UnrealEngine/Common/DerivedDataCache
+[2026.05.11-05.20.45:786][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=GameThread,Call=Exists,HitOrMiss=Hit,Count=4226,TimeSec=0.397161,MB=0.000000,MB/s=0.000000,Node= 0. 0. 0. 2. 0. 0: FileSystem.C:/Users/rft30/AppData/Local/UnrealEngine/Common/DerivedDataCache
+[2026.05.11-05.20.45:787][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=GameThread,Call=Exists,HitOrMiss=Miss,Count=331,TimeSec=0.050308,MB=0.000000,MB/s=0.000000,Node= 0. 0. 0. 2. 0. 0: FileSystem.C:/Users/rft30/AppData/Local/UnrealEngine/Common/DerivedDataCache
+[2026.05.11-05.20.45:787][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=OthrThread,Call=Exists,HitOrMiss=Hit,Count=737,TimeSec=0.101042,MB=0.000000,MB/s=0.000000,Node= 0. 0. 0. 2. 0. 0: FileSystem.C:/Users/rft30/AppData/Local/UnrealEngine/Common/DerivedDataCache
+[2026.05.11-05.20.45:787][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=OthrThread,Call=Exists,HitOrMiss=Miss,Count=620,TimeSec=0.080223,MB=0.000000,MB/s=0.000000,Node= 0. 0. 0. 2. 0. 0: FileSystem.C:/Users/rft30/AppData/Local/UnrealEngine/Common/DerivedDataCache
+[2026.05.11-05.20.45:788][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=GameThread,Call=Get,HitOrMiss=Hit,Count=1,TimeSec=0.000012,MB=0.045321,MB/s=3684.671914,Node= 0. 0. 1: MemoryBackend.
+[2026.05.11-05.20.45:788][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=GameThread,Call=Get,HitOrMiss=Miss,Count=6215,TimeSec=0.002489,MB=0.000000,MB/s=0.000000,Node= 0. 0. 1: MemoryBackend.
+[2026.05.11-05.20.45:788][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=OthrThread,Call=Get,HitOrMiss=Miss,Count=29,TimeSec=0.000044,MB=0.000000,MB/s=0.000000,Node= 0. 0. 1: MemoryBackend.
+[2026.05.11-05.20.45:788][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=GameThread,Call=Put,HitOrMiss=Hit,Count=596,TimeSec=0.013168,MB=38.000851,MB/s=2885.914068,Node= 0. 0. 1: MemoryBackend.
+[2026.05.11-05.20.45:788][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=GameThread,Call=Exists,HitOrMiss=Miss,Count=606,TimeSec=0.000448,MB=0.000000,MB/s=0.000000,Node= 0. 0. 1: MemoryBackend.
+[2026.05.11-05.20.45:789][  0]LogCookModCommandlet:Display: DDC.Summary,TotalGetHits=5914,TotalGets=6245,TotalHitPct=0.946998,LocalHitPct=0.676701,SharedHitPct=0.000000,OtherHitPct=0.270296,MissPct=0.053002
+[2026.05.11-05.20.45:789][  0]LogCookModCommandlet:Display: Texture.Usage,ThreadName=GameThread,Call=AsyncWait,HitOrMiss=Hit,Count=10,TimeSec=0.000752,MB=0.424989,MB/s=565.069468,Node=Inline
+[2026.05.11-05.20.45:790][  0]LogCookModCommandlet:Display: Texture.Usage,ThreadName=OthrThread,Call=AsyncWait,HitOrMiss=Hit,Count=19,TimeSec=0.009884,MB=2.218822,MB/s=224.495374,Node=Streaming
+[2026.05.11-05.20.45:790][  0]LogCookModCommandlet:Display: StaticMesh.Usage,ThreadName=GameThread,Call=SyncWork,HitOrMiss=Hit,Count=199,TimeSec=0.881429,MB=80.495707,MB/s=91.324137,Node=
+[2026.05.11-05.20.45:790][  0]LogCookModCommandlet:Display: StaticMesh.Usage,ThreadName=GameThread,Call=SyncWork,HitOrMiss=Miss,Count=39,TimeSec=2.385132,MB=20.898327,MB/s=8.761917,Node=
+[2026.05.11-05.20.45:790][  0]LogCookModCommandlet:Display: SoundWave.Usage,ThreadName=GameThread,Call=SyncWork,HitOrMiss=Hit,Count=2371,TimeSec=1.221782,MB=68.940964,MB/s=56.426572,Node=
+[2026.05.11-05.20.45:790][  0]LogCookModCommandlet:Display: SoundWave.Usage,ThreadName=GameThread,Call=SyncWork,HitOrMiss=Miss,Count=122,TimeSec=5.529455,MB=4.418972,MB/s=0.799170,Node=
+[2026.05.11-05.20.45:791][  0]LogCookModCommandlet:Display: ShaderCompiler,BlockingTimeSec=0.000000,AsyncCompileTimeSec=1589.368741,GlobalBeginCompileShaderTimeSec=6.906757,GlobalBeginCompileShaderCalls=12289,ProcessAsyncResultsTimeSec=2.948129
+[2026.05.11-05.20.45:791][  0]LogCookModCommandlet:Display: PhysX.Usage,ThreadName=GameThread,Call=SyncWork,HitOrMiss=Hit,Count=432,TimeSec=1.178192,MB=2.958843,MB/s=2.511343,Node=BodySetup
+[2026.05.11-05.20.45:791][  0]LogCookModCommandlet:Display: PhysX.Usage,ThreadName=GameThread,Call=SyncWork,HitOrMiss=Miss,Count=36,TimeSec=0.027237,MB=0.306610,MB/s=11.257200,Node=BodySetup
+[2026.05.11-05.20.45:791][  0]LogCookModCommandlet:Display: SubUVAnimation.Usage,ThreadName=GameThread,Call=SyncWork,HitOrMiss=Hit,Count=17,TimeSec=0.003966,MB=0.013428,MB/s=3.385627,Node=
+[2026.05.11-05.20.45:792][  0]LogCookModCommandlet:Display: MeshMaterial.Misc,ShadersCompiled=12205
+[2026.05.11-05.20.45:792][  0]LogCookModCommandlet:Display: MaterialShader.Usage,ThreadName=GameThread,Call=SyncWork,HitOrMiss=Hit,Count=74,TimeSec=0.314818,MB=17.959918,MB/s=57.048502,Node=
+[2026.05.11-05.20.45:792][  0]LogCookModCommandlet:Display: MaterialShader.Usage,ThreadName=GameThread,Call=SyncWork,HitOrMiss=Miss,Count=29,TimeSec=0.250484,MB=7.972152,MB/s=31.826926,Node=
+[2026.05.11-05.20.45:792][  0]LogCookModCommandlet:Display: MaterialShader.Misc,ShadersCompiled=84
+[2026.05.11-05.20.45:792][  0]LogCookModCommandlet:Display: GlobalShader.Misc,ShadersCompiled=0
+[2026.05.11-05.20.45:793][  0]LogCookModCommandlet:Display: DistanceField.Usage,ThreadName=GameThread,Call=AsyncWait,HitOrMiss=Miss,Count=0,TimeSec=0.000070,MB=0.000000,MB/s=0.000000,Node=
+[2026.05.11-05.20.45:793][  0]LogCookModCommandlet:Display: ReflectionCapture.Usage,ThreadName=GameThread,Call=SyncWork,HitOrMiss=Hit,Count=1,TimeSec=0.002116,MB=0.499992,MB/s=236.291290,Node=
+[2026.05.11-05.20.45:793][  0]LogCookModCommandlet:Display: NavCollision.Usage,ThreadName=GameThread,Call=SyncWork,HitOrMiss=Hit,Count=176,TimeSec=0.166931,MB=3.439873,MB/s=20.606567,Node=
+[2026.05.11-05.20.45:794][  0]LogCookModCommandlet:Display: NavCollision.Usage,ThreadName=GameThread,Call=SyncWork,HitOrMiss=Miss,Count=39,TimeSec=0.042462,MB=0.114642,MB/s=2.699863,Node=
+[2026.05.11-05.20.45:794][  0]LogCookModCommandlet:Display: LandscapeCollision.Usage,ThreadName=GameThread,Call=SyncWork,HitOrMiss=Hit,Count=448,TimeSec=0.096177,MB=1.786743,MB/s=18.577597,Node=Heightfield
+[2026.05.11-05.20.45:794][  0]LogCookModCommandlet:Display: Cook.Profile,Path= 0,CookWallTimeSec=0.000000
+[2026.05.11-05.20.45:794][  0]LogCookModCommandlet:Display: Cook.Profile,Path= 0. 0,StartupWallTimeSec=0.000000
+[2026.05.11-05.20.45:794][  0]LogCookModCommandlet:Display: Cook.Profile,Path= 0. 1,NewCookTimeSec=0.000000
+[2026.05.11-05.20.45:795][  0]LogCookModCommandlet:Display: Cook.Profile,Path= 0. 1. 0,StartCookByTheBookTimeSec=0.000000
+[2026.05.11-05.20.45:795][  0]LogCookModCommandlet:Display: Cook.Profile,Path= 0. 1. 0. 0,GameCookModificationDelegateTimeSec=0.000000
+[2026.05.11-05.20.45:795][  0]LogCookModCommandlet:Display: Cook.Profile,Path= 0. 1. 1,TickCookOnTheSideTimeSec=148.970646
+[2026.05.11-05.20.45:795][  0]LogCookModCommandlet:Display: Cook.Profile,Path= 0. 1. 1. 0,TickCookOnTheSideLoadPackagesTimeSec=55.199041
+[2026.05.11-05.20.45:795][  0]LogCookModCommandlet:Display: Cook.Profile,Path= 0. 1. 1. 1,TickCookOnTheSideSaveCookedPackageTimeSec=84.094274
+[2026.05.11-05.20.45:795][  0]LogCookModCommandlet:Display: Cook.Profile,Path= 0. 1. 1. 1. 0,TickCookOnTheSideResolveRedirectorsTimeSec=83.499424
+[2026.05.11-05.20.45:796][  0]LogCookModCommandlet:Display: Cook.Profile,Path= 0. 1. 1. 2,TickCookOnTheSideBeginPackageCacheForCookedPlatformDataTimeSec=0.000158
+[2026.05.11-05.20.45:796][  0]LogCookModCommandlet:Display: Cook.Profile,Path= 0. 1. 1. 3,TickCookOnTheSideFinishPackageCacheForCookedPlatformDataTimeSec=1.373176
+[2026.05.11-05.20.45:796][  0]LogCookModCommandlet:Display: Cook.Profile,Path= 0. 1. 2,TickLoopGCTimeSec=0.000000
+[2026.05.11-05.20.45:797][  0]LogCookModCommandlet:Display: Cook.Profile,Path= 0. 1. 3,TickLoopRecompileShaderRequestsTimeSec=0.000000
+[2026.05.11-05.20.45:797][  0]LogCookModCommandlet:Display: Cook.Profile,Path= 0. 1. 4,TickLoopShaderProcessAsyncResultsTimeSec=0.000000
+[2026.05.11-05.20.45:797][  0]LogCookModCommandlet:Display: Cook.Profile,Path= 0. 1. 5,TickLoopProcessDeferredCommandsTimeSec=0.000000
+[2026.05.11-05.20.45:797][  0]LogCookModCommandlet:Display: Cook.Profile,Path= 0. 1. 6,TickLoopTickCommandletStatsTimeSec=0.000000
+[2026.05.11-05.20.45:798][  0]LogCookModCommandlet:Display: Package.Load,NumPackagesLoaded=5451,LoadPackageTimeSec=150.767809
+[2026.05.11-05.20.45:798][  0]LogCookModCommandlet:Display: Package.Save,NumPackagesSaved=51,SavePackageTimeSec=0.317587,TagPackageExportsPresaveTimeSec=0.054331,TagPackageExportsTimeSec=0.029162,ResetLoadersForSaveTimeSec=0.000325,TagPackageExportsGetObjectsWithOuter=0.001281,TagPackageExportsGetObjectsWithMarks=0.000068,SerializeImportsTimeSec=0.000000,SortExportsSeekfreeInnerTimeSec=0.119608,SerializeExportsTimeSec=0.030199,SerializeBulkDataTimeSec=0.001106,AsyncWriteTimeSec=0.000877,MBWritten=4.844231
+[2026.05.11-05.20.45:798][  0]LogInit:Display: 
+[2026.05.11-05.20.45:798][  0]LogInit:Display: Warning/Error Summary (Unique only)
+[2026.05.11-05.20.45:798][  0]LogInit:Display: -----------------------------------
+[2026.05.11-05.20.45:799][  0]LogInit:Display: LogOnline:Warning: OSS: No Id specified for Login, one will be generated.
+[2026.05.11-05.20.45:799][  0]LogInit:Display: LogShaderCompilers:Warning: Cannot use SNDBS Shader Compiler as it is not installed on this machine.
+[2026.05.11-05.20.45:799][  0]LogInit:Display: LogConsoleManager:Warning: Console object named 'dp.Override.Restore' already exists but is being registered again, but we weren't expected it to be! (FConsoleManager::AddConsoleObject)
+[2026.05.11-05.20.45:799][  0]LogInit:Display: Persistence:Warning: Warning Code: Game database compression is not available on this platform: Platform does not have database compression.
+[2026.05.11-05.20.45:799][  0]LogInit:Display: LogSilentEventsWorker:Warning: Failed move operation on SilentEvents log when attempting upload.
+[2026.05.11-05.20.45:800][  0]LogInit:Display: LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeVisit'
+[2026.05.11-05.20.45:800][  0]LogInit:Display: LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeVisit': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeVisit'
+[2026.05.11-05.20.45:800][  0]LogInit:Display: LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengeVisit.DT_BattlePassChallengeVisit'
+[2026.05.11-05.20.45:800][  0]LogInit:Display: LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeKill'
+[2026.05.11-05.20.45:801][  0]LogInit:Display: LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeKill': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeKill'
+[2026.05.11-05.20.45:801][  0]LogInit:Display: LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengeKill.DT_BattlePassChallengeKill'
+[2026.05.11-05.20.45:801][  0]LogInit:Display: LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeBuff'
+[2026.05.11-05.20.45:802][  0]LogInit:Display: LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeBuff': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeBuff'
+[2026.05.11-05.20.45:802][  0]LogInit:Display: LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengeBuff.DT_BattlePassChallengeBuff'
+[2026.05.11-05.20.45:802][  0]LogInit:Display: LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeItem'
+[2026.05.11-05.20.45:802][  0]LogInit:Display: LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeItem': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeItem'
+[2026.05.11-05.20.45:803][  0]LogInit:Display: LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengeItem.DT_BattlePassChallengeItem'
+[2026.05.11-05.20.45:803][  0]LogInit:Display: LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeHarvest'
+[2026.05.11-05.20.45:803][  0]LogInit:Display: LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeHarvest': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeHarvest'
+[2026.05.11-05.20.45:804][  0]LogInit:Display: LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengeHarvest.DT_BattlePassChallengeHarvest'
+[2026.05.11-05.20.45:804][  0]LogInit:Display: LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeCraft'
+[2026.05.11-05.20.45:804][  0]LogInit:Display: LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeCraft': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeCraft'
+[2026.05.11-05.20.45:804][  0]LogInit:Display: LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengeCraft.DT_BattlePassChallengeCraft'
+[2026.05.11-05.20.45:804][  0]LogInit:Display: LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeEvent'
+[2026.05.11-05.20.45:805][  0]LogInit:Display: LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeEvent': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeEvent'
+[2026.05.11-05.20.45:805][  0]LogInit:Display: LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengeEvent.DT_BattlePassChallengeEvent'
+[2026.05.11-05.20.45:805][  0]LogInit:Display: LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeBounty'
+[2026.05.11-05.20.45:805][  0]LogInit:Display: LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeBounty': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeBounty'
+[2026.05.11-05.20.45:805][  0]LogInit:Display: LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengeBounty.DT_BattlePassChallengeBounty'
+[2026.05.11-05.20.45:806][  0]LogInit:Display: LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeRitual'
+[2026.05.11-05.20.45:806][  0]LogInit:Display: LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeRitual': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeRitual'
+[2026.05.11-05.20.45:806][  0]LogInit:Display: LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengeRitual.DT_BattlePassChallengeRitual'
+[2026.05.11-05.20.45:806][  0]LogInit:Display: LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeEmblem'
+[2026.05.11-05.20.45:806][  0]LogInit:Display: LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeEmblem': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeEmblem'
+[2026.05.11-05.20.45:806][  0]LogInit:Display: LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengeEmblem.DT_BattlePassChallengeEmblem'
+[2026.05.11-05.20.45:806][  0]LogInit:Display: LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeCoffer'
+[2026.05.11-05.20.45:807][  0]LogInit:Display: LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeCoffer': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeCoffer'
+[2026.05.11-05.20.45:807][  0]LogInit:Display: LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengeCoffer.DT_BattlePassChallengeCoffer'
+[2026.05.11-05.20.45:807][  0]LogInit:Display: LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengePurge'
+[2026.05.11-05.20.45:807][  0]LogInit:Display: LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengePurge': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengePurge'
+[2026.05.11-05.20.45:807][  0]LogInit:Display: LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengePurge.DT_BattlePassChallengePurge'
+[2026.05.11-05.20.45:808][  0]LogInit:Display: LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengePlaceable'
+[2026.05.11-05.20.45:808][  0]LogInit:Display: LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengePlaceable': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengePlaceable'
+[2026.05.11-05.20.45:809][  0]LogInit:Display: LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengePlaceable.DT_BattlePassChallengePlaceable'
+[2026.05.11-05.20.45:809][  0]LogInit:Display: LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeRescue'
+[2026.05.11-05.20.45:809][  0]LogInit:Display: LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeRescue': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeRescue'
+[2026.05.11-05.20.45:810][  0]LogInit:Display: LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengeRescue.DT_BattlePassChallengeRescue'
+[2026.05.11-05.20.45:810][  0]LogInit:Display: LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengePatron'
+[2026.05.11-05.20.45:810][  0]LogInit:Display: LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengePatron': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengePatron'
+[2026.05.11-05.20.45:810][  0]LogInit:Display: LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengePatron.DT_BattlePassChallengePatron'
+[2026.05.11-05.20.45:811][  0]LogInit:Display: NOTE: Only first 50 warnings displayed.
+[2026.05.11-05.20.45:811][  0]LogInit:Display: 
+[2026.05.11-05.20.45:811][  0]LogInit:Display: Success - 0 error(s), 132 warning(s)
+[2026.05.11-05.20.45:811][  0]LogInit:Display: 
+Execution of commandlet took:  157.79 seconds
+[2026.05.11-05.20.45:814][  0]LogExit: Preparing to exit.
+[2026.05.11-05.20.49:795][  0]LogExit: Editor shut down
+[2026.05.11-05.20.49:962][  0]LogTemp:Display: Removed shader map 0x0000017CE134F800 from material 0x0000017CE130A380
+[2026.05.11-05.20.49:963][  0]LogTemp:Display: Removed shader map 0x0000017CE001A000 from material 0x0000017CA4934E80
+[2026.05.11-05.20.49:963][  0]LogTemp:Display: Removed shader map 0x0000017CA30CB800 from material 0x0000017CDFBA9000
+[2026.05.11-05.20.49:963][  0]LogTemp:Display: Removed shader map 0x0000017CDD74FC00 from material 0x0000017CDD774D00
+[2026.05.11-05.20.49:964][  0]LogTemp:Display: Removed shader map 0x0000017CDA716000 from material 0x0000017CDAB52500
+[2026.05.11-05.20.49:964][  0]LogTemp:Display: Removed shader map 0x0000017CDB347000 from material 0x0000017CDA447A00
+[2026.05.11-05.20.49:964][  0]LogTemp:Display: Removed shader map 0x0000017CDB347000 from material 0x0000017CDD776200
+[2026.05.11-05.20.49:964][  0]LogTemp:Display: Removed shader map 0x0000017CDB347000 from material 0x0000017CDD777880
+[2026.05.11-05.20.49:965][  0]LogTemp:Display: Removed shader map 0x0000017CDB347000 from material 0x0000017CDBF3BE80
+[2026.05.11-05.20.49:965][  0]LogTemp:Display: Removed shader map 0x0000017CDB347000 from material 0x0000017CD7B94E80
+[2026.05.11-05.20.49:965][  0]LogTemp:Display: Removed shader map 0x0000017CD87E0800 from material 0x0000017CD8B30700
+[2026.05.11-05.20.49:965][  0]LogTemp:Display: Removed shader map 0x0000017CD63A2000 from material 0x0000017CD7B95D80
+[2026.05.11-05.20.49:966][  0]LogTemp:Display: Removed shader map 0x0000017CD4FFC800 from material 0x0000017CD67EAE00
+[2026.05.11-05.20.49:966][  0]LogTemp:Display: Removed shader map 0x0000017CD4FFDC00 from material 0x0000017CD5003A00
+[2026.05.11-05.20.49:966][  0]LogTemp:Display: Removed shader map 0x0000017CA20C5400 from material 0x0000017CD4401000
+[2026.05.11-05.20.49:966][  0]LogTemp:Display: Removed shader map 0x0000017CD27D0400 from material 0x0000017CD27C7D00
+[2026.05.11-05.20.49:966][  0]LogTemp:Display: Removed shader map 0x0000017CA20C6C00 from material 0x0000017CD27C5600
+[2026.05.11-05.20.49:966][  0]LogTemp:Display: Removed shader map 0x0000017CCFF4D000 from material 0x0000017CD044BD00
+[2026.05.11-05.20.49:967][  0]LogTemp:Display: Removed shader map 0x0000017CD0372000 from material 0x0000017CD1792680
+[2026.05.11-05.20.49:967][  0]LogTemp:Display: Removed shader map 0x0000017CCDF97400 from material 0x0000017CCEB41180
+[2026.05.11-05.20.49:967][  0]LogTemp:Display: Removed shader map 0x0000017CCDF95000 from material 0x0000017CCEB40100
+[2026.05.11-05.20.49:967][  0]LogTemp:Display: Removed shader map 0x0000017CA1CB8400 from material 0x0000017CCEB3E800
+[2026.05.11-05.20.49:967][  0]LogTemp:Display: Removed shader map 0x0000017CA1D49C00 from material 0x0000017CCEB3D300
+[2026.05.11-05.20.49:968][  0]LogTemp:Display: Removed shader map 0x0000017CA1CB8400 from material 0x0000017CCDF14100
+[2026.05.11-05.20.49:968][  0]LogTemp:Display: Removed shader map 0x0000017CA1D49C00 from material 0x0000017CCEB3FE80
+[2026.05.11-05.20.49:968][  0]LogTemp:Display: Removed shader map 0x0000017CA1CB8400 from material 0x0000017CA2170400
+[2026.05.11-05.20.49:968][  0]LogTemp:Display: Removed shader map 0x0000017CA1D49C00 from material 0x0000017CA1CFE800
+[2026.05.11-05.20.49:969][  0]LogTemp:Display: Removed shader map 0x0000017CCBC1B000 from material 0x0000017CA1D68100
+[2026.05.11-05.20.49:969][  0]LogTemp:Display: Removed shader map 0x0000017CCBC1B000 from material 0x0000017CA1D69600
+[2026.05.11-05.20.49:969][  0]LogTemp:Display: Removed shader map 0x0000017CCBC1B000 from material 0x0000017CA1D6AB00
+[2026.05.11-05.20.49:969][  0]LogTemp:Display: Removed shader map 0x0000017CCBC1B000 from material 0x0000017CCB7A6080
+[2026.05.11-05.20.49:969][  0]LogTemp:Display: Removed shader map 0x0000017CCBC1B000 from material 0x0000017CCB7A6500
+[2026.05.11-05.20.49:970][  0]LogTemp:Display: Removed shader map 0x0000017CCBC1B400 from material 0x0000017CA2173B80
+[2026.05.11-05.20.49:970][  0]LogTemp:Display: Removed shader map 0x0000017CC9F6E800 from material 0x0000017CCA450B80
+[2026.05.11-05.20.49:970][  0]LogTemp:Display: Removed shader map 0x0000017CC9F6EC00 from material 0x0000017CCA452500
+[2026.05.11-05.20.49:970][  0]LogTemp:Display: Removed shader map 0x0000017CC9F6F000 from material 0x0000017CC9F80880
+[2026.05.11-05.20.49:970][  0]LogTemp:Display: Removed shader map 0x0000017CC9F6F400 from material 0x0000017CC9F82200
+[2026.05.11-05.20.49:970][  0]LogTemp:Display: Removed shader map 0x0000017CC8FDA800 from material 0x0000017CC9F83D00
+[2026.05.11-05.20.49:971][  0]LogTemp:Display: Removed shader map 0x0000017CC8FDAC00 from material 0x0000017CC9B44B80
+[2026.05.11-05.20.49:972][  0]LogTemp:Display: Removed shader map 0x0000017CC8FDB000 from material 0x0000017CC9B46500
+[2026.05.11-05.20.49:972][  0]LogTemp:Display: Removed shader map 0x0000017CC8FDBC00 from material 0x0000017CBE3A7E80
+[2026.05.11-05.20.49:972][  0]LogTemp:Display: Removed shader map 0x0000017CC7850C00 from material 0x0000017CC8810100
+[2026.05.11-05.20.49:972][  0]LogTemp:Display: Removed shader map 0x0000017CC7853800 from material 0x0000017CC5FAFD00
+[2026.05.11-05.20.49:972][  0]LogTemp:Display: Removed shader map 0x0000017CC46FD400 from material 0x0000017CC57AC880
+[2026.05.11-05.20.49:972][  0]LogTemp:Display: Removed shader map 0x0000017CC232C800 from material 0x0000017CC4C48D00
+[2026.05.11-05.20.49:973][  0]LogTemp:Display: Removed shader map 0x0000017CC232F400 from material 0x0000017CBE3A7A00
+[2026.05.11-05.20.49:973][  0]LogTemp:Display: Removed shader map 0x0000017CC033A400 from material 0x0000017CC1BDC880
+[2026.05.11-05.20.49:973][  0]LogTemp:Display: Removed shader map 0x0000017CBE3A1400 from material 0x0000017CBF414880
+[2026.05.11-05.20.49:973][  0]LogTemp:Display: Removed shader map 0x0000017CBB3E6C00 from material 0x0000017CBDC0BE80
+[2026.05.11-05.20.49:984][  0]LogTemp:Display: Removed shader map 0x0000017CA9ACF000 from material 0x0000017CAD45A680
+[2026.05.11-05.20.49:985][  0]LogTemp:Display: Removed shader map 0x0000017CB2330C00 from material 0x0000017CB2235480
+[2026.05.11-05.20.49:989][  0]LogTemp:Display: Removed shader map 0x0000017CB4B4AC00 from material 0x0000017CB4A9F700
+[2026.05.11-05.20.49:989][  0]LogTemp:Display: Removed shader map 0x0000017CB2285000 from material 0x0000017CB4A9E200
+[2026.05.11-05.20.49:991][  0]LogTemp:Display: Removed shader map 0x0000017CB0A9D800 from material 0x0000017CF6DFE200
+[2026.05.11-05.20.49:992][  0]LogTemp:Display: Removed shader map 0x0000017CB0A9D800 from material 0x0000017CB4A9EB00
+[2026.05.11-05.20.49:992][  0]LogTemp:Display: Removed shader map 0x0000017CB4B54400 from material 0x0000017CF2E38280
+[2026.05.11-05.20.49:993][  0]LogTemp:Display: Removed shader map 0x0000017CFBAC8C00 from material 0x0000017CF2EAD600
+[2026.05.11-05.20.49:993][  0]LogTemp:Display: Removed shader map 0x0000017CFC797C00 from material 0x0000017CB16CF700
+[2026.05.11-05.20.49:993][  0]LogTemp:Display: Removed shader map 0x0000017CFC797C00 from material 0x0000017CB16F7A00
+[2026.05.11-05.20.49:993][  0]LogTemp:Display: Removed shader map 0x0000017CFC797C00 from material 0x0000017CB1A2F880
+[2026.05.11-05.20.49:994][  0]LogTemp:Display: Removed shader map 0x0000017D0208AC00 from material 0x0000017CB76E7700
+[2026.05.11-05.20.49:994][  0]LogTemp:Display: Removed shader map 0x0000017D0008F800 from material 0x0000017D00090100
+[2026.05.11-05.20.49:994][  0]LogTemp:Display: Removed shader map 0x0000017CB2330C00 from material 0x0000017D00093700
+[2026.05.11-05.20.49:996][  0]LogTemp:Display: Removed shader map 0x0000017D00BBE800 from material 0x0000017CB7B7EC80
+[2026.05.11-05.20.50:001][  0]LogTemp:Display: Removed shader map 0x0000017D1A9CDC00 from material 0x0000017D1B69E380
+[2026.05.11-05.20.50:004][  0]LogTemp:Display: Removed shader map 0x0000017D15DDAC00 from material 0x0000017CBA443280
+[2026.05.11-05.20.50:004][  0]LogTemp:Display: Removed shader map 0x0000017D1C6B1400 from material 0x0000017D1D6EA380
+[2026.05.11-05.20.50:005][  0]LogTemp:Display: Removed shader map 0x0000017D1E9E8C00 from material 0x0000017D1D6EB700
+[2026.05.11-05.20.50:006][  0]LogTemp:Display: Removed shader map 0x0000017CFE68B400 from material 0x0000017CFE675480
+[2026.05.11-05.20.50:006][  0]LogTemp:Display: Removed shader map 0x0000017CFE68B400 from material 0x0000017D22A4E380
+[2026.05.11-05.20.50:006][  0]LogTemp:Display: Removed shader map 0x0000017D20A2C400 from material 0x0000017D22A4D000
+[2026.05.11-05.20.50:006][  0]LogTemp:Display: Removed shader map 0x0000017D1985E000 from material 0x0000017D1949B280
+[2026.05.11-05.20.52:266][  0]LogExit: Object subsystem successfully closed.
+[2026.05.11-05.20.52:339][  0]LogModuleManager: Shutting down and abandoning module BlueprintNativeCodeGen (406)
+[2026.05.11-05.20.52:339][  0]LogModuleManager: Shutting down and abandoning module NetworkFileSystem (404)
+[2026.05.11-05.20.52:339][  0]LogModuleManager: Shutting down and abandoning module PackageDependencyInfo (402)
+[2026.05.11-05.20.52:367][  0]LogModuleManager: Shutting down and abandoning module HoudiniEngineEditor (400)
+[2026.05.11-05.20.52:367][  0]LogHoudiniEngineEditor: Shutting down the Houdini Engine Editor module.
+[2026.05.11-05.20.52:367][  0]LogModuleManager: Shutting down and abandoning module MatineeToLevelSequence (398)
+[2026.05.11-05.20.52:367][  0]LogModuleManager: Shutting down and abandoning module LevelSequenceEditor (396)
+[2026.05.11-05.20.52:367][  0]LogModuleManager: Shutting down and abandoning module PlacementMode (395)
+[2026.05.11-05.20.52:367][  0]LogModuleManager: Shutting down and abandoning module WmfMediaEditor (392)
+[2026.05.11-05.20.52:367][  0]LogModuleManager: Shutting down and abandoning module MfMediaFactory (390)
+[2026.05.11-05.20.52:367][  0]LogModuleManager: Shutting down and abandoning module Media (389)
+[2026.05.11-05.20.52:367][  0]LogModuleManager: Shutting down and abandoning module MfMediaEditor (386)
+[2026.05.11-05.20.52:367][  0]LogModuleManager: Shutting down and abandoning module AvfMediaEditor (384)
+[2026.05.11-05.20.52:367][  0]LogModuleManager: Shutting down and abandoning module AndroidMediaEditor (382)
+[2026.05.11-05.20.52:367][  0]LogModuleManager: Shutting down and abandoning module CharacterAI (380)
+[2026.05.11-05.20.52:367][  0]LogModuleManager: Shutting down and abandoning module AudioCapture (378)
+[2026.05.11-05.20.52:367][  0]LogModuleManager: Shutting down and abandoning module SequenceRecorder (377)
+[2026.05.11-05.20.52:367][  0]LogModuleManager: Shutting down and abandoning module Persona (376)
+[2026.05.11-05.20.52:367][  0]LogModuleManager: Shutting down and abandoning module AnimGraph (375)
+[2026.05.11-05.20.52:367][  0]LogModuleManager: Shutting down and abandoning module SmartSnapping (370)
+[2026.05.11-05.20.52:367][  0]LogModuleManager: Shutting down and abandoning module Niagara (368)
+[2026.05.11-05.20.52:367][  0]LogModuleManager: Shutting down and abandoning module StreamingPauseRendering (366)
+[2026.05.11-05.20.52:367][  0]LogModuleManager: Shutting down and abandoning module AIModule (364)
+[2026.05.11-05.20.52:367][  0]LogModuleManager: Shutting down and abandoning module GameplayDebugger (363)
+[2026.05.11-05.20.52:367][  0]LogModuleManager: Shutting down and abandoning module AITestSuite (361)
+[2026.05.11-05.20.52:367][  0]LogModuleManager: Shutting down and abandoning module VivoxCore (358)
+[2026.05.11-05.20.52:367][  0]VivoxCore: FVivoxCoreModule::ShutdownModule
+[2026.05.11-05.20.52:368][  0]LogModuleManager: Shutting down and abandoning module RconPlugin (356)
+[2026.05.11-05.20.52:368][  0]LogModuleManager: Shutting down and abandoning module FuncomLiveServicesNetDriver (354)
+[2026.05.11-05.20.52:368][  0]LogModuleManager: Shutting down and abandoning module DWModDevKit (352)
+[2026.05.11-05.20.52:368][  0]LogModuleManager: Shutting down and abandoning module DreamworldMods (351)
+[2026.05.11-05.20.52:368][  0]LogModuleManager: Shutting down and abandoning module SmoketestFramework (348)
+[2026.05.11-05.20.52:368][  0]LogModuleManager: Shutting down and abandoning module UE4DreamworldEditor (346)
+[2026.05.11-05.20.52:368][  0]LogModuleManager: Shutting down and abandoning module DialoguePluginEditor (344)
+[2026.05.11-05.20.52:368][  0]LogModuleManager: Shutting down and abandoning module SimplygonGUI (342)
+[2026.05.11-05.20.52:368][  0]LogModuleManager: Shutting down and abandoning module ProceduralMeshComponentEditor (340)
+[2026.05.11-05.20.52:368][  0]LogModuleManager: Shutting down and abandoning module ProceduralMeshComponent (338)
+[2026.05.11-05.20.52:368][  0]LogModuleManager: Shutting down and abandoning module Ansel (336)
+[2026.05.11-05.20.52:368][  0]LogModuleManager: Shutting down and abandoning module MobilePatchingUtils (334)
+[2026.05.11-05.20.52:368][  0]LogModuleManager: Shutting down and abandoning module HoudiniEngineRuntime (332)
+[2026.05.11-05.20.52:368][  0]LogHoudiniEngine: Shutting down the Houdini Engine module.
+[2026.05.11-05.20.52:369][  0]LogModuleManager: Shutting down and abandoning module CustomMeshComponent (330)
+[2026.05.11-05.20.52:369][  0]LogModuleManager: Shutting down and abandoning module ArchVisCharacter (328)
+[2026.05.11-05.20.52:369][  0]LogModuleManager: Shutting down and abandoning module ExternalDirectory (324)
+[2026.05.11-05.20.52:369][  0]LogModuleManager: Shutting down and abandoning module Rejoin (322)
+[2026.05.11-05.20.52:369][  0]LogModuleManager: Shutting down and abandoning module Hotfix (320)
+[2026.05.11-05.20.52:369][  0]LogModuleManager: Shutting down and abandoning module Lobby (318)
+[2026.05.11-05.20.52:369][  0]LogModuleManager: Shutting down and abandoning module Party (316)
+[2026.05.11-05.20.52:369][  0]LogModuleManager: Shutting down and abandoning module Qos (314)
+[2026.05.11-05.20.52:369][  0]LogModuleManager: Shutting down and abandoning module MediaPlayerEditor (312)
+[2026.05.11-05.20.52:369][  0]LogModuleManager: Shutting down and abandoning module GraniteMaterialConverter (310)
+[2026.05.11-05.20.52:369][  0]LogModuleManager: Shutting down and abandoning module ContentBrowser (309)
+[2026.05.11-05.20.52:369][  0]LogModuleManager: Shutting down and abandoning module CollectionManager (308)
+[2026.05.11-05.20.52:369][  0]LogDirectoryWatcher: A directory notification for 'C:/Users/rft30/AppData/Local/ConanSandbox/Saved/Collections/' was aborted.
+[2026.05.11-05.20.52:369][  0]LogModuleManager: Shutting down and abandoning module GraniteSDKEditor (304)
+[2026.05.11-05.20.52:369][  0]LogModuleManager: Shutting down and abandoning module SsfImporter (302)
+[2026.05.11-05.20.52:369][  0]LogModuleManager: Shutting down and abandoning module HTML5Networking (300)
+[2026.05.11-05.20.52:369][  0]LogModuleManager: Shutting down and abandoning module AlembicImporter (298)
+[2026.05.11-05.20.52:369][  0]LogModuleManager: Shutting down and abandoning module AlembicLibrary (297)
+[2026.05.11-05.20.52:369][  0]LogModuleManager: Shutting down and abandoning module SuperSearchEditor (294)
+[2026.05.11-05.20.52:369][  0]LogModuleManager: Shutting down and abandoning module SuperSearch (293)
+[2026.05.11-05.20.52:369][  0]LogModuleManager: Shutting down and abandoning module SpeedTreeImporter (290)
+[2026.05.11-05.20.52:369][  0]LogModuleManager: Shutting down and abandoning module PluginBrowser (288)
+[2026.05.11-05.20.52:369][  0]LogModuleManager: Shutting down and abandoning module MobileLauncherProfileWizard (286)
+[2026.05.11-05.20.52:369][  0]LogModuleManager: Shutting down and abandoning module EpicSurvey (284)
+[2026.05.11-05.20.52:369][  0]LogModuleManager: Shutting down and abandoning module VisualStudioSourceCodeAccess (282)
+[2026.05.11-05.20.52:369][  0]LogModuleManager: Shutting down and abandoning module DesktopPlatform (281)
+[2026.05.11-05.20.52:369][  0]LogModuleManager: Shutting down and abandoning module UObjectPlugin (278)
+[2026.05.11-05.20.52:369][  0]LogModuleManager: Shutting down and abandoning module SubversionSourceControl (276)
+[2026.05.11-05.20.52:369][  0]LogModuleManager: Shutting down and abandoning module PerforceSourceControl (274)
+[2026.05.11-05.20.52:369][  0]LogModuleManager: Shutting down and abandoning module GitSourceControl (272)
+[2026.05.11-05.20.52:369][  0]LogModuleManager: Shutting down and abandoning module SourceControl (271)
+[2026.05.11-05.20.52:369][  0]LogModuleManager: Shutting down and abandoning module LightPropagationVolumeEditor (268)
+[2026.05.11-05.20.52:369][  0]LogModuleManager: Shutting down and abandoning module PaperTiledImporter (266)
+[2026.05.11-05.20.52:369][  0]LogModuleManager: Shutting down and abandoning module PaperSpriteSheetImporter (264)
+[2026.05.11-05.20.52:369][  0]LogModuleManager: Shutting down and abandoning module Paper2DEditor (262)
+[2026.05.11-05.20.52:369][  0]LogModuleManager: Shutting down and abandoning module MeshPaint (261)
+[2026.05.11-05.20.52:369][  0]LogModuleManager: Shutting down and abandoning module ConanSandbox (258)
+[2026.05.11-05.20.52:369][  0]LogModuleManager: Shutting down and abandoning module EnvironmentQueryEditor (257)
+[2026.05.11-05.20.52:369][  0]LogModuleManager: Shutting down and abandoning module ConanSandboxEditor (254)
+[2026.05.11-05.20.52:369][  0]LogModuleManager: Shutting down and abandoning module DialoguePlugin (252)
+[2026.05.11-05.20.52:369][  0]LogModuleManager: Shutting down and abandoning module ReplacementVolume (250)
+[2026.05.11-05.20.52:369][  0]LogModuleManager: Shutting down and abandoning module LevelEditor (249)
+[2026.05.11-05.20.52:370][  0]LogModuleManager: Shutting down and abandoning module PixelInspectorModule (248)
+[2026.05.11-05.20.52:370][  0]LogModuleManager: Shutting down and abandoning module GraniteMaterialBaker (246)
+[2026.05.11-05.20.52:370][  0]LogModuleManager: Shutting down and abandoning module MainFrame (244)
+[2026.05.11-05.20.52:370][  0]LogModuleManager: Shutting down and abandoning module HotReload (243)
+[2026.05.11-05.20.52:370][  0]LogDirectoryWatcher: A directory notification for 'C:/ConanDevKit/ConanExilesDevKit/Games/ConanSandbox/Binaries/Win64' was aborted.
+[2026.05.11-05.20.52:370][  0]LogModuleManager: Shutting down and abandoning module DirectoryWatcher (242)
+[2026.05.11-05.20.52:370][  0]LogModuleManager: Shutting down and abandoning module PhysXVehiclesEditor (236)
+[2026.05.11-05.20.52:370][  0]LogModuleManager: Shutting down and abandoning module PhysXVehicles (234)
+[2026.05.11-05.20.52:370][  0]LogModuleManager: Shutting down and abandoning module LocationServicesBPLibrary (232)
+[2026.05.11-05.20.52:370][  0]LogModuleManager: Shutting down and abandoning module CableComponent (230)
+[2026.05.11-05.20.52:370][  0]LogModuleManager: Shutting down and abandoning module UdpMessaging (228)
+[2026.05.11-05.20.52:371][  0]LogModuleManager: Shutting down and abandoning module TcpMessaging (226)
+[2026.05.11-05.20.52:371][  0]LogModuleManager: Shutting down and abandoning module PlayFabCpp (224)
+[2026.05.11-05.20.52:371][  0]LogModuleManager: Shutting down and abandoning module PlayFabCommon (223)
+[2026.05.11-05.20.52:371][  0]LogModuleManager: Shutting down and abandoning module GameplayTagsEditor (220)
+[2026.05.11-05.20.52:371][  0]LogModuleManager: Shutting down and abandoning module FacialAnimationEditor (218)
+[2026.05.11-05.20.52:371][  0]LogModuleManager: Shutting down and abandoning module FacialAnimation (216)
+[2026.05.11-05.20.52:371][  0]LogModuleManager: Shutting down and abandoning module LightPropagationVolumeRuntime (214)
+[2026.05.11-05.20.52:371][  0]LogModuleManager: Shutting down and abandoning module Paper2D (212)
+[2026.05.11-05.20.52:371][  0]LogModuleManager: Shutting down and abandoning module GeometryCache (210)
+[2026.05.11-05.20.52:371][  0]LogModuleManager: Shutting down and abandoning module GeometryCacheEd (209)
+[2026.05.11-05.20.52:371][  0]LogModuleManager: Shutting down and abandoning module MediaAssets (206)
+[2026.05.11-05.20.52:371][  0]LogModuleManager: Shutting down and abandoning module GameLiveStreaming (204)
+[2026.05.11-05.20.52:371][  0]LogModuleManager: Shutting down and abandoning module Blutility (202)
+[2026.05.11-05.20.52:371][  0]LogModuleManager: Shutting down and abandoning module IntroTutorials (200)
+[2026.05.11-05.20.52:371][  0]LogModuleManager: Shutting down and abandoning module VREditor (198)
+[2026.05.11-05.20.52:371][  0]LogModuleManager: Shutting down and abandoning module GameplayTasksEditor (196)
+[2026.05.11-05.20.52:371][  0]LogModuleManager: Shutting down and abandoning module BehaviorTreeEditor (194)
+[2026.05.11-05.20.52:371][  0]LogModuleManager: Shutting down and abandoning module FunctionalTesting (192)
+[2026.05.11-05.20.52:371][  0]LogModuleManager: Shutting down and abandoning module CollisionAnalyzer (190)
+[2026.05.11-05.20.52:371][  0]LogModuleManager: Shutting down and abandoning module UMG (188)
+[2026.05.11-05.20.52:371][  0]LogModuleManager: Shutting down and abandoning module UMGEditor (187)
+[2026.05.11-05.20.52:371][  0]LogModuleManager: Shutting down and abandoning module Sequencer (186)
+[2026.05.11-05.20.52:371][  0]LogModuleManager: Shutting down and abandoning module AssetTools (184)
+[2026.05.11-05.20.52:371][  0]LogModuleManager: Shutting down and abandoning module SlateReflector (180)
+[2026.05.11-05.20.52:371][  0]LogModuleManager: Shutting down and abandoning module Slate (178)
+[2026.05.11-05.20.52:371][  0]LogModuleManager: Shutting down and abandoning module SourceCodeAccess (176)
+[2026.05.11-05.20.52:371][  0]LogModuleManager: Shutting down and abandoning module HeadMountedDisplay (174)
+[2026.05.11-05.20.52:371][  0]LogModuleManager: Shutting down and abandoning module XAudio2 (172)
+[2026.05.11-05.20.52:371][  0]LogModuleManager: Shutting down and abandoning module Networking (170)
+[2026.05.11-05.20.52:371][  0]LogModuleManager: Shutting down and abandoning module Core (168)
+[2026.05.11-05.20.52:371][  0]LogModuleManager: Shutting down and abandoning module AssetRegistry (166)
+[2026.05.11-05.20.52:371][  0]LogModuleManager: Shutting down and abandoning module UE4Dreamworld (164)
+[2026.05.11-05.20.52:379][  0]LogModuleManager: Shutting down and abandoning module MessageLog (162)
+[2026.05.11-05.20.52:379][  0]LogModuleManager: Shutting down and abandoning module WorkspaceMenuStructure (161)
+[2026.05.11-05.20.52:379][  0]LogModuleManager: Shutting down and abandoning module EditorStyle (158)
+[2026.05.11-05.20.52:382][  0]LogModuleManager: Shutting down and abandoning module KismetCompiler (156)
+[2026.05.11-05.20.52:382][  0]LogModuleManager: Shutting down and abandoning module PhysXFormats (154)
+[2026.05.11-05.20.52:382][  0]LogModuleManager: Shutting down and abandoning module MeshUtilities (152)
+[2026.05.11-05.20.52:382][  0]LogModuleManager: Shutting down and abandoning module SimplygonSwarm (151)
+[2026.05.11-05.20.52:382][  0]LogModuleManager: Shutting down and abandoning module SimplygonMeshReduction (149)
+[2026.05.11-05.20.52:382][  0]LogModuleManager: Shutting down and abandoning module QuadricMeshReduction (147)
+[2026.05.11-05.20.52:382][  0]LogModuleManager: Shutting down and abandoning module PropertyEditor (145)
+[2026.05.11-05.20.52:382][  0]LogModuleManager: Shutting down and abandoning module DerivedDataCache (142)
+[2026.05.11-05.20.52:476][  0]LogDerivedDataCache: Shutdown
+[2026.05.11-05.20.52:476][  0]LogModuleManager: Shutting down and abandoning module TargetPlatform (140)
+[2026.05.11-05.20.52:476][  0]LogModuleManager: Shutting down and abandoning module VulkanShaderFormat (139)
+[2026.05.11-05.20.52:476][  0]LogModuleManager: Shutting down and abandoning module ShaderFormatOpenGL (137)
+[2026.05.11-05.20.52:476][  0]LogModuleManager: Shutting down and abandoning module ShaderFormatD3D (135)
+[2026.05.11-05.20.52:476][  0]LogModuleManager: Shutting down and abandoning module MetalShaderFormat (133)
+[2026.05.11-05.20.52:476][  0]LogModuleManager: Shutting down and abandoning module TextureFormatUncompressed (131)
+[2026.05.11-05.20.52:476][  0]LogModuleManager: Shutting down and abandoning module TextureFormatPVR (129)
+[2026.05.11-05.20.52:476][  0]LogModuleManager: Shutting down and abandoning module TextureFormatDXT (127)
+[2026.05.11-05.20.52:476][  0]LogModuleManager: Shutting down and abandoning module TextureFormatIntelISPCTexComp (125)
+[2026.05.11-05.20.52:477][  0]LogModuleManager: Shutting down and abandoning module TextureFormatASTC (123)
+[2026.05.11-05.20.52:477][  0]LogModuleManager: Shutting down and abandoning module ImageWrapper (122)
+[2026.05.11-05.20.52:477][  0]LogModuleManager: Shutting down and abandoning module AudioFormatOpus (119)
+[2026.05.11-05.20.52:477][  0]LogModuleManager: Shutting down and abandoning module AudioFormatOgg (117)
+[2026.05.11-05.20.52:477][  0]LogModuleManager: Shutting down and abandoning module AudioFormatADPCM (115)
+[2026.05.11-05.20.52:477][  0]LogModuleManager: Shutting down and abandoning module LinuxTargetPlatform (113)
+[2026.05.11-05.20.52:477][  0]LogModuleManager: Shutting down and abandoning module LinuxServerTargetPlatform (111)
+[2026.05.11-05.20.52:477][  0]LogModuleManager: Shutting down and abandoning module LinuxNoEditorTargetPlatform (109)
+[2026.05.11-05.20.52:477][  0]LogModuleManager: Shutting down and abandoning module LinuxClientTargetPlatform (107)
+[2026.05.11-05.20.52:477][  0]LogModuleManager: Shutting down and abandoning module TVOSTargetPlatform (105)
+[2026.05.11-05.20.52:477][  0]LogModuleManager: Shutting down and abandoning module Messaging (103)
+[2026.05.11-05.20.52:477][  0]LogModuleManager: Shutting down and abandoning module IOSTargetPlatform (101)
+[2026.05.11-05.20.52:477][  0]LogModuleManager: Shutting down and abandoning module HTML5TargetPlatform (99)
+[2026.05.11-05.20.52:477][  0]LogModuleManager: Shutting down and abandoning module Android_PVRTCTargetPlatform (97)
+[2026.05.11-05.20.52:477][  0]LogModuleManager: Shutting down and abandoning module Android_MultiTargetPlatform (95)
+[2026.05.11-05.20.52:477][  0]LogModuleManager: Shutting down and abandoning module Android_ETC2TargetPlatform (93)
+[2026.05.11-05.20.52:477][  0]LogModuleManager: Shutting down and abandoning module Android_ETC1TargetPlatform (91)
+[2026.05.11-05.20.52:477][  0]LogModuleManager: Shutting down and abandoning module Android_DXTTargetPlatform (89)
+[2026.05.11-05.20.52:477][  0]LogModuleManager: Shutting down and abandoning module Android_ATCTargetPlatform (87)
+[2026.05.11-05.20.52:477][  0]LogModuleManager: Shutting down and abandoning module Android_ASTCTargetPlatform (85)
+[2026.05.11-05.20.52:477][  0]LogModuleManager: Shutting down and abandoning module AndroidTargetPlatform (83)
+[2026.05.11-05.20.52:477][  0]LogModuleManager: Shutting down and abandoning module WindowsTargetPlatform (81)
+[2026.05.11-05.20.52:477][  0]LogModuleManager: Shutting down and abandoning module WindowsServerTargetPlatform (79)
+[2026.05.11-05.20.52:477][  0]LogModuleManager: Shutting down and abandoning module WindowsNoEditorTargetPlatform (77)
+[2026.05.11-05.20.52:477][  0]LogModuleManager: Shutting down and abandoning module WindowsClientTargetPlatform (75)
+[2026.05.11-05.20.52:477][  0]LogModuleManager: Shutting down and abandoning module MacTargetPlatform (73)
+[2026.05.11-05.20.52:477][  0]LogModuleManager: Shutting down and abandoning module MacServerTargetPlatform (71)
+[2026.05.11-05.20.52:477][  0]LogModuleManager: Shutting down and abandoning module MacNoEditorTargetPlatform (69)
+[2026.05.11-05.20.52:477][  0]LogModuleManager: Shutting down and abandoning module MacClientTargetPlatform (67)
+[2026.05.11-05.20.52:477][  0]LogModuleManager: Shutting down and abandoning module AllDesktopTargetPlatform (65)
+[2026.05.11-05.20.52:477][  0]LogModuleManager: Shutting down and abandoning module NullDrv (62)
+[2026.05.11-05.20.52:477][  0]LogModuleManager: Shutting down and abandoning module ExampleDeviceProfileSelector (60)
+[2026.05.11-05.20.52:477][  0]LogModuleManager: Shutting down and abandoning module DWModDevKitPostConfigInit (58)
+[2026.05.11-05.20.52:477][  0]LogModuleManager: Shutting down and abandoning module FuncomTelemetry (56)
+[2026.05.11-05.20.52:477][  0]LogModuleManager: Shutting down and abandoning module NVIDIAGfeSDK (54)
+[2026.05.11-05.20.52:477][  0]LogModuleManager: Shutting down and abandoning module OnlineBlueprintSupport (52)
+[2026.05.11-05.20.52:477][  0]LogModuleManager: Shutting down and abandoning module OnlineSubsystem (48)
+[2026.05.11-05.20.52:477][  0]LogOnline:Display: OSS: FOnlineSubsystemNull::Shutdown()
+[2026.05.11-05.20.52:477][  0]LogOnline:Display: Unloading online subsystem: Fls
+[2026.05.11-05.20.52:486][  0]LogOnline:Display: Unloading online subsystem: NULL
+[2026.05.11-05.20.52:495][  0]LogOnline:Display: Unloading online subsystem: STEAM
+[2026.05.11-05.20.52:503][  0]LogModuleManager: Shutting down and abandoning module OnlineSubsystemFLS (43)
+[2026.05.11-05.20.52:503][  0]LogModuleManager: Shutting down and abandoning module HTTP (41)
+[2026.05.11-05.20.52:515][  0]LogModuleManager: Shutting down and abandoning module SSL (40)
+[2026.05.11-05.20.52:516][  0]LogModuleManager: Shutting down and abandoning module VersionOsd (36)
+[2026.05.11-05.20.52:516][  0]LogModuleManager: Shutting down and abandoning module SourceServerQueriesClient (34)
+[2026.05.11-05.20.52:516][  0]LogModuleManager: Shutting down and abandoning module SourceServerQueries (32)
+[2026.05.11-05.20.52:516][  0]LogModuleManager: Shutting down and abandoning module AudioEditor (30)
+[2026.05.11-05.20.52:516][  0]LogModuleManager: Shutting down and abandoning module TextureCompressor (28)
+[2026.05.11-05.20.52:516][  0]LogModuleManager: Shutting down and abandoning module ShaderCore (26)
+[2026.05.11-05.20.52:516][  0]LogModuleManager: Shutting down and abandoning module Landscape (24)
+[2026.05.11-05.20.52:516][  0]LogModuleManager: Shutting down and abandoning module SlateRHIRenderer (22)
+[2026.05.11-05.20.52:516][  0]LogModuleManager: Shutting down and abandoning module OpenGLDrv (20)
+[2026.05.11-05.20.52:516][  0]LogModuleManager: Shutting down and abandoning module D3D11RHI (18)
+[2026.05.11-05.20.52:516][  0]LogModuleManager: Shutting down and abandoning module AnimGraphRuntime (16)
+[2026.05.11-05.20.52:516][  0]LogModuleManager: Shutting down and abandoning module Renderer (14)
+[2026.05.11-05.20.52:516][  0]LogModuleManager: Shutting down and abandoning module Engine (12)
+[2026.05.11-05.20.52:516][  0]LogModuleManager: Shutting down and abandoning module CoreUObject (10)
+[2026.05.11-05.20.52:516][  0]LogModuleManager: Shutting down and abandoning module NetworkFile (8)
+[2026.05.11-05.20.52:516][  0]LogModuleManager: Shutting down and abandoning module StreamingFile (6)
+[2026.05.11-05.20.52:516][  0]LogModuleManager: Shutting down and abandoning module SandboxFile (4)
+[2026.05.11-05.20.52:516][  0]LogModuleManager: Shutting down and abandoning module PakFile (2)
+[2026.05.11-05.20.52:525][  0]LogExit: Exiting.
+[2026.05.11-05.20.52:530][  0]Log file closed, 05/11/26 01:20:52

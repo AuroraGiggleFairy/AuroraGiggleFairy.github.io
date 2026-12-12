@@ -1,6 +1,7 @@
 using System;
 using System.Reflection;
 
+// Reads the game version once, so Loot Timer Holds uses the right code path.
 namespace LootTimerHolds
 {
     internal static class GameVersion

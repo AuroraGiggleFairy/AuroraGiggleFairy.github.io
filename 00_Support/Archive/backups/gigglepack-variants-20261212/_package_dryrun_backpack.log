@@ -1,0 +1,460 @@
+﻿[2026-12-12 13:19:13] [INFO] Starting workflow automation pipeline
+[2026-12-12 13:19:13] [INFO] Selected mode: package
+[2026-12-12 13:19:13] [INFO] Scope policy: only AGF-/zzzAGF-/zzzzAGF-prefixed mods are managed in workspace and game folders
+[2026-12-12 13:19:13] [INFO] Dry-run mode enabled: no file system changes will be written
+[2026-12-12 13:19:13] [INFO] Preflight writeability check passed
+
+=== NEEDS A DECISION (start of run) ===
+8 mod(s) have a TBD category or mod type (skipped for this run):
+- AGF-4Modders-AntiCM: category TBD (MOD_TYPE_ID TBD)
+[2026-12-12 13:19:13] [INFO] Skipped (TBD category/mod type): AGF-4Modders-AntiCM - category TBD (MOD_TYPE_ID TBD)
+- AGF-4Modders-CustomWindowEnteringDuration: category TBD (MOD_TYPE_ID TBD)
+[2026-12-12 13:19:13] [INFO] Skipped (TBD category/mod type): AGF-4Modders-CustomWindowEnteringDuration - category TBD (MOD_TYPE_ID TBD)
+- AGF-4Modders-ItemTypeIconColor: category TBD (MOD_TYPE_ID TBD)
+[2026-12-12 13:19:13] [INFO] Skipped (TBD category/mod type): AGF-4Modders-ItemTypeIconColor - category TBD (MOD_TYPE_ID TBD)
+- AGF-BiomePaints: category TBD (MOD_TYPE_ID TBD)
+[2026-12-12 13:19:13] [INFO] Skipped (TBD category/mod type): AGF-BiomePaints - category TBD (MOD_TYPE_ID TBD)
+- AGF-CombatGlitchMitigations: category TBD (MOD_TYPE_ID TBD)
+[2026-12-12 13:19:13] [INFO] Skipped (TBD category/mod type): AGF-CombatGlitchMitigations - category TBD (MOD_TYPE_ID TBD)
+- AGF-COMPAT-7DaysToAutomate: MOD_TYPE_ID TBD (category COMPAT from override)
+[2026-12-12 13:19:13] [INFO] Skipped (TBD category/mod type): AGF-COMPAT-7DaysToAutomate - MOD_TYPE_ID TBD (category COMPAT from override)
+- AGF-COMPAT-VanillaPlus: MOD_TYPE_ID TBD (category COMPAT from override)
+[2026-12-12 13:19:13] [INFO] Skipped (TBD category/mod type): AGF-COMPAT-VanillaPlus - MOD_TYPE_ID TBD (category COMPAT from override)
+- AGF-TerrainBlocks: category TBD (MOD_TYPE_ID TBD)
+[2026-12-12 13:19:13] [INFO] Skipped (TBD category/mod type): AGF-TerrainBlocks - category TBD (MOD_TYPE_ID TBD)
+[2026-12-12 13:19:13] [INFO] Pre-release prep: refresh folder names + README files
+[2026-12-12 13:19:13] [INFO] Rename folders to match ModInfo Name+Version when safe
+[2026-12-12 13:19:13] [INFO] Step 4.2: Normalize HELPER_ModCompatibility.csv
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write compatibility CSV: C:\GitHub\7D2D-Mods\05_ReleaseData\ReadmeSystem\HELPER_ModCompatibility.csv (140 rows)
+[2026-12-12 13:19:13] [INFO] Step 4.3: Normalize quote files
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would ensure quote directory exists: C:\GitHub\7D2D-Mods\05_ReleaseData\ReadmeSystem\Quotes
+[2026-12-12 13:19:13] [INFO] Generate per-mod README.txt
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for 0AGF-V3-CLIENT-LawnTractorPatchGuard-v1.0.2
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-ADMIN-ConsolePlus-v1.1.0
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-ADMIN-Fix4DestroyBiomeBadge-v2.1.2
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-ADMIN-Fix4PerkPageReset-v1.0.2
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-ADMIN-QuickAdmin-v1.0.1
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-ADMIN-Tools-v1.0.1
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-ADMIN-XuiReloadPlus-v1.0.1
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-BOTH-ArcheryPlus-v1.0.1
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-BOTH-CosmeticLockIcon-v3.2.0
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-BOTH-DronesPlus-v1.0.0
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-BOTH-GyroFlightModes-v1.0.3
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-BOTH-PartyGroupPlus-v1.2.6
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-BOTH-QuartermasterCrafting-v1.0.1
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-BOTH-RepairToolsPlus-v1.0.1
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-BOTH-ShovelsPlus-v1.0.1
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-BOTH-StorageLaptop-v1.0.1
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-BOTH-Toolbelt12Slots-v2.3.2
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-CLIENT-AudioOptionsPlus-v2.1.2
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-CLIENT-AutoRun-v2.2.2
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-CLIENT-EnhancedAGF-v6.0.0
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-CLIENT-HideDLCCosmetics-v1.2.1
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-CLIENT-HoldPickup-v1.0.1
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-CLIENT-MapPlus-v1.1.4
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-CLIENT-OpenAllButton-v2.0.3
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-CLIENT-SmeltTimerOption-v1.1.2
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-SERVER-1HUDPlus-v7.0.0
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-SERVER-2Backpack120-v1.0.1
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-SERVER-2Backpack192-v1.0.1
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-SERVER-2BackpackMin60-v1.0.1
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-SERVER-2BMCountdown-v4.0.6
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-SERVER-2FiveCraftSlots-v1.0.0
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-SERVER-2NoScrollBackpack-v1.0.0
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-SERVER-2PurpleBook-v3.3.2
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-SERVER-2RemoveEnteringPopUp-v2.1.3
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-SERVER-2ShowStabilityOption-v1.0.1
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-SERVER-2VisualEntityTracker-v1.2.1
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-SERVER-2Weekday-v3.1.5
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-SERVER-3VisualEntityTrackerAddon-v1.0.3
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-SERVER-AdminModdingSupport-v2.0.2
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-SERVER-AlternativeRecipes-v2.0.2
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-SERVER-AmmoDisassembly-v2.0.3
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-SERVER-AnimalTrackerAlwaysOn-v1.0.2
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-SERVER-ArcheryFeathersChange-v2.0.2
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-SERVER-AutomobilesRespawn-v4.1.4
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-SERVER-BedrollPlus-v2.1.3
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-SERVER-BetterEggChance-v3.1.3
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-SERVER-BMKillCounter-v1.0.0
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-SERVER-BreakItGetIt-v2.2.2
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-SERVER-CraftSewingKits-v2.1.3
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-SERVER-CraftStackEngBattCells-v4.0.3
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-SERVER-CraftVitamins-v2.1.5
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-SERVER-DoorsPlus-v4.0.3
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-SERVER-DrinkableAcid-v3.0.3
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-SERVER-DyesPlus-v4.1.2
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-SERVER-FloraHarvester-v3.0.6
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-SERVER-FuelAutoShutOff-v1.1.2
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-SERVER-FuelBurnPlus-v3.1.4
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-SERVER-GlobalStormTracker-v2.1.4
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-SERVER-HonkOpensYourDoors-v1.0.4
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-SERVER-LargerStorageOption-v1.2.4
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-SERVER-LockableStations-v1.2.4
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-SERVER-LootTimerHolds-v1.0.3
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-SERVER-MasterTool-v7.1.5
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-SERVER-MaxLevel500-v3.1.3
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-SERVER-MiningPlus-v2.0.3
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-SERVER-Mod988-v3.0.2
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-SERVER-ModSlotsPlus-v4.1.4
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-SERVER-PaintbrushPlus-v3.0.2
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-SERVER-PickupLanternsPlus-v3.1.3
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-SERVER-PlayerResetQuests-v3.1.3
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-SERVER-POISwitchesUnlockDoors-v1.0.1
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-SERVER-RebundleBundles-v2.1.4
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-SERVER-RecipeRottingFlesh-v2.0.2
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-SERVER-RereadableBooks-v1.0.0
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-SERVER-RestorePowerAnyTime-v2.1.3
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-SERVER-ScrapBatts4Acid-v2.1.3
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-SERVER-ScrapEquipmentFaster-v2.1.3
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-SERVER-ScreamerAlert-v2.3.6
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-SERVER-SimplifiedStacks-v2.2.2
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-SERVER-SmallerInteractionPrompt-v2.0.2
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-SERVER-SmeltingPlus-v3.0.3
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-SERVER-SortingCart-v2.1.3
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-SERVER-StayLongerAnimalCorpse-v3.1.3
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-SERVER-StayLongerPlayerBackpack-v3.1.3
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-SERVER-StrongerStart-v1.0.0
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-SERVER-TacticalRiflePlus-v3.0.2
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-SERVER-TinyBuffsPopUp-v2.0.2
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-SERVER-VehiclePerformance-v2.1.3
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-SERVER-VehiclesExtraSeating-v2.1.3
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-SERVER-VehicleStoragePlus-v3.1.3
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for AGF-V3-SERVER-ZombieCorpseLeaveQuicker-v3.1.3
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for zzzAGF-V3-CLIENT-LawnTractorV3Fix-v1.1.0
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for zzzAGF-V3-CLIENT-LawnTractorV3Simplified-v1.0.0
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for zzzAGF-V3-SERVER-HelpfulRenames-v3.0.3
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for zzzAGF-V3-SERVER-LootStaysOnEmpty-v1.0.6
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for zzzAGF-V3-SERVER-zHelpfulRenamesSSPatch-v1.0.0
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for zzzzzAGF-V3-COMPAT-0SCore-v1.0.1
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for zzzzzAGF-V3-COMPAT-BDubVehicles-v1.0.1
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for zzzzzAGF-V3-COMPAT-Companions-v1.0.1
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for zzzzzAGF-V3-COMPAT-Dewtas18SlotToolbelt-v1.0.1
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for zzzzzAGF-V3-COMPAT-DishongTowerChallenge-v1.0.1
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for zzzzzAGF-V3-COMPAT-DoomSurvival-v2.1.1
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for zzzzzAGF-V3-COMPAT-GBZ15SlotToolbelt-v1.0.1
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for zzzzzAGF-V3-COMPAT-GSVanillaCookBook-v1.0.1
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for zzzzzAGF-V3-COMPAT-IZYWeapons-v1.0.1
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for zzzzzAGF-V3-COMPAT-OakravenAmmoPress-v1.0.1
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for zzzzzAGF-V3-COMPAT-OutbackRoadies-v1.0.1
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for zzzzzAGF-V3-COMPAT-POIScourgeLite-v1.0.1
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for zzzzzAGF-V3-COMPAT-QuickStack-v1.0.1
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write README.txt for zzzzzAGF-V3-COMPAT-WMM12SlotToolbelt-v1.0.1
+[2026-12-12 13:19:13] [INFO] Step 6: Create all mod and category zip files
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would ensure zip output directory exists: C:\GitHub\7D2D-Mods\04_DownloadZips
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: 00_ADMIN_All.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: 00_CLIENT_All.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: 00_COMPAT_All.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: 00_GigglePack_All.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: 00_SERVER_All.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: 0AGF-V3-CLIENT-LawnTractorPatchGuard.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-ADMIN-ConsolePlus.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-ADMIN-Fix4DestroyBiomeBadge.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-ADMIN-Fix4PerkPageReset.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-ADMIN-QuickAdmin.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-ADMIN-Tools.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-ADMIN-XuiReloadPlus.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-BOTH-ArcheryPlus.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-BOTH-CosmeticLockIcon.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-BOTH-DronesPlus.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-BOTH-GyroFlightModes.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-BOTH-PartyGroupPlus.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-BOTH-QuartermasterCrafting.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-BOTH-RepairToolsPlus.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-BOTH-ShovelsPlus.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-BOTH-StorageLaptop.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-BOTH-Toolbelt12Slots.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-CLIENT-AudioOptionsPlus.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-CLIENT-AutoRun.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-CLIENT-EnhancedAGF.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-CLIENT-HideDLCCosmetics.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-CLIENT-HoldPickup.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-CLIENT-MapPlus.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-CLIENT-OpenAllButton.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-CLIENT-SmeltTimerOption.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-SERVER-1HUDPlus.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-SERVER-2Backpack120.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-SERVER-2Backpack192.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-SERVER-2BackpackMin60.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-SERVER-2BMCountdown.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-SERVER-2FiveCraftSlots.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-SERVER-2NoScrollBackpack.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-SERVER-2PurpleBook.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-SERVER-2RemoveEnteringPopUp.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-SERVER-2ShowStabilityOption.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-SERVER-2VisualEntityTracker.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-SERVER-2Weekday.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-SERVER-3VisualEntityTrackerAddon.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-SERVER-AdminModdingSupport.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-SERVER-AlternativeRecipes.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-SERVER-AmmoDisassembly.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-SERVER-AnimalTrackerAlwaysOn.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-SERVER-ArcheryFeathersChange.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-SERVER-AutomobilesRespawn.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-SERVER-BedrollPlus.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-SERVER-BetterEggChance.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-SERVER-BMKillCounter.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-SERVER-BreakItGetIt.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-SERVER-CraftSewingKits.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-SERVER-CraftStackEngBattCells.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-SERVER-CraftVitamins.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-SERVER-DoorsPlus.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-SERVER-DrinkableAcid.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-SERVER-DyesPlus.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-SERVER-FloraHarvester.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-SERVER-FuelAutoShutOff.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-SERVER-FuelBurnPlus.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-SERVER-GlobalStormTracker.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-SERVER-HonkOpensYourDoors.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-SERVER-LargerStorageOption.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-SERVER-LockableStations.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-SERVER-LootTimerHolds.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-SERVER-MasterTool.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-SERVER-MaxLevel500.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-SERVER-MiningPlus.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-SERVER-Mod988.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-SERVER-ModSlotsPlus.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-SERVER-PaintbrushPlus.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-SERVER-PickupLanternsPlus.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-SERVER-PlayerResetQuests.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-SERVER-POISwitchesUnlockDoors.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-SERVER-RebundleBundles.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-SERVER-RecipeRottingFlesh.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-SERVER-RereadableBooks.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-SERVER-RestorePowerAnyTime.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-SERVER-ScrapBatts4Acid.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-SERVER-ScrapEquipmentFaster.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-SERVER-ScreamerAlert.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-SERVER-SimplifiedStacks.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-SERVER-SmallerInteractionPrompt.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-SERVER-SmeltingPlus.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-SERVER-SortingCart.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-SERVER-StayLongerAnimalCorpse.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-SERVER-StayLongerPlayerBackpack.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-SERVER-StrongerStart.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-SERVER-TacticalRiflePlus.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-SERVER-TinyBuffsPopUp.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-SERVER-VehiclePerformance.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-SERVER-VehiclesExtraSeating.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-SERVER-VehicleStoragePlus.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: AGF-V3-SERVER-ZombieCorpseLeaveQuicker.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: zzzAGF-V3-CLIENT-LawnTractorV3Fix.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: zzzAGF-V3-CLIENT-LawnTractorV3Simplified.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: zzzAGF-V3-SERVER-HelpfulRenames.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: zzzAGF-V3-SERVER-LootStaysOnEmpty.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: zzzAGF-V3-SERVER-zHelpfulRenamesSSPatch.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: zzzzzAGF-V3-COMPAT-0SCore.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: zzzzzAGF-V3-COMPAT-BDubVehicles.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: zzzzzAGF-V3-COMPAT-Companions.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: zzzzzAGF-V3-COMPAT-Dewtas18SlotToolbelt.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: zzzzzAGF-V3-COMPAT-DishongTowerChallenge.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: zzzzzAGF-V3-COMPAT-DoomSurvival.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: zzzzzAGF-V3-COMPAT-GBZ15SlotToolbelt.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: zzzzzAGF-V3-COMPAT-GSVanillaCookBook.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: zzzzzAGF-V3-COMPAT-IZYWeapons.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: zzzzzAGF-V3-COMPAT-OakravenAmmoPress.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: zzzzzAGF-V3-COMPAT-OutbackRoadies.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: zzzzzAGF-V3-COMPAT-POIScourgeLite.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: zzzzzAGF-V3-COMPAT-QuickStack.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would delete old zip: zzzzzAGF-V3-COMPAT-WMM12SlotToolbelt.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: 0AGF-V3-CLIENT-LawnTractorPatchGuard.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-ADMIN-ConsolePlus.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-ADMIN-Fix4DestroyBiomeBadge.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-ADMIN-Fix4PerkPageReset.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-ADMIN-Tools.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-ADMIN-QuickAdmin.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-ADMIN-XuiReloadPlus.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-BOTH-DronesPlus.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-BOTH-CosmeticLockIcon.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-BOTH-ArcheryPlus.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-BOTH-GyroFlightModes.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-BOTH-ShovelsPlus.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-BOTH-QuartermasterCrafting.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-BOTH-PartyGroupPlus.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-BOTH-RepairToolsPlus.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-BOTH-StorageLaptop.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-CLIENT-HideDLCCosmetics.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-CLIENT-EnhancedAGF.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-CLIENT-OpenAllButton.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-CLIENT-AutoRun.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-BOTH-Toolbelt12Slots.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-CLIENT-AudioOptionsPlus.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-CLIENT-HoldPickup.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-CLIENT-MapPlus.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-CLIENT-SmeltTimerOption.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-SERVER-2NoScrollBackpack.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-SERVER-2BMCountdown.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-SERVER-1HUDPlus.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-SERVER-2Backpack192.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-SERVER-2FiveCraftSlots.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-SERVER-2Backpack120.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-SERVER-2BackpackMin60.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-SERVER-2PurpleBook.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-SERVER-AmmoDisassembly.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-SERVER-AnimalTrackerAlwaysOn.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-SERVER-ArcheryFeathersChange.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-SERVER-AutomobilesRespawn.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-SERVER-BMKillCounter.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-SERVER-BedrollPlus.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-SERVER-BetterEggChance.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-SERVER-BreakItGetIt.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-SERVER-CraftSewingKits.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-SERVER-CraftStackEngBattCells.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-SERVER-CraftVitamins.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-SERVER-DoorsPlus.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-SERVER-DrinkableAcid.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-SERVER-DyesPlus.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-SERVER-FloraHarvester.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-SERVER-FuelAutoShutOff.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-SERVER-FuelBurnPlus.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-SERVER-GlobalStormTracker.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-SERVER-HonkOpensYourDoors.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-SERVER-LargerStorageOption.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-SERVER-LockableStations.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-SERVER-LootTimerHolds.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-SERVER-MasterTool.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-SERVER-MaxLevel500.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-SERVER-MiningPlus.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-SERVER-Mod988.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-SERVER-ModSlotsPlus.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-SERVER-POISwitchesUnlockDoors.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-SERVER-PaintbrushPlus.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-SERVER-PickupLanternsPlus.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-SERVER-PlayerResetQuests.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-SERVER-RebundleBundles.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-SERVER-RecipeRottingFlesh.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-SERVER-RereadableBooks.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-SERVER-RestorePowerAnyTime.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-SERVER-ScrapBatts4Acid.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-SERVER-ScrapEquipmentFaster.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-SERVER-ScreamerAlert.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-SERVER-SimplifiedStacks.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-SERVER-SmallerInteractionPrompt.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-SERVER-SmeltingPlus.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-SERVER-SortingCart.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-SERVER-StayLongerAnimalCorpse.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-SERVER-StayLongerPlayerBackpack.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-SERVER-StrongerStart.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-SERVER-TacticalRiflePlus.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-SERVER-TinyBuffsPopUp.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-SERVER-VehiclePerformance.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-SERVER-VehicleStoragePlus.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-SERVER-VehiclesExtraSeating.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-SERVER-ZombieCorpseLeaveQuicker.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-SERVER-2RemoveEnteringPopUp.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: zzzAGF-V3-CLIENT-LawnTractorV3Simplified.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: zzzAGF-V3-SERVER-HelpfulRenames.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: zzzAGF-V3-SERVER-LootStaysOnEmpty.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: zzzAGF-V3-SERVER-zHelpfulRenamesSSPatch.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: zzzzzAGF-V3-COMPAT-0SCore.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: zzzzzAGF-V3-COMPAT-BDubVehicles.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: zzzzzAGF-V3-COMPAT-Companions.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: zzzzzAGF-V3-COMPAT-Dewtas18SlotToolbelt.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: zzzzzAGF-V3-COMPAT-DishongTowerChallenge.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: zzzzzAGF-V3-COMPAT-DoomSurvival.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: zzzzzAGF-V3-COMPAT-GBZ15SlotToolbelt.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: zzzzzAGF-V3-COMPAT-GSVanillaCookBook.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: zzzzzAGF-V3-COMPAT-IZYWeapons.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: zzzzzAGF-V3-COMPAT-OakravenAmmoPress.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: zzzzzAGF-V3-COMPAT-OutbackRoadies.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: zzzzzAGF-V3-COMPAT-POIScourgeLite.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: zzzzzAGF-V3-COMPAT-QuickStack.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: zzzzzAGF-V3-COMPAT-WMM12SlotToolbelt.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-SERVER-2VisualEntityTracker.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-SERVER-2ShowStabilityOption.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-SERVER-2Weekday.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-SERVER-AdminModdingSupport.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-SERVER-3VisualEntityTrackerAddon.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: AGF-V3-SERVER-AlternativeRecipes.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create mod zip: zzzAGF-V3-CLIENT-LawnTractorV3Fix.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would also put 0AGF-V3-CLIENT-LawnTractorPatchGuard-v1.0.2 in zzzAGF-V3-CLIENT-LawnTractorV3Fix.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create pack zip: 00_BackpackPlus_All.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create pack zip: 00_GigglePack_ServerEACFriendly.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create pack zip: 00_GigglePack_ServerEACOff.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create pack zip: 00_GigglePack_All.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create pack zip: 00_SERVER_All.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create pack zip: 00_CLIENT_All.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create pack zip: 00_COMPAT_All.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would create pack zip: 00_ADMIN_All.zip
+[2026-12-12 13:19:13] [INFO] Pack zip skipped (empty): 00_HUDPlus_All.zip
+[2026-12-12 13:19:13] [INFO] Pack zip skipped (empty): 00_HUDPluszOther_All.zip
+[2026-12-12 13:19:13] [INFO] Pack zip skipped (empty): 00_NoEAC_All.zip
+[2026-12-12 13:19:13] [INFO] Pack zip skipped (empty): 00_4Modders_All.zip
+[2026-12-12 13:19:13] [INFO] Pack zip skipped (empty): 00_Requested_All.zip
+[2026-12-12 13:19:13] [INFO] Pack zip skipped (empty): 00_VP_All.zip
+[2026-12-12 13:19:13] [INFO] Step 6.5: Generate GigglePack release metadata + changelog outputs
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would copy 00_GigglePack_ServerEACFriendly.zip -> AGF-GigglePack-ServerEACFriendly-v1.2.0.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would copy 00_GigglePack_ServerEACOff.zip -> AGF-GigglePack-ServerEACOff-v1.2.0.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would copy 00_GigglePack_All.zip -> AGF-GigglePack-v1.2.0.zip
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write file: C:\GitHub\7D2D-Mods\05_ReleaseData\GigglePack\Discord\discord-post.txt
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write file: C:\GitHub\7D2D-Mods\05_ReleaseData\GigglePack\gigglepack-release-history.md
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write state file: C:\GitHub\7D2D-Mods\05_ReleaseData\GigglePack\gigglepack-release-state.json
+[2026-12-12 13:19:13] [INFO] Generating thumbnail images from full-size originals
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would ensure thumbnails directory exists: C:\GitHub\7D2D-Mods\00_Images\02_ImagesFinal\thumbnails
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would generate thumbnail: Thumbnail_AGF-V3-CLIENT-EnhancedAGF.png <- AGF-V3-CLIENT-EnhancedAGF_01.png
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would generate thumbnail: Thumbnail_AGF-V3-SERVER-1HUDPlus.png <- AGF-V3-SERVER-1HUDPlus_01.png
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would generate thumbnail: Thumbnail_AGF-V3-SERVER-2FiveCraftSlots.png <- AGF-V3-SERVER-2FiveCraftSlots_01.png
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would generate thumbnail: Thumbnail_AGF-V3-SERVER-AnimalTrackerAlwaysOn.png <- AGF-V3-SERVER-AnimalTrackerAlwaysOn_01.png
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would generate thumbnail: Thumbnail_AGF-V3-SERVER-BMKillCounter.png <- AGF-V3-SERVER-BMKillCounter_01.png
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would generate thumbnail: Thumbnail_AGF-V3-SERVER-LockableStations.png <- AGF-V3-SERVER-LockableStations_01.png
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would generate thumbnail: Thumbnail_AGF-V3-SERVER-LootTimerHolds.png <- AGF-V3-SERVER-LootTimerHolds_01.png
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would generate thumbnail: Thumbnail_AGF-V3-SERVER-PaintbrushPlus.png <- AGF-V3-SERVER-PaintbrushPlus_01.png
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would generate thumbnail: Thumbnail_AGF-V3-SERVER-POISwitchesUnlockDoors.png <- AGF-V3-SERVER-POISwitchesUnlockDoors_01.png
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would generate thumbnail: Thumbnail_AGF-V3-SERVER-RereadableBooks.png <- AGF-V3-SERVER-RereadableBooks_01.png
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would generate thumbnail: Thumbnail_AGF-V3-SERVER-SortingCart.png <- AGF-V3-SERVER-SortingCart_01.png
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would generate thumbnail: Thumbnail_AGF-V3-SERVER-StrongerStart.png <- AGF-V3-SERVER-StrongerStart_01.png
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would generate thumbnail: Thumbnail_AGF-V3-SERVER-VehiclePerformance.png <- AGF-V3-SERVER-VehiclePerformance_01.png
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would generate thumbnail: Thumbnail_zzzAGF-V3-SERVER-HelpfulRenames.png <- zzzAGF-V3-SERVER-HelpfulRenames_01.png
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would generate thumbnail: Thumbnail_zzzAGF-V3-SERVER-LootStaysOnEmpty.png <- zzzAGF-V3-SERVER-LootStaysOnEmpty_01.png
+[2026-12-12 13:19:13] [INFO] Thumbnail generation complete: 15 generated, 101 up-to-date
+[2026-12-12 13:19:13] [INFO] Step 7: Generate main README.md
+[2026-12-12 13:19:13] [INFO] [DRYRUN] Would write main README: C:\GitHub\7D2D-Mods\README.md
+
+=== NEEDS A DECISION (end of run) ===
+8 mod(s) have a TBD category or mod type (skipped for this run):
+- AGF-4Modders-AntiCM: category TBD (MOD_TYPE_ID TBD)
+- AGF-4Modders-CustomWindowEnteringDuration: category TBD (MOD_TYPE_ID TBD)
+- AGF-4Modders-ItemTypeIconColor: category TBD (MOD_TYPE_ID TBD)
+- AGF-BiomePaints: category TBD (MOD_TYPE_ID TBD)
+- AGF-CombatGlitchMitigations: category TBD (MOD_TYPE_ID TBD)
+- AGF-COMPAT-7DaysToAutomate: MOD_TYPE_ID TBD (category COMPAT from override)
+- AGF-COMPAT-VanillaPlus: MOD_TYPE_ID TBD (category COMPAT from override)
+- AGF-TerrainBlocks: category TBD (MOD_TYPE_ID TBD)
+
+=== RUN SUMMARY ===
+scanned_workspace_mods: 0
+scanned_game_mods: 0
+synced_pull_from_game: 0
+synced_push_to_game: 0
+sync_conflicts: 0
+moved_to_publish_ready: 0
+moved_to_in_progress: 0
+renamed_folders: 0
+csv_added_rows: 0
+csv_removed_rows: 0
+quote_files_created: 0
+quote_files_renamed: 0
+quote_files_blanked_none: 0
+readmes_written: 110
+readable_txt_written: 0
+pushed_back_to_game: 0
+mod_zips_created: 110
+pack_zips_created: 8
+promoted_to_publish_ready: 0
+skipped_tbd_mods: 8
+warnings: 0
+errors: 0
+
+=== SKIPPED (TBD category/mod type) ===
+- Skipped (TBD category/mod type): AGF-4Modders-AntiCM - category TBD (MOD_TYPE_ID TBD)
+- Skipped (TBD category/mod type): AGF-4Modders-CustomWindowEnteringDuration - category TBD (MOD_TYPE_ID TBD)
+- Skipped (TBD category/mod type): AGF-4Modders-ItemTypeIconColor - category TBD (MOD_TYPE_ID TBD)
+- Skipped (TBD category/mod type): AGF-BiomePaints - category TBD (MOD_TYPE_ID TBD)
+- Skipped (TBD category/mod type): AGF-CombatGlitchMitigations - category TBD (MOD_TYPE_ID TBD)
+- Skipped (TBD category/mod type): AGF-COMPAT-7DaysToAutomate - MOD_TYPE_ID TBD (category COMPAT from override)
+- Skipped (TBD category/mod type): AGF-COMPAT-VanillaPlus - MOD_TYPE_ID TBD (category COMPAT from override)
+- Skipped (TBD category/mod type): AGF-TerrainBlocks - category TBD (MOD_TYPE_ID TBD)
+
+=== MOD CHANGES ===
+none
+Log file: C:\GitHub\7D2D-Mods\00_Support\Automation\Logs\main-script-dryrun-20261212-131913.log
+Run manifest: C:\GitHub\7D2D-Mods\00_Support\Automation\Logs\run-manifest-20261212-131913.json

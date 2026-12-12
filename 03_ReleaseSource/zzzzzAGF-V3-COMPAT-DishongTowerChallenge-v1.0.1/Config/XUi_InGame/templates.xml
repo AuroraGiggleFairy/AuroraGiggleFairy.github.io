@@ -1,0 +1,226 @@
+<AGF-HUDPlus>
+
+	<!--
+	1. TRADER ROW. THE VANILLA ROW IS REMOVED AND THIS ONE IS PUT BACK IN ITS PLACE. DEFAULT ROW HEIGHT WAS 43.
+	2. CATEGORY ICON. DEFAULT DEPTH WAS 1. IT IS 40 SO THE ICON SITS ABOVE THE ROW BORDER.
+	3. WAYPOINT INVITE ROW. DEFAULT ROW HEIGHT WAS 43, THE FRAME 49, THE FILL 45, AND THE LABELS SAT AT -20. THE ROW IS SHORTER SO IT FITS THE MAP LIST.
+	4. SHARED ITEM SLOT. BACKPACK, LOOT, AND THE DROPPED BAG USE THIS. THE VANILLA ITEM SLOT IS LEFT AS IT IS.
+	5. INGREDIENT HEADER. THE VANILLA HEADER IS REMOVED AND THIS HIDDEN ONE IS PUT BACK IN ITS PLACE.
+	6. INGREDIENT CARD. THE VANILLA INGREDIENT ROW IS REMOVED AND THIS CARD IS PUT BACK IN ITS PLACE.
+	7. UNLOCKED-BY HEADER. THE VANILLA HEADER IS REMOVED AND THIS HIDDEN ONE IS PUT BACK IN ITS PLACE.
+	8. UNLOCKED-BY ROW. THE VANILLA ROW IS REMOVED AND THIS ONE IS PUT BACK IN ITS PLACE.
+	9. ITEM ACTION. THE VANILLA ACTION ROW IS REMOVED AND THIS ONE IS PUT BACK IN ITS PLACE.
+	10. RECIPE TRACKER CELL. ICON CENTERED, COUNT UNDER IT.
+	11. CONTAINER SEARCH. THE SEARCH BOX AND THE TWO HIDDEN FILTER SWITCHES.
+	-->
+
+
+
+	<!-- 1. TRADER ROW. THE VANILLA ROW IS REMOVED AND THIS ONE IS PUT BACK IN ITS PLACE. DEFAULT ROW HEIGHT WAS 43. -->
+	<remove xpath="/templates/trader_item"/>
+	<append xpath="/templates">
+		<trader_item>
+			<rect height="47" style="press, hover, scroll" controller="TraderItemEntry" disabled_font_color="[disabledLabelColor]" enabled_font_color="[labelColor]" sound="[recipe_click]" sound_play_on_hover="[default_hover]">
+				<!-- Row frame. Hidden. The list border is the frame. Default was a 49-tall frame at -3,3. -->
+				<sprite depth="2" name="backgroundMain" sprite="menu_empty3px" pos="-3,3" width="645" height="49" color="[black]" type="sliced" fillcenter="false" visible="false" />
+				<!-- Row fill. Default was pos 0,1 and height 45, with no width. It now fills the row. The color stays dark grey so hover and the selected row can still paint this sprite. -->
+				<sprite depth="3" name="background" height="47" pos="0,0" width="486" color="[darkGrey]" type="sliced" />
+				<!-- Icon. Default pos was 34,-22. -->
+				<sprite depth="4" name="Icon" atlas="ItemIconAtlas" sprite="{itemicon}" color="{itemicontint}" size="38,38" pos="27,-23" pivot="center" foregroundlayer="true"/>
+				<!-- Type icon. Hidden. Default was visible when the item had one. -->
+				<sprite depth="8" name="itemtypeicon" width="12" height="12" sprite="ui_game_symbol_{itemtypeicon}" pos="2,-2" foregroundlayer="true" visible="false" color="{itemtypeicontint}" />
+				<sprite depth="8" name="boostedIcon" width="16" height="16" sprite="server_favorite" pos="2,-2" foregroundlayer="true" visible="{hasBoostedIcon}" color="[statBoostedColor]"/>
+				<!-- Name. Default pos was 70,-6 and width 325. -->
+				<label depth="4" name="Name" pos="54,-8" width="270" height="30" text="{itemname}" font_size="28" color="{statecolor}" justify="left" />
+				<!-- Quality bar. Default pos was 455,-36. -->
+				<sprite depth="3" name="durabilityBackground" width="50" height="6" sprite="menu_empty3px" color="100,0,0,255" type="sliced" pos="345,-36" foregroundlayer="true" visible="{hasdurability}"/>
+				<sprite depth="5" name="durabilityBar" height="6" width="50" color="[darkestGrey]" type="filled" fill="{removeddurabilityfill}" pos="345,-36" visible="{hasdurability}" />
+				<sprite depth="6" name="durabilityBar" height="6" width="50" color="{durabilitycolor}" type="filled" fill="{durabilityfill}" pos="345,-36" visible="{hasdurability}" />
+				<!-- Quality number. Default pos was 420,-6 and width 120. -->
+				<label depth="7" name="durabilityValue" height="28" width="76" text="{durabilityvalue}" font_size="28" justify="center" pos="332,-6" />
+				<!-- Price. Default pos was 542,-6 and width 100. -->
+				<label depth="4" name="price" height="30" text="{itemprice}" font_size="28" width="66" justify="center" pos="416,-8" color="{pricecolor}" />
+				<!-- Black line between rows. -->
+				<sprite depth="20" name="rowRule" pos="0,-46" width="486" height="1" color="0,0,0,255" globalopacitymod="0" />
+			</rect>
+		</trader_item>
+	</append>
+
+
+
+	<!-- 2. CATEGORY ICON. DEFAULT DEPTH WAS 1. IT IS 40 SO THE ICON SITS ABOVE THE ROW BORDER AND TAKES THE CLICK. SELECTED COLOR WAS WHITE, SO A CHOSEN ICON DID NOT CHANGE. -->
+	<set xpath="/templates/category_icon/button[@name='categoryIcon']/@depth">40</set>
+	<setattribute xpath="/templates/category_icon/button[@name='categoryIcon']" name="defaultcolor">[iconColor]</setattribute>
+	<setattribute xpath="/templates/category_icon/button[@name='categoryIcon']" name="selectedcolor">[selectedColor]</setattribute>
+
+
+
+	<!-- 3. WAYPOINT INVITE ROW. DEFAULT ROW HEIGHT WAS 43, THE FRAME 49, THE FILL 45, AND THE LABELS SAT AT -20. THE ROW IS SHORTER SO IT FITS THE MAP LIST. -->
+	<set xpath="/templates/invites_entry/rect/@height">37</set>
+	<set xpath="/templates/invites_entry/rect/sprite[@name='backgroundMain']/@height">43</set>
+	<set xpath="/templates/invites_entry/rect/sprite[@name='background']/@height">39</set>
+	<set xpath="/templates/invites_entry/rect/label[@name='Name']/@pos">160,-17</set>
+	<set xpath="/templates/invites_entry/rect/label[@name='Name']/@height">25</set>
+	<set xpath="/templates/invites_entry/rect/label[@name='Distance']/@pos">312,-17</set>
+	<set xpath="/templates/invites_entry/rect/label[@name='Name']/@height">25</set>
+
+
+
+	<!-- 4. SHARED ITEM SLOT. BACKPACK, LOOT, AND THE DROPPED BAG USE THIS. THE VANILLA ITEM SLOT IS LEFT AS IT IS. -->
+	<append xpath="/templates">
+		<item_stackAGF controller="ItemStack" on_scroll="false" allow_dropping="true" prefix_id="false" show_favorites="false" cell_size="[itemStack:width]">
+			<rect controller="${controller}" style="itemStack, hover" width="${cell_size}" height="${cell_size}" on_scroll="${on_scroll}" allow_dropping="${allow_dropping}" prefix_id="${prefix_id}" show_favorites="${show_favorites}" tooltip="{tooltip}" enabled="{# !defined('userlockmode') or !userlockmode}" visible="{# ( !defined('container_slots') or (int(${repeat_i}) &lt; int(container_slots)) ) and matches_search }" >
+				<sprite depth="2" name="backgroundMain" sprite="menu_empty3px" pos="-3,3" color="[black]" type="sliced" fillcenter="false"
+								width="${3+cell_size}" height="${3+cell_size}" />
+				<sprite depth="3" name="background" sprite="menu_empty3px" color="{selectionbordercolor}" type="sliced" fillcenter="false"
+								width="${-2+cell_size}" height="${-2+cell_size}" />
+				<sprite depth="2" name="highlightOverlay" color="{backgroundcolor}" pos="0,0" type="sliced"
+								width="${-3+cell_size}" height="${-3+cell_size}" />
+				<texture depth="3" name="backgroundTexture" material="Materials/Transparent Colored"
+								size="${-2+cell_size},${-2+cell_size}" />
+				<sprite depth="8" name="favoriteIcon" width="24" height="24" sprite="server_favorite" pos="2,-2" foregroundlayer="true" visible="{isfavorite}"/>
+				<rect name="itemIconHoverEnlargeEncapsulation">
+					<sprite depth="7" name="itemIcon" width="${-11+cell_size}" height="${-11+cell_size}" atlas="ItemIconAtlas" sprite="{itemicon}" pivot="center" foregroundlayer="true" color="{iconcolor}"
+									pos="${Floor(cell_size/2)},${-Floor(cell_size/2)}" />
+				</rect>
+				<sprite depth="8" name="lockTypeIcon" width="24" height="24" sprite="{locktypeicon}" pos="2,-2" foregroundlayer="true"/>
+				<sprite depth="8" name="itemtypeicon" width="24" height="24" sprite="ui_game_symbol_{itemtypeicon}" pos="2,-2" foregroundlayer="true" visible="{hasitemtypeicon}" color="{itemtypeicontint}" />
+				<sprite depth="2" name="durabilityBackground" sprite="menu_empty3px" color="185,0,0,255" type="sliced" globalopacitymod="0" visible="{haspermadurability}"
+								width="${-5+cell_size}" height="10" pos="1,${-Floor(4*cell_size/5)}" />
+				<sprite depth="4" name="durability" sprite="menu_empty2px" color="[darkGrey]" fill="{removeddurabilityfill}" type="filled" fillspritepad="true" globalopacitymod="0" visible="{hasdurability}"
+								width="${-5+cell_size}" height="10" pos="1,${-Floor(4*cell_size/5)}" />
+				<filledsprite depth="5" name="durability" sprite="menu_empty2px" color="{durabilitycolor}" fill="{durabilityfill}" type="filled" globalopacitymod="0" visible="{hasdurability}"
+								width="${-5+cell_size}" height="10" pos="1,${-Floor(4*cell_size/5)}" />
+				<label depth="8" name="stackValue" height="28" text="{itemcount}" font_size="26" effect="outline" justify="{#hasdurability ? 'Center' : 'Right'}"
+								pos="-2,${-Floor(3*cell_size/5)}" width="${-5+cell_size}" />
+				<label depth="8" name="timer" height="24" font_size="24" justify="center" pivot="center" color="[beige]" effect="outline"
+								pos="${Floor(cell_size/2)},${-Floor(cell_size/2)}" width="${-5+cell_size}" effect_distance="1,1" effect_color="0,0,0,255" />
+				<sprite depth="9" name="cancel" sprite="ui_game_symbol_x" color="255,0,0,255" type="sliced" visible="{# ishovered and islocked}" foregroundlayer="true"
+								width="${-5+cell_size}" height="${-5+cell_size}" />
+				<sprite depth="13" name="assembleIcon" sprite="{stacklockicon}" color="{stacklockcolor}" visible="{isassemblelocked}" pos="14,-14" foregroundlayer="true"
+								size="${-35+cell_size},${-35+cell_size}" />
+				<sprite depth="14" name="quickswapIcon" size="30,30" sprite="server_refresh" pos="40,-2" foregroundlayer="true" visible="{isQuickSwap}" />
+				<button name="rectSlotLock" depth="6" style="press, hover" width="${-2+cell_size}" height="${-2+cell_size}" visible="{# defined('userlockmode') and userlockmode}" sprite="" hoverscale="1" use_selection_box="true">
+					<sprite name="slotLockOverlayFill" width="${-3+cell_size}" height="${-3+cell_size}" sprite="menu_empty3px" type="sliced" fillcenter="true" color="{# userlockedslot ? '185,25,30,135' : '0,180,60,135' }" />
+					<sprite name="slotLockOverlayBorder" width="${-3+cell_size}" height="${-3+cell_size}" sprite="menu_empty3px" type="sliced" fillcenter="false" color="{# userlockedslot ? '185,25,30,135' : '0,180,60,135' }" />
+				</button>
+				<sprite depth="6" name="iconSlotLockFill" width="${-3+cell_size}" height="${-3+cell_size}" sprite="menu_empty3px" type="sliced" fillcenter="true" visible="{# defined('userlockmode') and !userlockmode and userlockedslot }" color="185,25,30,135" />
+				<sprite depth="6" name="iconSlotLockBorder" width="${-3+cell_size}" height="${-3+cell_size}" sprite="menu_empty3px" type="sliced" fillcenter="false" visible="{# defined('userlockmode') and !userlockmode and userlockedslot }" color="200,35,40,160" />
+			</rect>
+		</item_stackAGF>
+	</append>
+
+
+
+	<!-- 5. INGREDIENT HEADER. THE VANILLA HEADER IS REMOVED AND THIS HIDDEN ONE IS PUT BACK IN ITS PLACE. -->
+	<remove xpath="/templates/ingredient_header" />
+	<append xpath="/templates">
+		<ingredient_header>
+			<rect name="header" width="1" height="1" visible="false" />
+		</ingredient_header>
+	</append>
+
+
+
+	<!-- 6. INGREDIENT CARD. THE VANILLA INGREDIENT ROW IS REMOVED AND THIS CARD IS PUT BACK IN ITS PLACE. -->
+	<remove xpath="/templates/ingredient_row" />
+	<append xpath="/templates">
+		<ingredient_row>
+			<rect name="row" width="134" height="110" controller="IngredientEntry">
+				<sprite depth="2" name="filled" sprite="menu_empty3px" color="[darkestGrey]" type="sliced" fillcenter="true" pos="0,0" width="131" height="107" visible="{# length(itemname) &gt; 0}" />
+				<sprite depth="3" name="edge" sprite="menu_empty3px" color="0,0,0,255" type="sliced" fillcenter="false" globalopacitymod="0" pos="0,0" width="134" height="110" visible="{# length(itemname) &gt; 0}" />
+				<sprite depth="4" name="icon" width="48" height="48" atlas="ItemIconAtlas" sprite="{itemicon}" color="{itemicontint}" pos="65,-32" pivot="center" foregroundlayer="true" />
+				<label depth="5" name="name" pos="65,-68" width="120" height="22" font_size="18" color="[labelColor]" justify="center" pivot="center" text="{itemname}" />
+				<label depth="5" name="needCount" pos="65,-90" width="120" height="20" font_size="18" color="[selectedColor]" justify="center" pivot="center" text="{haveneedcount}" />
+			</rect>
+		</ingredient_row>
+	</append>
+
+
+
+	<!-- 7. UNLOCKED-BY HEADER. THE VANILLA HEADER IS REMOVED AND THIS HIDDEN ONE IS PUT BACK IN ITS PLACE. -->
+	<remove xpath="/templates/unlocked_by_header" />
+	<append xpath="/templates">
+		<unlocked_by_header>
+			<rect name="header" width="1" height="1" visible="false" />
+		</unlocked_by_header>
+	</append>
+
+
+
+	<!-- 8. UNLOCKED-BY ROW. THE VANILLA ROW IS REMOVED AND THIS ONE IS PUT BACK IN ITS PLACE. -->
+	<remove xpath="/templates/unlocked_by_row" />
+	<append xpath="/templates">
+		<unlocked_by_row>
+			<rect name="row" width="396" height="39" controller="UnlockByEntry">
+				<sprite depth="2" name="filled" sprite="menu_empty3px" color="[darkGrey]" type="sliced" fillcenter="true" pos="0,0" width="396" height="36" visible="{# length(name) &gt; 0}" />
+				<sprite depth="3" name="edge" sprite="menu_empty3px" color="0,0,0,255" type="sliced" fillcenter="false" globalopacitymod="0" pos="0,0" width="396" height="39" visible="{# length(name) &gt; 0}" />
+				<sprite depth="4" name="icon" width="28" height="28" atlas="{itemiconatlas}" sprite="{itemicon}" pos="78,-18" pivot="center" foregroundlayer="true" />
+				<label depth="5" name="name" pos="188,-18" width="180" height="28" font_size="20" color="[labelColor]" justify="center" pivot="center" text="{name}" />
+				<label depth="5" name="level" pos="319,-18" width="70" height="28" font_size="20" color="[selectedColor]" justify="center" pivot="center" text="{level}" />
+			</rect>
+		</unlocked_by_row>
+	</append>
+
+
+
+	<!-- 9. ITEM ACTION. THE ROW PLATE STAYS FOR CLICKS. ALPHA 8 IS INVISIBLE AND STILL HIT. DEPTH 3 SITS OVER THE COLUMN FILL AND UNDER THE WORDS. -->
+	<remove xpath="/templates/item_action_entry" />
+	<append xpath="/templates">
+		<item_action_entry>
+			<rect height="26" controller="ItemActionEntry" disabled_font_color="[disabledLabelColor]" default_font_color="[labelColor]" default_background_color="0,0,0,8">
+				<sprite depth="3" name="background" sprite="menu_empty" color="0,0,0,8" type="sliced" width="149" height="26" on_press="true" on_hover="true" sound_play_on_hover="[default_hover]" gamepad_selectable="false" />
+				<sprite depth="4" name="Icon" sprite="{actionicon}" size="22,22" color="{statuscolor}" pos="3,-2" foregroundlayer="true" />
+				<label depth="4" name="Name" pos="30,-13" width="80" height="22" text="{actionname}" font_size="22" color="{statuscolor}" effect="shadow" pivot="left" />
+				<gamepad_icon depth="4" name="gamepadIcon" size="22,22" pos="146,-13" pivot="Right" visible="{inspectheld}" />
+				<label depth="4" name="keyboardButton" pos="145,-13" width="36" height="22" text="&lt;W&gt;" font_size="22" color="{statuscolor}" effect="shadow" pivot="right" justify="center" />
+			</rect>
+		</item_action_entry>
+	</append>
+
+
+
+	<!-- 10. RECIPE TRACKER CELL. THE SQUARE, ICON, AND COUNT DRAW ONLY WHEN THAT SLOT HAS AN INGREDIENT. -->
+	<remove xpath="/templates/recipe_ingredient_tracker_entry" />
+	<append xpath="/templates">
+		<recipe_ingredient_tracker_entry>
+			<rect width="72" height="72" controller="RecipeTrackerIngredientEntry">
+				<sprite depth="1" name="slot" sprite="menu_empty3px" color="[darkGrey]" type="sliced" fillcenter="true" pos="0,0" width="72" height="72" visible="{hasingredient}" />
+				<sprite depth="2" name="slotEdge" sprite="menu_empty3px" color="0,0,0,255" type="sliced" fillcenter="false" globalopacitymod="0" pos="0,0" width="72" height="72" visible="{hasingredient}" />
+				<sprite depth="3" atlas="ItemIconAtlas" name="iconTrack" width="36" height="36" pos="36,-26" pivot="center" color="{itemicontint}" sprite="{itemicon}" foregroundlayer="true" visible="{hasingredient}" />
+				<label depth="4" pos="0,-48" width="72" height="20" text="[{ingredientcompletehexcolor}]{itemcount}[-]" font_size="18" justify="center" visible="{hasingredient}" />
+			</rect>
+		</recipe_ingredient_tracker_entry>
+		<category_icon_filter size="30" collider_scale="1">
+			<button name="categoryIcon" controller="CategoryEntry" depth="4" width="${size}" height="${size}" sprite="{categoryicon}" tooltip="{categorydisplayname}" pivot="center" collider_scale="${collider_scale}" globalopacitymod="0" sound="[paging_click]" use_selection_box="false" defaultcolor="[iconColor]" selectedcolor="{% length(filter_text) &gt; 0 ? '255,255,255,255' : '222,206,163,255' }" />
+		</category_icon_filter>
+	</append>
+
+
+
+	<!-- 11. CONTAINER SEARCH. A TEXT FIELD CANNOT HOLD BUTTONS OF ITS OWN. THIS BOX IS THE SEARCH FIELD, THE MAGNIFYING GLASS, AND THE TWO HIDDEN SWITCHES THAT TURN SEARCH OR A CATEGORY ON. -->
+	<append xpath="/templates">
+		<agfContainerSearch depth="5" pos="0,0" width="130" height="32" name="txtFilterText" icon_x="-22" backgroundcolor="0,0,0,255" virtual_keyboard_prompt="vkPromptSearchTerm" clear_button="true" search_field="true" focus_on_open="false" close_group_on_tab="true">
+			<rect name="${name}" depth="${depth}" controller="TextInput" pos="${pos}" width="${width}" height="${height}" value="" active_text_color="[labelColor]" caret_color="[lightestGrey]" selection_color="[white_half_alpha]" character_limit="0" validation="none" backgroundcolor="${backgroundcolor}" virtual_keyboard_prompt="${virtual_keyboard_prompt}" input_enabled="true" visible="true" on_return="submit" search_field="${search_field}" password_field="false" clear_button="${clear_button}" focus_on_open="${focus_on_open}" clear_on_open="false" close_group_on_tab="${close_group_on_tab}" open_vk_on_open="false">
+				<sprite depth="0" name="background" color="${backgroundcolor}" type="sliced" pivot="topleft" width="${width}" />
+				<sprite depth="1" name="border" color="[transparent]" type="sliced" pivot="topleft" width="${width}" fillcenter="false" />
+				<label depth="2" name="text" justify="left" pivot="left" pos="6,-${Round(height/2,0)}" width="${width - 8 - (clear_button ? 6+min(height,36) : 0)}" height="${height-2}" font_size="${height-4}" overflow="ShrinkContent" font_face="ReferenceFont" crispness="Never" effect="none" style="press, select" on_hover="false" use_selection_box="true" />
+				<button name="btnClearInput" depth="2" pos="${width-Round(min(height,36)/2,0)-3},-${Round(height/2,0)}" width="${4+min(height,36)}" height="${min(height,36)-4}" pivot="center" sprite="ui_game_symbol_clear_textfield" hoverscale="1.1" tooltip_key="xuiClearTextInput" visible="{% clearbutton and !txt_empty }" />
+				<sprite depth="40" name="searchIcon" sprite="ui_game_symbol_search" pos="${icon_x},-${Round(height/2,0)}" width="30" height="30" pivot="center" color="255,255,255,255" tooltip_key="xuiInventoryFilterByText" visible="{txt_empty}" />
+				<sprite depth="40" name="searchIconOn" sprite="ui_game_symbol_search" pos="${icon_x},-${Round(height/2,0)}" width="30" height="30" pivot="center" color="222,206,163,255" tooltip_key="xuiInventoryFilterByText" visible="{% !txt_empty }" />
+				<sprite name="btnFilterText" controller="ButtonSelectable" pos="${icon_x},-${Round(height/2,0)}" width="30" height="30" depth="1" pivot="center" on_press="true" on_hover="true" auto_toggle_selected="false" selected="{% !txt_empty }" visible="true" enabled="true" gamepad_selectable="false" snap="false" collider_scale="0" sprite="ui_game_symbol_search" color="0,0,0,0" />
+				<sprite name="btnFilterCategory" controller="ButtonSelectable" pos="${icon_x},-${Round(height/2,0)}" width="30" height="30" depth="1" pivot="center" on_press="true" on_hover="true" auto_toggle_selected="false" selected="{% length(currentcategoryicon) &gt; 0 and currentcategoryicon != 'ui_game_symbol_shopping_cart' }" visible="true" enabled="true" gamepad_selectable="false" snap="false" collider_scale="0" sprite="ui_game_symbol_search" color="0,0,0,0" />
+			</rect>
+		</agfContainerSearch>
+	</append>
+
+
+
+	<!-- 12. SOLID SECTION BORDERS ON THE ROWS THESE SCREENS SHARE. FILLS STAY AS THEY ARE. -->
+	<setattribute xpath="/templates/*[self::recipe_entry or self::ingredient_header or self::ingredient_row or self::unlocked_by_header or self::unlocked_by_row or self::item_stack or self::item_stackAGF or self::dewcollector_stack or self::equipment_stack or self::equipment_stack_sdcs or self::equipment_weather_stack or self::cosmetic_item_stack or self::recipe_stack or self::material_stack or self::shape_stack or self::active_buff_entry or self::waypoint_entry or self::invites_entry or self::players_header or self::players_entry or self::skill_entry or self::quest_entry or self::challenge_entry or self::weather_challenge_entry or self::weather_challenge_entry2 or self::challenge_list_entry or self::weather_challenge_list_entry or self::quest_turnin_entry or self::player_stats_entry]//sprite[@sprite='menu_empty3px' and @color='[black]' and @fillcenter='false']" name="globalopacitymod">0</setattribute>
+	<setattribute xpath="/templates/*[self::recipe_entry or self::ingredient_header or self::ingredient_row or self::unlocked_by_header or self::unlocked_by_row or self::item_stack or self::item_stackAGF or self::dewcollector_stack or self::equipment_stack or self::equipment_stack_sdcs or self::equipment_weather_stack or self::cosmetic_item_stack or self::recipe_stack or self::material_stack or self::shape_stack or self::active_buff_entry or self::waypoint_entry or self::invites_entry or self::players_header or self::players_entry or self::skill_entry or self::quest_entry or self::challenge_entry or self::weather_challenge_entry or self::weather_challenge_entry2 or self::challenge_list_entry or self::weather_challenge_list_entry or self::quest_turnin_entry or self::player_stats_entry]//sprite[@sprite='menu_empty3px' and @color='[black]' and @fillcenter='false']" name="color">0,0,0,255</setattribute>
+
+	<!-- 13. SPAWN LIST ROWS AND TWITCH EFFECT ROWS. -->
+	<setattribute xpath="/templates/*[self::entity_entry or self::gameevent_entry or self::poi_teleport_list_entry or self::twitch_command_entry or self::twitch_vote_entry_one or self::twitch_vote_entry_two or self::twitch_vote_entry or self::twitch_action_entry or self::twitch_voteinfo_entry or self::twitch_action_history_entry or self::twitch_cost_entry or self::twitch_leaderboard_entry]//sprite[(@sprite='menu_empty3px' or @sprite='menu_empty' or @sprite='menu_empty2px') and @color='[black]' and @fillcenter='false']" name="globalopacitymod">0</setattribute>
+	<setattribute xpath="/templates/*[self::entity_entry or self::gameevent_entry or self::poi_teleport_list_entry or self::twitch_command_entry or self::twitch_vote_entry_one or self::twitch_vote_entry_two or self::twitch_vote_entry or self::twitch_action_entry or self::twitch_voteinfo_entry or self::twitch_action_history_entry or self::twitch_cost_entry or self::twitch_leaderboard_entry]//sprite[(@sprite='menu_empty3px' or @sprite='menu_empty' or @sprite='menu_empty2px') and @color='[black]' and @fillcenter='false']" name="color">0,0,0,255</setattribute>
+</AGF-HUDPlus>

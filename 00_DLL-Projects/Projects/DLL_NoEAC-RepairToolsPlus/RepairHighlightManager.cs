@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering;
 
+// Repair Tools Plus highlight manager: shows damaged blocks around the held tool.
 namespace RepairToolsPlus
 {
     public class RepairHighlightManager : MonoBehaviour
@@ -23,6 +25,18 @@ namespace RepairToolsPlus
         private const int VerticalRadius = 5;
         private const float BeamThickness = 0.02f;
         private const float FocusedBeamThickness = 0.045f;
+        private const float FillAlpha = 0.38f;
+
+        private static readonly Color[] TierColors =
+        {
+            new Color(0.55f, 0.02f, 0.02f),
+            new Color(0.70f, 0.08f, 0.05f),
+            new Color(0.72f, 0.22f, 0.02f),
+            new Color(0.72f, 0.38f, 0.02f),
+            new Color(0.68f, 0.52f, 0.05f),
+            new Color(0.42f, 0.55f, 0.08f),
+            new Color(0.10f, 0.48f, 0.16f)
+        };
 
         private float _timeSinceLastScan;
         private bool _isHoldingRepairTool;
@@ -30,19 +44,26 @@ namespace RepairToolsPlus
         private Vector3i _activeWorkingBlock = Vector3i.zero;
 
         private TierWireframeRenderer _rendererFocus;
-        private TierWireframeRenderer _rendererRed;
-        private TierWireframeRenderer _rendererOrange;
-        private TierWireframeRenderer _rendererGold;
+        private TierWireframeRenderer[] _edgeTiers;
+        private TierWireframeRenderer[] _fillTiers;
 
-        private struct ScannedBlock
+        private readonly HashSet<Vector3i> _seenParents = new HashSet<Vector3i>();
+        private readonly Dictionary<Vector3i, int> _occupiedCells = new Dictionary<Vector3i, int>(256);
+        private readonly List<HighlightVolume> _volumes = new List<HighlightVolume>(32);
+        private readonly List<ShapeMark> _shapes = new List<ShapeMark>(64);
+        CommandBuffer _weaponPass;
+        Camera _weaponPassCamera;
+        bool _highlightReady;
+        int _highlightSum;
+        int _highlightMix;
+
+        struct HighlightVolume
         {
-            public Vector3i Pos;
-            public Vector3i Size;
-            public int Tier; // 1=Red, 2=Orange, 3=Gold
+            public Vector3 Center;
+            public Vector3 Size;
+            public Quaternion Rotation;
+            public int Tier;
         }
-
-        private readonly List<ScannedBlock> _scannedBlocks = new List<ScannedBlock>(128);
-        private readonly HashSet<Vector3i> _seenPositions = new HashSet<Vector3i>();
 
         private static readonly Vector3i[] FaceNormals = new Vector3i[]
         {
@@ -63,6 +84,7 @@ namespace RepairToolsPlus
             if (_instance != null) return;
 
             GameObject go = new GameObject("RepairHighlightManager");
+            go.layer = 2;
             DontDestroyOnLoad(go);
             _instance = go.AddComponent<RepairHighlightManager>();
             Log.Out("[RepairToolsPlus] RepairHighlightManager GameObject instantiated.");
@@ -77,16 +99,30 @@ namespace RepairToolsPlus
         private void InitRenderers()
         {
             _rendererFocus = new TierWireframeRenderer();
-            _rendererFocus.Init(transform, "Tier_Focus_Green", new Color(0.15f, 1f, 0.35f, 1f));
+            _rendererFocus.Init(transform, "Tier_Focus_Green", new Color(0.15f, 1f, 0.35f, 1f), dimHidden: true);
 
-            _rendererRed = new TierWireframeRenderer();
-            _rendererRed.Init(transform, "Tier_Crit_Red", new Color(1f, 0.15f, 0.12f, 1f));
+            _edgeTiers = new TierWireframeRenderer[TierColors.Length];
+            _fillTiers = new TierWireframeRenderer[TierColors.Length];
+            for (int i = 0; i < TierColors.Length; i++)
+            {
+                Color rgb = TierColors[i];
+                _edgeTiers[i] = new TierWireframeRenderer();
+                _edgeTiers[i].Init(transform, "Tier_Edge_" + i, new Color(rgb.r, rgb.g, rgb.b, 1f), dimHidden: true);
 
-            _rendererOrange = new TierWireframeRenderer();
-            _rendererOrange.Init(transform, "Tier_Mid_Orange", new Color(1f, 0.5f, 0.05f, 1f));
+                _fillTiers[i] = new TierWireframeRenderer();
+                _fillTiers[i].Init(transform, "Tier_Fill_" + i, new Color(rgb.r, rgb.g, rgb.b, FillAlpha), drawThroughWalls: false, transparentFill: true);
+            }
+        }
 
-            _rendererGold = new TierWireframeRenderer();
-            _rendererGold.Init(transform, "Tier_High_Gold", new Color(1f, 0.85f, 0.1f, 1f));
+        static int TierForRemaining(int pct)
+        {
+            if (pct < 15) return 0;
+            if (pct < 30) return 1;
+            if (pct < 45) return 2;
+            if (pct < 60) return 3;
+            if (pct < 75) return 4;
+            if (pct < 90) return 5;
+            return 6;
         }
 
         public void OnHoldingUpdate(EntityPlayerLocal player, ItemActionData actionData)
@@ -97,9 +133,9 @@ namespace RepairToolsPlus
             bool isSecondaryHeld = player.playerInput != null && player.playerInput.Secondary.IsPressed;
             bool isUseStarted = (actionData as ItemActionRepair.InventoryDataRepair)?.bUseStarted == true;
 
+            Vector3i target = RepairTargetFinder.GetBestTarget(player);
             if (isSecondaryHeld || isUseStarted)
             {
-                Vector3i target = RepairTargetFinder.GetBestTarget(player);
                 SetActivelyWorking(true, target);
             }
             else
@@ -116,6 +152,7 @@ namespace RepairToolsPlus
 
         public void OnStopHolding(EntityPlayerLocal player)
         {
+            RepairTargetFinder.ClearCurrentTarget();
             SetHoldingState(false);
             SetActivelyWorking(false, Vector3i.zero);
         }
@@ -125,6 +162,7 @@ namespace RepairToolsPlus
             EntityPlayerLocal player = GameManager.Instance?.World?.GetPrimaryPlayer();
             if (player == null || !RepairToolsRadialManager.IsHoldingRepairTool(player))
             {
+                RepairTargetFinder.ClearCurrentTarget();
                 SetHoldingState(false);
                 SetActivelyWorking(false, Vector3i.zero);
             }
@@ -162,6 +200,8 @@ namespace RepairToolsPlus
                 return;
             }
 
+            KeepWeaponInFront(player);
+
             _timeSinceLastScan += Time.deltaTime;
             if (_timeSinceLastScan >= ScanInterval)
             {
@@ -174,8 +214,10 @@ namespace RepairToolsPlus
 
         private void ScanBlocks(EntityPlayerLocal player)
         {
-            _scannedBlocks.Clear();
-            _seenPositions.Clear();
+            _seenParents.Clear();
+            _occupiedCells.Clear();
+            _volumes.Clear();
+            _shapes.Clear();
 
             World world = GameManager.Instance.World;
             if (world == null) return;
@@ -196,37 +238,43 @@ namespace RepairToolsPlus
                     {
                         Vector3i pos = new Vector3i(x, y, z);
                         BlockValue bv = world.GetBlock(pos);
-                        if (bv.isair) continue;
+                        if (bv.isair || bv.Block == null) continue;
+                        if (!TryGetParentBlock(world, pos, bv, out Vector3i parentPos, out BlockValue parentBv)) continue;
+                        if (!_seenParents.Add(parentPos)) continue;
 
-                        Block block = bv.Block;
-                        if (block == null) continue;
+                        Block block = parentBv.Block;
+                        if (block == null || parentBv.damage <= 0 || block.MaxDamage <= 0) continue;
 
-                        // Filter check: All vs Blocks Only vs Terrain Only
-                        bool isTerrain = block.shape.IsTerrain();
-                        if (RepairToolsSettings.CurrentFilter == DamageFilterMode.BlocksOnly && isTerrain) continue;
-                        if (RepairToolsSettings.CurrentFilter == DamageFilterMode.TerrainOnly && !isTerrain) continue;
-
-                        Vector3i rootPos = pos;
-                        Vector3i size = Vector3i.one;
-                        if (bv.ischild && block.multiBlockPos != null)
+                        int pct = Mathf.Clamp(Mathf.RoundToInt((1f - (float)parentBv.damage / block.MaxDamage) * 100f), 0, 99);
+                        int tier = TierForRemaining(pct);
+                        if (RepairShapeHighlight.IsModel(block))
                         {
-                            rootPos = block.multiBlockPos.GetParentPos(pos, bv);
-                            bv = world.GetBlock(rootPos);
-                            block = bv.Block;
+                            _shapes.Add(new ShapeMark
+                            {
+                                Pos = parentPos,
+                                Bv = parentBv,
+                                Tier = tier,
+                                Model = true,
+                                Filters = RepairShapeHighlight.FindFilters(world, parentPos, parentBv)
+                            });
                         }
-                        else if (block.isMultiBlock && block.multiBlockPos != null)
+                        else if (RepairShapeHighlight.IsCustomShape(block))
                         {
-                            size = block.multiBlockPos.dim;
+                            _shapes.Add(new ShapeMark
+                            {
+                                Pos = parentPos,
+                                Bv = parentBv,
+                                Tier = tier,
+                                Model = false
+                            });
                         }
-
-                        if (!_seenPositions.Add(rootPos)) continue;
-
-                        // Ambient wireframe grid: damage > 0
-                        if (bv.damage > 0 && block != null && block.MaxDamage > 0)
+                        else if (block.isOversized)
                         {
-                            int pct = Mathf.Clamp(Mathf.RoundToInt((1f - (float)bv.damage / block.MaxDamage) * 100f), 0, 99);
-                            int tier = (pct < 40) ? 1 : (pct < 75) ? 2 : 3;
-                            _scannedBlocks.Add(new ScannedBlock { Pos = rootPos, Size = size, Tier = tier });
+                            AddOversizedVolume(parentPos, parentBv, tier);
+                        }
+                        else
+                        {
+                            AddOccupiedCells(parentPos, parentBv, tier);
                         }
                     }
                 }
@@ -235,79 +283,137 @@ namespace RepairToolsPlus
 
         private void RebuildMergedGrid(EntityPlayerLocal player)
         {
+            Camera camera = player.playerCamera != null ? player.playerCamera : Camera.main;
+            Vector3 originPos = Origin.position;
+            Vector3i focusPos = FocusBlock(player);
+            int sum;
+            int mix;
+            HighlightSignature(originPos, focusPos, out sum, out mix);
+            if (!_highlightReady || sum != _highlightSum || mix != _highlightMix)
+            {
+                _highlightReady = true;
+                _highlightSum = sum;
+                _highlightMix = mix;
+                BuildHighlightMeshes(originPos, focusPos);
+            }
+
+            RepairShapeHighlight.DrawModels(_shapes, _fillTiers, camera);
+        }
+
+        void BuildHighlightMeshes(Vector3 originPos, Vector3i focusPos)
+        {
             _edgeCount.Clear();
             _edgeTier.Clear();
 
-            // 1. Populate all 1-unit edge segments of damaged blocks
-            for (int i = 0; i < _scannedBlocks.Count; i++)
+            foreach (KeyValuePair<Vector3i, int> cell in _occupiedCells)
             {
-                ScannedBlock b = _scannedBlocks[i];
-                AddBlockUnitEdgesToMap(b.Pos, b.Size, b.Tier);
+                AddBlockUnitEdgesToMap(cell.Key, Vector3i.one, cell.Value);
             }
 
-            Vector3 originPos = Origin.position;
-
-            _rendererRed.BeginFrame();
-            _rendererOrange.BeginFrame();
-            _rendererGold.BeginFrame();
+            for (int i = 0; i < _edgeTiers.Length; i++)
+            {
+                _edgeTiers[i].BeginFrame();
+                _fillTiers[i].BeginFrame();
+            }
             _rendererFocus.BeginFrame();
 
-            // 2. Draw damaged blocks' exterior boundary edges:
-            // "if anything shares an edge, that edge should not be shown."
-            foreach (KeyValuePair<GridEdge, int> kvp in _edgeCount)
+            foreach (KeyValuePair<Vector3i, int> cell in _occupiedCells)
             {
-                GridEdge edge = kvp.Key;
-                int count = kvp.Value;
-
-                // Shared edge check: if count > 1, 2 or more blocks share this edge -> DO NOT SHOW IT!
-                if (count > 1) continue;
-
-                int tier = _edgeTier[edge];
-                switch (tier)
+                for (int i = 0; i < FaceNormals.Length; i++)
                 {
-                    case 1:
-                        _rendererRed.AddBeam(edge, BeamThickness, originPos);
-                        break;
-                    case 2:
-                        _rendererOrange.AddBeam(edge, BeamThickness, originPos);
-                        break;
-                    case 3:
-                        _rendererGold.AddBeam(edge, BeamThickness, originPos);
-                        break;
-                }
-            }
+                    Vector3i n = FaceNormals[i];
+                    if (_occupiedCells.ContainsKey(cell.Key + n)) continue;
 
-            // 3. Actively worked-on block: ONLY shown while holding down the tool button to repair/upgrade
-            // AND ONLY when the block is NOT viewable by the player (e.g. deep inside the wall or occluded)
-            if (_isActivelyWorking && _activeWorkingBlock != Vector3i.zero && !IsBlockViewable(player, _activeWorkingBlock))
-            {
-                World world = GameManager.Instance?.World;
-                if (world != null)
-                {
-                    BlockValue focusedBv = world.GetBlock(_activeWorkingBlock);
-                    if (!focusedBv.isair && focusedBv.Block != null)
+                    int tier = cell.Value;
+                    if (tier >= 0 && tier < _fillTiers.Length)
                     {
-                        Vector3i size = Vector3i.one;
-                        Vector3i root = _activeWorkingBlock;
-                        if (focusedBv.ischild && focusedBv.Block.multiBlockPos != null)
-                        {
-                            root = focusedBv.Block.multiBlockPos.GetParentPos(_activeWorkingBlock, focusedBv);
-                            focusedBv = world.GetBlock(root);
-                        }
-                        if (focusedBv.Block != null && focusedBv.Block.isMultiBlock && focusedBv.Block.multiBlockPos != null)
-                        {
-                            size = focusedBv.Block.multiBlockPos.dim;
-                        }
-
-                        AddActiveTargetEdges(root, size, originPos);
+                        _fillTiers[tier].AddFace(cell.Key, n, originPos);
                     }
                 }
             }
 
-            _rendererRed.EndFrame();
-            _rendererOrange.EndFrame();
-            _rendererGold.EndFrame();
+            RepairShapeHighlight.Draw(_shapes, originPos, _edgeTiers, _fillTiers, _rendererFocus, focusPos, null);
+
+            for (int i = 0; i < _volumes.Count; i++)
+            {
+                HighlightVolume volume = _volumes[i];
+                if (volume.Tier < 0 || volume.Tier >= _edgeTiers.Length) continue;
+                _edgeTiers[volume.Tier].AddOrientedBoxEdges(volume.Center, volume.Size, volume.Rotation, originPos, BeamThickness);
+                _fillTiers[volume.Tier].AddOrientedBoxFaces(volume.Center, volume.Size, volume.Rotation, originPos);
+            }
+
+            if (focusPos != Vector3i.zero)
+            {
+                World world = GameManager.Instance?.World;
+                if (world != null)
+                {
+                    BlockValue parentBv = world.GetBlock(focusPos);
+                    if (TryGetOversizedVolume(focusPos, parentBv, out Vector3 center, out Vector3 volSize, out Quaternion rotation))
+                    {
+                        _rendererFocus.AddOrientedBoxEdges(center, volSize, rotation, originPos, FocusedBeamThickness);
+                    }
+                    else if (TryGetWorldBounds(focusPos, parentBv, out Vector3i min, out Vector3i size))
+                    {
+                        AddActiveTargetEdges(min, size, originPos);
+                    }
+                }
+            }
+
+            for (int i = 0; i < _edgeTiers.Length; i++)
+            {
+                _edgeTiers[i].EndFrame();
+                _fillTiers[i].EndFrame();
+            }
             _rendererFocus.EndFrame();
+        }
+
+        Vector3i FocusBlock(EntityPlayerLocal player)
+        {
+            if (!_isActivelyWorking || _activeWorkingBlock == Vector3i.zero || IsBlockViewable(player, _activeWorkingBlock))
+            {
+                return Vector3i.zero;
+            }
+
+            World world = GameManager.Instance?.World;
+            if (world == null) return Vector3i.zero;
+            BlockValue focusedBv = world.GetBlock(_activeWorkingBlock);
+            if (!TryGetParentBlock(world, _activeWorkingBlock, focusedBv, out Vector3i parentPos, out _))
+            {
+                return Vector3i.zero;
+            }
+            return parentPos;
+        }
+
+        void HighlightSignature(Vector3 origin, Vector3i focus, out int sum, out int mix)
+        {
+            unchecked
+            {
+                int total = _occupiedCells.Count * 17 + _shapes.Count * 31 + _volumes.Count * 13 + focus.GetHashCode();
+                int folded = origin.GetHashCode() ^ focus.GetHashCode();
+                foreach (KeyValuePair<Vector3i, int> cell in _occupiedCells)
+                {
+                    int hash = cell.Key.x * 73856093 ^ cell.Key.y * 19349663 ^ cell.Key.z * 83492791 ^ (cell.Value * 97);
+                    total += hash;
+                    folded ^= hash;
+                }
+                for (int i = 0; i < _shapes.Count; i++)
+                {
+                    ShapeMark mark = _shapes[i];
+                    int hash = mark.Pos.x * 73856093 ^ mark.Pos.y * 19349663 ^ mark.Pos.z * 83492791 ^ (mark.Tier * 17) ^ mark.Bv.type ^ (mark.Bv.damage * 131);
+                    if (mark.Model) hash ^= 0x51ED;
+                    total += hash;
+                    folded ^= hash;
+                }
+                for (int i = 0; i < _volumes.Count; i++)
+                {
+                    HighlightVolume volume = _volumes[i];
+                    int hash = volume.Center.GetHashCode() ^ volume.Size.GetHashCode() ^ volume.Rotation.GetHashCode() ^ volume.Tier;
+                    total += hash;
+                    folded ^= hash;
+                }
+                sum = total;
+                mix = folded;
+            }
         }
 
         public static bool IsBlockViewable(EntityPlayerLocal player, Vector3i targetBlock)
@@ -476,49 +582,197 @@ namespace RepairToolsPlus
 
         private void AddActiveTargetEdges(Vector3i pos, Vector3i size, Vector3 originPos)
         {
-            int minX = pos.x;
-            int maxX = pos.x + size.x;
-            int minY = pos.y;
-            int maxY = pos.y + size.y;
-            int minZ = pos.z;
-            int maxZ = pos.z + size.z;
+            Vector3 center = new Vector3(pos.x + size.x * 0.5f, pos.y + size.y * 0.5f, pos.z + size.z * 0.5f);
+            Vector3 box = new Vector3(size.x, size.y, size.z);
+            _rendererFocus.AddOrientedBoxEdges(center, box, Quaternion.identity, originPos, FocusedBeamThickness);
+        }
 
-            // 4 edges parallel to X
-            _rendererFocus.AddBeam(new GridEdge(new Vector3i(minX, minY, minZ), new Vector3i(maxX, minY, minZ)), FocusedBeamThickness, originPos);
-            _rendererFocus.AddBeam(new GridEdge(new Vector3i(minX, maxY, minZ), new Vector3i(maxX, maxY, minZ)), FocusedBeamThickness, originPos);
-            _rendererFocus.AddBeam(new GridEdge(new Vector3i(minX, minY, maxZ), new Vector3i(maxX, minY, maxZ)), FocusedBeamThickness, originPos);
-            _rendererFocus.AddBeam(new GridEdge(new Vector3i(minX, maxY, maxZ), new Vector3i(maxX, maxY, maxZ)), FocusedBeamThickness, originPos);
+        void KeepWeaponInFront(EntityPlayerLocal player)
+        {
+            Camera cam = player.playerCamera != null ? player.playerCamera : Camera.main;
+            if (cam == null) return;
+            if (_weaponPass == null)
+            {
+                _weaponPass = new CommandBuffer { name = "RepairToolsPlus.WeaponInFront" };
+            }
+            if (_weaponPassCamera != cam)
+            {
+                if (_weaponPassCamera != null)
+                {
+                    _weaponPassCamera.RemoveCommandBuffer(CameraEvent.AfterForwardAlpha, _weaponPass);
+                }
+                cam.AddCommandBuffer(CameraEvent.AfterForwardAlpha, _weaponPass);
+                _weaponPassCamera = cam;
+            }
 
-            // 4 edges parallel to Y
-            _rendererFocus.AddBeam(new GridEdge(new Vector3i(minX, minY, minZ), new Vector3i(minX, maxY, minZ)), FocusedBeamThickness, originPos);
-            _rendererFocus.AddBeam(new GridEdge(new Vector3i(maxX, minY, minZ), new Vector3i(maxX, maxY, minZ)), FocusedBeamThickness, originPos);
-            _rendererFocus.AddBeam(new GridEdge(new Vector3i(minX, minY, maxZ), new Vector3i(minX, maxY, maxZ)), FocusedBeamThickness, originPos);
-            _rendererFocus.AddBeam(new GridEdge(new Vector3i(maxX, minY, maxZ), new Vector3i(maxX, maxY, maxZ)), FocusedBeamThickness, originPos);
+            _weaponPass.Clear();
+            Transform held = player.inventory != null ? player.inventory.GetHoldingItemTransform() : null;
+            if (held == null) return;
+            Renderer[] renderers = held.GetComponentsInChildren<Renderer>(false);
+            for (int i = 0; i < renderers.Length; i++)
+            {
+                Renderer renderer = renderers[i];
+                if (!renderer.enabled) continue;
+                if (!(renderer is MeshRenderer) && !(renderer is SkinnedMeshRenderer)) continue;
+                Material[] mats = renderer.sharedMaterials;
+                for (int s = 0; s < mats.Length; s++)
+                {
+                    if (mats[s] == null) continue;
+                    _weaponPass.DrawRenderer(renderer, mats[s], s, -1);
+                }
+            }
+        }
 
-            // 4 edges parallel to Z
-            _rendererFocus.AddBeam(new GridEdge(new Vector3i(minX, minY, minZ), new Vector3i(minX, minY, maxZ)), FocusedBeamThickness, originPos);
-            _rendererFocus.AddBeam(new GridEdge(new Vector3i(maxX, minY, minZ), new Vector3i(maxX, minY, maxZ)), FocusedBeamThickness, originPos);
-            _rendererFocus.AddBeam(new GridEdge(new Vector3i(minX, maxY, minZ), new Vector3i(minX, maxY, maxZ)), FocusedBeamThickness, originPos);
-            _rendererFocus.AddBeam(new GridEdge(new Vector3i(maxX, maxY, minZ), new Vector3i(maxX, maxY, maxZ)), FocusedBeamThickness, originPos);
+        void ReleaseWeaponPass()
+        {
+            if (_weaponPass == null) return;
+            _weaponPass.Clear();
+            if (_weaponPassCamera != null)
+            {
+                _weaponPassCamera.RemoveCommandBuffer(CameraEvent.AfterForwardAlpha, _weaponPass);
+                _weaponPassCamera = null;
+            }
         }
 
         public void ClearVisuals()
         {
-            _scannedBlocks.Clear();
-            _seenPositions.Clear();
+            ReleaseWeaponPass();
+            _seenParents.Clear();
+            _occupiedCells.Clear();
+            _volumes.Clear();
+            _shapes.Clear();
             _edgeCount.Clear();
             _edgeTier.Clear();
             _activeWorkingBlock = Vector3i.zero;
+            _highlightReady = false;
 
             _rendererFocus?.Hide();
-            _rendererRed?.Hide();
-            _rendererOrange?.Hide();
-            _rendererGold?.Hide();
+            if (_edgeTiers != null)
+            {
+                for (int i = 0; i < _edgeTiers.Length; i++)
+                {
+                    _edgeTiers[i]?.Hide();
+                    _fillTiers[i]?.Hide();
+                }
+            }
+        }
+
+        void AddOversizedVolume(Vector3i parentPos, BlockValue parentBv, int tier)
+        {
+            if (!TryGetOversizedVolume(parentPos, parentBv, out Vector3 center, out Vector3 size, out Quaternion rotation)) return;
+            _volumes.Add(new HighlightVolume
+            {
+                Center = center,
+                Size = size,
+                Rotation = rotation,
+                Tier = tier
+            });
+        }
+
+        static bool TryGetOversizedVolume(Vector3i parentPos, BlockValue parentBv, out Vector3 center, out Vector3 size, out Quaternion rotation)
+        {
+            center = Vector3.zero;
+            size = Vector3.zero;
+            rotation = Quaternion.identity;
+            Block block = parentBv.Block;
+            if (block == null || !block.isOversized) return false;
+            if (block.oversizedBounds.size.sqrMagnitude < 0.01f) return false;
+
+            Bounds bounds = block.oversizedBounds;
+            rotation = block.shape != null ? block.shape.GetRotation(parentBv) : Quaternion.identity;
+            center = World.blockToTransformPos(parentPos) + new Vector3(0f, 0.5f, 0f);
+            if (bounds.center != Vector3.zero)
+            {
+                center += rotation * bounds.center;
+            }
+            size = bounds.size;
+            return true;
+        }
+
+        static bool TryGetParentBlock(World world, Vector3i pos, BlockValue bv, out Vector3i parentPos, out BlockValue parentBv)
+        {
+            parentPos = pos;
+            parentBv = bv;
+            if (world == null || bv.isair || bv.Block == null) return false;
+
+            if (bv.ischild && bv.Block.multiBlockPos != null)
+            {
+                parentPos = bv.Block.multiBlockPos.GetParentPos(pos, bv);
+                parentBv = world.GetBlock(parentPos);
+                if (parentBv.isair || parentBv.Block == null) return false;
+            }
+
+            return true;
+        }
+
+        static bool TryGetWorldBounds(Vector3i parentPos, BlockValue parentBv, out Vector3i min, out Vector3i size)
+        {
+            min = parentPos;
+            size = Vector3i.one;
+            if (parentBv.isair || parentBv.Block == null) return false;
+
+            Block.MultiBlockArray mb = parentBv.Block.multiBlockPos;
+            if (!parentBv.Block.isMultiBlock || mb == null || mb.Length <= 0) return true;
+
+            int minX = 0;
+            int minY = 0;
+            int minZ = 0;
+            int maxX = 0;
+            int maxY = 0;
+            int maxZ = 0;
+            for (int i = 0; i < mb.Length; i++)
+            {
+                Vector3i off = mb.Get(i, parentBv.type, parentBv.rotation);
+                if (off.x < minX) minX = off.x;
+                if (off.y < minY) minY = off.y;
+                if (off.z < minZ) minZ = off.z;
+                if (off.x > maxX) maxX = off.x;
+                if (off.y > maxY) maxY = off.y;
+                if (off.z > maxZ) maxZ = off.z;
+            }
+
+            min = new Vector3i(parentPos.x + minX, parentPos.y + minY, parentPos.z + minZ);
+            size = new Vector3i(maxX - minX + 1, maxY - minY + 1, maxZ - minZ + 1);
+            return true;
+        }
+
+        void AddOccupiedCells(Vector3i parentPos, BlockValue parentBv, int tier)
+        {
+            AddOccupiedCell(parentPos, tier);
+            Block.MultiBlockArray mb = parentBv.Block?.multiBlockPos;
+            if (parentBv.Block == null || !parentBv.Block.isMultiBlock || mb == null) return;
+
+            for (int i = 0; i < mb.Length; i++)
+            {
+                Vector3i off = mb.Get(i, parentBv.type, parentBv.rotation);
+                if (off == Vector3i.zero) continue;
+                AddOccupiedCell(parentPos + off, tier);
+            }
+        }
+
+        void AddOccupiedCell(Vector3i pos, int tier)
+        {
+            if (_occupiedCells.TryGetValue(pos, out int existing))
+            {
+                if (tier < existing)
+                {
+                    _occupiedCells[pos] = tier;
+                }
+            }
+            else
+            {
+                _occupiedCells[pos] = tier;
+            }
         }
 
         private void OnDestroy()
         {
             ClearVisuals();
+            if (_weaponPass != null)
+            {
+                _weaponPass.Release();
+                _weaponPass = null;
+            }
         }
     }
 }

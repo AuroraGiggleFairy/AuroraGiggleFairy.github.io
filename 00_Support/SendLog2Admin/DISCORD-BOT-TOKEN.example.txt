@@ -1,0 +1,3 @@
+﻿Paste your Discord bot token on one line in DISCORD-BOT-TOKEN.txt (this file is only an example).
+Use the same bot that can already see your server, and turn on Message Content Intent.
+Do not put the token in the game mod folder.

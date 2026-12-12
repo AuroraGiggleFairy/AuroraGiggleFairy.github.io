@@ -50,21 +50,21 @@ namespace ExpandedInteractionPrompts
 
             switch (mode)
             {
-                case "full":
+                case "details":
                     PromptHudMode.Set(PromptHudMode.Full);
-                    Whisper(senderEntityId, Ok("Interaction Prompts = FULL"));
+                    Whisper(senderEntityId, Ok("Interaction Prompts = DETAILS"));
                     break;
-                case "partial":
+                case "background":
                     PromptHudMode.Set(PromptHudMode.Partial);
-                    Whisper(senderEntityId, Ok("Interaction Prompts = PARTIAL"));
+                    Whisper(senderEntityId, Ok("Interaction Prompts = BACKGROUND"));
                     break;
-                case "off":
+                case "vanilla":
                     PromptHudMode.Set(PromptHudMode.Off);
-                    Whisper(senderEntityId, Ok("Interaction Prompts = OFF"));
+                    Whisper(senderEntityId, Ok("Interaction Prompts = VANILLA"));
                     break;
                 default:
                     Whisper(senderEntityId, Ok("Interaction Prompts = " + PromptHudMode.Name(PromptHudMode.Current).ToUpperInvariant()));
-                    Whisper(senderEntityId, Opt("Options: /agfep full, partial, off"));
+                    Whisper(senderEntityId, Opt("Options: /agfep vanilla, background, details"));
                     break;
             }
 

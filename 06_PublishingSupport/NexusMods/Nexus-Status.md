@@ -1,88 +1,118 @@
 # Nexus Status Report
 
-Generated: 10-12-2026 11:56 AM
+Generated: 12-11-2026 1:59 PM
 
 ## Summary
 
-- Total: **73**
-- Needs Update: **3**
-- Matches: **68**
-- First Upload Needed: **2**
+- Total: **103**
+- Needs Update: **71**
+- Matches: **0**
+- First Upload Needed: **32**
 
 ## Status
 
 | Mod | Local | Nexus | Status |
 |---|---|---|---|
-| `AGF-V3-SERVER-AnimalTrackerAlwaysOn` | 1.0.1 | 1.0.2 | Needs Update |
-| `AGF-V3-SERVER-LootTimerHolds` | 1.0.1 | 4.0.2 | Needs Update |
-| `AGF-V3-SERVER-SortingCart` | 2.1.1 | 4.0.2 | Needs Update |
-| `AGF-V3-ADMIN-Fix4PerkPageReset` | 1.0.1 | 1.0.1 | Matches |
-| `AGF-V3-BOTH-CosmeticLockIcon` | 3.1.3 | 3.1.3 | Matches |
-| `AGF-V3-BOTH-GyroFlightModes` | 1.0.2 | 1.0.2 | Matches |
-| `AGF-V3-BOTH-PartyGroupPlus` | 1.2.2 | 1.2.2 | Matches |
-| `AGF-V3-BOTH-Toolbelt12Slots` | 2.3.1 | 2.3.1 | Matches |
-| `AGF-V3-CLIENT-AudioOptionsPlus` | 2.1.1 | 2.1.1 | Matches |
-| `AGF-V3-CLIENT-AutoRun` | 2.2.1 | 2.2.1 | Matches |
-| `AGF-V3-CLIENT-EnhancedAGF` | 5.0.1 | 5.0.1 | Matches |
-| `AGF-V3-CLIENT-HideDLCCosmetics` | 1.1.1 | 1.1.1 | Matches |
-| `AGF-V3-CLIENT-MapPlus` | 1.1.3 | 1.1.3 | Matches |
-| `AGF-V3-CLIENT-OpenAllButton` | 2.0.2 | 2.0.2 | Matches |
-| `AGF-V3-CLIENT-SmeltTimerOption` | 1.1.1 | 1.1.1 | Matches |
-| `AGF-V3-SERVER-1HUDPlus` | 6.6.2 | 6.6.2 | Matches |
-| `AGF-V3-SERVER-2BMCounter` | 4.0.3 | 4.0.3 | Matches |
-| `AGF-V3-SERVER-2PurpleBook` | 3.3.0 | 3.3.0 | Matches |
-| `AGF-V3-SERVER-2RemoveEnteringPopUp` | 2.1.2 | 2.1.2 | Matches |
-| `AGF-V3-SERVER-2ShowStabilityOption` | 1.0.0 | 1.0.0 | Matches |
-| `AGF-V3-SERVER-2VisualEntityTracker` | 1.1.2 | 1.1.2 | Matches |
-| `AGF-V3-SERVER-2Weekday` | 3.1.4 | 3.1.4 | Matches |
-| `AGF-V3-SERVER-3VisualEntityTrackerAddon` | 1.0.2 | 1.0.2 | Matches |
-| `AGF-V3-SERVER-AdminModdingSupport` | 2.0.1 | 2.0.1 | Matches |
-| `AGF-V3-SERVER-AlternativeRecipes` | 2.0.1 | 2.0.1 | Matches |
-| `AGF-V3-SERVER-AmmoDisassembly` | 2.0.2 | 2.0.2 | Matches |
-| `AGF-V3-SERVER-ArcheryFeathersChange` | 2.0.1 | 2.0.1 | Matches |
-| `AGF-V3-SERVER-AutomobilesRespawn` | 4.1.2 | 4.1.2 | Matches |
-| `AGF-V3-SERVER-BedrollPlus` | 2.1.2 | 2.1.2 | Matches |
-| `AGF-V3-SERVER-BetterEggChance` | 3.1.2 | 3.1.2 | Matches |
-| `AGF-V3-SERVER-BreakItGetIt` | 2.2.1 | 2.2.1 | Matches |
-| `AGF-V3-SERVER-CraftSewingKits` | 2.1.2 | 2.1.2 | Matches |
-| `AGF-V3-SERVER-CraftStackEngBattCells` | 4.0.2 | 4.0.2 | Matches |
-| `AGF-V3-SERVER-CraftVitamins` | 2.1.4 | 2.1.4 | Matches |
-| `AGF-V3-SERVER-DoorsPlus` | 4.0.2 | 4.0.2 | Matches |
-| `AGF-V3-SERVER-DrinkableAcid` | 3.0.2 | 3.0.2 | Matches |
-| `AGF-V3-SERVER-DyesPlus` | 4.1.1 | 4.1.1 | Matches |
-| `AGF-V3-SERVER-FloraHarvester` | 3.0.4 | 3.0.4 | Matches |
-| `AGF-V3-SERVER-FuelAutoShutOff` | 1.1.1 | 1.1.1 | Matches |
-| `AGF-V3-SERVER-FuelBurnPlus` | 3.1.3 | 3.1.3 | Matches |
-| `AGF-V3-SERVER-GlobalStormTracker` | 2.1.3 | 2.1.3 | Matches |
-| `AGF-V3-SERVER-HonkOpensYourDoors` | 1.0.2 | 1.0.2 | Matches |
-| `AGF-V3-SERVER-LargerStorageOption` | 1.2.1 | 1.2.1 | Matches |
-| `AGF-V3-SERVER-MasterTool` | 7.1.4 | 7.1.4 | Matches |
-| `AGF-V3-SERVER-MaxLevel500` | 3.1.2 | 3.1.2 | Matches |
-| `AGF-V3-SERVER-MiningPlus` | 2.0.2 | 2.0.2 | Matches |
-| `AGF-V3-SERVER-Mod988` | 3.0.1 | 3.0.1 | Matches |
-| `AGF-V3-SERVER-ModSlotsPlus` | 4.1.3 | 4.1.3 | Matches |
-| `AGF-V3-SERVER-POISwitchesUnlockDoors` | 1.0.0 | 1.0.0 | Matches |
-| `AGF-V3-SERVER-PaintbrushPlus` | 3.0.1 | 3.0.1 | Matches |
-| `AGF-V3-SERVER-PickupLanternsPlus` | 3.1.2 | 3.1.2 | Matches |
-| `AGF-V3-SERVER-PlayerResetQuests` | 3.1.2 | 3.1.2 | Matches |
-| `AGF-V3-SERVER-RebundleBundles` | 2.1.3 | 2.1.3 | Matches |
-| `AGF-V3-SERVER-RecipeRottingFlesh` | 2.0.1 | 2.0.1 | Matches |
-| `AGF-V3-SERVER-RestorePowerAnyTime` | 2.1.2 | 2.1.2 | Matches |
-| `AGF-V3-SERVER-ScrapBatts4Acid` | 2.1.2 | 2.1.2 | Matches |
-| `AGF-V3-SERVER-ScrapEquipmentFaster` | 2.1.2 | 2.1.2 | Matches |
-| `AGF-V3-SERVER-ScreamerAlert` | 2.3.5 | 2.3.5 | Matches |
-| `AGF-V3-SERVER-SimplifiedStacks` | 2.1.3 | 2.1.3 | Matches |
-| `AGF-V3-SERVER-SmallerInteractionPrompt` | 2.0.1 | 2.0.1 | Matches |
-| `AGF-V3-SERVER-SmeltingPlus` | 3.0.2 | 3.0.2 | Matches |
-| `AGF-V3-SERVER-StayLongerAnimalCorpse` | 3.1.2 | 3.1.2 | Matches |
-| `AGF-V3-SERVER-StayLongerPlayerBackpack` | 3.1.2 | 3.1.2 | Matches |
-| `AGF-V3-SERVER-TacticalRiflePlus` | 3.0.1 | 3.0.1 | Matches |
-| `AGF-V3-SERVER-TinyBuffsPopUp` | 2.0.1 | 2.0.1 | Matches |
-| `AGF-V3-SERVER-VehiclePerformance` | 2.1.2 | 2.1.2 | Matches |
-| `AGF-V3-SERVER-VehicleStoragePlus` | 3.1.2 | 3.1.2 | Matches |
-| `AGF-V3-SERVER-VehiclesExtraSeating` | 2.1.2 | 2.1.2 | Matches |
-| `AGF-V3-SERVER-ZombieCorpseLeaveQuicker` | 3.1.2 | 3.1.2 | Matches |
-| `zzzAGF-V3-CLIENT-LawnTractorV3Fix` | 1.0.1 | 1.0.1 | Matches |
-| `zzzAGF-V3-SERVER-LootStaysOnEmpty` | 1.0.5 | 1.0.5 | Matches |
-| `AGF-V3-ADMIN-Fix4DestroyBiomeBadge` | 2.1.1 | - | First Upload Needed |
-| `zzzAGF-V3-SERVER-HelpfulRenames` | 3.0.2 | - | First Upload Needed |
+| `AGF-V3-ADMIN-Fix4PerkPageReset` | 1.0.2 | 1.0.1 | Needs Update |
+| `AGF-V3-BOTH-CosmeticLockIcon` | 3.2.0 | 3.1.3 | Needs Update |
+| `AGF-V3-BOTH-GyroFlightModes` | 1.0.3 | 1.0.2 | Needs Update |
+| `AGF-V3-BOTH-PartyGroupPlus` | 1.2.6 | 1.2.2 | Needs Update |
+| `AGF-V3-BOTH-Toolbelt12Slots` | 2.3.2 | 2.3.1 | Needs Update |
+| `AGF-V3-CLIENT-AudioOptionsPlus` | 2.1.2 | 2.1.1 | Needs Update |
+| `AGF-V3-CLIENT-AutoRun` | 2.2.2 | 2.2.1 | Needs Update |
+| `AGF-V3-CLIENT-EnhancedAGF` | 6.0.0 | 5.0.1 | Needs Update |
+| `AGF-V3-CLIENT-HideDLCCosmetics` | 1.2.1 | 1.1.1 | Needs Update |
+| `AGF-V3-CLIENT-MapPlus` | 1.1.4 | 1.1.3 | Needs Update |
+| `AGF-V3-CLIENT-OpenAllButton` | 2.0.3 | 2.0.2 | Needs Update |
+| `AGF-V3-CLIENT-SmeltTimerOption` | 1.1.2 | 1.1.1 | Needs Update |
+| `AGF-V3-SERVER-1HUDPlus` | 7.0.0 | 6.6.2 | Needs Update |
+| `AGF-V3-SERVER-2BMCounter` | 4.0.6 | 4.0.3 | Needs Update |
+| `AGF-V3-SERVER-2PurpleBook` | 3.3.2 | 3.3.0 | Needs Update |
+| `AGF-V3-SERVER-2RemoveEnteringPopUp` | 2.1.3 | 2.1.2 | Needs Update |
+| `AGF-V3-SERVER-2ShowStabilityOption` | 1.0.1 | 1.0.0 | Needs Update |
+| `AGF-V3-SERVER-2VisualEntityTracker` | 1.2.1 | 1.1.2 | Needs Update |
+| `AGF-V3-SERVER-2Weekday` | 3.1.5 | 3.1.4 | Needs Update |
+| `AGF-V3-SERVER-3VisualEntityTrackerAddon` | 1.0.3 | 1.0.2 | Needs Update |
+| `AGF-V3-SERVER-AdminModdingSupport` | 2.0.2 | 2.0.1 | Needs Update |
+| `AGF-V3-SERVER-AlternativeRecipes` | 2.0.2 | 2.0.1 | Needs Update |
+| `AGF-V3-SERVER-AmmoDisassembly` | 2.0.3 | 2.0.2 | Needs Update |
+| `AGF-V3-SERVER-AnimalTrackerAlwaysOn` | 1.0.2 | 1.0.1 | Needs Update |
+| `AGF-V3-SERVER-ArcheryFeathersChange` | 2.0.2 | 2.0.1 | Needs Update |
+| `AGF-V3-SERVER-AutomobilesRespawn` | 4.1.4 | 4.1.2 | Needs Update |
+| `AGF-V3-SERVER-BedrollPlus` | 2.1.3 | 2.1.2 | Needs Update |
+| `AGF-V3-SERVER-BetterEggChance` | 3.1.3 | 3.1.2 | Needs Update |
+| `AGF-V3-SERVER-BreakItGetIt` | 2.2.2 | 2.2.1 | Needs Update |
+| `AGF-V3-SERVER-CraftSewingKits` | 2.1.3 | 2.1.2 | Needs Update |
+| `AGF-V3-SERVER-CraftStackEngBattCells` | 4.0.3 | 4.0.2 | Needs Update |
+| `AGF-V3-SERVER-CraftVitamins` | 2.1.5 | 2.1.4 | Needs Update |
+| `AGF-V3-SERVER-DoorsPlus` | 4.0.3 | 4.0.2 | Needs Update |
+| `AGF-V3-SERVER-DrinkableAcid` | 3.0.3 | 3.0.2 | Needs Update |
+| `AGF-V3-SERVER-DyesPlus` | 4.1.2 | 4.1.1 | Needs Update |
+| `AGF-V3-SERVER-FloraHarvester` | 3.0.6 | 3.0.4 | Needs Update |
+| `AGF-V3-SERVER-FuelAutoShutOff` | 1.1.2 | 1.1.1 | Needs Update |
+| `AGF-V3-SERVER-FuelBurnPlus` | 3.1.4 | 3.1.3 | Needs Update |
+| `AGF-V3-SERVER-GlobalStormTracker` | 2.1.4 | 2.1.3 | Needs Update |
+| `AGF-V3-SERVER-HonkOpensYourDoors` | 1.0.4 | 1.0.2 | Needs Update |
+| `AGF-V3-SERVER-LargerStorageOption` | 1.2.4 | 1.2.2 | Needs Update |
+| `AGF-V3-SERVER-LootTimerHolds` | 1.0.3 | 1.0.1 | Needs Update |
+| `AGF-V3-SERVER-MasterTool` | 7.1.5 | 7.1.4 | Needs Update |
+| `AGF-V3-SERVER-MaxLevel500` | 3.1.3 | 3.1.2 | Needs Update |
+| `AGF-V3-SERVER-MiningPlus` | 2.0.3 | 2.0.2 | Needs Update |
+| `AGF-V3-SERVER-Mod988` | 3.0.2 | 3.0.1 | Needs Update |
+| `AGF-V3-SERVER-ModSlotsPlus` | 4.1.4 | 4.1.3 | Needs Update |
+| `AGF-V3-SERVER-POISwitchesUnlockDoors` | 1.0.1 | 1.0.0 | Needs Update |
+| `AGF-V3-SERVER-PaintbrushPlus` | 3.0.2 | 3.0.1 | Needs Update |
+| `AGF-V3-SERVER-PickupLanternsPlus` | 3.1.3 | 3.1.2 | Needs Update |
+| `AGF-V3-SERVER-PlayerResetQuests` | 3.1.3 | 3.1.2 | Needs Update |
+| `AGF-V3-SERVER-RebundleBundles` | 2.1.4 | 2.1.3 | Needs Update |
+| `AGF-V3-SERVER-RecipeRottingFlesh` | 2.0.2 | 2.0.1 | Needs Update |
+| `AGF-V3-SERVER-RestorePowerAnyTime` | 2.1.3 | 2.1.2 | Needs Update |
+| `AGF-V3-SERVER-ScrapBatts4Acid` | 2.1.3 | 2.1.2 | Needs Update |
+| `AGF-V3-SERVER-ScrapEquipmentFaster` | 2.1.3 | 2.1.2 | Needs Update |
+| `AGF-V3-SERVER-ScreamerAlert` | 2.3.6 | 2.3.5 | Needs Update |
+| `AGF-V3-SERVER-SimplifiedStacks` | 2.2.2 | 2.1.3 | Needs Update |
+| `AGF-V3-SERVER-SmallerInteractionPrompt` | 2.0.2 | 2.0.1 | Needs Update |
+| `AGF-V3-SERVER-SmeltingPlus` | 3.0.3 | 3.0.2 | Needs Update |
+| `AGF-V3-SERVER-SortingCart` | 2.1.3 | 2.1.1 | Needs Update |
+| `AGF-V3-SERVER-StayLongerAnimalCorpse` | 3.1.3 | 3.1.2 | Needs Update |
+| `AGF-V3-SERVER-StayLongerPlayerBackpack` | 3.1.3 | 3.1.2 | Needs Update |
+| `AGF-V3-SERVER-TacticalRiflePlus` | 3.0.2 | 3.0.1 | Needs Update |
+| `AGF-V3-SERVER-TinyBuffsPopUp` | 2.0.2 | 2.0.1 | Needs Update |
+| `AGF-V3-SERVER-VehiclePerformance` | 2.1.3 | 2.1.2 | Needs Update |
+| `AGF-V3-SERVER-VehicleStoragePlus` | 3.1.3 | 3.1.2 | Needs Update |
+| `AGF-V3-SERVER-VehiclesExtraSeating` | 2.1.3 | 2.1.2 | Needs Update |
+| `AGF-V3-SERVER-ZombieCorpseLeaveQuicker` | 3.1.3 | 3.1.2 | Needs Update |
+| `zzzAGF-V3-CLIENT-LawnTractorV3Fix` | 1.1.0 | 1.0.1 | Needs Update |
+| `zzzAGF-V3-SERVER-LootStaysOnEmpty` | 1.0.6 | 1.0.5 | Needs Update |
+| `AGF-V3-ADMIN-ConsolePlus` | 1.1.0 | - | First Upload Needed |
+| `AGF-V3-ADMIN-Fix4DestroyBiomeBadge` | 2.1.2 | - | First Upload Needed |
+| `AGF-V3-ADMIN-QuickAdmin` | 1.0.1 | - | First Upload Needed |
+| `AGF-V3-ADMIN-Tools` | 1.0.1 | - | First Upload Needed |
+| `AGF-V3-ADMIN-XuiReloadPlus` | 1.0.1 | - | First Upload Needed |
+| `AGF-V3-BOTH-ArcheryPlus` | 1.0.1 | - | First Upload Needed |
+| `AGF-V3-BOTH-DronesPlus` | 1.0.0 | - | First Upload Needed |
+| `AGF-V3-BOTH-QuartermasterCrafting` | 1.0.1 | - | First Upload Needed |
+| `AGF-V3-BOTH-RepairToolsPlus` | 1.0.1 | - | First Upload Needed |
+| `AGF-V3-BOTH-ShovelsPlus` | 1.0.1 | - | First Upload Needed |
+| `AGF-V3-BOTH-StorageLaptop` | 1.0.1 | - | First Upload Needed |
+| `AGF-V3-CLIENT-HoldPickup` | 1.0.1 | - | First Upload Needed |
+| `AGF-V3-SERVER-2Backpack120` | 1.0.1 | - | First Upload Needed |
+| `AGF-V3-SERVER-2Backpack192` | 1.0.1 | - | First Upload Needed |
+| `AGF-V3-SERVER-2HUDPlusColor-Brick` | 1.0.0 | - | First Upload Needed |
+| `AGF-V3-SERVER-2HUDPlusColor-Charcoal` | 1.0.0 | - | First Upload Needed |
+| `AGF-V3-SERVER-2HUDPlusColor-Copper` | 1.0.0 | - | First Upload Needed |
+| `AGF-V3-SERVER-2HUDPlusColor-Dusk` | 1.0.0 | - | First Upload Needed |
+| `AGF-V3-SERVER-2HUDPlusColor-Pine` | 1.0.0 | - | First Upload Needed |
+| `AGF-V3-SERVER-2HUDPlusColor-Plum` | 1.0.0 | - | First Upload Needed |
+| `AGF-V3-SERVER-2HUDPlusColor-Rose` | 1.0.0 | - | First Upload Needed |
+| `AGF-V3-SERVER-2HUDPlusColor-Slate` | 1.0.0 | - | First Upload Needed |
+| `AGF-V3-SERVER-BMKillCounter` | 1.0.0 | - | First Upload Needed |
+| `AGF-V3-SERVER-BackpackMin60` | 1.0.1 | - | First Upload Needed |
+| `AGF-V3-SERVER-FiveCraftSlots` | 1.0.0 | - | First Upload Needed |
+| `AGF-V3-SERVER-LockableStations` | 1.2.4 | - | First Upload Needed |
+| `AGF-V3-SERVER-NoScrollBackpack` | 1.0.0 | - | First Upload Needed |
+| `AGF-V3-SERVER-RereadableBooks` | 1.0.0 | - | First Upload Needed |
+| `AGF-V3-SERVER-StrongerStart` | 1.0.0 | - | First Upload Needed |
+| `zzzAGF-V3-CLIENT-LawnTractorV3Simplified` | 1.0.0 | - | First Upload Needed |
+| `zzzAGF-V3-SERVER-HelpfulRenames` | 3.0.3 | - | First Upload Needed |
+| `zzzAGF-V3-SERVER-zHelpfulRenamesSSPatch` | 1.0.0 | - | First Upload Needed |

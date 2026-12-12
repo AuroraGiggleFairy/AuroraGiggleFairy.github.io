@@ -1,5 +1,6 @@
 using Platform;
 
+// Checks if a player is allowed to change a vehicle's flight mode.
 namespace GyroFlightModes
 {
 	internal static class VehicleAccess

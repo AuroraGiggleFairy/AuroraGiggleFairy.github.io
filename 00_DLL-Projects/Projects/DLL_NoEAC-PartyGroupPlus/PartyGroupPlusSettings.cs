@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 
+// Party Group Plus settings: reads the forced party mode and server party from the settings file.
 namespace PartyGroupPlus
 {
 	internal enum ForcePartyMode
@@ -15,36 +16,30 @@ namespace PartyGroupPlus
 		public static ForcePartyMode Mode { get; private set; } = ForcePartyMode.Off;
 		public static int ServerPartyId { get; private set; } = -1;
 		public static string Filename { get; private set; }
+		public static string WorldFilename { get; private set; }
 		public static string ModPath { get; private set; }
 
 		public static void Load(string modPath)
 		{
 			ModPath = modPath ?? "";
 			Filename = string.IsNullOrEmpty(ModPath) ? "" : Path.Combine(ModPath, "PartyGroupPlus.json");
+			WorldFilename = "";
 			Mode = ForcePartyMode.Off;
 			ServerPartyId = -1;
-			if (string.IsNullOrEmpty(Filename) || !File.Exists(Filename))
+			ReadFile(Filename, allowMissing: true);
+		}
+
+		public static void ReloadWorld()
+		{
+			WorldFilename = WorldPath();
+			if (string.IsNullOrEmpty(WorldFilename) || !File.Exists(WorldFilename))
 			{
 				Save();
 				return;
 			}
 
-			try
-			{
-				string text = File.ReadAllText(Filename);
-				Mode = ParseMode(text);
-				ServerPartyId = ReadInt(text, "ServerPartyId", -1);
-				if (text.IndexOf("Do not edit", StringComparison.OrdinalIgnoreCase) < 0)
-				{
-					Save();
-				}
-			}
-			catch (Exception ex)
-			{
-				Console.WriteLine("PartyGroupPlus: settings load failed: " + ex.Message);
-				Mode = ForcePartyMode.Off;
-				ServerPartyId = -1;
-			}
+			ReadFile(WorldFilename, allowMissing: false);
+			Save();
 		}
 
 		public static ForcePartyMode SetMode(ForcePartyMode mode)
@@ -112,22 +107,85 @@ namespace PartyGroupPlus
 				+ "\n  file=" + Filename;
 		}
 
+		private static void ReadFile(string path, bool allowMissing)
+		{
+			if (string.IsNullOrEmpty(path) || !File.Exists(path))
+			{
+				if (!allowMissing)
+				{
+					Console.WriteLine("PartyGroupPlus: settings file missing: " + path);
+				}
+
+				return;
+			}
+
+			try
+			{
+				string text = File.ReadAllText(path);
+				Mode = ParseMode(text);
+				ServerPartyId = ReadInt(text, "ServerPartyId", -1);
+			}
+			catch (Exception ex)
+			{
+				Console.WriteLine("PartyGroupPlus: settings load failed: " + ex.Message);
+				Mode = ForcePartyMode.Off;
+				ServerPartyId = -1;
+			}
+		}
+
 		private static void Save()
 		{
-			if (string.IsNullOrEmpty(Filename))
+			string body = "{\n"
+				+ "  // ForcePartyMode options:\n"
+				+ "  // off: nothing is enforced.\n"
+				+ "  // join: new players are put in the server party, but they may leave and make their own.\n"
+				+ "  // enforce: all players remain in one server party.\n"
+				+ "  \"ForcePartyMode\": \"" + ModeToken(Mode) + "\",\n"
+				+ "  \"ServerPartyId\": " + ServerPartyId + "  // Do not edit.\n"
+				+ "}\n";
+			WriteFile(Filename, body);
+			WorldFilename = WorldPath();
+			WriteFile(WorldFilename, body);
+		}
+
+		private static void WriteFile(string path, string body)
+		{
+			if (string.IsNullOrEmpty(path))
 			{
 				return;
 			}
 
 			try
 			{
-				File.WriteAllText(
-					Filename,
-					"{\n  \"ForcePartyMode\": \"" + ModeToken(Mode) + "\",\n  \"ServerPartyId\": " + ServerPartyId + "  // Do not edit.\n}\n");
+				string dir = Path.GetDirectoryName(path);
+				if (!string.IsNullOrEmpty(dir) && !Directory.Exists(dir))
+				{
+					Directory.CreateDirectory(dir);
+				}
+
+				File.WriteAllText(path, body);
 			}
 			catch (Exception ex)
 			{
 				Console.WriteLine("PartyGroupPlus: settings save failed: " + ex.Message);
+			}
+		}
+
+		private static string WorldPath()
+		{
+			try
+			{
+				string dir = GameIO.GetSaveGameDir();
+				if (string.IsNullOrEmpty(dir))
+				{
+					return "";
+				}
+
+				return Path.Combine(dir, "PartyGroupPlus.json");
+			}
+			catch
+			{
+				return "";
 			}
 		}
 

@@ -1,4 +1,4 @@
-﻿/*Copyright 2021 Christopher Beda
+/*Copyright 2021 Christopher Beda
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
@@ -31,7 +31,22 @@ public class XUiC_PlayerStats : XUiController
     {
         "PlayerIsDay",
         "PlayerIsNight",
-        "PlayerCurrentAmmoVisible"
+        "PlayerCurrentAmmoVisible",
+        "HeldItemClusterVisible",
+        "HeldItemSpareVisible",
+        "HeldItemAltAmmoVisible",
+        "HeldItemAltAmmo1Visible",
+        "HeldItemAltAmmo2Visible",
+        "HeldItemAltAmmo3Visible",
+        "HeldItemAltAmmo4Visible",
+        "HeldItemAltAmmo5Visible",
+        "HeldItemLoadedVisible",
+        "HeldItemDamageVisible",
+        "HeldItemAltAmmo1Selected",
+        "HeldItemAltAmmo2Selected",
+        "HeldItemAltAmmo3Selected",
+        "HeldItemAltAmmo4Selected",
+        "HeldItemAltAmmo5Selected"
     };
     public bool isDirty;
     private float nextChangePollTime;
@@ -115,6 +130,14 @@ public class XUiC_PlayerStats : XUiController
                 if (FalseWhenNoPlayerBindings.Contains(bindingName))
                 {
                     value = "false";
+                }
+                else if (string.Equals(bindingName, "HeldItemIconColor", StringComparison.OrdinalIgnoreCase) || string.Equals(bindingName, "HeldItemDurabilityColor", StringComparison.OrdinalIgnoreCase))
+                {
+                    value = "255,255,255,255";
+                }
+                else if (HeldItemClusterUtil.IsSpriteBinding(bindingName))
+                {
+                    value = "ui_game_symbol_hammer";
                 }
                 else
                 {

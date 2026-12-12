@@ -61,6 +61,7 @@ namespace ExpandedInteractionPrompts
                 return;
             }
 
+            string raw = PromptTextField?.GetValue(prompt) as string ?? string.Empty;
             Vector2 printed = header.PrintedSize;
             int textW = Mathf.CeilToInt(printed.x);
             int textH = Mathf.CeilToInt(printed.y);
@@ -95,13 +96,27 @@ namespace ExpandedInteractionPrompts
             int colX = -ColWidth / 2;
 
             int visualRow = 0;
-            string raw = PromptTextField?.GetValue(prompt) as string ?? string.Empty;
             PromptStateHelpers.SplitPrompt(raw, out _, out string details);
             PromptStateHelpers.ParseRows(details, LayoutIcons, LayoutTexts, null, null, LayoutFillColors);
 
             visualRow += PlaceIfContent(prompt, PromptStateHelpers.SlotLock, colX, visualRow);
+            int powerSlot = -1;
             for (int i = 0; i < PromptStateHelpers.SlotLock; i++)
+            {
+                if (LayoutIcons[i] == PromptStateHelpers.IconPlug)
+                {
+                    powerSlot = i;
+                    break;
+                }
+            }
+            if (powerSlot >= 0)
+                visualRow += PlaceIfContent(prompt, powerSlot, colX, visualRow);
+            for (int i = 0; i < PromptStateHelpers.SlotLock; i++)
+            {
+                if (i == powerSlot)
+                    continue;
                 visualRow += PlaceIfContent(prompt, i, colX, visualRow);
+            }
             visualRow += PlaceIfContent(prompt, PromptStateHelpers.SlotOwner, colX, visualRow);
 
             bool hasDetails = visualRow > 0;
@@ -125,6 +140,7 @@ namespace ExpandedInteractionPrompts
 
         private static readonly FieldInfo PromptTextField =
             AccessTools.Field(typeof(XUiC_InteractionPrompt), "text");
+        private static XUiC_FocusedBlockHealth s_health;
         private static readonly string[] PulseIcons = new string[PromptStateHelpers.MaxRows];
         private static readonly string[] PulseTexts = new string[PromptStateHelpers.MaxRows];
         private static readonly string[] PulseColors = new string[PromptStateHelpers.MaxRows];
@@ -203,8 +219,10 @@ namespace ExpandedInteractionPrompts
         {
             try
             {
-                var health = prompt.xui?.FindWindowGroupByName("focusedBlockHealth")
-                    ?.GetChildByType<XUiC_FocusedBlockHealth>();
+                if (s_health == null || s_health.xui != prompt.xui)
+                    s_health = prompt.xui?.FindWindowGroupByName("focusedBlockHealth")
+                        ?.GetChildByType<XUiC_FocusedBlockHealth>();
+                var health = s_health;
                 var win = health?.ViewComponent;
                 if (win == null)
                     return HealthBarCenterY - HealthBarHalf;

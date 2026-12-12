@@ -1,0 +1,8 @@
+<AGF-TerrainBlocks>
+	<append xpath="/recipes">
+		<recipe name="agfTerrainBlockVariantHelper" count="1">
+			<ingredient name="resourceWood" count="2"/>
+			<ingredient name="resourceClayLump" count="10"/>
+		</recipe>
+	</append>
+</AGF-TerrainBlocks>

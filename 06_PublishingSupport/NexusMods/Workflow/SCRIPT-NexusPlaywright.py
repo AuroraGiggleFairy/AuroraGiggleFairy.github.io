@@ -42,7 +42,11 @@ def find_brave_exe() -> Path | None:
 
 
 def brave_user_data_dir() -> Path:
-    return Path(os.environ.get("LOCALAPPDATA", "")) / "BraveSoftware/Brave-Browser/User Data"
+    # Dedicated automation profile: allows Brave automation to run alongside personal Brave
+    # without closing or interrupting personal browser windows.
+    auto_profile = HERE.parent.parent / "_brave_profile"
+    auto_profile.mkdir(parents=True, exist_ok=True)
+    return auto_profile
 
 
 def port_open(host: str = "127.0.0.1", port: int = CDP_PORT) -> bool:

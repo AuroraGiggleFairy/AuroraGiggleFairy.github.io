@@ -1,8 +1,10 @@
 using HarmonyLib;
 using UnityEngine;
 
+// Global Storm Tracker setup patch: starts the tracker once the game manager wakes up.
 namespace StormTracker
 {
+    // Starts the storm tracker after the game manager is created.
     [HarmonyPatch(typeof(GameManager), "Awake")]
     public class StormTrackerPatch
     {

@@ -1,8 +1,10 @@
 using System.Reflection;
 using HarmonyLib;
 
+// Cosmetic Lock Icon patches for crafting and item stacks, so cosmetic items show their lock icon.
 public static class HarmonyPatches
 {
+	// Checks cosmetic unlocks when a workstation finishes crafting, so the icon updates.
 	[HarmonyPatch(typeof(TileEntityWorkstation), "AddCraftComplete")]
 	public class Patch_CraftComplete
 	{
@@ -20,25 +22,21 @@ public static class HarmonyPatches
 		}
 	}
 
+	// Shows the right icon on scrap output in the crafting queue.
 	[HarmonyPatch(typeof(XUiC_RecipeStack), "outputStack")]
 	public class Patch_OutputStack
 	{
 		private static void Postfix(XUiC_RecipeStack __instance)
 		{
 			Recipe recipe = __instance.recipe;
-			EntityPlayerLocal entityPlayerLocal = CosmeticLockIconUiHelpers.GetEntityPlayerLocal(__instance);
-			if (recipe != null && !(entityPlayerLocal == null) && recipe.IsScrap && recipe.ingredients.Count > 0)
+			if (recipe != null && recipe.IsScrap)
 			{
-				ItemClass itemClass = ItemStacks.Value(recipe.ingredients[0])?.ItemClass;
-				if (itemClass != null && entityPlayerLocal.equipment != null)
-				{
-					entityPlayerLocal.equipment.UnlockCosmeticItem(itemClass);
-					(__instance.windowGroup?.Controller)?.RefreshBindingsSelfAndChildren();
-				}
+				(__instance.windowGroup?.Controller)?.RefreshBindingsSelfAndChildren();
 			}
 		}
 	}
 
+	// Updates the item stack lock icon for cosmetic items.
 	[HarmonyPatch(typeof(XUiC_ItemStack), "updateLockTypeIcon")]
 	public class Patch_UpdateLockTypeIcon
 	{
@@ -62,7 +60,16 @@ public static class HarmonyPatches
 					isUnlocked = ArmorIconUIHarmonyPatches.IsCosmeticUnlocked(entityPlayerLocal, armorClass);
 				}
 
-				string text = ((!isUnlocked) ? (itemClassOrMissing.Properties.Values.ContainsKey("ItemTypeIcon") ? itemClassOrMissing.Properties.Values["ItemTypeIcon"] : null) : (itemClassOrMissing.Properties.Values.ContainsKey("AltItemTypeIcon") ? itemClassOrMissing.Properties.Values["AltItemTypeIcon"] : null));
+				if (isUnlocked)
+				{
+					if (__instance.itemIconSprite != null)
+					{
+						__instance.itemIconSprite.SpriteName = __instance.ItemIcon ?? "";
+					}
+					return;
+				}
+
+				string text = itemClassOrMissing.Properties.Values.ContainsKey("ItemTypeIcon") ? itemClassOrMissing.Properties.Values["ItemTypeIcon"] : null;
 				if (!string.IsNullOrEmpty(text) && __instance.itemIconSprite != null)
 				{
 					__instance.itemIconSprite.SpriteName = "ui_game_symbol_" + text;

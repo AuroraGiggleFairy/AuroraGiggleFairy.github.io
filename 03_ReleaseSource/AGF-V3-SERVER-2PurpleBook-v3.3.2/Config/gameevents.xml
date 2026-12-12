@@ -1,0 +1,57 @@
+<AGF-HUDPlus>
+
+
+
+	<!-- 1. GAME EVENT GAME_FIRST_SPAWN. ADD ADDBUFF. -->
+	<append xpath="/gameevents/action_sequence[@name='game_first_spawn']">
+		<action class="AddBuff">
+			<property name="buff_name" value="agfRecalculate" />
+		</action>
+	</append>
+
+
+
+	<!-- 2. GAME EVENT GAME_ON_SPAWN. ADD ADDBUFF. -->
+	<append xpath="/gameevents/action_sequence[@name='game_on_spawn']">
+		<action class="AddBuff">
+			<property name="buff_name" value="agfRecalculate" />
+		</action>
+	</append>
+
+
+
+	<!-- 3. GAME EVENT GAME_ON_RESPAWN_NONE. ADD ADDBUFF. -->
+	<append xpath="/gameevents/action_sequence[@name='game_on_respawn_none']">
+		<action class="AddBuff">
+			<property name="buff_name" value="agfRecalculate" />
+		</action>
+	</append>
+
+
+
+	<!-- 4. GAME EVENT GAME_ON_RESPAWN_DEFAULT. ADD ADDBUFF. -->
+	<append xpath="/gameevents/action_sequence[@name='game_on_respawn_default']">
+		<action class="AddBuff">
+			<property name="buff_name" value="agfRecalculate" />
+		</action>
+	</append>
+
+
+
+	<!-- 5. GAME EVENT GAME_ON_RESPAWN_INJURED. ADD ADDBUFF. -->
+	<append xpath="/gameevents/action_sequence[@name='game_on_respawn_injured']">
+		<action class="AddBuff">
+			<property name="buff_name" value="agfRecalculate" />
+		</action>
+	</append>
+
+
+
+	<!-- 6. GAME EVENT GAME_ON_RESPAWN_PERMANENT. ADD ADDBUFF. -->
+	<append xpath="/gameevents/action_sequence[@name='game_on_respawn_permanent']">
+		<action class="AddBuff">
+			<property name="buff_name" value="agfRecalculate" />
+		</action>
+	</append>
+
+</AGF-HUDPlus>

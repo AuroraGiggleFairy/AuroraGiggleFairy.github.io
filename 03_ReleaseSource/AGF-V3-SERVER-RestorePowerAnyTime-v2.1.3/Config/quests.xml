@@ -1,0 +1,13 @@
+<AGFVanillaPlus-RestorePowerAnyTime>
+
+
+
+	<!-- 1. PROPERTY ALLOWED_START_HOUR. REMOVE. -->
+	<remove xpath="//property[@name='allowed_start_hour']"/>
+
+
+
+	<!-- 2. PROPERTY ALLOWED_END_HOUR. REMOVE. -->
+	<remove xpath="//property[@name='allowed_end_hour']"/>
+
+</AGFVanillaPlus-RestorePowerAnyTime>

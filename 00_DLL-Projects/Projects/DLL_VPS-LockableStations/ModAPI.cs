@@ -2,6 +2,7 @@ using System;
 using HarmonyLib;
 using Platform;
 
+// Lockable Stations entry point: applies the patches and registers its network messages.
 namespace LockableWorkstations
 {
 	public class ModAPI : IModApi

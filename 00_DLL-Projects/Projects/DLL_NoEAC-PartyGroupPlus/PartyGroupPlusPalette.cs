@@ -1,5 +1,6 @@
 using UnityEngine;
 
+// The Party Group Plus color palette, with UI and chat color formats.
 namespace PartyGroupPlus
 {
 	public static class PartyGroupPlusPalette
@@ -31,6 +32,12 @@ namespace PartyGroupPlus
 		{
 			Color32 c = Get(index);
 			return c.r + "," + c.g + "," + c.b + ",255";
+		}
+
+		public static string ToChatHex(int index)
+		{
+			Color32 c = Get(index);
+			return c.r.ToString("x2") + c.g.ToString("x2") + c.b.ToString("x2");
 		}
 
 		static Color32[] Build()

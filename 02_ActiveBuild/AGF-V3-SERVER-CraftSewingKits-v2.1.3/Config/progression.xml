@@ -1,0 +1,8 @@
+<AGF-CraftSewingKits>
+
+
+
+	<!-- 1. BOOK PERKWASTETREASURESCLOTH. ADD TAGS RESOURCESEWINGKIT. -->
+	<append xpath="/progression/perks/book[@name='perkWasteTreasuresCloth']/effect_group/passive_effect/@tags">,resourceSewingKit</append>
+
+</AGF-CraftSewingKits>

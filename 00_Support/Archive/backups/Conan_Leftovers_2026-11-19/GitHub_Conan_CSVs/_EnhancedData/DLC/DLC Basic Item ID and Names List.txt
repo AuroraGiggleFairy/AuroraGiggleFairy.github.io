@@ -1,0 +1,2364 @@
+﻿Black Lotus Bazaar
+id	_pageName
+100	Soul Altar
+101	Standing Skull Brazier
+102	Crystal Ball
+103	Arcane Scroll
+104	Floor Paint - Runic Circle
+105	Wall Paint - Doom
+106	Gurnakhi Vandal Helm
+107	Gurnakhi Vandal Mantle
+108	Gurnakhi Vandal Bracers
+109	Gurnakhi Vandal Waistguard
+110	Gurnakhi Vandal Boots
+111	Gurnakhi Vandal Helm (Epic)
+112	Gurnakhi Vandal Mantle (Epic)
+113	Gurnakhi Vandal Bracers (Epic)
+114	Gurnakhi Vandal Waistguard (Epic)
+115	Gurnakhi Vandal Boots (Epic)
+116	Gurnakhi Axe
+117	Gurnakhi Cleaver
+118	Gurnakhi Axe (Epic)
+119	Gurnakhi Cleaver (Epic)
+120	Banquet Table
+121	Banquet Chair
+122	Bread Loaf
+123	Grilled Fish Plate
+124	Fruit Basket
+125	Roasted Ham
+126	Empty Platter
+127	Cooked Shaleback
+128	Arcane Sword
+129	Arcane Dagger
+130	Arcane Mace
+131	Arcane Sword (Epic)
+132	Arcane Dagger (Epic)
+133	Arcane Mace (Epic)
+134	Acheronian Legate Helm
+135	Acheronian Legate Chest
+136	Acheronian Legate Bracers
+137	Acheronian Legate Tasset
+138	Acheronian Legate Boots
+139	Acheronian Legate Helm (Epic)
+140	Acheronian Legate Chest (Epic)
+141	Acheronian Legate Bracers (Epic)
+142	Acheronian Legate Tasset (Epic)
+143	Acheronian Legate Boots (Epic)
+148	Rough Timber Interior Wall Wide
+149	Rough Timber Interior Wall
+150	Rough Timber Interior Wall Window
+151	Rough Timber Balcony
+152	Flat Thatch Roof
+153	Thatch Sloped Roof with Window
+154	Rough Timber Ceiling
+155	Rough Timber Foundation
+156	Rough Timber Stairs (Variant A)
+157	Chimney Pipe
+158	Chimney Cap
+159	Chimney Wall In
+160	Chimney Wall Out
+161	Rough Timber Doorframe
+162	Rough Timber Doorframe Tall
+163	Rough Timber Market Window (Variant A)
+164	Rough Timber Barred Window
+165	Rough Timber Door
+166	Hunter's Tent
+167	Sleeping Furs
+168	Stone Bench
+169	Aesir Raider Axe
+170	Aesir Raider Shield
+171	Aesir Raider Axe (Epic)
+172	Aesir Raider Shield (Epic)
+174	Undead Rhino (Pet)
+175	Arcane Staff (Black Lotus Bazaar)
+176	Arcane Staff (Black Lotus Bazaar Epic)
+177	Dragonbone Katana
+178	Lemurian Spear
+179	Tarnished Short Sword
+180	Dragonbone Katana (Epic)
+181	Lemurian Spear (Epic)
+182	Tarnished Short Sword (Epic)
+183	Aesir Armored Wolf (Pet)
+184	Gurnakhi Dire Wolf (Pet)
+185	Elite Aesir Armored Wolf (Pet)
+186	Elite Gurnakhi Dire Wolf (Pet)
+187	Arcane Banner (Variant A)
+188	Arcane Bookcase
+189	Fire and Gold Statue
+190	Large Arcane Brazier
+191	Duo Candelabra
+192	Large Arcane Banner
+193	Apothecary Cabinet
+194	Scale
+195	Censer Pot
+196	Mortar and Pestle
+197	Medicine Jar
+198	Inkwell
+199	Tablet Display
+200	Floor Paint - Transformation
+201	Floor Paint - Crom
+202	Floor Paint - Jhebbal Sag
+203	Floor Paint - Yog
+204	Floor Paint - Zath
+205	Floor Paint - Set
+206	Wall Paint - Divination
+207	Wall Paint - Illusion
+208	Wall Paint - Demonology
+209	Wall Paint - Shark
+210	Wall Paint - Ymir
+211	Wall Paint - Derketo
+212	Wall Paint - Mitra
+213	Warpaint - Illusion
+214	Warpaint - Divination
+215	Warpaint - Thaumaturgy
+216	Warpaint - Fang
+217	Warpaint - Scythe
+218	Rough Timber Market Window (Variant B)
+219	Rough Timber Lattice Door
+220	Aesir Raider Helm
+221	Aesir Raider Shirt
+222	Aesir Raider Bracers
+223	Aesir Raider Leggings
+224	Aesir Raider Boots
+225	Aesir Raider Helm (Epic)
+226	Aesir Raider Shirt (Epic)
+227	Aesir Raider Bracers (Epic)
+228	Aesir Raider Leggings (Epic)
+229	Aesir Raider Boots (Epic)
+230	Arcane Motif Table
+231	Banquet Candalabra
+232	Potion of Invisibility
+233	Draught of Slow Fall
+234	Potion of Lightning Storm
+235	Elixir of Darkness
+236	Philter of Fire Wall
+237	Draught of the Dead
+239	Potion of Detect Resources
+240	Rough Timber Stairs (Variant B)
+241	Rough Timber Stairs (Variant C)
+242	Stormglass Foundation Floor
+243	Stormglass Ceiling (Black Lotus Bazaar)
+244	Stormglass Interior Wall
+245	Stormglass Doubledoor Frame
+246	Stormglass Doubledoor
+247	Stormglass Large Pillar Base
+248	Stormglass Large Pillar Middle
+249	Stormglass Large Pillar Cap
+Twitch Drop
+id	_pageName
+800	Bear Statue
+801	Watcher's Bed
+802	Watcher's Bookshelf
+803	Watcher's Chair
+804	Deer Statue
+805	Watcher's Table
+806	Watcher's Wall Torch
+807	Wolf Statue
+808	Banner of the Dragon
+809	Flag of the Dragon
+810	Standard of the Dragon
+811	Mask of the Watchers
+812	Tunic of the Watchers
+813	Gloves of the Watchers
+814	Leggings of the Watchers
+815	Mask of the Watchers (Epic)
+816	Tunic of the Watchers (Epic)
+817	Gloves of the Watchers (Epic)
+818	Leggings of the Watchers (Epic)
+Battle Pass: Age of Sorcery
+id	_pageName
+819	Gurnakhi Helm (Battle Pass)
+820	Gurnakhi Mantle (Battle Pass)
+821	Gurnakhi Bracers (Battle Pass)
+822	Gurnakhi Waistguard (Battle Pass)
+823	Gurnakhi Boots (Battle Pass)
+824	Gurnakhi Helm (Battle Pass Epic)
+825	Gurnakhi Mantle (Battle Pass Epic)
+826	Gurnakhi Bracers (Battle Pass Epic)
+827	Gurnakhi Waistguard (Battle Pass Epic)
+828	Gurnakhi Boots (Battle Pass Epic)
+829	Theurgical Aegis Hood
+830	Theurgical Aegis Tunic
+831	Theurgical Aegis Bracers
+832	Theurgical Aegis Leggings
+833	Theurgical Aegis Sandals
+834	Theurgical Aegis Hood (Epic)
+835	Theurgical Aegis Tunic (Epic)
+836	Theurgical Aegis Bracers (Epic)
+837	Theurgical Aegis Leggings (Epic)
+838	Theurgical Aegis Sandals (Epic)
+839	Floor Paint - Pentacle
+840	Abyssal Hound (Pet)
+841	Armored Hyena (Pet)
+842	Arcane Candelabra
+843	Wall Paint - Thaumaturgy
+844	Wall Paint - Skull
+845	Wall Paint - Crocodile
+846	Wall Paint - Necromancy
+847	Brazier of Skulls
+848	Arcane Sandstone Door (Battle Pass)
+849	Arcane Sandstone Doorframe (Battle Pass)
+850	Arcane Sandstone Window (Battle Pass)
+851	Warpaint - Thorn
+852	Warpaint - Necromancy
+853	Warpaint - Slashes
+854	Warpaint - Demonology
+855	Arcane Wall Shelf
+856	Arcane Staff (Battle Pass)
+857	Arcane Staff (Battle Pass Epic)
+858	Undead Horse (Pet)
+859	Arcane Banner (Variant B)
+860	Floor Paint - Bear Paw (Variant A)
+861	Arcane Wall Banner (Battle Pass)
+862	Arcane Statue
+863	Floor Paint - Wolf Print
+864	Gurnakhi Saddle (Battle Pass)
+868	Arcane Curio Cabinet
+869	Helm of the Fiend (Battle Pass)
+870	Helm of the Fiend (Battle Pass Epic)
+871	Arcane Brazier
+872	Oil Lamp
+873	Wight Horse (Pet)
+874	Sorcerous Pet Food
+875	Raging Abyssal Hound (Pet)
+876	Elite Armored Hyena (Pet)
+877	Namtarite Axe
+878	Namtarite Axe (Epic)
+880	Scaffolding - Platform
+881	Scaffolding - Ramp
+882	Scaffolding - Support
+883	Tame White Rabbit (Pet)
+884	Iron Hound Construct (Pet)
+885	Blood Crystal Mace
+886	Blood Crystal Mace (Epic)
+887	White Wall Torch
+888	Yellow Wall Torch
+889	Green Wall Torch
+890	Purple Wall Torch
+891	Arcane Stonebrick Door (Battle Pass)
+892	Arcane Stonebrick Door Frame (Battle Pass)
+893	Arcane Stonebrick Window (Battle Pass)
+894	Arcane Stonebrick Wall Rim (Battle Pass)
+895	Arcane Reinforced Wall Rim (Battle Pass)
+896	Arcane Reinforced Door (Battle Pass)
+897	Arcane Reinforced Door Frame (Battle Pass)
+898	Arcane Reinforced Window (Battle Pass)
+899	Rough Timber Wall Rim
+900	Silent Legion Rhino Saddle
+901	Mail of the Fiend (Battle Pass)
+902	Bracers of the Fiend (Battle Pass)
+903	Leggings of the Fiend (Battle Pass)
+904	Boots of the Fiend (Battle Pass)
+905	Mail of the Fiend (Battle Pass Epic)
+906	Bracers of the Fiend (Battle Pass Epic)
+907	Leggings of the Fiend (Battle Pass Epic)
+908	Boots of the Fiend (Battle Pass Epic)
+909	Acheronian illusionist Headpiece
+910	Acheronian illusionist Chest
+911	Acheronian illusionist Gloves
+912	Acheronian illusionist Legs
+913	Acheronian illusionist Slippers
+914	Acheronian illusionist Headpiece (Epic)
+915	Acheronian illusionist Chest (Epic)
+916	Acheronian illusionist Gloves (Epic)
+917	Acheronian illusionist Legs (Epic)
+918	Acheronian illusionist Slippers (Epic)
+919	Ophidian Magi Hood
+920	Ophidian Magi Mantle
+921	Ophidian Magi Bracers
+922	Ophidian Magi Tasset
+923	Ophidian Magi Sandals
+924	Ophidian Magi Hood (Epic)
+925	Ophidian Magi Mantle (Epic)
+926	Ophidian Magi Bracers (Epic)
+927	Ophidian Magi Tasset (Epic)
+928	Ophidian Magi Sandals (Epic)
+929	Khitan Exiled Headgear
+930	Khitan Exiled Chest
+931	Khitan Exiled Gloves
+932	Khitan Exiled Legs
+933	Khitan Exiled Sandals
+934	Khitan Exiled Headgear (Epic)
+935	Khitan Exiled Chest (Epic)
+936	Khitan Exiled Gloves (Epic)
+937	Khitan Exiled Legs (Epic)
+938	Khitan Exiled Sandals (Epic)
+939	Bone Conjurer Helm
+940	Bone Conjurer Mantle
+941	Bone Conjurer Bracers
+942	Bone Conjurer Tasset
+943	Bone Conjurer Sandals
+944	Bone Conjurer Helm (Epic)
+945	Bone Conjurer Mantle (Epic)
+946	Bone Conjurer Bracers (Epic)
+947	Bone Conjurer Tasset (Epic)
+948	Bone Conjurer Sandals (Epic)
+949	Thermae Robe
+950	Ophidian Magi Rod
+951	Ophidian Magi Bow
+952	Talons of Karmanthes
+953	Khitan Exiled Spear
+954	Bone Conjurer's Mace
+955	Hyrkanian Pulwar
+956	Ophidian Magi Rod (Epic)
+957	Ophidian Magi Bow (Epic)
+958	Talons of Karmanthes (Epic)
+959	Khitan Exiled Spear (Epic)
+960	Bone Conjurer's Mace (Epic)
+961	Hyrkanian Pulwar (Epic)
+962	Golden Reaver Helm
+963	Golden Reaver Helm (Epic)
+964	Thermae Robe Bottom
+965	Pictish Rite Dancer Headdress
+966	Pictish Rite Dancer Mantle
+967	Pictish Rite Dancer Loincloth
+968	Pictish Rite Dancer Arm bands
+969	Pictish Rite Dancer Headdress (Epic)
+970	Pictish Rite Dancer Mantle (Epic)
+971	Pictish Rite Dancer Loincloth (Epic)
+972	Pictish Rite Dancer Arm bands (Epic)
+973	Pictish Rite Dancer Footwraps
+974	Pictish Rite Dancer Footwraps (Epic)
+975	Albino Gurnakhi Wolf (Pet)
+976	Albino Gurnakhi Wolf Alpha (Pet)
+977	Rocknose Figurine
+978	Vanir Chieftain Horned Helmet
+979	Vanir Chieftain Mantle
+980	Vanir Chieftain Bracers
+981	Vanir Chieftain Leg-guards
+982	Vanir Chieftain Boots
+983	Vanir Chieftain Horned Helmet (Epic)
+984	Vanir Chieftain Mantle (Epic)
+985	Vanir Chieftain Bracers (Epic)
+986	Vanir Chieftain Leg-guards (Epic)
+987	Vanir Chieftain Boots (Epic)
+988	Vanir Chieftain Shield
+989	Vanir Chieftain Shield (Epic)
+990	Floor Paint - Target
+991	Smelted Iron Siege Boulder
+992	Salvaged Star Metal Shell
+993	Burning Siege Boulder
+994	Stygian Command Tent
+995	Warpaint - Stygian
+996	Turanian Axe
+998	Turanian Axe (Epic)
+Isle of Siptah
+id	_pageName
+1,000	Flotsam Foundation
+1,001	Flotsam Wall
+1,002	Flotsam Left-Sloping Wall
+1,003	Flotsam Right-Sloping Wall
+1,004	Flotsam Left-Sloping Inverted Wall
+1,005	Flotsam Right-Sloping Inverted Wall
+1,006	Flotsam Ceiling
+1,007	Flotsam Doorframe
+1,008	Flotsam Stairs
+1,009	Flotsam Stairs (rail)
+1,010	Flotsam Stairs Corner
+1,011	Flotsam Ramp
+1,012	Flotsam Ramp Corner
+1,013	Flotsam Wedge
+1,014	Flotsam Wedge Foundation
+1,015	Flotsam Frame
+1,016	Flotsam Door
+1,017	Flotsam Pillar
+1,018	Flotsam Fence
+1,019	Flotsam Fence Foundation
+1,020	Flotsam Sloped Roof
+1,021	Flotsam Inverted Wedge Sloped Roof
+1,022	Flotsam Wedge Sloped Roof
+1,023	Flotsam Sloped Roof Corner
+1,024	Flotsam Inverted Sloped Roof Corner
+1,025	Flotsam Rooftop End
+1,026	Flotsam Rooftop
+1,027	Flotsam Rooftop Corner
+1,028	Flotsam Rooftop Junction
+1,029	Flotsam Rooftop Intersection
+1,030	Flotsam Rooftop Cap
+1,031	Flotsam Wall Cap
+1,032	Flotsam Crenelated Wall
+1,033	Flotsam Gate Frame
+1,034	Flotsam Gate Door
+1,035	Flotsam Hatch Frame
+1,036	Flotsam Hatch Door
+1,037	Flotsam Awning
+1,038	Flotsam Awning Corner
+1,039	Zingaran Mercenary Tent
+1,040	Zingaran Mercenary Captain's Tent
+1,040	Zingaran Mercenary Captains Tent
+1,041	Zingaran Emblem Banner
+1,042	Zingaran Hanging Emblem Banner
+1,043	Aquilonian Elevator Vertical
+1,044	Aquilonian Elevator Horizontal
+1,045	Arcane Banner (Variant C)
+1,046	Arcane Wall Banner (Black Lotus Bazaar)
+1,047	Remembrance Tapestry (Variant J)
+1,048	Remembrance Tapestry (Variant K)
+1,049	Remembrance Tapestry (Variant L)
+1,050	Token of Remembrance (Variant J)
+1,051	Token of Remembrance (Variant K)
+1,052	Token of Remembrance (Variant L)
+1,053	Poitain Emblem Banner
+1,054	Poitain Knight Helm
+1,055	Poitain Knight Chestplate
+1,056	Poitain Knight Gauntlets
+1,057	Poitain Knight Greaves
+1,058	Poitain Knight Boots
+1,059	Poitain Knight Helm (Epic)
+1,060	Poitain Knight Chestplate (Epic)
+1,061	Poitain Knight Gauntlets (Epic)
+1,062	Poitain Knight Greaves (Epic)
+1,063	Poitain Knight Boots (Epic)
+1,064	Helm of the Fiend (Black Lotus Bazaar)
+1,065	Mail of the Fiend (Black Lotus Bazaar)
+1,066	Bracers of the Fiend (Black Lotus Bazaar)
+1,067	Leggings of the Fiend (Black Lotus Bazaar)
+1,068	Boots of the Fiend (Black Lotus Bazaar)
+1,069	Helm of the Fiend (Black Lotus Bazaar Epic)
+1,070	Mail of the Fiend (Black Lotus Bazaar Epic)
+1,071	Bracers of the Fiend (Black Lotus Bazaar Epic)
+1,072	Leggings of the Fiend (Black Lotus Bazaar Epic)
+1,073	Boots of the Fiend (Black Lotus Bazaar Epic)
+1,074	Gurnakhi Saddle (Black Lotus Bazaar)
+1,075	Gurnakhi Sword
+1,076	Gurnakhi Sword (Epic)
+1,077	Gurnakhi Helm (Black Lotus Bazaar)
+1,078	Gurnakhi Mantle (Black Lotus Bazaar)
+1,079	Gurnakhi Bracers (Black Lotus Bazaar)
+1,080	Gurnakhi Waistguard (Black Lotus Bazaar)
+1,081	Gurnakhi Boots (Black Lotus Bazaar)
+1,082	Gurnakhi Helm (Black Lotus Bazaar Epic)
+1,083	Gurnakhi Mantle (Black Lotus Bazaar Epic)
+1,084	Gurnakhi Bracers (Black Lotus Bazaar Epic)
+1,085	Gurnakhi Waistguard (Black Lotus Bazaar Epic)
+1,086	Gurnakhi Boots (Black Lotus Bazaar Epic)
+1,290	Stormglass Sloped Window
+1,291	Stormglass Ceiling Window
+1,292	Stormglass Vaulted Ceiling (single)
+1,293	Stormglass Vaulted Ceiling Corner (single)
+1,294	Stormglass Vaulted Ceiling
+1,295	Stormglass Vaulted Ceiling Junction
+1,296	Stormglass Vaulted Ceiling Inverted Corner (single)
+1,297	Stormglass Vaulted Ceiling Intersection
+1,298	Stormglass Vaulted Ceiling Corner
+1,300	Stormglass Foundation
+1,301	Stormglass Wall
+1,302	Stormglass Left-Sloping Wall
+1,303	Stormglass Right-Sloping Wall
+1,304	Stormglass Left-Sloping Inverted Wall
+1,305	Stormglass Right-Sloping Inverted Wall
+1,306	Stormglass Ceiling
+1,307	Stormglass Doorframe
+1,308	Stormglass Stairs
+1,309	Stormglass Stairs (rail)
+1,310	Stormglass Stairs Corner
+1,311	Stormglass Ramp
+1,312	Stormglass Ramp Corner
+1,313	Stormglass Wedge
+1,314	Stormglass Wedge Foundation
+1,315	Stormglass Frame
+1,316	Stormglass Door
+1,317	Stormglass Pillar
+1,318	Stormglass Fence
+1,319	Stormglass Fence Foundation
+1,320	Stormglass Sloped Roof
+1,321	Stormglass Inverted Wedge Sloped Roof
+1,322	Stormglass Wedge Sloped Roof
+1,323	Stormglass Sloped Roof Corner
+1,324	Stormglass Inverted Sloped Roof Corner
+1,325	Stormglass Rooftop End
+1,326	Stormglass Rooftop
+1,327	Stormglass Rooftop Corner
+1,328	Stormglass Rooftop Junction
+1,329	Stormglass Rooftop Intersection
+1,330	Stormglass Rooftop Cap
+1,331	Stormglass Wall Cap
+1,332	Stormglass Crenelated Wall
+1,333	Stormglass Gate Frame
+1,334	Stormglass Gate Door
+1,335	Stormglass Hatch Frame
+1,336	Stormglass Hatch Door
+1,337	Stormglass Awning
+1,338	Stormglass Awning Corner
+1,440	Slaveforged Ceremonial Facemask
+1,441	Slaveforged Ceremonial Chest
+1,442	Slaveforged Ceremonial Bracers
+1,443	Slaveforged Ceremonial Legs
+1,444	Slaveforged Ceremonial Shackles
+1,445	Slaveforged Sacrificial Facemask
+1,446	Slaveforged Sacrificial Chestpiece
+1,447	Slaveforged Sacrificial Shackles
+1,448	Slaveforged Sacrificial Leggings
+1,449	Slaveforged Sacrificial Fetters
+1,450	Slaveforged Guardian Helm
+1,451	Slaveforged Guardian Chest
+1,452	Slaveforged Guardian Gauntlets
+1,453	Slaveforged Guardian Greaves
+1,454	Slaveforged Guardian Sabatons
+1,485	Slaveforged Ceremonial Facemask (Epic)
+1,486	Slaveforged Ceremonial Chest (Epic)
+1,487	Slaveforged Ceremonial Bracers (Epic)
+1,488	Slaveforged Ceremonial Legs (Epic)
+1,489	Slaveforged Ceremonial Shackles (Epic)
+1,490	Slaveforged Sacrificial Facemask (Epic)
+1,491	Slaveforged Sacrificial Chestpiece (Epic)
+1,492	Slaveforged Sacrificial Shackles (Epic)
+1,493	Slaveforged Sacrificial Leggings (Epic)
+1,494	Slaveforged Sacrificial Fetters (Epic)
+1,495	Slaveforged Guardian Helm (Epic)
+1,496	Slaveforged Guardian Chest (Epic)
+1,497	Slaveforged Guardian Gauntlets (Epic)
+1,498	Slaveforged Guardian Greaves (Epic)
+1,499	Slaveforged Guardian Sabatons (Epic)
+1,530	Rhino War Saddle
+1,531	Rhino Cavalry Saddle
+1,532	Purebred Grey Rhinoceros (Pet)
+1,533	Savage Grey Rhinoceros (Pet)
+1,534	Killer Grey Rhinoceros (Pet)
+1,535	Purebred White Rhinoceros (Pet)
+1,536	Savage White Rhinoceros (Pet)
+1,537	Killer White Rhinoceros (Pet)
+1,538	Purebred Black Rhinoceros (Pet)
+1,539	Savage Black Rhinoceros (Pet)
+1,540	Killer Black Rhinoceros (Pet)
+1,541	Sea Salted Fodder
+1,542	Wartorn Rhino (Pet)
+1,543	War Torn Fodder
+1,544	Devolved Bat Claw Trophy
+1,545	Devolved Bird Wing Trophy
+1,546	Devolved Drowned Scale Trophy
+1,547	Devolved Fiend Bone Trophy
+1,548	Devolved Goblin Horn Trophy
+1,549	Devolved Harpy Feather Trophy
+1,550	Devolved Serpent-man Hand Trophy
+1,551	Devolved Demon-Spider Chunk Trophy
+1,552	Eldarium Plinth
+1,553	Devolved Bat Statue
+1,554	Devolved Bird Statue
+1,555	Devolved Drowned Statue
+1,556	Devolved Fiend Statue
+1,557	Devolved Goblin Statue
+1,558	Devolved Harpy Statue (Variant A)
+1,559	Devolved Harpy Statue (Variant B)
+1,560	Devolved Serpent-man Statue
+1,561	Devolved Demon-Spider Statue
+1,562	Devolved Wolf-man Statue
+1,563	Devolved Bat Insignia
+1,564	Devolved Bird Insignia
+1,565	Devolved Demon-Spider Insignia
+1,566	Devolved Drowned Insignia
+1,567	Devolved Fiend Insignia
+1,568	Devolved Goblin Insignia
+1,569	Devolved Harpy Insignia
+1,570	Devolved Serpent-man Insignia
+1,571	Devolved Wolf-man Insignia
+1,572	Hardened Steel Cage (Variant B)
+1,573	Hardened Steel Cage (Variant C)
+1,574	Hardened Steel Cage (Variant D)
+1,575	Hardened Steel Cage (Variant E)
+1,576	Hardened Steel Cage (Variant F)
+1,577	Hardened Steel Cage (Variant G)
+1,578	Hardened Steel Cage (Variant H)
+1,579	Pirate Banner (Variant A)
+1,580	Pirate Banner (Variant B)
+1,581	Pirate Banner (Variant C)
+1,582	Pirate Banner (Variant D)
+1,583	Eldarium-Reinforced Chest (Variant A)
+1,584	Eldarium-Reinforced Chest (Variant B)
+1,585	Parchment (Variant A)
+1,586	Parchment (Variant B)
+1,587	Lectern
+1,588	Eldarium-Reinforced Brazier (Variant A)
+1,589	Eldarium-Reinforced Brazier (Variant B)
+1,590	Shaggai Figurine
+1,591	Husk Figurine
+1,592	Ghoul Figurine
+1,593	Tcho Tcho Figurine
+1,594	Thunnha Figurine
+1,595	Lloigor Figurine
+1,596	Undead First Men Figurine
+1,597	Yakith Figurine
+1,598	Avatar of Bokrug Figurine
+1,599	Blood Defiler Figurine
+1,600	Blood-moon Beast Figurine
+1,601	Giant King Figurine
+1,602	Krllyandian Figurine
+1,603	Migo Figurine
+1,604	Shaggai Huntress Figurine
+1,605	Silent Legion Figurine
+1,606	Spider of Leng Figurine
+1,607	Helm of the Mad Prophet
+1,608	Harness of the Mad Prophet
+1,609	Bracer of the Mad Prophet
+Riders of Hyboria
+id	_pageName
+2,500	Poitain Footman Helm
+2,501	Poitain Footman Chestplate
+2,502	Poitain Footman Bracers
+2,503	Poitain Footman Tasset
+2,504	Poitain Footman Boots
+2,505	Poitain Campaign Helm
+2,506	Poitain Campaign Chestplate
+2,507	Poitain Campaign Gauntlets
+2,508	Poitain Campaign Greaves
+2,509	Poitain Campaign Boots
+2,510	Poitain Cavalier Helm
+2,511	Poitain Cavalier Chestplate
+2,512	Poitain Cavalier Gauntlets
+2,513	Poitain Cavalier Greaves
+2,514	Poitain Cavalier Boots
+2,545	Poitain Footman Helm (Epic)
+2,546	Poitain Footman Chestplate (Epic)
+2,547	Poitain Footman Bracers (Epic)
+2,548	Poitain Footman Tasset (Epic)
+2,549	Poitain Footman Boots (Epic)
+2,550	Poitain Campaign Helm (Epic)
+2,551	Poitain Campaign Chestplate (Epic)
+2,552	Poitain Campaign Gauntlets (Epic)
+2,553	Poitain Campaign Greaves (Epic)
+2,554	Poitain Campaign Boots (Epic)
+2,555	Poitain Cavalier Helm (Epic)
+2,556	Poitain Cavalier Chestplate (Epic)
+2,557	Poitain Cavalier Gauntlets (Epic)
+2,558	Poitain Cavalier Greaves (Epic)
+2,559	Poitain Cavalier Boots (Epic)
+2,590	Poitain Sword
+2,591	Poitain Greatsword
+2,592	Poitain Mace
+2,593	Poitain Warhammer
+2,594	Poitain Bow
+2,595	Poitain Pike
+2,596	Poitain Great Axe
+2,597	Poitain Katana
+2,598	Poitain War-Axe
+2,617	Poitain Sword (Epic)
+2,618	Poitain Greatsword (Epic)
+2,619	Poitain Mace (Epic)
+2,620	Poitain Warhammer (Epic)
+2,621	Poitain Bow (Epic)
+2,622	Poitain Pike (Epic)
+2,623	Poitain Great Axe (Epic)
+2,624	Poitain Katana (Epic)
+2,625	Poitain War-Axe (Epic)
+2,644	Stable Foundation
+2,645	Hay-Covered Stable Foundation (Variant A)
+2,646	Stable Wedge Foundation
+2,647	Hay-Covered Stable Foundation (Variant B)
+2,648	Stable Ceiling
+2,649	Hay-Covered Stable Ceiling
+2,650	Stable Ceiling Wedge
+2,651	Hay-Covered Stable Ceiling Wedge
+2,652	Lattice Wall
+2,653	Lattice Wall (Half height)
+2,654	Lattice Door Frame
+2,655	Lattice Door
+2,656	Stable Fence
+2,657	Stable Fence Gate Frame
+2,658	Stable Fence Gate Frame (Pillars)
+2,659	Stable Fence Gate
+2,660	Large Stable Fence Gate Frame
+2,661	Large Stable Fence Gate Frame (Pillars)
+2,662	Large Stable Fence Gate
+2,663	Wooden Support Strut
+2,664	Stable Fence (Pillars)
+2,665	Stable Pillar
+2,666	Stable Wall
+2,667	Stable Fence Foundation
+2,670	Haystack
+2,672	Cart
+2,673	Cart with barrels
+2,674	Cart Wheel
+2,675	Food Trough
+2,676	Water Trough
+2,677	Log Pile
+2,678	Weather Vane - Dragon
+2,679	Weather Vane - Wolf
+2,680	Weather Vane - Sword
+2,681	Paved Stone Walkway (Variant A)
+2,682	Wheelbarrow
+2,683	Small Haystack
+2,684	Paved Stone Walkway (Variant B)
+2,700	Poitain Warhorse Saddle
+2,701	Silent Legion Warhorse Saddle
+2,702	Noble Scout Saddle
+2,703	Khitai Scout Saddle
+2,704	Yamatai Cavalry Saddle
+2,705	Turan Cavalry Saddle
+2,706	Aquilonian Scout Saddle
+2,707	Savage Cavalry Saddle
+2,708	Warhorse Saddle Light
+2,709	Warhorse Saddle Medium
+2,710	Warhorse Saddle Heavy
+2,711	Black Horse (Pet)
+2,712	Kordavan Tack and Saddle
+2,714	White Horse (Pet)
+2,715	Camel (Variant B)
+2,716	Camel Saddle Light
+2,717	Camel Saddle Medium
+2,718	Camel Saddle Heavy
+2,750	Tainted Fodder
+2,770	Poitain Light Lance
+2,773	Poitain Heavy Lance
+2,776	Poitain Light Lance (Epic)
+2,779	Poitain Heavy Lance (Epic)
+2,782	Lance
+2,783	Reinforced Lance
+2,785	Strong Lance
+Seekers of the Dawn Pack
+id	_pageName
+3,100	Warpaint - Blossom
+3,101	Warpaint - Tiger
+3,102	Warpaint - Moon
+3,103	Warpaint - Crane
+3,104	Warpaint - Dragon
+3,110	Yamatai Footsoldier Hat
+3,111	Yamatai Footsoldier Chestpiece
+3,112	Yamatai Footsoldier Gloves
+3,113	Yamatai Footsoldier Leggings
+3,114	Yamatai Footsoldier Sabatons
+3,115	Yamatai Demon Mask
+3,116	Yamatai Demon Chestpiece
+3,117	Yamatai Demon Gloves
+3,118	Yamatai Demon Leggings
+3,119	Yamatai Demon Sabatons
+3,120	Yamatai Warlord Helmet
+3,121	Yamatai Warlord Chestpiece
+3,122	Yamatai Warlord Gloves
+3,123	Yamatai Warlord Leggings
+3,124	Yamatai Warlord Sabatons
+3,155	Yamatai Footsoldier Hat (Epic)
+3,156	Yamatai Footsoldier Chestpiece (Epic)
+3,157	Yamatai Footsoldier Gloves (Epic)
+3,158	Yamatai Footsoldier Leggings (Epic)
+3,159	Yamatai Footsoldier Sabatons (Epic)
+3,160	Yamatai Demon Mask (Epic)
+3,161	Yamatai Demon Chestpiece (Epic)
+3,162	Yamatai Demon Gloves (Epic)
+3,163	Yamatai Demon Leggings (Epic)
+3,164	Yamatai Demon Sabatons (Epic)
+3,165	Yamatai Warlord Helmet (Epic)
+3,166	Yamatai Warlord Chestpiece (Epic)
+3,167	Yamatai Warlord Gloves (Epic)
+3,168	Yamatai Warlord Leggings (Epic)
+3,169	Yamatai Warlord Sabatons (Epic)
+3,200	Yamatai Assassins Blade
+3,201	Yamatai Katana (Variant A)
+3,202	Yamatai Sai
+3,203	Yamatai Tetsubo
+3,204	Yamatai Warhammer
+3,205	Yamatai Bow
+3,206	Yamatai Naginata
+3,207	Yamatai Shield
+3,236	Yamatai Assassins Blade (Epic)
+3,237	Yamatai Katana (Epic Variant A)
+3,238	Yamatai Sai (Epic)
+3,239	Yamatai Tetsubo (Epic)
+3,240	Yamatai Warhammer (Epic)
+3,241	Yamatai Bow (Epic)
+3,242	Yamatai Naginata (Epic)
+3,243	Yamatai Shield (Epic)
+3,272	Yamatai War-Axe
+3,275	Yamatai War-Axe (Epic)
+3,278	Yamatai Katana (Variant B)
+3,279	Yamatai Katana (Epic Variant B)
+3,280	Yamatai Katana (Variant C)
+3,281	Yamatai Katana (Epic Variant C)
+3,282	Yamatai Katana (Variant D)
+3,283	Yamatai Katana (Epic Variant D)
+3,300	Yamatai Foundation
+3,301	Yamatai Wall
+3,302	Yamatai Left-Sloping Wall
+3,303	Yamatai Right-Sloping Wall
+3,304	Yamatai Left-Sloping Inverted Wall
+3,305	Yamatai Right-Sloping Inverted Wall
+3,306	Yamatai Ceiling
+3,307	Yamatai Doorframe
+3,308	Yamatai Stairs
+3,309	Yamatai Stairs (rail)
+3,310	Yamatai Stairs Corner
+3,311	Yamatai Ramp
+3,312	Yamatai Ramp Corner
+3,313	Yamatai Wedge
+3,314	Yamatai Wedge Foundation
+3,315	Yamatai Frame
+3,316	Yamatai Door
+3,317	Yamatai Pillar
+3,318	Yamatai Fence
+3,319	Yamatai Fence Foundation
+3,320	Yamatai Sloped Roof
+3,321	Yamatai Inverted Wedge Sloped Roof
+3,322	Yamatai Wedge Sloped Roof
+3,323	Yamatai Sloped Roof Corner
+3,324	Yamatai Inverted Sloped Roof Corner
+3,325	Yamatai Rooftop End
+3,326	Yamatai Rooftop
+3,327	Yamatai Rooftop Corner
+3,328	Yamatai Rooftop Junction
+3,329	Yamatai Rooftop Intersection
+3,330	Yamatai Rooftop Cap
+3,331	Yamatai Wall Cap
+3,332	Yamatai Crenelated Wall
+3,333	Yamatai Gate Frame
+3,334	Yamatai Gate Door
+3,335	Yamatai Hatch Frame
+3,336	Yamatai Hatch Door
+3,337	Yamatai Awning
+3,338	Yamatai Awning Corner
+3,350	Tiger (Variant B)
+3,351	Sabretooth (Variant B)
+3,352	Crocodile (Variant B)
+3,353	Hyena (Variant C)
+3,354	Rocknose (Variant B)
+3,355	Yamatai Fodder
+3,356	Silver-vein Rocknose (Variant B)
+3,357	Gold-vein Rocknose (Variant B)
+3,358	Greater Tiger (Pet)
+3,359	Greater Sabretooth (Variant B)
+3,360	Greater Crocodile (Variant B)
+3,361	Greater Hyena (Variant B)
+3,362	Hyena (Variant D)
+3,497	Argossean Pillar (single)
+3,498	Argossean Pillar (Variant A)
+3,499	Argossean Pillar (Variant B)
+3,500	Argossean Foundation
+3,501	Argossean Wall
+3,502	Argossean Left-Sloping Wall
+3,503	Argossean Right-Sloping Wall
+3,504	Argossean Left-Sloping Inverted Wall
+3,505	Argossean Right-Sloping Inverted Wall
+3,506	Argossean Ceiling
+3,507	Argossean Doorframe
+3,508	Argossean Stairs
+3,509	Argossean Stairs (rail)
+3,510	Argossean Stairs Corner
+3,511	Argossean Ramp
+3,512	Argossean Ramp Corner
+3,513	Argossean Wedge
+3,514	Argossean Wedge Foundation
+3,515	Argossean Frame
+3,516	Argossean Door
+3,517	Argossean Pillar (Variant C)
+3,518	Argossean Fence
+3,519	Argossean Fence Foundation
+3,520	Argossean Sloped Roof
+3,521	Argossean Inverted Wedge Sloped Roof
+3,522	Argossean Wedge Sloped Roof
+3,523	Argossean Sloped Roof Corner
+3,524	Argossean Inverted Sloped Roof Corner
+3,525	Argossean Rooftop End
+3,526	Argossean Rooftop
+3,527	Argossean Rooftop Corner
+3,528	Argossean Rooftop Junction
+3,529	Argossean Rooftop Intersection
+3,530	Argossean Rooftop Cap
+3,531	Argossean Wall Cap
+3,532	Argossean Crenelated Wall
+3,533	Argossean Gate Frame
+3,534	Argossean Gate Door
+3,535	Argossean Hatch Frame
+3,536	Argossean Hatch Door
+3,537	Argossean Awning
+3,538	Argossean Awning Corner
+3,539	Argossean Vaulted Ceiling (single)
+3,540	Argossean Vaulted Ceiling Corner (single)
+3,541	Argossean Vaulted Ceiling
+3,542	Argossean Vaulted Ceiling Junction
+3,543	Argossean Vaulted Ceiling Corner
+3,544	Argossean Vaulted Ceiling Intersection
+3,545	Argossean Vaulted Ceiling Inverted Corner (single)
+3,549	Argossean Warhorse Saddle
+3,550	Argossean Mariner's Cap
+3,551	Argossean Mariner's Harness
+3,552	Argossean Mariner's Bracers
+3,553	Argossean Mariner's Tasset
+3,554	Argossean Mariner's Sandals
+3,555	Argossean Gladiator's Helm
+3,556	Argossean Gladiator's Mail
+3,557	Argossean Gladiator's Bracers
+3,558	Argossean Gladiator's Tasset
+3,559	Argossean Gladiator's Boots
+3,560	Argossean Phalanx Helm
+3,561	Argossean Phalanx Chestplate
+3,562	Argossean Phalanx Gauntlets
+3,563	Argossean Phalanx Tasset
+3,564	Argossean Phalanx Boots
+3,595	Argossean Mariner's Cap (Epic)
+3,596	Argossean Mariner's Harness (Epic)
+3,597	Argossean Mariner's Bracers (Epic)
+3,598	Argossean Mariner's Tasset (Epic)
+3,599	Argossean Mariner's Sandals (Epic)
+3,600	Argossean Gladiator's Helm (Epic)
+3,601	Argossean Gladiator's Mail (Epic)
+3,602	Argossean Gladiator's Bracers (Epic)
+3,603	Argossean Gladiator's Tasset (Epic)
+3,604	Argossean Gladiator's Boots (Epic)
+3,605	Argossean Phalanx Helm (Epic)
+3,606	Argossean Phalanx Chestplate (Epic)
+3,607	Argossean Phalanx Gauntlets (Epic)
+3,608	Argossean Phalanx Tasset (Epic)
+3,609	Argossean Phalanx Boots (Epic)
+3,650	Argossean Sword
+3,651	Argossean Great Sword
+3,652	Argossean Mace
+3,653	Argossean Warhammer
+3,654	Argossean Pike
+3,655	Argossean Shield
+3,656	Argossean War-Axe
+3,657	Argossean Short Sword
+3,658	Argossean Great Axe
+3,677	Argossean Sword (Epic)
+3,678	Argossean Great Sword (Epic)
+3,679	Argossean Mace (Epic)
+3,680	Argossean Warhammer (Epic)
+3,681	Argossean Pike (Epic)
+3,682	Argossean Shield (Epic)
+3,683	Argossean War-Axe (Epic)
+3,684	Argossean Short Sword (Epic)
+3,685	Argossean Great Axe (Epic)
+3,710	Argossean Artisan Table
+3,711	Argossean Bed
+3,712	Argossean Brazier
+3,713	Argossean Chair
+3,714	Argossean Writing Desk
+3,715	Argossean Flag (Variant A)
+3,716	Argossean Statue (Variant A)
+3,717	Argossean Statue (Variant B)
+3,718	Argossean Statue (Variant C)
+3,719	Argossean Statue (Variant D)
+3,720	Argossean Table
+3,721	Argossean Wall Torch
+3,722	Argossean Carpet (Variant A)
+3,723	Argossean Carpet (Variant B)
+3,724	Argossean Tapestry
+3,726	Argossean Fountain (Variant A)
+3,727	Argossean Fountain (Variant B)
+3,728	Argossean Scout Saddle
+3,729	Argossean Cavalry Saddle
+3,730	Argossean Flag (Variant B)
+Architects of Argos
+id	_pageName
+3,497	Argossean Pillar (single)
+3,498	Argossean Pillar (Variant A)
+3,499	Argossean Pillar (Variant B)
+3,500	Argossean Foundation
+3,501	Argossean Wall
+3,502	Argossean Left-Sloping Wall
+3,503	Argossean Right-Sloping Wall
+3,504	Argossean Left-Sloping Inverted Wall
+3,505	Argossean Right-Sloping Inverted Wall
+3,506	Argossean Ceiling
+3,507	Argossean Doorframe
+3,508	Argossean Stairs
+3,509	Argossean Stairs (rail)
+3,510	Argossean Stairs Corner
+3,511	Argossean Ramp
+3,512	Argossean Ramp Corner
+3,513	Argossean Wedge
+3,514	Argossean Wedge Foundation
+3,515	Argossean Frame
+3,516	Argossean Door
+3,517	Argossean Pillar (Variant C)
+3,518	Argossean Fence
+3,519	Argossean Fence Foundation
+3,520	Argossean Sloped Roof
+3,521	Argossean Inverted Wedge Sloped Roof
+3,522	Argossean Wedge Sloped Roof
+3,523	Argossean Sloped Roof Corner
+3,524	Argossean Inverted Sloped Roof Corner
+3,525	Argossean Rooftop End
+3,526	Argossean Rooftop
+3,527	Argossean Rooftop Corner
+3,528	Argossean Rooftop Junction
+3,529	Argossean Rooftop Intersection
+3,530	Argossean Rooftop Cap
+3,531	Argossean Wall Cap
+3,532	Argossean Crenelated Wall
+3,533	Argossean Gate Frame
+3,534	Argossean Gate Door
+3,535	Argossean Hatch Frame
+3,536	Argossean Hatch Door
+3,537	Argossean Awning
+3,538	Argossean Awning Corner
+3,539	Argossean Vaulted Ceiling (single)
+3,540	Argossean Vaulted Ceiling Corner (single)
+3,541	Argossean Vaulted Ceiling
+3,542	Argossean Vaulted Ceiling Junction
+3,543	Argossean Vaulted Ceiling Corner
+3,544	Argossean Vaulted Ceiling Intersection
+3,545	Argossean Vaulted Ceiling Inverted Corner (single)
+3,549	Argossean Warhorse Saddle
+3,550	Argossean Mariner's Cap
+3,551	Argossean Mariner's Harness
+3,552	Argossean Mariner's Bracers
+3,553	Argossean Mariner's Tasset
+3,554	Argossean Mariner's Sandals
+3,555	Argossean Gladiator's Helm
+3,556	Argossean Gladiator's Mail
+3,557	Argossean Gladiator's Bracers
+3,558	Argossean Gladiator's Tasset
+3,559	Argossean Gladiator's Boots
+3,560	Argossean Phalanx Helm
+3,561	Argossean Phalanx Chestplate
+3,562	Argossean Phalanx Gauntlets
+3,563	Argossean Phalanx Tasset
+3,564	Argossean Phalanx Boots
+3,595	Argossean Mariner's Cap (Epic)
+3,596	Argossean Mariner's Harness (Epic)
+3,597	Argossean Mariner's Bracers (Epic)
+3,598	Argossean Mariner's Tasset (Epic)
+3,599	Argossean Mariner's Sandals (Epic)
+3,600	Argossean Gladiator's Helm (Epic)
+3,601	Argossean Gladiator's Mail (Epic)
+3,602	Argossean Gladiator's Bracers (Epic)
+3,603	Argossean Gladiator's Tasset (Epic)
+3,604	Argossean Gladiator's Boots (Epic)
+3,605	Argossean Phalanx Helm (Epic)
+3,606	Argossean Phalanx Chestplate (Epic)
+3,607	Argossean Phalanx Gauntlets (Epic)
+3,608	Argossean Phalanx Tasset (Epic)
+3,609	Argossean Phalanx Boots (Epic)
+3,650	Argossean Sword
+3,651	Argossean Great Sword
+3,652	Argossean Mace
+3,653	Argossean Warhammer
+3,654	Argossean Pike
+3,655	Argossean Shield
+3,656	Argossean War-Axe
+3,657	Argossean Short Sword
+3,658	Argossean Great Axe
+3,677	Argossean Sword (Epic)
+3,678	Argossean Great Sword (Epic)
+3,679	Argossean Mace (Epic)
+3,680	Argossean Warhammer (Epic)
+3,681	Argossean Pike (Epic)
+3,682	Argossean Shield (Epic)
+3,683	Argossean War-Axe (Epic)
+3,684	Argossean Short Sword (Epic)
+3,685	Argossean Great Axe (Epic)
+3,710	Argossean Artisan Table
+3,711	Argossean Bed
+3,712	Argossean Brazier
+3,713	Argossean Chair
+3,714	Argossean Writing Desk
+3,715	Argossean Flag (Variant A)
+3,716	Argossean Statue (Variant A)
+3,717	Argossean Statue (Variant B)
+3,718	Argossean Statue (Variant C)
+3,719	Argossean Statue (Variant D)
+3,720	Argossean Table
+3,721	Argossean Wall Torch
+3,722	Argossean Carpet (Variant A)
+3,723	Argossean Carpet (Variant B)
+3,724	Argossean Tapestry
+3,726	Argossean Fountain (Variant A)
+3,727	Argossean Fountain (Variant B)
+3,728	Argossean Scout Saddle
+3,729	Argossean Cavalry Saddle
+3,730	Argossean Flag (Variant B)
+Debaucheries of Derketo Pack
+id	_pageName
+4,104	Warpaint - Calm
+4,105	Warpaint - Passion
+4,106	Warpaint - Innocence
+4,107	Warpaint - Emptiness
+4,108	Warpaint - Lust
+4,109	Warpaint - Jealousy
+4,110	Bejewelled Circlet
+4,111	Bejewelled Chains
+4,112	Bejewelled Bracelets
+4,113	Bejewelled Loin-Cloth
+4,114	Bejewelled Anklets
+4,116	Inn-Keepers Vestments
+4,118	Inn-Keepers Pants
+4,121	Noble's Chestpiece
+4,122	Artisans Pants
+4,123	Noble's Skirt
+4,124	Gold Circlet
+4,125	Gold Earrings
+4,126	Gold Bracelet
+4,127	Gold Circlet and Earrings
+4,128	Gold Anklet
+4,129	Silver Circlet (Variant A)
+4,130	Silver Earrings (Variant A)
+4,131	Silver Bracelet (Variant A)
+4,132	Silver Circlet and Earrings (Variant A)
+4,133	Silver Anklet (Variant A)
+4,134	Tavern Counter Straight
+4,135	Tavern Counter Corner
+4,136	Tavern Counter Small
+4,137	Hanging Bridge (Short)
+4,138	Hanging Bridge
+4,139	Hanging Bridge (Long)
+4,140	Rope Bridge (Short)
+4,141	Rope Bridge
+4,142	Rope Bridge (Long)
+4,143	Barrel (Variant A)
+4,144	Basket
+4,145	Barrel Lid
+4,146	Luxurious Bed
+4,147	Curtains (Variant A)
+4,148	Curtains (Variant B)
+4,149	Curtains (Variant C)
+4,150	Sign (Alchemist)
+4,151	Sign (Blacksmith)
+4,152	Sign (Armorsmith)
+4,153	Sign (Smeltery)
+4,154	Sign (Tannery)
+4,155	Sign (Prison)
+4,156	Sign (Farm)
+4,157	Sign (Cook)
+4,158	Sign (Tavern)
+4,159	Standing Sign (Alchemist)
+4,160	Standing Sign (Blacksmith)
+4,161	Standing Sign (Armorsmith)
+4,162	Standing Sign (Smeltery)
+4,163	Standing Sign (Tannery)
+4,164	Standing Sign (Prison)
+4,165	Standing Sign (Farm)
+4,166	Standing Sign (Cook)
+4,167	Standing Sign (Tavern)
+4,168	Standing Waymarker, Left
+4,169	Standing Waymarker, Right
+4,170	Stage Corner (Round)
+4,171	Stage Corner (Straight)
+4,172	Stage Steps
+4,173	Tavern Counter Straight (Panels)
+4,174	Tavern Counter Corner (Panels)
+4,175	Tavern Counter Small (Panels)
+4,176	Petrified Egg
+4,177	Throne of Skelos
+4,178	Stage
+4,179	Barrel Rack
+4,180	Waymarker, Left
+4,181	Waymarker, Right
+4,182	Barrel Table (Variant A)
+4,183	Curtains (Variant D)
+4,184	Curtains (Variant E)
+4,185	Bench
+4,186	Small Bench
+4,187	Stool
+4,189	The Glasser
+4,190	Reinforced Stool
+4,192	Battle Spatula
+4,193	Dead Leg
+4,194	Table Leg
+4,195	Practice Sword
+4,196	Gravedigger
+4,197	Practice Great Sword
+4,220	Four-Sided Die
+4,221	Six-Sided Die
+4,222	Eight-Sided Die
+4,223	Ten-Sided Die
+4,224	Twelve-Sided Die
+4,225	Twenty-Sided Die
+4,230	Painting (Variant A)
+4,231	Painting (Variant B)
+4,232	Painting (Variant C)
+4,233	Painting (Variant D)
+4,234	Painting (Variant E)
+4,235	Painting (Variant F)
+4,236	Painting (Variant G)
+4,237	Painting (Variant H)
+4,238	Painting (Variant I)
+4,239	Painting (Variant J)
+4,240	Barrel Stool (Variant A)
+4,241	Barrel Stool (Variant B)
+4,242	Barrel Table (Variant B)
+4,243	Barrel Table (Variant C)
+4,244	Wine Basket
+4,245	Wine Rack
+4,246	Wine Shelf
+4,299	Treehouse Foundation
+4,400	King's Board (Variant A)
+4,401	King's Board (Variant B)
+4,402	Dark Priest
+4,403	White Priest
+4,404	Dark King
+4,405	White King
+4,406	Dark Cavalry
+4,407	White Cavalry
+4,408	Dark Horde
+4,409	White Infantry
+4,410	Dark Queen
+4,411	White Queen
+4,412	Dark Outsider
+4,413	White Outsider
+4,450	Dark Templar Helmet
+4,451	Dark Templar Chestguard
+4,452	Dark Templar Gauntlets
+4,453	Dark Templar Legplates
+4,454	Dark Templar Sabatons
+4,455	Guardian Helmet
+4,456	Guardian Chestguard
+4,457	Guardian Gauntlets
+4,458	Guardian Legplates
+4,459	Guardian Sabatons
+4,480	Dark Templar Helmet (Epic)
+4,481	Dark Templar Chestguard (Epic)
+4,482	Dark Templar Gauntlets (Epic)
+4,483	Dark Templar Legplates (Epic)
+4,484	Dark Templar Sabatons (Epic)
+4,485	Guardian Helmet (Epic)
+4,486	Guardian Chestguard (Epic)
+4,487	Guardian Gauntlets (Epic)
+4,488	Guardian Legplates (Epic)
+4,489	Guardian Sabatons (Epic)
+4,599	Nemedian Sloped Window
+4,600	Nemedian Foundation
+4,601	Nemedian Wall
+4,602	Nemedian Left-Sloping Wall
+4,603	Nemedian Right-Sloping Wall
+4,604	Nemedian Left-Sloping Inverted Wall
+4,605	Nemedian Right-Sloping Inverted Wall
+4,606	Nemedian Ceiling
+4,607	Nemedian Doorframe
+4,608	Nemedian Stairs
+4,609	Nemedian Stairs (rail)
+4,610	Nemedian Stairs Corner
+4,611	Nemedian Ramp
+4,612	Nemedian Ramp Corner
+4,613	Nemedian Wedge
+4,614	Nemedian Wedge Foundation
+4,615	Nemedian Frame (Variant A)
+4,616	Nemedian Door
+4,617	Nemedian Pillar
+4,618	Nemedian Fence
+4,619	Nemedian Fence Foundation
+4,620	Nemedian Sloped Roof
+4,621	Nemedian Inverted Wedge Sloped Roof
+4,622	Nemedian Wedge Sloped Roof
+4,623	Nemedian Sloped Roof Corner
+4,624	Nemedian Inverted Sloped Roof Corner
+4,625	Nemedian Rooftop End
+4,626	Nemedian Rooftop
+4,627	Nemedian Rooftop Corner
+4,628	Nemedian Rooftop Junction
+4,629	Nemedian Rooftop Intersection
+4,630	Nemedian Rooftop Cap
+4,631	Nemedian Wall Cap
+4,632	Nemedian Crenelated Wall
+4,633	Nemedian Gate Frame
+4,634	Nemedian Gate Door
+4,635	Nemedian Hatch Frame
+4,636	Nemedian Hatch Door
+4,637	Nemedian Awning
+4,638	Nemedian Awning Corner
+4,639	Nemedian Vaulted Ceiling (single)
+4,640	Nemedian Vaulted Ceiling Corner (single)
+4,641	Nemedian Vaulted Ceiling
+4,642	Nemedian Vaulted Ceiling Junction
+4,643	Nemedian Vaulted Ceiling Corner
+4,644	Nemedian Vaulted Ceiling Intersection
+4,645	Nemedian Vaulted Ceiling Inverted Corner (single)
+4,646	Nemedian Frame (Variant B)
+4,680	Nemedian Katana
+4,681	Nemedian Longsword
+4,682	Nemedian Great Sword
+4,683	Nemedian Mace
+4,684	Nemedian Warhammer
+4,685	Nemedian Pike
+4,686	Nemedian Shield
+4,687	Nemedian War-Axe
+4,688	Nemedian Short Sword
+4,689	Nemedian Great Axe
+4,690	Nemedian Poniards
+4,691	Nemedian Bow
+4,716	Nemedian Katana (Epic)
+4,717	Nemedian Longsword (Epic)
+4,718	Nemedian Great Sword (Epic)
+4,719	Nemedian Mace (Epic)
+4,720	Nemedian Warhammer (Epic)
+4,721	Nemedian Pike (Epic)
+4,722	Nemedian Shield (Epic)
+4,723	Nemedian War-Axe (Epic)
+4,724	Nemedian Short Sword (Epic)
+4,725	Nemedian Great Axe (Epic)
+4,726	Nemedian Poniards (Epic)
+4,727	Nemedian Bow (Epic)
+4,780	Nemedian Scout Headgear
+4,781	Nemedian Scout Vest
+4,782	Nemedian Scout Wraps
+4,783	Nemedian Scout Skirt
+4,784	Nemedian Scout Sandals
+4,785	Nemedian Infantry Helm
+4,786	Nemedian Infantry Cuirass
+4,787	Nemedian Infantry Bracers
+4,788	Nemedian Infantry Skirt
+4,789	Nemedian Infantry Sandals
+4,790	Nemedian Officer Helm
+4,791	Nemedian Officer Chestpiece
+4,792	Nemedian Officer Gauntlets
+4,793	Nemedian Officer Faulds
+4,794	Nemedian Officer Sandals
+4,825	Nemedian Scout Headgear (Epic)
+4,826	Nemedian Scout Vest (Epic)
+4,827	Nemedian Scout Wraps (Epic)
+4,828	Nemedian Scout Skirt (Epic)
+4,829	Nemedian Scout Sandals (Epic)
+4,830	Nemedian Infantry Helm (Epic)
+4,831	Nemedian Infantry Cuirass (Epic)
+4,832	Nemedian Infantry Bracers (Epic)
+4,833	Nemedian Infantry Skirt (Epic)
+4,834	Nemedian Infantry Sandals (Epic)
+4,835	Nemedian Officer Helm (Epic)
+4,836	Nemedian Officer Chestpiece (Epic)
+4,837	Nemedian Officer Gauntlets (Epic)
+4,838	Nemedian Officer Faulds (Epic)
+4,839	Nemedian Officer Sandals (Epic)
+4,875	Nemedian Scout Saddle
+4,876	Nemedian Cavalry Saddle
+4,877	Nemedian Warhorse Saddle
+4,880	Nemedian Bed
+4,881	Nemedian Carpet (Variant A)
+4,882	Nemedian Carpet (Variant B)
+4,883	Nemedian Carpet (Variant C)
+4,884	Nemedian Carpet (Variant D)
+4,885	Nemedian Carpet (Variant E)
+4,886	Nemedian Carpet (Variant F)
+4,887	Nemedian Carpet (Variant G)
+4,888	Nemedian Carpet (Variant H)
+4,889	Nemedian Carpet (Variant I)
+4,890	Nemedian Carpet (Variant J)
+4,891	Nemedian Chair
+4,892	Nemedian Flag
+4,893	Nemedian Horse Figurine
+4,894	Nemedian Boar Statue
+4,895	Nemedian Wolf Figurine
+4,896	Nemedian Figurine (Variant A)
+4,897	Nemedian Figurine (Variant B)
+4,898	Nemedian Table
+4,899	Nemedian Artisan Bench
+4,900	Nemedian Relief (Variant A)
+4,901	Nemedian Relief (Variant B)
+4,902	Nemedian Fireplace
+4,903	Nemedian Mortaria
+4,904	Nemedian Bookshelf
+4,905	Sheaf of Paper
+4,906	Nemedian Gong
+4,907	Nemedian Journal (Variant A)
+4,908	Nemedian Journal (Variant B)
+4,909	Nemedian Journal (Variant C)
+4,910	Nemedian Scroll (Variant A)
+4,911	Nemedian Scroll (Variant B)
+Treasures of Turan Pack
+id	_pageName
+5,100	Warpaint - Dreams of Shanpur
+5,101	Warpaint - Wanderer
+5,102	Warpaint - Opulence
+5,103	Warpaint - Glory
+5,104	Warpaint - Virtue
+5,110	Turanian Scout Helmet
+5,111	Turanian Scout Chestpiece
+5,112	Turanian Scout Gloves
+5,113	Turanian Scout Leggings
+5,114	Turanian Scout Boots
+5,115	Turanian Mercenary Headgear
+5,116	Turanian Mercenary Chestguard
+5,117	Turanian Mercenary Gauntlets
+5,118	Turanian Mercenary Leg-guards
+5,119	Turanian Mercenary Boots
+5,120	Turanian Phalanx Helm
+5,121	Turanian Phalanx Chestguard
+5,122	Turanian Phalanx Gauntlets
+5,123	Turanian Phalanx Leg-guards
+5,124	Turanian Phalanx Boots
+5,155	Turanian Scout Helmet (Epic)
+5,156	Turanian Scout Chestpiece (Epic)
+5,157	Turanian Scout Gloves (Epic)
+5,158	Turanian Scout Leggings (Epic)
+5,159	Turanian Scout Boots (Epic)
+5,160	Turanian Mercenary Headgear (Epic)
+5,161	Turanian Mercenary Chestguard (Epic)
+5,162	Turanian Mercenary Gauntlets (Epic)
+5,163	Turanian Mercenary Leg-guards (Epic)
+5,164	Turanian Mercenary Boots (Epic)
+5,165	Turanian Phalanx Helm (Epic)
+5,166	Turanian Phalanx Chestguard (Epic)
+5,167	Turanian Phalanx Gauntlets (Epic)
+5,168	Turanian Phalanx Leg-guards (Epic)
+5,169	Turanian Phalanx Boots (Epic)
+5,200	Turanian Sword
+5,201	Turanian Great Sword
+5,202	Turanian Daggers
+5,203	Turanian Mace
+5,204	Turanian Warhammer
+5,205	Turanian Bow
+5,206	Turanian Pike
+5,207	Turanian Shield
+5,236	Turanian Sword (Epic)
+5,237	Turanian Great Sword (Epic)
+5,238	Turanian Daggers (Epic)
+5,239	Turanian Mace (Epic)
+5,240	Turanian Warhammer (Epic)
+5,241	Turanian Bow (Epic)
+5,242	Turanian Pike (Epic)
+5,243	Turanian Shield (Epic)
+5,272	Turanian War-Axe
+5,275	Turanian War-Axe (Epic)
+5,299	Turanian Artisan Table
+5,300	Turanian Foundation
+5,301	Turanian Wall
+5,302	Turanian Left-Sloping Wall
+5,303	Turanian Right-Sloping Wall
+5,304	Turanian Left-Sloping Inverted Wall
+5,305	Turanian Right-Sloping Inverted Wall
+5,306	Turanian Ceiling
+5,306	Turanian Ceiling (Variant B)
+5,307	Turanian Doorframe
+5,308	Turanian Stairs
+5,309	Turanian Stairs (rail)
+5,310	Turanian Stairs Corner
+5,311	Turanian Ramp
+5,312	Turanian Ramp Corner
+5,313	Turanian Wedge
+5,314	Turanian Wedge Foundation
+5,315	Turanian Frame
+5,316	Turanian Door
+5,317	Turanian Pillar
+5,318	Turanian Fence
+5,319	Turanian Fence Foundation
+5,320	Turanian Sloped Roof
+5,321	Turanian Inverted Wedge Sloped Roof
+5,322	Turanian Wedge Sloped Roof
+5,323	Turanian Sloped Roof Corner
+5,324	Turanian Inverted Sloped Roof Corner
+5,325	Turanian Rooftop End
+5,326	Turanian Rooftop
+5,327	Turanian Rooftop Corner
+5,328	Turanian Rooftop Junction
+5,329	Turanian Rooftop Intersection
+5,330	Turanian Rooftop Cap
+5,331	Turanian Wall Cap
+5,332	Turanian Crenelated Wall
+5,333	Turanian Gate Frame
+5,334	Turanian Gate Door
+5,335	Turanian Hatch Frame
+5,336	Turanian Hatch Door
+5,337	Turanian Awning
+5,338	Turanian Awning Corner
+5,350	Turanian Statue (Variant A)
+5,351	Turanian Statue (Variant B)
+5,352	Turanian Statue (Variant C)
+5,353	Turanian Brazier
+5,354	Turanian Standing Lamp
+5,355	Turanian Cup
+5,356	Turanian Jar
+5,357	Turanian Hanging Lamp
+5,358	Turanian Stool
+5,359	Turanian Fodder
+5,360	Caravan Rhino (Pet)
+5,361	Caravan Elephant (Pet)
+Blood and Sand Pack
+id	_pageName
+5,500	Bloodletter Sword
+5,501	Bloodletter Two-Handed Sword
+5,502	Bloodletter Poniards
+5,503	Bloodletter Mace
+5,504	Bloodletter Hammer
+5,505	Bloodletter Bow
+5,506	Bloodletter Pike
+5,507	Bloodletter Shield
+5,536	Bloodletter Sword (Epic)
+5,537	Bloodletter Two-Handed Sword (Epic)
+5,538	Bloodletter Poniards (Epic)
+5,539	Bloodletter Mace (Epic)
+5,540	Bloodletter Hammer (Epic)
+5,541	Bloodletter Bow (Epic)
+5,542	Bloodletter Pike (Epic)
+5,543	Bloodletter Shield (Epic)
+5,572	Bloodletter Short Sword
+5,575	Bloodletter Short Sword (Epic)
+5,578	Bloodletter Great Axe
+5,581	Bloodletter Great Axe (Epic)
+5,584	Bloodletter War-Axe
+5,587	Bloodletter War-Axe (Epic)
+5,590	Arena Foundation (Variant A)
+5,591	Arena Foundation (Variant B)
+5,592	Arena Wall
+5,593	Arena Ceiling (Variant A)
+5,594	Arena Ceiling (Variant B)
+5,595	Arena Doorframe
+5,596	Arena Stairs
+5,597	Arena Stairs Corner
+5,598	Arena Stairs Inverted Corner
+5,601	Arena Vaulted Ceiling (single)
+5,602	Arena Vaulted Ceiling Corner (single)
+5,603	Arena Vaulted Ceiling
+5,604	Arena Vaulted Ceiling Junction
+5,605	Arena Vaulted Ceiling Corner
+5,606	Arena Vaulted Ceiling Intersection
+5,607	Arena Vaulted Ceiling Inverted Corner (single)
+5,608	Arena Fence
+5,609	Arena Crenelated Wall
+5,610	Arena Pillar
+5,611	Arena Gate Frame
+5,612	Arena Gate Door (Variant A)
+5,613	Arena Door (Variant A)
+5,614	Arena Door (Variant B)
+5,615	Arena Wedge (Variant A)
+5,616	Arena Wedge (Variant B)
+5,617	Arena Wedge Foundation (Variant A)
+5,618	Arena Wedge Foundation (Variant B)
+5,619	Arena Frame
+5,620	Arena Gate Door (Variant B)
+5,630	War Banner (Variant A)
+5,631	War Banner (Variant B)
+5,632	War Banner (Variant C)
+5,633	War Banner (Variant D)
+5,634	War Banner (Variant E)
+5,635	War Banner (Variant F)
+5,636	War Banner (Variant G)
+5,637	War Banner (Variant H)
+5,638	War Banner (Variant I)
+5,639	War Banner (Variant J)
+5,640	Hanging War Banner (Variant A)
+5,641	Hanging War Banner (Variant B)
+5,642	Hanging War Banner (Variant C)
+5,643	Hanging War Banner (Variant D)
+5,644	Hanging War Banner (Variant E)
+5,650	Assassin Mask
+5,651	Assassin Chestpiece
+5,652	Assassin Gloves
+5,653	Assassin Leggings
+5,654	Assassin Boots
+5,655	Bear Shaman Headpiece
+5,656	Bear Shaman Chestpiece
+5,657	Bear Shaman Gloves
+5,658	Bear Shaman Tasset
+5,659	Bear Shaman Boots
+5,660	Barbarian Helmet
+5,661	Barbarian Chestplate
+5,662	Barbarian Gauntlets
+5,663	Barbarian Leggings
+5,664	Barbarian Boots
+5,695	Assassin Mask (Epic)
+5,696	Assassin Chestpiece (Epic)
+5,697	Assassin Gloves (Epic)
+5,698	Assassin Leggings (Epic)
+5,699	Assassin Boots (Epic)
+5,700	Bear Shaman Headpiece (Epic)
+5,701	Bear Shaman Chestpiece (Epic)
+5,702	Bear Shaman Gloves (Epic)
+5,703	Bear Shaman Tasset (Epic)
+5,704	Bear Shaman Boots (Epic)
+5,705	Barbarian Helmet (Epic)
+5,706	Barbarian Chestplate (Epic)
+5,707	Barbarian Gauntlets (Epic)
+5,708	Barbarian Leggings (Epic)
+5,709	Barbarian Boots (Epic)
+5,740	Twin-Bladed Short Sword
+5,743	Curved Short Sword
+5,746	Spiked Short Sword
+5,749	Hooked Short Sword
+5,752	Jagged Great Axe
+5,755	Reaver's Great Axe
+5,758	Barbaric Great Axe
+5,761	Great Axe of the North
+The Savage Frontier Pack
+id	_pageName
+6,100	Warpaint - Snake
+6,101	Warpaint - Otter
+6,102	Warpaint - Turtle
+6,103	Warpaint - Crocodile
+6,104	Warpaint - Raven
+6,110	Pictish Wizard Mask
+6,111	Pictish Wizard Robe
+6,112	Pictish Wizard Wraps
+6,113	Pictish Wizard Skirt
+6,114	Pictish Wizard Moccasins
+6,115	Pictish Brave Headgear
+6,116	Pictish Brave Tunic
+6,117	Pictish Brave Wristwraps
+6,118	Pictish Brave Breechclout
+6,119	Pictish Brave Moccasins
+6,120	Pictish Warchief Headdress
+6,121	Pictish Warchief Chestpiece
+6,122	Pictish Warchief Gauntlets
+6,123	Pictish Warchief Leggings
+6,124	Pictish Warchief Boots
+6,155	Pictish Wizard Mask (Epic)
+6,156	Pictish Wizard Robe (Epic)
+6,157	Pictish Wizard Wraps (Epic)
+6,158	Pictish Wizard Skirt (Epic)
+6,159	Pictish Wizard Moccasins (Epic)
+6,160	Pictish Brave Headgear (Epic)
+6,161	Pictish Brave Tunic (Epic)
+6,162	Pictish Brave Wristwraps (Epic)
+6,163	Pictish Brave Breechclout (Epic)
+6,164	Pictish Brave Moccasins (Epic)
+6,165	Pictish Warchief Headdress (Epic)
+6,166	Pictish Warchief Chestpiece (Epic)
+6,167	Pictish Warchief Gauntlets (Epic)
+6,168	Pictish Warchief Leggings (Epic)
+6,169	Pictish Warchief Boots (Epic)
+6,200	Pictish Longsword
+6,201	Pictish Greatsword
+6,202	Pictish Daggers
+6,203	Pictish Club
+6,204	Pictish Warhammer
+6,205	Pictish Bow
+6,206	Pictish Longspear
+6,207	Pictish Shield
+6,208	Pictish Javelin
+6,210	Pictish Axe
+6,236	Pictish Longsword (Epic)
+6,237	Pictish Greatsword (Epic)
+6,238	Pictish Daggers (Epic)
+6,239	Pictish Club (Epic)
+6,240	Pictish Warhammer (Epic)
+6,241	Pictish Bow (Epic)
+6,242	Pictish Longspear (Epic)
+6,243	Pictish Shield (Epic)
+6,244	Pictish Javelin (Epic)
+6,246	Pictish Axe (Epic)
+6,272	Pictish War-Axe
+6,275	Pictish War-Axe (Epic)
+6,300	Frontier Foundation
+6,301	Frontier Wall
+6,302	Frontier Left-Sloping Wall
+6,303	Frontier Right-Sloping Wall
+6,304	Frontier Left-Sloping Inverted Wall
+6,305	Frontier Right-Sloping Inverted Wall
+6,306	Frontier Ceiling
+6,307	Frontier Doorframe
+6,308	Frontier Stairs
+6,309	Frontier Stairs (rail)
+6,310	Frontier Stairs Corner
+6,311	Frontier Ramp
+6,312	Frontier Ramp Corner
+6,313	Frontier Wedge
+6,314	Frontier Wedge Foundation
+6,315	Frontier Frame
+6,316	Frontier Door
+6,317	Frontier Pillar
+6,318	Frontier Fence
+6,319	Frontier Fence Foundation
+6,320	Frontier Sloped Roof
+6,321	Frontier Inverted Wedge Sloped Roof
+6,322	Frontier Wedge Sloped Roof
+6,323	Frontier Sloped Roof Corner
+6,324	Frontier Inverted Sloped Roof Corner
+6,325	Frontier Rooftop End
+6,326	Frontier Rooftop
+6,327	Frontier Rooftop Corner
+6,328	Frontier Rooftop Junction
+6,329	Frontier Rooftop Intersection
+6,330	Frontier Rooftop Cap
+6,331	Frontier Wall Cap
+6,332	Frontier Crenelated Wall
+6,333	Frontier Gate Frame
+6,334	Frontier Gate Door
+6,335	Frontier Hatch Frame
+6,336	Frontier Hatch Door
+6,337	Frontier Awning
+6,338	Frontier Awning Corner
+6,350	Shoebill (Variant D)
+6,351	Bear (Variant B)
+6,352	Panther (Variant B)
+6,353	Shaleback (Variant E)
+6,354	Wolf (Variant B)
+6,355	Totemic Fodder
+6,356	Shoebill (Variant E)
+6,357	Shoebill (Variant F)
+6,358	Greater Bear (Variant B)
+6,359	Greater Panther (Variant B)
+6,360	Greater Wolf (Variant B)
+6,361	Shaleback (Variant F)
+6,362	Shaleback (Variant G)
+6,363	Shaleback (Variant H)
+Jewel of the West Pack
+id	_pageName
+7,100	Warpaint - Sky Watch
+7,101	Warpaint - Aegis
+7,102	Warpaint - Blessed
+7,103	Warpaint - Bravery
+7,104	Warpaint - Rule
+7,110	Aquilonian Scout Headgear
+7,111	Aquilonian Scout Vest
+7,112	Aquilonian Scout Wraps
+7,113	Aquilonian Scout Pteruges
+7,114	Aquilonian Scout Sandals
+7,115	Aquilonian Infantry Helm
+7,116	Aquilonian Infantry Cuirass
+7,117	Aquilonian Infantry Bracers
+7,118	Aquilonian Infantry Pteruges
+7,119	Aquilonian Infantry Sandals
+7,120	Black Dragon Helm
+7,121	Black Dragon Cuirass
+7,122	Black Dragon Gauntlets
+7,123	Black Dragon Pteruges
+7,124	Black Dragon Sandals
+7,155	Aquilonian Scout Headgear (Epic)
+7,156	Aquilonian Scout Vest (Epic)
+7,157	Aquilonian Scout Wraps (Epic)
+7,158	Aquilonian Scout Pteruges (Epic)
+7,159	Aquilonian Scout Sandals (Epic)
+7,160	Aquilonian Infantry Helm (Epic)
+7,161	Aquilonian Infantry Cuirass (Epic)
+7,162	Aquilonian Infantry Bracers (Epic)
+7,163	Aquilonian Infantry Pteruges (Epic)
+7,164	Aquilonian Infantry Sandals (Epic)
+7,165	Black Dragon Helm (Epic)
+7,166	Black Dragon Cuirass (Epic)
+7,167	Black Dragon Gauntlets (Epic)
+7,168	Black Dragon Pteruges (Epic)
+7,169	Black Dragon Sandals (Epic)
+7,200	Aquilonian Longsword
+7,201	Aquilonian Greatsword
+7,202	Aquilonian Poniards
+7,203	Aquilonian Mace
+7,204	Aquilonian Warhammer
+7,205	Bossonian Bow
+7,206	Aquilonian Pike
+7,207	Aquilonian Shield
+7,208	Aquilonian Javelin
+7,210	Aquilonian Throwing Axe
+7,236	Aquilonian Longsword (Epic)
+7,237	Aquilonian Greatsword (Epic)
+7,238	Aquilonian Poniards (Epic)
+7,239	Aquilonian Mace (Epic)
+7,240	Aquilonian Warhammer (Epic)
+7,241	Bossonian Bow (Epic)
+7,242	Aquilonian Pike (Epic)
+7,243	Aquilonian Shield (Epic)
+7,244	Aquilonian Javelin (Epic)
+7,246	Aquilonian Throwing Axe (Epic)
+7,272	Aquilonian War-Axe
+7,275	Aquilonian War-Axe (Epic)
+7,299	Aquilonian Artisan Table
+7,300	Aquilonian Foundation
+7,301	Aquilonian Wall
+7,302	Aquilonian Left-Sloping Wall
+7,303	Aquilonian Right-Sloping Wall
+7,304	Aquilonian Left-Sloping Inverted Wall
+7,305	Aquilonian Right-Sloping Inverted Wall
+7,306	Aquilonian Ceiling
+7,307	Aquilonian Doorframe
+7,308	Aquilonian Stairs
+7,309	Aquilonian Stairs (rail)
+7,310	Aquilonian Stairs Corner
+7,311	Aquilonian Ramp
+7,312	Aquilonian Ramp Corner
+7,313	Aquilonian Wedge
+7,314	Aquilonian Wedge Foundation
+7,315	Aquilonian Frame
+7,316	Aquilonian Door
+7,317	Aquilonian Pillar
+7,318	Aquilonian Fence
+7,319	Aquilonian Fence Foundation
+7,320	Aquilonian Sloped Roof
+7,321	Aquilonian Inverted Wedge Sloped Roof
+7,322	Aquilonian Wedge Sloped Roof
+7,323	Aquilonian Sloped Roof Corner
+7,324	Aquilonian Inverted Sloped Roof Corner
+7,325	Aquilonian Rooftop End
+7,326	Aquilonian Rooftop
+7,327	Aquilonian Rooftop Corner
+7,328	Aquilonian Rooftop Junction
+7,329	Aquilonian Rooftop Intersection
+7,330	Aquilonian Rooftop Cap
+7,331	Aquilonian Wall Cap
+7,332	Aquilonian Crenelated Wall
+7,333	Aquilonian Gate Frame
+7,334	Aquilonian Gate Door
+7,335	Aquilonian Hatch Frame
+7,336	Aquilonian Hatch Door
+7,337	Aquilonian Awning
+7,338	Aquilonian Awning Corner
+7,350	Aquilonian Folding Screen
+7,351	Ornate Single Bed
+7,352	Aquilonian Vanity Table
+7,353	Aquilonian Brazier (Variant A)
+7,354	Aquilonian Brazier (Variant B)
+7,355	Aquilonian Brazier (Variant C)
+7,356	Aquilonian Councillor Chair
+7,357	Aquilonian Chair (Variant A)
+7,358	Aquilonian Chair (Variant B)
+7,359	Aquilonian Divan
+7,360	Writing Desk
+7,361	Aquilonian Flag (Variant A)
+7,362	Aquilonian Flag (Variant B)
+7,363	Harp
+7,364	Aquilonian Jar (Variant A)
+7,365	Aquilonian Jar (Variant B)
+7,366	Aquilonian Jar (Variant C)
+7,367	Aquilonian Statue (Variant A)
+7,368	Aquilonian Statue (Variant B)
+7,369	Aquilonian Statue (Variant C)
+7,370	Aquilonian Statue (Variant D)
+7,371	Aquilonian Table
+7,372	Aquilonian Wall Torch
+7,373	Aquilonian Carpet
+Game pre-orders
+id	_pageName
+8,000	Conan's Atlantean Sword
+8,001	Royal Circlet
+8,002	Royal Breastplate
+8,003	Royal Gauntlets
+8,004	Royal Tassets
+8,005	Royal Greaves
+8,006	Royal Circlet (Epic)
+8,007	Royal Breastplate (Epic)
+8,008	Royal Gauntlets (Epic)
+8,009	Royal Tassets (Epic)
+8,010	Royal Greaves (Epic)
+8,011	Conan's Atlantean Sword (Epic)
+The Imperial East Pack
+id	_pageName
+8,100	Warpaint - Dreams of the East
+8,101	Warpaint - The Silken Path
+8,102	Warpaint - Scent of the Lotus
+8,103	Warpaint - The Purple Towers
+8,104	Warpaint - Godslayer's Tears
+8,110	Khitan Mercenary Headband
+8,111	Khitan Mercenary Cuirass
+8,112	Khitan Mercenary Bracers
+8,113	Khitan Mercenary Tasset
+8,114	Khitan Mercenary Footgear
+8,115	Khitan Captain Helm
+8,116	Khitan Captain Dingjia
+8,117	Khitan Captain Bracers
+8,118	Khitan Captain Tasset
+8,119	Khitan Captain Boots
+8,120	Khitan Imperial Helm
+8,121	Khitan Imperial Breastplate
+8,122	Khitan Imperial Bracers
+8,123	Khitan Imperial Tasset
+8,124	Khitan Imperial Boots
+8,155	Khitan Mercenary Headband (Epic)
+8,156	Khitan Mercenary Cuirass (Epic)
+8,157	Khitan Mercenary Bracers (Epic)
+8,158	Khitan Mercenary Tasset (Epic)
+8,159	Khitan Mercenary Footgear (Epic)
+8,160	Khitan Captain Helm (Epic)
+8,161	Khitan Captain Dingjia (Epic)
+8,162	Khitan Captain Bracers (Epic)
+8,163	Khitan Captain Tasset (Epic)
+8,164	Khitan Captain Boots (Epic)
+8,165	Khitan Imperial Helm (Epic)
+8,166	Khitan Imperial Breastplate (Epic)
+8,167	Khitan Imperial Bracers (Epic)
+8,168	Khitan Imperial Tasset (Epic)
+8,169	Khitan Imperial Boots (Epic)
+8,200	Khitan Jian
+8,201	Khitan Great Jian
+8,202	Khitan Dual-dao
+8,203	Khitan Mace
+8,204	Khitan Warclub
+8,205	Khitan Bow
+8,206	Khitan Quiang
+8,207	Khitan Shield
+8,208	Khitan Javelin
+8,210	Khitan Throwing Axe
+8,236	Khitan Jian (Epic)
+8,237	Khitan Great Jian (Epic)
+8,238	Khitan Dual-dao (Epic)
+8,239	Khitan Mace (Epic)
+8,240	Khitan Warclub (Epic)
+8,241	Khitan Bow (Epic)
+8,242	Khitan Quiang (Epic)
+8,243	Khitan Shield (Epic)
+8,244	Khitan Javelin (Epic)
+8,246	Khitan Throwing Axe (Epic)
+8,272	Khitan War-axe
+8,275	Khitan War-axe (Epic)
+8,299	Khitan Artisan Table
+8,300	Khitan Foundation
+8,301	Khitan Wall
+8,302	Khitan Left-Sloping Wall
+8,303	Khitan Right-Sloping Wall
+8,304	Khitan Left-Sloping Inverted Wall
+8,305	Khitan Right-Sloping Inverted Wall
+8,306	Khitan Ceiling
+8,307	Khitan Doorframe
+8,308	Khitan Stairs
+8,309	Khitan Stairs (rail)
+8,310	Khitan Stairs Corner
+8,311	Khitan Ramp
+8,312	Khitan Ramp Corner
+8,313	Khitan Wedge
+8,314	Khitan Wedge Foundation
+8,315	Khitan Frame
+8,316	Khitan Door
+8,317	Khitan Pillar
+8,318	Khitan Fence
+8,319	Khitan Fence Foundation
+8,320	Khitan Sloped Roof
+8,321	Khitan Inverted Wedge Sloped Roof
+8,322	Khitan Wedge Sloped Roof
+8,323	Khitan Sloped Roof Corner
+8,324	Khitan Inverted Sloped Roof Corner
+8,325	Khitan Rooftop End
+8,326	Khitan Rooftop
+8,327	Khitan Rooftop Corner
+8,328	Khitan Rooftop Junction
+8,329	Khitan Rooftop Intersection
+8,330	Khitan Rooftop Cap
+8,331	Khitan Wall Cap
+8,332	Khitan Crenelated Wall
+8,333	Khitan Gate Frame
+8,334	Khitan Gate Door
+8,335	Khitan Hatch Frame
+8,336	Khitan Hatch Door
+8,337	Khitan Awning
+8,338	Khitan Awning Corner
+8,350	Khitan Brazier (Variant A)
+8,351	Khitan Brazier (Variant B)
+8,352	Jade Cat Idol
+8,353	Iron Cauldron (Variant A)
+8,354	Iron Cauldron (Variant B)
+8,355	Iron Cauldron (Variant C)
+8,356	Iron Cauldron (Variant D)
+8,357	Khitan Wooden Seat
+8,358	Khitan Pot
+8,359	Khitan Zheng
+8,360	Khitan Table (Variant A)
+8,361	Khitan Table (Variant B)
+8,362	Khitan Folding Screen
+8,363	Khitan Dragon Idol
+8,364	Khitan Foot-rest
+8,365	Khitan Tapestry
+8,366	Khitan Legionary Statue
+8,367	Khitan Lamp (Variant A)
+8,368	Khitan Lamp (Variant B)
+8,369	Khitan Drum
+8,370	Khitan Carpet (Variant A)
+8,371	Khitan Carpet (Variant B)
+8,372	Khitan Chair
+8,373	Khitan Jar
+The Riddle of Steel
+id	_pageName
+8,400	Reaver Helmet
+8,401	Ravager Helmet
+8,402	Steppes Helmet
+8,403	Kings Guard Helmet
+8,404	Setite Cult Helmet
+8,415	Reaver Helmet (Epic)
+8,416	Ravager Helmet (Epic)
+8,417	Steppes Helmet (Epic)
+8,418	Kings Guard Helmet (Epic)
+8,419	Setite Cult Helmet (Epic)
+8,430	Warpaint - Neca Pure
+8,431	Warpaint - Neca Warpath
+8,432	Warpaint - Neca Vengeance
+8,434	Atlantean Throne
+8,435	Lion Throne
+8,436	Setite Cult Statue (Variant A)
+8,437	Setite Cult Statue (Variant B)
+8,438	Pool of Refreshment
+8,439	Statue of Conan (Variant A)
+8,440	Statue of Conan (Variant B)
+8,441	Statue of Conan (Variant C)
+8,442	Statue of Valeria (Variant A)
+8,443	Statue of Subotai (Variant A)
+8,444	Statue of Conan (Variant D)
+8,445	Statue of Conan (Variant E)
+8,446	Statue of Conan (Variant F)
+8,447	Statue of Valeria (Variant B)
+8,448	Statue of Subotai (Variant B)
+8,449	Statue of Conan (Variant G)
+8,450	Statue of Conan (Variant H)
+8,451	Statue of Conan (Variant I)
+8,452	Statue of Valeria (Variant C)
+8,453	Statue of Subotai (Variant C)
+8,487	Figurine of Conan (Variant A)
+8,488	Figurine of Conan (Variant B)
+8,489	Figurine of Conan (Variant C)
+8,490	Figurine of Valeria (Variant A)
+8,491	Figurine of Subotai (Variant A)
+8,492	Figurine of Conan (Variant D)
+8,493	Figurine of Conan (Variant E)
+8,494	Figurine of Conan (Variant F)
+8,495	Figurine of Valeria (Variant B)
+8,496	Figurine of Subotai (Variant B)
+8,497	Figurine of Conan (Variant G)
+8,498	Figurine of Conan (Variant H)
+8,499	Figurine of Conan (Variant I)
+8,500	Figurine of Valeria (Variant C)
+8,501	Figurine of Subotai (Variant C)
+8,502	Zingaran Camp Wall
+8,503	Zingaran Camp Curved Wall
+8,504	Zingaran Camp Inverted Curved Wall
+8,505	Zingaran Camp Foundation
+8,506	Zingaran Camp Gate Frame
+8,507	Zingaran Camp Gate Door
+8,600	Aesir Fortified Wall
+8,601	Aesir Fortified Curved Wall
+8,602	Aesir Fortified Inverted Curved Wall
+8,603	Aesir Ceiling
+8,604	Aesir Timber Fence
+8,605	Aesir Fence
+8,606	Aesir Curved Fence
+8,607	Aesir Foundation
+8,608	Aesir Gate Frame
+8,609	Aesir Gate Door
+8,610	Aesir L Stairs Left
+8,611	Aesir L Stairs Right
+8,612	Aesir Wall (Variant A)
+8,613	Aesir Support Frame
+8,614	Aesir Wall Curved
+8,615	Aesir Ceiling Curved
+8,616	Turanian Bandit Helm
+8,617	Turanian Bandit Tunic
+8,618	Turanian Bandit Bracers
+8,619	Turanian Bandit Leggings
+8,620	Turanian Bandit Boots
+8,621	Turanian Bandit Helm (Epic)
+8,622	Turanian Bandit Tunic (Epic)
+8,623	Turanian Bandit Bracers (Epic)
+8,624	Turanian Bandit Leggings (Epic)
+8,625	Turanian Bandit Boots (Epic)
+8,626	Military Wall Map
+8,627	Arcane Caparison
+8,628	Stygian Bench
+8,629	Remembrance Tapestry (Variant A)
+8,630	Remembrance Tapestry (Variant B)
+8,631	Remembrance Tapestry (Variant C)
+8,632	Token of Remembrance (Variant A)
+8,633	Token of Remembrance (Variant B)
+8,634	Token of Remembrance (Variant C)
+8,635	Warpaint - Aesir Bear
+8,636	Stygian Infantry Winged Helmet
+8,637	Stygian Infantry Chestplate
+8,638	Stygian Infantry Bracers
+8,639	Stygian Infantry Tasset
+8,640	Stygian Infantry Boots
+8,641	Stygian Infantry Winged Helmet (Epic)
+8,642	Stygian Infantry Chestplate (Epic)
+8,643	Stygian Infantry Bracers (Epic)
+8,644	Stygian Infantry Tasset (Epic)
+8,645	Stygian Infantry Boots (Epic)
+8,646	Stygian Officer Dagger
+8,647	Aesir Chieftain Spear
+8,648	Aesir Chieftain Spear (Epic)
+8,649	Stygian War Banner (Battle Pass)
+8,650	Vanir Chieftain Hammer
+8,651	Vanir Chieftain Hammer (Epic)
+8,652	Turanian Caparison
+8,653	Warpaint - Vanir (Variant A)
+8,654	Strategy Table
+8,655	Aesir Chieftain Great Axe
+8,656	Aesir Chieftain Great Axe (Epic)
+8,657	Wall Paint - Vanir
+8,658	War Map
+8,659	Stygian Warhorn
+8,660	Blood Crystal Spear
+8,661	Blood Crystal Spear (Epic)
+8,662	Warpaint - Boar
+8,663	Vanir Savage Boar (Pet)
+8,664	Elite Vanir Savage Boar (Pet)
+8,665	Stygian War Drum
+8,666	Vanir Shaman Helm
+8,667	Vanir Shaman Mantle
+8,668	Vanir Shaman Bracers
+8,669	Vanir Shaman Leggings
+8,670	Vanir Shaman Boots
+8,671	Vanir Shaman Helm (Epic)
+8,672	Vanir Shaman Mantle (Epic)
+8,673	Vanir Shaman Bracers (Epic)
+8,674	Vanir Shaman Leggings (Epic)
+8,675	Vanir Shaman Boots (Epic)
+8,676	Vanir Dire Wolf (Pet)
+8,677	Elite Vanir Dire Wolf (Pet)
+8,678	Vanir Shaman Spear
+8,679	Vanir Shaman Spear (Epic)
+8,680	Warpaint - Shaman
+8,681	Aquilonian Royal Bed
+8,682	Aquilonian Sigil Carpet
+8,683	Aquilonian Hanging Lamp
+8,684	Aquilonian Royal Divan
+8,685	Aquilonian Bedside Table
+8,686	Aquilonian Evening Cap
+8,687	Aquilonian Evening Shirt
+8,689	Aquilonian Evening Footwear
+8,690	Stygian Commander Helmet
+8,691	Stygian Commander Cuirass
+8,692	Stygian Commander Bracers
+8,693	Stygian Commander Tasset
+8,694	Stygian Commander Boots
+8,695	Stygian Commander Helmet (Epic)
+8,696	Stygian Commander Cuirass (Epic)
+8,697	Stygian Commander Bracers (Epic)
+8,698	Stygian Commander Tasset (Epic)
+8,699	Stygian Commander Boots (Epic)
+8,700	Stygian Commander Khopesh
+8,701	Stygian Commander Khopesh (Epic)
+8,702	Stygian Commander Shield
+8,703	Stygian Commander Shield (Epic)
+8,704	Stygian Siege Weapon Base
+8,705	Stygian Trebuchet Frame
+8,706	Stygian Trebuchet
+8,707	Siege Ammunition Wagon
+8,708	Stygian War Banner (Black Lotus Bazaar)
+8,709	Aesir Smith Gloves
+8,710	Aesir Smith Apron
+8,711	Aesir Blacksmith's Bench
+8,712	Hanging Blacksmith Sign
+8,713	Storage Container: Metalworking
+8,714	Lost Dungeon Foundation
+8,715	Lost Dungeon Wall
+8,716	Lost Dungeon Ceiling
+8,717	Lost Dungeon Door Frame (Variant A)
+8,718	Lost Dungeon Door
+8,719	Lost Dungeon Ceiling Frame
+8,720	Lost Dungeon Frame
+8,721	Prisoner's Bed
+8,722	Prisoner's Shackles
+8,723	Turanian Cook Cap
+8,724	Turanian Apron
+8,725	Turanian Pants
+8,726	Turanian Stove
+8,727	Midnight Caparison
+8,728	Gelid Throne
+8,729	Blood Crystal Great Sword
+8,730	Blood Crystal Great Sword (Epic)
+8,731	Wall Paint - Stygia Logo
+8,732	Autumn Caparison
+8,733	Warpaint - Treasure Hunter 2
+8,734	Warpaint - Treasure Hunter 1
+8,735	Token of Remembrance (Variant D)
+8,736	Token of Remembrance (Variant E)
+8,737	Token of Remembrance (Variant F)
+8,738	Vanir Barkeep Headband
+8,739	Vanir Barkeep Shirt
+8,740	Vanir Barkeep Armbands
+8,741	Vanir Barkeep Leggings
+8,742	Vanir Barkeep Boots
+8,743	Tavern Banner
+8,744	Wall Paint - Tankard
+8,745	Tavern Guard Shield
+8,746	Tavern Guard Shield (Epic)
+8,747	Keg
+8,748	Vanir Hart (Pet)
+8,749	Vanir Hart Alpha (Pet)
+8,750	Tavern Table
+8,751	Floor Paint - Bear Paw (Variant B)
+8,752	Skull Tankard
+8,753	Remembrance Tapestry (Variant G)
+8,754	Remembrance Tapestry (Variant H)
+8,755	Remembrance Tapestry (Variant I)
+8,756	Token of Remembrance (Variant G)
+8,757	Token of Remembrance (Variant H)
+8,758	Token of Remembrance (Variant I)
+8,759	Hanging Osseous Lamp
+8,760	Spit Roast Campfire
+8,761	Warpaint - Vanir (Variant B)
+8,762	Tavern Guard Axe
+8,763	Tavern Guard Axe (Epic)
+8,764	Barrel Storage Shelf
+8,765	Decorative Hanging Candle
+8,766	Wall Paint - Tavern
+8,767	Vanir Bar Counter
+8,768	Decorative Drinking Horn
+8,769	Savage Soothsayer Mask
+8,770	Savage Soothsayer Chestpiece
+8,771	Savage Soothsayer Bracers
+8,772	Savage Soothsayer Skirt
+8,773	Savage Soothsayer Boots
+8,774	Savage Soothsayer Mask (Epic)
+8,775	Savage Soothsayer Chestpiece (Epic)
+8,776	Savage Soothsayer Bracers (Epic)
+8,777	Savage Soothsayer Skirt (Epic)
+8,778	Savage Soothsayer Boots (Epic)
+8,779	Wheel of Cheese
+8,780	Pantry Shelf
+8,781	Bear Skin Rug
+8,782	Pitcher
+8,783	Tavern Guard Helmet
+8,784	Tavern Guard Chestguard
+8,785	Tavern Guard Gauntlets
+8,786	Tavern Guard Leggings
+8,787	Tavern Guard Boots
+8,788	Tavern Guard Helmet (Epic)
+8,789	Tavern Guard Chestguard (Epic)
+8,790	Tavern Guard Gauntlets (Epic)
+8,791	Tavern Guard Leggings (Epic)
+8,792	Tavern Guard Boots (Epic)
+8,793	Tavern Guard Bow
+8,794	Tavern Guard Bow (Epic)
+8,795	Tavern Bench
+8,796	Hanging Vanir Tavern Sign
+8,797	Domesticated Bear Cub (Pet)
+8,798	Warpaint - Aesir
+8,799	Vanir Hearth
+8,800	Aesir Wedge Foundation
+8,801	Aesir Wedge
+8,802	Aesir Vaulted Ceiling Corner
+8,803	Aesir Quarter Pillar
+8,804	Aesir Staircase
+8,805	Aesir Left-sloping Wall
+8,806	Aesir Right-sloping Wall
+8,807	Aesir Left-sloping Inverted Wall
+8,808	Aesir Right-sloping Inverted Wall
+8,809	Aesir Wall Cap
+8,810	Aesir Wall (Variant B)
+8,811	Aesir Sloped Roof
+8,812	Aesir Wedge Sloped Roof
+8,813	Aesir Wedge Inverted Sloped Roof
+8,814	Aesir Corner Inverted Sloped Roof
+8,815	Aesir Rooftop
+8,816	Aesir Doorframe
+8,817	Aesir Doorframe Tall
+8,818	Aesir Door
+8,819	Aesir Frame
+8,820	Aesir Windowed Roof
+8,821	Aesir Ceiling Skylight
+8,822	Shemite Mercenary Helm
+8,823	Shemite Mercenary Chestpiece
+8,824	Shemite Mercenary Bracers
+8,825	Shemite Mercenary Tasset
+8,826	Shemite Mercenary Boots
+8,827	Shemite Mercenary Helm (Epic)
+8,828	Shemite Mercenary Chestpiece (Epic)
+8,829	Shemite Mercenary Bracers (Epic)
+8,830	Shemite Mercenary Tasset (Epic)
+8,831	Shemite Mercenary Boots (Epic)
+8,832	Shemite Camel Saddle
+8,833	Shemite Mercenary Mace
+8,834	Shemite Mercenary Mace (Epic)
+8,835	Shemite Mercenary Shield
+8,836	Shemite Mercenary Shield (Epic)
+8,839	Yamatai Bar
+8,840	Yamatai Bar Stool
+8,841	Yamatai Table
+8,842	Yamatai Carpet
+8,843	Yamatai Floor Pillow
+8,844	Yamatai Hearth
+8,845	Yamatai Lantern
+8,846	Decorative Painting
+8,847	Bonsai Tree
+8,848	Nemedian Archer Helmet
+8,849	Nemedian Archer Chestpiece
+8,850	Nemedian Archer Gauntlets
+8,851	Nemedian Archer Leggings
+8,852	Nemedian Archer Boots
+8,853	Nemedian Archer Helmet (Epic)
+8,854	Nemedian Archer Chestpiece (Epic)
+8,855	Nemedian Archer Gauntlets (Epic)
+8,856	Nemedian Archer Leggings (Epic)
+8,857	Nemedian Archer Boots (Epic)
+8,858	Nemedian Watchtower Bow
+8,859	Nemedian Watchtower Bow (Epic)
+8,860	Sentry Bell
+8,861	Stack of Arrows
+8,862	Nemedian Hanging Banner
+8,863	Forlorn Crypt Spiral Staircase
+8,864	Forlorn Crypt Vaulted Ceiling Corner
+8,865	Forlorn Crypt Pillar (Variant A)
+8,866	Forlorn Crypt Grave Wall
+8,867	Forlorn Crypt Ceiling
+8,868	Forlorn Crypt Doorframe Tall
+8,869	Forlorn Crypt Curved Wall
+8,870	Forlorn Crypt Iron Wall
+8,871	Forlorn Crypt Iron Doorframe
+8,872	Forlorn Crypt Sarcophagus
+8,873	Stygian War Doctor Headress
+8,874	Stygian War Doctor Chestpiece
+8,875	Stygian War Doctor Bracers
+8,876	Stygian War Doctor Skirt
+8,877	Stygian War Doctor Sandals
+8,878	Used Head Bandages
+8,879	Used Chest Bandages
+8,880	Used Arm Bandages
+8,881	Used Leg Bandages
+8,882	Used Foot Bandages
+8,883	Stygian War Doctor Workbench
+8,884	Stygian War Doctor Bed
+8,886	Nemedian Torture Rack
+8,887	Nemedian Hanging Cage
+8,888	Barachan Brigand Bandana
+8,889	Barachan Brigand Shirt
+8,890	Barachan Brigand Sleeves
+8,891	Barachan Brigand Leggings
+8,892	Barachan Brigand Sandals
+8,893	Barachan Brigand Bandana (Epic)
+8,894	Barachan Brigand Shirt (Epic)
+8,895	Barachan Brigand Sleeves (Epic)
+8,896	Barachan Brigand Leggings (Epic)
+8,897	Barachan Brigand Sandals (Epic)
+8,898	Freebooter Feline (Pet)
+8,899	Corsair Cutlass
+8,900	Corsair Cutlass (Epic)
+8,901	Buccaneer Banner
+8,902	King's Board Space - Dark
+8,903	King's Board Space - Light
+8,904	Grand King's Infantry - Light
+8,905	Grand King's Infantry - Dark
+8,906	Grand King's Priest - Light
+8,907	Grand King's Priest - Dark
+8,908	Grand King's Cavalry - Light
+8,909	Grand King's Cavalry - Dark
+8,910	Grand King's Outsider - Light
+8,911	Grand King's Outsider - Dark
+8,912	Grand King's Queen - Light
+8,913	Grand King's Queen - Dark
+8,914	Grand King's King - Light
+8,915	Grand King's King - Dark
+8,928	Winter Caparison
+8,929	Blood Crystal Katana
+8,930	Blood Crystal Katana (Epic)
+8,931	Yamatai Folding Screen
+8,932	'The Ritual' by Michael Bielaczyc
+8,933	'Witch King of Hyperborea' by Javier A. Vidaurre
+8,934	'Guardian in the Unnamed City' by Vladimir Shapovalov
+8,935	Aesir Pillar
+8,936	Aesir Sloped Roof Corner
+8,937	Forlorn Crypt Pillar (Variant B)
+8,938	Ornate Statuette of Conan
+8,939	Luxurious Plate
+8,940	Opulent Goblet
+8,941	Forlorn Crypt Alcove Wall
+8,942	Lost Dungeon Ceiling Grate
+8,943	Lost Dungeon Creneleated Fence
+8,944	Lost Dungeon Rotwood Door
+8,945	Lost Dungeon Door Frame Curved
+8,946	Lost Dungeon Door Frame (Variant B)
+8,947	Lost Dungeon Fence
+8,948	Lost Dungeon Fence Curved
+8,949	Lost Dungeon Creneleated Fence Curved
+8,950	Lost Dungeon Stairs
+8,951	Lost Dungeon Grate Hatch Frame
+8,952	Lost Dungeon Grate Hatch
+8,953	Lost Dungeon Window Curved
+8,954	Lost Dungeon Ladder
+8,955	Lost Dungeon Ceiling Curved
+8,956	Lost Dungeon Wall Window Barred
+8,957	Lost Dungeon Wall Window
+8,958	Lost Dungeon Wall Simple
+8,959	Lost Dungeon Cistern (Variant A)
+8,960	Lost Dungeon Cistern (Variant B)
+8,961	Lost Dungeon Cistern (Variant C)
+8,962	Lost Dungeon Cistern (Variant D)
+8,963	Lost Dungeon Shrine Alcove
+8,964	Lost Dungeon Gargoyle
+8,965	Yamatai Tower Awning Corner
+8,966	Yamatai Tower Awning Corner Sloped
+8,967	Yamatai Tower Awning
+8,968	Yamatai Tower Ceiling Bracket
+8,969	Yamatai Tower Ceiling Bracket Corner
+8,970	Yamatai Tower Door
+8,971	Yamatai Tower Sliding Door
+8,972	Yamatai Tower Doorframe
+8,973	Yamatai Tower Sliding Door Frame
+8,974	Yamatai Tower Fence
+8,975	Yamatai Tower Gate Frame
+8,976	Yamatai Tower Balcony Corner
+8,977	Yamatai Tower Balcony
+8,978	Yamatai Tower Market Window
+8,979	Yamatai Tower Market Window Shutter
+8,980	Yamatai Tower Pillar
+8,981	Yamatai Tower Quarter Pillar
+8,982	Yamatai Tower Spire
+8,983	Yamatai Tower Rafter
+8,984	Yamatai Tower Corner Rafter
+8,985	Yamatai Tower Wall
+8,986	Yamatai Tower Interior Wall
+8,987	Yamatai Tower Flat Arch Wall
+8,988	Yamatai Tower Frame
+8,989	Yamatai Tower Wall Cap
+8,990	Yamatai Tower Wall Cap Beam
+8,991	Corinthian Stargazer Veil
+8,992	Corinthian Stargazer Robes
+8,993	Corinthian Stargazer Cuffs
+8,994	Corinthian Stargazer Skirt
+8,995	Corinthian Stargazer Sandals

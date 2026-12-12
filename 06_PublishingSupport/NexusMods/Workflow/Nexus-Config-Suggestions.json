@@ -1,5 +1,5 @@
 {
-  "generated_at": "10-12-2026 11:56 AM",
+  "generated_at": "12-11-2026 1:59 PM",
   "high_confidence_threshold": 0.8,
   "mods": {
     "AGF-V3-ADMIN-Fix4PerkPageReset": {
@@ -213,9 +213,9 @@
       "action": "patch_update_group",
       "score": 1.0,
       "config": {
-        "update_group_id": "8139423",
-        "update_group_name": "AGF - V3 - SERVER - 3VisualEntityTrackerAddon",
-        "page_url": "https://www.nexusmods.com/7daystodie/mods/13110"
+        "update_group_id": "8141217",
+        "update_group_name": "AGF - V3 - SERVER - AnimalTrackerAlwaysOn",
+        "page_url": "https://www.nexusmods.com/7daystodie/mods/13111"
       }
     },
     "AGF-V3-SERVER-ArcheryFeathersChange": {
@@ -375,9 +375,9 @@
       "action": "patch_update_group",
       "score": 1.0,
       "config": {
-        "update_group_id": "8139441",
-        "update_group_name": "AGF - V3 - SERVER - CraftStackEngBattCells",
-        "page_url": "https://www.nexusmods.com/7daystodie/mods/13112"
+        "update_group_id": "8141226",
+        "update_group_name": "AGF - V3 - SERVER - LootTimerHolds",
+        "page_url": "https://www.nexusmods.com/7daystodie/mods/13113"
       }
     },
     "AGF-V3-SERVER-MasterTool": {
@@ -546,9 +546,9 @@
       "action": "patch_update_group",
       "score": 1.0,
       "config": {
-        "update_group_id": "8139441",
-        "update_group_name": "AGF - V3 - SERVER - CraftStackEngBattCells",
-        "page_url": "https://www.nexusmods.com/7daystodie/mods/13112"
+        "update_group_id": "8141229",
+        "update_group_name": "AGF - V3 - SERVER - SortingCart",
+        "page_url": "https://www.nexusmods.com/7daystodie/mods/13114"
       }
     },
     "AGF-V3-SERVER-StayLongerAnimalCorpse": {

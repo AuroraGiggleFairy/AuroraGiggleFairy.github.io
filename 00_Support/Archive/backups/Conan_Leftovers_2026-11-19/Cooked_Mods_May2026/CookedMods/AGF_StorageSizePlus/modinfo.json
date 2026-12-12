@@ -1,0 +1,18 @@
+{
+	"name": "AGF_StorageSizePlus",
+	"description": "(For Enhanced!) This mod updates container storage sizes only.\n\nVault: 300 -> 500\nTreasure Coffer: 100 -> 250\nStygian Treasure Coffer: 100 -> 250\nLarge Chest: 45 -> 100\nImproved Preservation Box: 40 -> 100\nLarge Crate: 50 -> 100\nCupboard: 45 -> 100\nMedium Crate: 30 -> 50\nReinforced Wooden Box: 30 -> 50\nThrall Pot: 35 -> 50\nBasin of Jhebbal Sag: 35 -> 50\nFeed Box: 35 -> 50\nWooden Box: 20 -> 25\nSmall Crate: 20 -> 25\nPreservation Box: 20 -> 25\n\nOnly ItemContainerSize values are changed.",
+	"changeNote": "",
+	"author": "AuroraGiggleFairy",
+	"authorUrl": "",
+	"versionMajor": 1,
+	"versionMinor": 0,
+	"versionBuild": 0,
+	"bRequiresLoadOnStartup": false,
+	"steamPublishedFileId": "3723970166",
+	"steamTestLivePublishedFileId": "",
+	"steamVisibility": 0,
+	"folderName": "AGF_StorageSizePlus",
+	"revisionNumber": 1891197,
+	"snapshotId": 44838,
+	"fileSize": 0
+}

@@ -4,6 +4,7 @@ using PartyGroupPlus;
 using UnityEngine;
 using UnityEngine.Scripting;
 
+// Party Group Plus party list window and its entries.
 [Preserve]
 public class XUiC_PartyGroupPlusPartyList : XUiController
 {

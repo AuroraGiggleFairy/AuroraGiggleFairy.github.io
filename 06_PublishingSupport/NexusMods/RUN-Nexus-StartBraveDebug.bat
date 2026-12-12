@@ -2,14 +2,11 @@
 setlocal
 cd /d "%~dp0"
 
-echo === Start Brave with Remote Debugging (port 9222) ===
+echo === Start Dedicated Brave Automation Window (port 9222) ===
 echo.
-echo IMPORTANT:
-echo 1. Close ALL Brave windows first (check system tray for background apps).
-echo 2. Once Brave opens, log into Nexus Mods if not already logged in (using 1Password).
-echo 3. Keep Brave open while running Playwright automation.
+echo Your personal Brave can stay open -- this runs in its own isolated profile!
+echo Once the window opens, log in if prompted.
 echo.
-pause
 
 set "PYTHON_EXE=%~dp0..\..\.venv\Scripts\python.exe"
 if not exist "%PYTHON_EXE%" (
@@ -19,8 +16,7 @@ if not exist "%PYTHON_EXE%" (
 "%PYTHON_EXE%" Workflow\SCRIPT-NexusPlaywright.py start-brave-debug
 if errorlevel 1 (
     echo.
-    echo FAILED to start Brave on port 9222.
-    echo Ensure Brave is completely closed and try again.
+    echo FAILED to start Brave automation window on port 9222.
     pause
     exit /b 1
 )

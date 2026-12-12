@@ -9,6 +9,10 @@ namespace FuelAutoShutOff
 	[HarmonyPatch(typeof(XUiC_WorkstationWindowGroup), nameof(XUiC_WorkstationWindowGroup.Update))]
 	public static class Patch_WorkstationWindowGroup_Update
 	{
+		// Looked up once: finding these private fields by name on every UI frame was slow.
+		private static readonly System.Reflection.FieldInfo IsModuleUsedField = AccessTools.Field(typeof(TileEntityWorkstation), "isModuleUsed");
+		private static readonly System.Reflection.FieldInfo FuelIsOnField = AccessTools.Field(typeof(XUiC_WorkstationFuelGrid), "isOn");
+
 		public static void Prefix(
 			XUiC_CraftingQueue ___craftingQueue,
 			XUiC_WorkstationInputGrid ___inputWindow,
@@ -45,7 +49,7 @@ namespace FuelAutoShutOff
 					return;
 				}
 
-				bool[] modules = AccessTools.Field(typeof(TileEntityWorkstation), "isModuleUsed")
+				bool[] modules = IsModuleUsedField
 					?.GetValue(te) as bool[];
 				RecipeQueueItem[] queue = te.Queue;
 				ItemStack[] input = te.Input;
@@ -57,7 +61,7 @@ namespace FuelAutoShutOff
 					input,
 					modules,
 					meltTimes,
-					__state))
+					__state || FuelAutoShutOffLogic.HasWorkedSinceLit(te)))
 				{
 					return;
 				}
@@ -72,7 +76,7 @@ namespace FuelAutoShutOff
 
 		private static void SyncFuelUiToOff(XUiC_WorkstationFuelGrid fuelWindow)
 		{
-			var isOnField = AccessTools.Field(typeof(XUiC_WorkstationFuelGrid), "isOn");
+			var isOnField = FuelIsOnField;
 			if (isOnField == null)
 			{
 				return;
@@ -114,7 +118,7 @@ namespace FuelAutoShutOff
 				return false;
 			}
 
-			bool[] modules = AccessTools.Field(typeof(TileEntityWorkstation), "isModuleUsed")
+			bool[] modules = IsModuleUsedField
 				?.GetValue(te) as bool[];
 			return FuelAutoShutOffLogic.HasProductiveWork(
 				te,

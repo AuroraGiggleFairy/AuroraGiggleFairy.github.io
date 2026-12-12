@@ -1,0 +1,727 @@
+﻿Log file open, 05/11/26 09:30:22
+LogInit: Using libcurl 7.55.1
+LogInit:  - built for x86_64-pc-win32
+LogInit:  - supports SSL with OpenSSL/1.0.2u
+LogInit:  - supports HTTP deflate (compression) using libz 1.2.8
+LogInit:  - other features:
+LogInit:      CURL_VERSION_SSL
+LogInit:      CURL_VERSION_LIBZ
+LogInit:      CURL_VERSION_IPV6
+LogInit:      CURL_VERSION_ASYNCHDNS
+LogInit:      CURL_VERSION_LARGEFILE
+LogInit:      CURL_VERSION_IDN
+LogInit:  CurlRequestOptions (configurable via config and command line):
+LogInit:  - bVerifyPeer = true  - Libcurl will verify peer certificate
+LogInit:  - bUseHttpProxy = false  - Libcurl will NOT use HTTP proxy
+LogInit:  - bDontReuseConnections = false  - Libcurl will reuse connections
+LogInit:  - CertBundlePath = nullptr  - Libcurl will use whatever was configured at build time.
+LogOnline:Warning: OSS: No Id specified for Login, one will be generated.
+LogInit: WinSock: version 1.1 (2.2), MaxSocks=32767, MaxUdp=65467
+LogOnline:Display: OSS: Logging in user "AGF-Top-44F000D94BD8CE792A083F8B003F5CE1-DefaultInstance".
+LogTemp: Using NVIDIAGfeSDKPlugin version 1.0.0
+LogModManager: Starting mod devkit init module.
+LogModManager: Installing ModPlatformFile.
+LogInit: Build: ue415-dw-osl-CL-1891197.0
+LogInit: Engine Version: 4.15.3-1891197+ue415-dw-osl
+LogInit: Compatible Engine Version: 4.15.0-1891197+ue415-dw-osl
+LogInit: Net CL: 1891197
+LogDevObjectVersion: Number of dev versions registered: 14
+LogDevObjectVersion:   Dev-Blueprints (B0D832E4-1F89-4F0D-ACCF-7EB736FD4AA2): 8
+LogDevObjectVersion:   Dev-Build (E1C64328-A22C-4D53-A36C-8E866417BD8C): 0
+LogDevObjectVersion:   Dev-Core (375EC13C-06E4-48FB-B500-84F0262A717E): 2
+LogDevObjectVersion:   Dev-Editor (E4B068ED-F494-42E9-A231-DA0B2E46BB41): 15
+LogDevObjectVersion:   Dev-Framework (CFFC743F-43B0-4480-9391-14DF171D2073): 23
+LogDevObjectVersion:   Dev-Mobile (B02B49B5-BB20-44E9-A304-32B752E40360): 0
+LogDevObjectVersion:   Dev-Networking (A4E4105C-59A1-49B5-A7C5-40C4547EDFEE): 0
+LogDevObjectVersion:   Dev-Online (39C831C9-5AE6-47DC-9A44-9C173E1C8E7C): 0
+LogDevObjectVersion:   Dev-Physics (78F01B33-EBEA-4F98-B9B4-84EACCB95AA2): 0
+LogDevObjectVersion:   Dev-Platform (6631380F-2D4D-43E0-8009-CF276956A95A): 0
+LogDevObjectVersion:   Dev-Rendering (12F88B9F-8875-4AFC-A67C-D90C383ABD29): 12
+LogDevObjectVersion:   Dev-Sequencer (7B5AE74C-D270-4C10-A958-57980B212A5A): 3
+LogDevObjectVersion:   Dev-VR (D7296918-1DD6-4BDD-9DE2-64A83CC13884): 0
+LogDevObjectVersion:   Dev-LoadTimes (C2A15278-BFE7-4AFE-6C17-90FF531DF755): 1
+LogInit: Compiled (64-bit): Mar 26 2026 19:59:22
+LogInit: Compiled with Visual C++: 19.00.24215.01
+LogInit: Build Configuration: Development
+LogInit: Branch Name: ue415-dw-osl
+LogInit: Command line: "C:/ConanDevKit/ConanExilesDevKit/Games/ConanSandbox/ConanSandbox.uproject" -installed -ModDevKit -run=cookmod targetplatform=WindowsNoEditor -iterate -compressed -stdout -unattended -fileopenlog -abslog="C:/Users/rft30/AppData/Local/ConanSandbox/Saved//Mods/Logs/AGF_SmallVault.txt"
+LogInit: Base directory: C:/ConanDevKit/ConanExilesDevKit/Engine/Binaries/Win64/
+LogInit: Installed Engine Build: 1
+LogInit: Nativized: No
+LogInit: Presizing for max 10000000 objects, including 0 objects not considered by GC, pre-allocating 0 bytes for permanent pool.
+LogInit: Object subsystem initialized
+[2026.05.11-13.30.22:965][  0]LogInit: Applying CVar settings loaded from the selected device profile: [Windows]
+[2026.05.11-13.30.22:976][  0]LogInit: Setting Device Profile CVar: [[r.DynamicRes.FrameTimeBudget:33.3 -> 33.3]]
+[2026.05.11-13.30.22:976][  0]LogInit: Computer: AGF-TOP
+[2026.05.11-13.30.22:976][  0]LogInit: User: rft30
+[2026.05.11-13.30.22:976][  0]LogInit: CPU Page size=65536, Cores=24
+[2026.05.11-13.30.22:976][  0]LogInit: High frequency timer resolution =10.000000 MHz
+[2026.05.11-13.30.22:976][  0]LogMemory: Memory total: Physical=63.7GB (64GB approx)
+[2026.05.11-13.30.22:976][  0]LogMemory: Platform Memory Stats for Windows
+[2026.05.11-13.30.22:976][  0]LogMemory: Process Physical Memory: 98.48 MB used, 98.48 MB peak
+[2026.05.11-13.30.22:976][  0]LogMemory: Process Virtual Memory: 94.44 MB used, 94.44 MB peak
+[2026.05.11-13.30.22:976][  0]LogMemory: Physical Memory: 38728.22 MB used,  26536.01 MB free, 65264.23 MB total
+[2026.05.11-13.30.22:976][  0]LogMemory: Virtual Memory: 4671.51 MB used,  26536.01 MB free, 134217728.00 MB total
+[2026.05.11-13.30.23:229][  0]LogTextLocalizationManager: No specific translations for ('en-US') exist, so ('en') translations will be used.
+[2026.05.11-13.30.23:696][  0]LogShaderCompilers: Guid format shader working directory is 4 characters bigger than the processId version (C:/Users/rft30/AppData/Local/ConanSandbox/Intermediate/Shaders/WorkingDirectory/75160/).
+[2026.05.11-13.30.23:696][  0]LogShaderCompilers: Cleaned the shader compiler working directory 'C:/Users/rft30/AppData/Local/Temp/UnrealShaderWorkingDir/340FA5E741C42D0BC652D29D6FBA6D98/'.
+[2026.05.11-13.30.24:698][  0]LogTemp:Display: Loaded TP AllDesktopTargetPlatform
+[2026.05.11-13.30.24:806][  0]LogTemp:Display: Loaded TP MacClientTargetPlatform
+[2026.05.11-13.30.24:913][  0]LogTemp:Display: Loaded TP MacNoEditorTargetPlatform
+[2026.05.11-13.30.25:022][  0]LogTemp:Display: Loaded TP MacServerTargetPlatform
+[2026.05.11-13.30.25:141][  0]LogTemp:Display: Loaded TP MacTargetPlatform
+[2026.05.11-13.30.25:247][  0]LogTemp:Display: Loaded TP WindowsClientTargetPlatform
+[2026.05.11-13.30.25:359][  0]LogTemp:Display: Loaded TP WindowsNoEditorTargetPlatform
+[2026.05.11-13.30.25:460][  0]LogTemp:Display: Loaded TP WindowsServerTargetPlatform
+[2026.05.11-13.30.25:565][  0]LogTemp:Display: Loaded TP WindowsTargetPlatform
+[2026.05.11-13.30.25:672][  0]LogTemp:Display: Loaded TP AndroidTargetPlatform
+[2026.05.11-13.30.25:779][  0]LogTemp:Display: Loaded TP Android_ASTCTargetPlatform
+[2026.05.11-13.30.25:900][  0]LogTemp:Display: Loaded TP Android_ATCTargetPlatform
+[2026.05.11-13.30.26:009][  0]LogTemp:Display: Loaded TP Android_DXTTargetPlatform
+[2026.05.11-13.30.26:123][  0]LogTemp:Display: Loaded TP Android_ETC1TargetPlatform
+[2026.05.11-13.30.26:237][  0]LogTemp:Display: Loaded TP Android_ETC2TargetPlatform
+[2026.05.11-13.30.26:453][  0]LogTemp:Display: Loaded TP Android_MultiTargetPlatform
+[2026.05.11-13.30.26:453][  0]LogTemp:Display: Loaded TP Android_PVRTCTargetPlatform
+[2026.05.11-13.30.26:548][  0]LogTemp:Display: Failed to get target platform HTML5TargetPlatform
+[2026.05.11-13.30.26:728][  0]LogTemp:Display: Loaded TP IOSTargetPlatform
+[2026.05.11-13.30.26:802][  0]LogTemp:Display: Loaded TP TVOSTargetPlatform
+[2026.05.11-13.30.26:907][  0]LogTemp:Display: Loaded TP LinuxClientTargetPlatform
+[2026.05.11-13.30.27:015][  0]LogTemp:Display: Loaded TP LinuxNoEditorTargetPlatform
+[2026.05.11-13.30.27:120][  0]LogTemp:Display: Loaded TP LinuxServerTargetPlatform
+[2026.05.11-13.30.27:225][  0]LogTemp:Display: Loaded TP LinuxTargetPlatform
+[2026.05.11-13.30.27:225][  0]LogTargetPlatformManager:Display: Building Assets For WindowsNoEditor
+[2026.05.11-13.30.28:217][  0]LogShaderCompilers:Warning: Cannot use SNDBS Shader Compiler as it is not installed on this machine.
+[2026.05.11-13.30.28:217][  0]LogShaderCompilers:Display: Using Local Shader Compiler.
+[2026.05.11-13.30.28:229][  0]GraniteRenderLog: Using embedded Granite SDK in 'C:/ConanDevKit/ConanExilesDevKit/Engine/Source/ThirdParty/GraniteSDK'
+[2026.05.11-13.30.28:895][  0]LogDerivedDataCache:Display: Max Cache Size: 512 MB
+[2026.05.11-13.30.28:943][  0]LogDerivedDataCache: Loaded boot cache 0.05s 58MB C:/Users/rft30/AppData/Local/UnrealEngine/4.15/DerivedDataCache/Boot.ddc.
+[2026.05.11-13.30.28:943][  0]LogDerivedDataCache:Display: Loaded Boot cache: C:/Users/rft30/AppData/Local/UnrealEngine/4.15/DerivedDataCache/Boot.ddc
+[2026.05.11-13.30.28:943][  0]LogDerivedDataCache: FDerivedDataBackendGraph:  Pak pak cache file ../../../Games/ConanSandbox/DerivedDataCache/DDC.ddp not found, will not use a pak cache.
+[2026.05.11-13.30.28:943][  0]LogDerivedDataCache: Unable to find inner node Pak for hierarchical cache Hierarchy.
+[2026.05.11-13.30.29:099][  0]LogDerivedDataCache:Display: Pak cache opened for reading ../../../Games/ConanSandbox/DerivedDataCache/Compressed.ddp.
+[2026.05.11-13.30.29:099][  0]LogDerivedDataCache: FDerivedDataBackendGraph:  EnginePak pak cache file ../../../Engine/DerivedDataCache/Compressed.ddp not found, will not use a pak cache.
+[2026.05.11-13.30.29:099][  0]LogDerivedDataCache: Unable to find inner node EnginePak for hierarchical cache Hierarchy.
+[2026.05.11-13.30.29:112][  0]LogDerivedDataCache: Using Local data cache path C:/Users/rft30/AppData/Local/UnrealEngine/Common/DerivedDataCache: Writable
+[2026.05.11-13.30.29:293][  0]LogConsoleManager:Warning: Console object named 'dp.Override.Restore' already exists but is being registered again, but we weren't expected it to be! (FConsoleManager::AddConsoleObject)
+[2026.05.11-13.30.29:595][  0]LogMeshUtilities: Using QuadricMeshReduction for automatic static mesh reduction
+[2026.05.11-13.30.29:697][  0]LogSimplygon: Simplygon DLL not present - disabling.
+[2026.05.11-13.30.29:808][  0]LogMeshUtilities: Using SimplygonSwarm for distributed automatic mesh merging
+[2026.05.11-13.30.29:808][  0]LogMeshUtilities: No automatic skeletal mesh reduction module available
+[2026.05.11-13.30.29:808][  0]LogMeshUtilities: No automatic mesh merging module available
+[2026.05.11-13.30.30:554][  0]LogNetVersion: GetLocalNetworkVersion: CL: 1891197, ProjectName: conansandbox, ProjectVersion: , EngineNetworkVersion: 2, GameNetworkVersion: 0, NetworkChecksum: 4291281655
+[2026.05.11-13.30.30:773][  0]Network: Info Created UDreamworldHandlerComponentFactory @         bb07a200
+[2026.05.11-13.30.30:881][  0]LogDreamworld:Display: Dreamworld project: ConanSandbox
+[2026.05.11-13.30.30:881][  0]LogDreamworld:Display: Dreamworld configuration: ConanSandbox.Client.VS2015.Release.Win64
+[2026.05.11-13.30.30:881][  0]LogDreamworld:Display: Dreamworld platform: x64
+[2026.05.11-13.30.30:881][  0]LogDreamworld:Display: Dreamworld revision: 1891197
+[2026.05.11-13.30.30:881][  0]LogDreamworld:Display: Dreamworld snapshot: 44838
+[2026.05.11-13.30.30:881][  0]LogDreamworld:Display: Dreamworld branch: exiles-stable
+[2026.05.11-13.30.30:881][  0]LogDreamworld:Display: Platform (.ini): <unknown>
+[2026.05.11-13.30.30:882][  0]LogSilentEventsWorker:Warning: Failed move operation on SilentEvents log when attempting upload.
+[2026.05.11-13.30.30:882][  0]LogDreamworld:Display: Platform: Windows
+[2026.05.11-13.30.30:882][  0]LogDreamworld:Display: .ini sub-platform prefix: WindowsSteam
+[2026.05.11-13.30.30:882][  0]Persistence:Warning: Warning Code: Game database compression is not available on this platform: Platform does not have database compression.
+[2026.05.11-13.30.30:940][  0]LogAssetRegistry: FAssetRegistry took 0.0001 seconds to start up
+[2026.05.11-13.30.30:982][  0]LogPackageLocalizationCache: Processed 6 localized package path(s) for 2 prioritized culture(s) in 0.041320 seconds
+[2026.05.11-13.30.34:671][  0]LogMaterial: Uniform references updated for custom material expression Custom.
+[2026.05.11-13.30.35:378][  0]LogStats: UGameplayTagsManager::ConstructGameplayTagTree: Construct from data asset -  0.002 s
+[2026.05.11-13.30.35:378][  0]LogStats: UGameplayTagsManager::ConstructGameplayTagTree: GameplayTagTreeChangedEvent.Broadcast -  0.000 s
+[2026.05.11-13.30.35:821][  0]LogMaterial: Uniform references updated for custom material expression TemporalAA SampleID.
+[2026.05.11-13.30.35:884][  0]LogMaterial: Uniform references updated for custom material expression Custom.
+[2026.05.11-13.30.36:154][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeVisit'
+[2026.05.11-13.30.36:154][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeVisit': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeVisit'
+[2026.05.11-13.30.36:155][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeVisit'
+[2026.05.11-13.30.36:155][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeVisit': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeVisit'
+[2026.05.11-13.30.36:155][  0]LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengeVisit.DT_BattlePassChallengeVisit'
+[2026.05.11-13.30.36:155][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeKill'
+[2026.05.11-13.30.36:155][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeKill': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeKill'
+[2026.05.11-13.30.36:155][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeKill'
+[2026.05.11-13.30.36:155][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeKill': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeKill'
+[2026.05.11-13.30.36:155][  0]LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengeKill.DT_BattlePassChallengeKill'
+[2026.05.11-13.30.36:155][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeBuff'
+[2026.05.11-13.30.36:155][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeBuff': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeBuff'
+[2026.05.11-13.30.36:155][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeBuff'
+[2026.05.11-13.30.36:155][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeBuff': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeBuff'
+[2026.05.11-13.30.36:155][  0]LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengeBuff.DT_BattlePassChallengeBuff'
+[2026.05.11-13.30.36:155][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeItem'
+[2026.05.11-13.30.36:155][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeItem': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeItem'
+[2026.05.11-13.30.36:155][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeItem'
+[2026.05.11-13.30.36:155][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeItem': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeItem'
+[2026.05.11-13.30.36:155][  0]LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengeItem.DT_BattlePassChallengeItem'
+[2026.05.11-13.30.36:155][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeHarvest'
+[2026.05.11-13.30.36:155][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeHarvest': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeHarvest'
+[2026.05.11-13.30.36:155][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeHarvest'
+[2026.05.11-13.30.36:155][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeHarvest': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeHarvest'
+[2026.05.11-13.30.36:155][  0]LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengeHarvest.DT_BattlePassChallengeHarvest'
+[2026.05.11-13.30.36:155][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeCraft'
+[2026.05.11-13.30.36:155][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeCraft': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeCraft'
+[2026.05.11-13.30.36:155][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeCraft'
+[2026.05.11-13.30.36:155][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeCraft': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeCraft'
+[2026.05.11-13.30.36:155][  0]LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengeCraft.DT_BattlePassChallengeCraft'
+[2026.05.11-13.30.36:155][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeEvent'
+[2026.05.11-13.30.36:155][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeEvent': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeEvent'
+[2026.05.11-13.30.36:155][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeEvent'
+[2026.05.11-13.30.36:155][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeEvent': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeEvent'
+[2026.05.11-13.30.36:155][  0]LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengeEvent.DT_BattlePassChallengeEvent'
+[2026.05.11-13.30.36:155][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeBounty'
+[2026.05.11-13.30.36:155][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeBounty': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeBounty'
+[2026.05.11-13.30.36:156][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeBounty'
+[2026.05.11-13.30.36:156][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeBounty': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeBounty'
+[2026.05.11-13.30.36:156][  0]LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengeBounty.DT_BattlePassChallengeBounty'
+[2026.05.11-13.30.36:156][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeRitual'
+[2026.05.11-13.30.36:156][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeRitual': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeRitual'
+[2026.05.11-13.30.36:156][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeRitual'
+[2026.05.11-13.30.36:156][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeRitual': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeRitual'
+[2026.05.11-13.30.36:156][  0]LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengeRitual.DT_BattlePassChallengeRitual'
+[2026.05.11-13.30.36:156][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeEmblem'
+[2026.05.11-13.30.36:156][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeEmblem': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeEmblem'
+[2026.05.11-13.30.36:156][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeEmblem'
+[2026.05.11-13.30.36:156][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeEmblem': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeEmblem'
+[2026.05.11-13.30.36:156][  0]LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengeEmblem.DT_BattlePassChallengeEmblem'
+[2026.05.11-13.30.36:156][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeCoffer'
+[2026.05.11-13.30.36:156][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeCoffer': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeCoffer'
+[2026.05.11-13.30.36:157][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeCoffer'
+[2026.05.11-13.30.36:157][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeCoffer': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeCoffer'
+[2026.05.11-13.30.36:157][  0]LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengeCoffer.DT_BattlePassChallengeCoffer'
+[2026.05.11-13.30.36:157][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengePurge'
+[2026.05.11-13.30.36:157][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengePurge': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengePurge'
+[2026.05.11-13.30.36:157][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengePurge'
+[2026.05.11-13.30.36:157][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengePurge': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengePurge'
+[2026.05.11-13.30.36:157][  0]LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengePurge.DT_BattlePassChallengePurge'
+[2026.05.11-13.30.36:157][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengePlaceable'
+[2026.05.11-13.30.36:157][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengePlaceable': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengePlaceable'
+[2026.05.11-13.30.36:157][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengePlaceable'
+[2026.05.11-13.30.36:157][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengePlaceable': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengePlaceable'
+[2026.05.11-13.30.36:157][  0]LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengePlaceable.DT_BattlePassChallengePlaceable'
+[2026.05.11-13.30.36:157][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeRescue'
+[2026.05.11-13.30.36:157][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeRescue': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeRescue'
+[2026.05.11-13.30.36:157][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeRescue'
+[2026.05.11-13.30.36:157][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeRescue': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeRescue'
+[2026.05.11-13.30.36:157][  0]LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengeRescue.DT_BattlePassChallengeRescue'
+[2026.05.11-13.30.36:157][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengePatron'
+[2026.05.11-13.30.36:157][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengePatron': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengePatron'
+[2026.05.11-13.30.36:157][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengePatron'
+[2026.05.11-13.30.36:157][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengePatron': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengePatron'
+[2026.05.11-13.30.36:157][  0]LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengePatron.DT_BattlePassChallengePatron'
+[2026.05.11-13.30.36:187][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/UI/W_DataCollectionPolicyAcceptanceSettings'
+[2026.05.11-13.30.36:187][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/UI/W_DataCollectionPolicyAcceptanceSettings': Can't find file '/Game/DLC/Special/UI/W_DataCollectionPolicyAcceptanceSettings'
+[2026.05.11-13.30.36:187][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/UI/W_DataCollectionPolicyAcceptanceSettings'
+[2026.05.11-13.30.36:187][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/UI/W_DataCollectionPolicyAcceptanceSettings': Can't find file '/Game/DLC/Special/UI/W_DataCollectionPolicyAcceptanceSettings'
+[2026.05.11-13.30.36:187][  0]LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/UI/W_DataCollectionPolicyAcceptanceSettings.W_DataCollectionPolicyAcceptanceSettings_C'
+[2026.05.11-13.30.36:187][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/UI/W_AccountSettings'
+[2026.05.11-13.30.36:187][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/UI/W_AccountSettings': Can't find file '/Game/DLC/Special/UI/W_AccountSettings'
+[2026.05.11-13.30.36:188][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/UI/W_AccountSettings'
+[2026.05.11-13.30.36:188][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/UI/W_AccountSettings': Can't find file '/Game/DLC/Special/UI/W_AccountSettings'
+[2026.05.11-13.30.36:188][  0]LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/UI/W_AccountSettings.W_AccountSettings_C'
+[2026.05.11-13.30.36:249][  0]LogGameplayTags:Warning: Invalid GameplayTag Item.Iron found while loading property /Script/ConanSandbox.ItemTableRow:GameplayTags.
+[2026.05.11-13.30.36:249][  0]LogGameplayTags:Warning: Invalid GameplayTag Item.Iron found while loading property /Script/ConanSandbox.ItemTableRow:GameplayTags.
+[2026.05.11-13.30.36:259][  0]LogGameplayTags:Warning: Invalid GameplayTag Item.Sorcery. Tome found while loading property /Script/ConanSandbox.ItemTableRow:GameplayTags.
+[2026.05.11-13.30.36:505][  0]LogGameplayTags:Warning: Invalid GameplayTag Culture.BlackCorsairs found while loading property /Script/ConanSandbox.ItemTableRow:GameplayTags.
+[2026.05.11-13.30.36:505][  0]LogGameplayTags:Warning: Invalid GameplayTag Culture.BlackCorsairs found while loading property /Script/ConanSandbox.ItemTableRow:GameplayTags.
+[2026.05.11-13.30.36:505][  0]LogGameplayTags:Warning: Invalid GameplayTag Culture.BlackCorsairs found while loading property /Script/ConanSandbox.ItemTableRow:GameplayTags.
+[2026.05.11-13.30.36:505][  0]LogGameplayTags:Warning: Invalid GameplayTag Culture.BlackCorsairs found while loading property /Script/ConanSandbox.ItemTableRow:GameplayTags.
+[2026.05.11-13.30.36:505][  0]LogGameplayTags:Warning: Invalid GameplayTag Culture.BlackCorsairs found while loading property /Script/ConanSandbox.ItemTableRow:GameplayTags.
+[2026.05.11-13.30.36:505][  0]LogGameplayTags:Warning: Invalid GameplayTag Culture.BlackCorsairs found while loading property /Script/ConanSandbox.ItemTableRow:GameplayTags.
+[2026.05.11-13.30.36:506][  0]LogGameplayTags:Warning: Invalid GameplayTag Culture.BlackCorsairs found while loading property /Script/ConanSandbox.ItemTableRow:GameplayTags.
+[2026.05.11-13.30.36:817][  0]LogLinker:Warning: Can't find file '/Game/Items/DT_GameItemVersionData'
+[2026.05.11-13.30.36:817][  0]LogUObjectGlobals:Warning: Failed to load '/Game/Items/DT_GameItemVersionData': Can't find file '/Game/Items/DT_GameItemVersionData'
+[2026.05.11-13.30.36:817][  0]LogLinker:Warning: Can't find file '/Game/Items/DT_GameItemVersionData'
+[2026.05.11-13.30.36:817][  0]LogUObjectGlobals:Warning: Failed to load '/Game/Items/DT_GameItemVersionData': Can't find file '/Game/Items/DT_GameItemVersionData'
+[2026.05.11-13.30.36:817][  0]LogUObjectGlobals:Warning: Failed to find object 'Object /Game/Items/DT_GameItemVersionData.DT_GameItemVersionData'
+[2026.05.11-13.30.36:827][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/RewardsTable'
+[2026.05.11-13.30.36:827][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/RewardsTable': Can't find file '/Game/DLC/Special/RewardsTable'
+[2026.05.11-13.30.36:828][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/RewardsTable'
+[2026.05.11-13.30.36:828][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/RewardsTable': Can't find file '/Game/DLC/Special/RewardsTable'
+[2026.05.11-13.30.36:828][  0]LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/RewardsTable.RewardsTable'
+[2026.05.11-13.30.36:834][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/BattlePass/BattlePassChallengesTable'
+[2026.05.11-13.30.36:834][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/BattlePass/BattlePassChallengesTable': Can't find file '/Game/DLC/Special/BattlePass/BattlePassChallengesTable'
+[2026.05.11-13.30.36:834][  0]LogLinker:Warning: Can't find file '/Game/DLC/Special/BattlePass/BattlePassChallengesTable'
+[2026.05.11-13.30.36:834][  0]LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/BattlePass/BattlePassChallengesTable': Can't find file '/Game/DLC/Special/BattlePass/BattlePassChallengesTable'
+[2026.05.11-13.30.36:834][  0]LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/BattlePass/BattlePassChallengesTable.BattlePassChallengesTable'
+[2026.05.11-13.30.36:838][  0]LogGameplayTags:Warning: Invalid GameplayTag Building.CastleCeiling found while loading property /Script/ConanSandbox.GameplayTagsOrderTableRow:Tag.
+[2026.05.11-13.30.36:838][  0]LogGameplayTags:Warning: Invalid GameplayTag Building.CastleWall found while loading property /Script/ConanSandbox.GameplayTagsOrderTableRow:Tag.
+[2026.05.11-13.30.37:411][  0]LogGameplayTags:Warning: Invalid GameplayTag Resource.Head found while loading property /Script/GameplayTags.GameplayTagQuery:TagDictionary.
+[2026.05.11-13.30.37:883][  0]UserSettings:Display: User's IP Country Code is --
+[2026.05.11-13.30.38:666][  0]SourceControl: Info Source control is disabled
+[2026.05.11-13.30.38:714][  0]SourceControl: Info Source control is disabled
+[2026.05.11-13.30.38:823][  0]SourceControl: Info Source control is disabled
+[2026.05.11-13.30.38:924][  0]SourceControl: Info Source control is disabled
+[2026.05.11-13.30.39:122][  0]LogVSAccessor:Display: Unable to create Visual Studio setup instance: 800401f0
+[2026.05.11-13.30.39:122][  0]LogVSAccessor:Display: Unable to create Visual Studio setup instance: 800401f0
+[2026.05.11-13.30.39:122][  0]LogVSAccessor:Display: Unable to create Visual Studio setup instance: 800401f0
+[2026.05.11-13.30.40:482][  0]LogCollectionManager: Loaded 0 collections in 0.001812 seconds
+[2026.05.11-13.30.40:506][  0]LogFileCache: Scanning file cache for directory 'C:/Users/rft30/AppData/Local/ConanSandbox/Saved/Collections/' took 0.01s
+[2026.05.11-13.30.40:506][  0]LogFileCache: Scanning file cache for directory 'C:/ConanDevKit/ConanExilesDevKit/Games/ConanSandbox/Content/Developers/rft30/Collections/' took 0.01s
+[2026.05.11-13.30.40:506][  0]LogDirectoryWatcher:Warning: Failed to begin reading directory changes for C:/ConanDevKit/ConanExilesDevKit/Games/ConanSandbox/Content/Developers/rft30/Collections/. Error: The system cannot find the path specified. (0x00000003)
+[2026.05.11-13.30.40:517][  0]LogDirectoryWatcher:Warning: Failed to begin reading directory changes for C:/ConanDevKit/ConanExilesDevKit/Games/ConanSandbox/Content/Collections/. Error: The system cannot find the file specified. (0x00000002)
+[2026.05.11-13.30.40:517][  0]LogFileCache: Scanning file cache for directory 'C:/ConanDevKit/ConanExilesDevKit/Games/ConanSandbox/Content/Collections/' took 0.01s
+[2026.05.11-13.30.40:517][  0]LogCollectionManager: Rebuilt the object cache for 0 collections in 0.000001 seconds (found 0 objects)
+[2026.05.11-13.30.40:517][  0]LogCollectionManager: Fixed up redirectors for 0 collections in 0.000014 seconds (updated 0 objects)
+[2026.05.11-13.30.41:367][  0]LogOnline:Display: STEAM: Loading Steam SDK 1.57
+[2026.05.11-13.30.41:680][  0]LogHoudiniEngine: Starting the Houdini Engine module.
+[2026.05.11-13.30.41:680][  0]LogHoudiniEngine: Failed locating or loading libHAPIL.dll
+[2026.05.11-13.30.41:910][  0]LogAnsel: Tried to load ../../../Engine/Plugins/Runtime/Nvidia/Ansel/Binaries/ThirdParty/AnselSDK64.dll : success=1
+[2026.05.11-13.30.42:684][  0]LogModManager: Starting mod devkit main module.
+[2026.05.11-13.30.42:684][  0]LogModManager: ModDevKit Debug Mode = false.
+[2026.05.11-13.30.42:806][  0]LogModManager: Not setting up mod runtime, not running as game/server.
+[2026.05.11-13.30.42:816][  0]LogStats: UGameplayTagsManager::ConstructGameplayTagTree: Construct from data asset -  0.003 s
+[2026.05.11-13.30.42:816][  0]LogStats: UGameplayTagsManager::ConstructGameplayTagTree: GameplayTagTreeChangedEvent.Broadcast -  0.000 s
+[2026.05.11-13.30.43:169][  0]VivoxCore: FVivoxCoreModule::StartupModule
+[2026.05.11-13.30.43:179][  0]VivoxCore: Loaded Library (../../../Games/ConanSandbox/Plugins/VivoxCoreUE4Plugin/Source/ThirdParty/VivoxCoreLibrary/Windows/vivoxsdk/x64/Release/ortp.dll)
+[2026.05.11-13.30.43:206][  0]VivoxCore: Loaded Library (../../../Games/ConanSandbox/Plugins/VivoxCoreUE4Plugin/Source/ThirdParty/VivoxCoreLibrary/Windows/vivoxsdk/x64/Release/vivoxsdk.dll)
+[2026.05.11-13.30.43:214][  0]LogUObjectArray: 75899 objects as part of root set at end of initial load.
+[2026.05.11-13.30.43:214][  0]LogUObjectAllocator: 17531120 out of 0 bytes used by permanent object pool.
+[2026.05.11-13.30.43:214][  0]LogUObjectArray: CloseDisregardForGC: 0/0 objects in disregard for GC pool
+[2026.05.11-13.30.43:223][  0]LogInit: Executing Class /Script/DWModDevKit.CookModCommandlet
+[2026.05.11-13.30.43:223][  0]LogInit: Initializing Editor Engine...
+[2026.05.11-13.30.43:223][  0]LogEngine: Initializing Engine...
+[2026.05.11-13.30.43:562][  0]LogAIModule: Creating AISystem for world Untitled
+[2026.05.11-13.30.43:601][  0]LogDerivedDataCache: Saved boot cache 0.04s 58MB C:/Users/rft30/AppData/Local/UnrealEngine/4.15/DerivedDataCache/Boot.ddc.
+[2026.05.11-13.30.43:605][  0]LogInit: Texture streaming: Disabled
+[2026.05.11-13.30.43:818][  0]LogInit: Initializing Editor Engine Completed
+[2026.05.11-13.30.45:398][  0]LogHoudiniEngineEditor: Starting the Houdini Engine Editor module.
+[2026.05.11-13.30.45:400][  0]LogCook:Warning: Unable to read previous cook inisettings for platform WindowsNoEditor invalidating cook
+[2026.05.11-13.30.45:400][  0]LogCook:Warning: Cook invalidated for platform WindowsNoEditor ini settings don't match from last cook, clearing all cooked content
+[2026.05.11-13.30.45:400][  0]LogCook:Warning: Clearing platform cooked data for WindowsNoEditor.
+[2026.05.11-13.30.55:947][  0]LogFileServer:Warning: Unreal Network File Server starting up...
+[2026.05.11-13.30.55:950][  0]LogInit: WinSock: I am AGF-Top (192.168.0.161:0)
+[2026.05.11-13.30.55:961][  0]LogFileServer:Display: Unreal Network File Server is ready for client connections on 0.0.0.0:54933!
+[2026.05.11-13.31.47:771][  0]LogNavMesh: dtNavMesh allocations: dtMeshTile (176) x m_maxTiles (50000) = 8800000 bytes, lut: dtMeshTile* (8) x m_tileLutSize (16384) = 131072 bytes
+[2026.05.11-13.31.49:597][  0]LogAnimationCompression: Building Anim DDC data for AnimSequence /Game/Characters/humans/animations/movement/male/swimming/A_swim_move_3rd_rotate_down_additive_Anim.A_swim_move_3rd_rotate_down_additive_Anim
+[2026.05.11-13.31.55:790][  0]LogK2Compiler:Warning: ValidateVariableNames name ScrollIntoView (used in /Game/UI/MainMenu/Settings/W_ServerSettingsPresets.W_ServerSettingsPresets) is already taken by /Script/ConanSandbox.RootWidget:ScrollIntoView
+[2026.05.11-13.32.31:843][  0]LogNavMesh: dtNavMesh allocations: dtMeshTile (176) x m_maxTiles (50000) = 8800000 bytes, lut: dtMeshTile* (8) x m_tileLutSize (16384) = 131072 bytes
+[2026.05.11-13.32.33:419][  0]LogMeshUtilities: (Simplygon) Saved DDC data into SourceModels (Grass05)
+[2026.05.11-13.32.34:394][  0]LogMaterial: Missing cached shader map for material M_Master_Cliff_02, compiling. 
+[2026.05.11-13.32.34:398][  0]LogTemp:Display: Added material ShaderMap 0x00000189A3062400 with Material 0x00000189A2F82800 to ShaderMapsBeingCompiled
+[2026.05.11-13.32.34:508][  0]LogTemp:Display: Kicking off shader compilation for M_Master_Cliff_02, GameThreadShaderMap 0x00000189A3062400
+[2026.05.11-13.32.34:511][  0]LogMaterial: Missing cached shader map for material M_Master_Cliff_02, compiling. 
+[2026.05.11-13.32.34:515][  0]LogTemp:Display: Added material ShaderMap 0x00000189A2EC5000 with Material 0x00000189A2FA3880 to ShaderMapsBeingCompiled
+[2026.05.11-13.32.34:603][  0]LogTemp:Display: Kicking off shader compilation for M_Master_Cliff_02, GameThreadShaderMap 0x00000189A2EC5000
+[2026.05.11-13.32.34:604][  0]LogTemp:Display: Added shader map 0x00000189A2EC5000 from material 0x00000189A3CA6800
+[2026.05.11-13.32.34:605][  0]LogTemp:Display: Found existing compiling shader for material M_Master_Cliff_02, linking to other GameThreadShaderMap 0x00000189A2EC5000
+[2026.05.11-13.32.34:606][  0]LogTemp:Display: Added shader map 0x00000189A2EC5000 from material 0x00000189A3CA5300
+[2026.05.11-13.32.34:607][  0]LogTemp:Display: Found existing compiling shader for material M_Master_Cliff_02, linking to other GameThreadShaderMap 0x00000189A2EC5000
+[2026.05.11-13.32.34:608][  0]LogTemp:Display: Added shader map 0x00000189A2EC5000 from material 0x00000189A2FA3E80
+[2026.05.11-13.32.34:608][  0]LogTemp:Display: Found existing compiling shader for material M_Master_Cliff_02, linking to other GameThreadShaderMap 0x00000189A2EC5000
+[2026.05.11-13.32.34:610][  0]LogTemp:Display: Added shader map 0x00000189A2EC5000 from material 0x00000189A4DCAB00
+[2026.05.11-13.32.34:610][  0]LogTemp:Display: Found existing compiling shader for material M_Master_Cliff_02, linking to other GameThreadShaderMap 0x00000189A2EC5000
+[2026.05.11-13.32.34:612][  0]LogMaterial: Missing cached shader map for material M_Conan_Legacy_Material_Rebuilt_2K, compiling. 
+[2026.05.11-13.32.34:615][  0]LogTemp:Display: Added material ShaderMap 0x00000189A4DB5000 with Material 0x00000189A30B0280 to ShaderMapsBeingCompiled
+[2026.05.11-13.32.34:749][  0]LogTemp:Display: Kicking off shader compilation for M_Conan_Legacy_Material_Rebuilt_2K, GameThreadShaderMap 0x00000189A4DB5000
+[2026.05.11-13.32.34:754][  0]LogMaterial: Missing cached shader map for material Flora_subsurface_Granite, compiling. 
+[2026.05.11-13.32.34:755][  0]LogTemp:Display: Added material ShaderMap 0x00000189A4DB7800 with Material 0x00000189A30B1300 to ShaderMapsBeingCompiled
+[2026.05.11-13.32.34:831][  0]LogTemp:Display: Kicking off shader compilation for Flora_subsurface_Granite, GameThreadShaderMap 0x00000189A4DB7800
+[2026.05.11-13.32.34:896][  0]LogMaterial: Missing cached shader map for material Flora_subsurface_Joshua, compiling. 
+[2026.05.11-13.32.34:897][  0]LogTemp:Display: Added material ShaderMap 0x00000189A7FB9800 with Material 0x00000189A7F6A800 to ShaderMapsBeingCompiled
+[2026.05.11-13.32.34:968][  0]LogTemp:Display: Kicking off shader compilation for Flora_subsurface_Joshua, GameThreadShaderMap 0x00000189A7FB9800
+[2026.05.11-13.32.35:141][  0]LogMaterial: Missing cached shader map for material M_Master_Speed_Tree_Sway, compiling. 
+[2026.05.11-13.32.35:144][  0]LogTemp:Display: Added material ShaderMap 0x00000189AA421800 with Material 0x00000189AA3F7B80 to ShaderMapsBeingCompiled
+[2026.05.11-13.32.35:216][  0]LogTemp:Display: Kicking off shader compilation for M_Master_Speed_Tree_Sway, GameThreadShaderMap 0x00000189AA421800
+[2026.05.11-13.32.35:222][  0]LogMaterial: Missing cached shader map for material M_Conan_Legacy_Material_weapon_2K_rebuilt, compiling. 
+[2026.05.11-13.32.35:225][  0]LogTemp:Display: Added material ShaderMap 0x00000189AB593000 with Material 0x00000189AB198E80 to ShaderMapsBeingCompiled
+[2026.05.11-13.32.35:361][  0]LogTemp:Display: Kicking off shader compilation for M_Conan_Legacy_Material_weapon_2K_rebuilt, GameThreadShaderMap 0x00000189AB593000
+[2026.05.11-13.32.35:364][  0]LogMaterial: Missing cached shader map for material BaseMaterial, compiling. 
+[2026.05.11-13.32.35:365][  0]LogTemp:Display: Added material ShaderMap 0x00000189AD58B000 with Material 0x00000189AD13B280 to ShaderMapsBeingCompiled
+[2026.05.11-13.32.35:400][  0]LogTemp:Display: Kicking off shader compilation for BaseMaterial, GameThreadShaderMap 0x00000189AD58B000
+[2026.05.11-13.32.35:404][  0]LogMaterial: Missing cached shader map for material Flora_twoSides, compiling. 
+[2026.05.11-13.32.35:407][  0]LogTemp:Display: Added material ShaderMap 0x00000189AD94EC00 with Material 0x00000189AD92FB80 to ShaderMapsBeingCompiled
+[2026.05.11-13.32.35:534][  0]LogTemp:Display: Kicking off shader compilation for Flora_twoSides, GameThreadShaderMap 0x00000189AD94EC00
+[2026.05.11-13.32.35:538][  0]LogMaterial: Missing cached shader map for material Flora_back, compiling. 
+[2026.05.11-13.32.35:539][  0]LogTemp:Display: Added material ShaderMap 0x00000189AD94C800 with Material 0x00000189AE869900 to ShaderMapsBeingCompiled
+[2026.05.11-13.32.35:604][  0]LogTemp:Display: Kicking off shader compilation for Flora_back, GameThreadShaderMap 0x00000189AD94C800
+[2026.05.11-13.32.35:608][  0]LogMaterial: Missing cached shader map for material bese_material, compiling. 
+[2026.05.11-13.32.35:610][  0]LogTemp:Display: Added material ShaderMap 0x00000189AF127000 with Material 0x00000189AE868400 to ShaderMapsBeingCompiled
+[2026.05.11-13.32.35:729][  0]LogTemp:Display: Kicking off shader compilation for bese_material, GameThreadShaderMap 0x00000189AF127000
+[2026.05.11-13.32.35:733][  0]LogMaterial: Missing cached shader map for material Flora_twoSides, compiling. 
+[2026.05.11-13.32.35:738][  0]LogTemp:Display: Added material ShaderMap 0x00000189AF124C00 with Material 0x00000189B097CD00 to ShaderMapsBeingCompiled
+[2026.05.11-13.32.35:839][  0]LogTemp:Display: Kicking off shader compilation for Flora_twoSides, GameThreadShaderMap 0x00000189AF124C00
+[2026.05.11-13.32.35:846][  0]LogMaterial: Missing cached shader map for material M_dead_Trees, compiling. 
+[2026.05.11-13.32.35:848][  0]LogTemp:Display: Added material ShaderMap 0x00000189B24B3000 with Material 0x00000189B24A7280 to ShaderMapsBeingCompiled
+[2026.05.11-13.32.36:040][  0]LogTemp:Display: Kicking off shader compilation for M_dead_Trees, GameThreadShaderMap 0x00000189B24B3000
+[2026.05.11-13.32.36:796][  0]LogLinker:Warning: Can't find file '/Game/Developers/marias/female_idle_pose_1'
+[2026.05.11-13.32.36:796][  0]LogUObjectGlobals:Warning: Failed to load '/Game/Developers/marias/female_idle_pose_1': Can't find file '/Game/Developers/marias/female_idle_pose_1'
+[2026.05.11-13.32.36:797][  0]LogLinker:Warning: Can't find file '/Game/Developers/marias/female_idle_pose_1'
+[2026.05.11-13.32.36:797][  0]LogUObjectGlobals:Warning: Failed to load '/Game/Developers/marias/female_idle_pose_1': Can't find file '/Game/Developers/marias/female_idle_pose_1'
+[2026.05.11-13.32.36:797][  0]LogUObjectGlobals:Warning: Failed to find object 'Object /Game/Developers/marias/female_idle_pose_1.female_idle_pose_1'
+[2026.05.11-13.32.38:951][  0]LogAIModule: Creating AISystem for world AlmostEmpty
+[2026.05.11-13.32.40:557][  0]LogCookModCommandlet:Display: CookStats
+[2026.05.11-13.32.40:558][  0]LogCookModCommandlet:Display: ---------
+[2026.05.11-13.32.40:558][  0]LogCookModCommandlet:Display: Cook.Profile,Path= 0,CookWallTimeSec=140.971503
+[2026.05.11-13.32.40:558][  0]LogCookModCommandlet:Display: Cook.Profile,Path= 0. 0,StartupWallTimeSec=25.812118
+[2026.05.11-13.32.40:558][  0]LogCookModCommandlet:Display: Cook.Profile,Path= 0. 0. 0,ModCookTimeSec=115.159378
+[2026.05.11-13.32.40:558][  0]LogCookModCommandlet:Display: Cook.Profile,Path= 0. 0. 0. 2,TickLoopGCTimeSec=0.000000
+[2026.05.11-13.32.40:558][  0]LogCookModCommandlet:Display: Cook.Profile,Path= 0. 0. 0. 3,TickLoopRecompileShaderRequestsTimeSec=0.000384
+[2026.05.11-13.32.40:558][  0]LogCookModCommandlet:Display: Cook.Profile,Path= 0. 0. 0. 4,TickLoopShaderProcessAsyncResultsTimeSec=0.000032
+[2026.05.11-13.32.40:559][  0]LogCookModCommandlet:Display: Cook.Profile,Path= 0. 0. 0. 5,TickLoopProcessDeferredCommandsTimeSec=0.000021
+[2026.05.11-13.32.40:559][  0]LogCookModCommandlet:Display: Cook.Profile,Path= 0. 0. 0. 6,TickLoopTickCommandletStatsTimeSec=0.000003
+[2026.05.11-13.32.40:559][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=GameThread,Call=Get,HitOrMiss=Hit,Count=5784,TimeSec=1.231776,MB=287.891836,MB/s=233.720952,Node= 0: LimitKeyLength
+[2026.05.11-13.32.40:559][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=GameThread,Call=Get,HitOrMiss=Miss,Count=14,TimeSec=0.003043,MB=0.000000,MB/s=0.000000,Node= 0: LimitKeyLength
+[2026.05.11-13.32.40:559][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=OthrThread,Call=Get,HitOrMiss=Hit,Count=27,TimeSec=0.011853,MB=2.268693,MB/s=191.405657,Node= 0: LimitKeyLength
+[2026.05.11-13.32.40:559][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=GameThread,Call=Put,HitOrMiss=Hit,Count=321,TimeSec=0.003903,MB=1.284272,MB/s=329.055880,Node= 0: LimitKeyLength
+[2026.05.11-13.32.40:560][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=GameThread,Call=Exists,HitOrMiss=Hit,Count=8,TimeSec=0.000223,MB=0.000000,MB/s=0.000000,Node= 0: LimitKeyLength
+[2026.05.11-13.32.40:560][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=GameThread,Call=Get,HitOrMiss=Hit,Count=5784,TimeSec=1.201196,MB=290.583302,MB/s=241.911667,Node= 0. 0: AsyncPut
+[2026.05.11-13.32.40:560][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=GameThread,Call=Get,HitOrMiss=Miss,Count=14,TimeSec=0.001926,MB=0.000000,MB/s=0.000000,Node= 0. 0: AsyncPut
+[2026.05.11-13.32.40:560][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=OthrThread,Call=Get,HitOrMiss=Hit,Count=27,TimeSec=0.011303,MB=2.275244,MB/s=201.300907,Node= 0. 0: AsyncPut
+[2026.05.11-13.32.40:560][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=OthrThread,Call=Put,HitOrMiss=Hit,Count=1,TimeSec=0.010453,MB=0.008204,MB/s=0.784913,Node= 0. 0: AsyncPut
+[2026.05.11-13.32.40:561][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=OthrThread,Call=Put,HitOrMiss=Miss,Count=320,TimeSec=0.047384,MB=0.000000,MB/s=0.000000,Node= 0. 0: AsyncPut
+[2026.05.11-13.32.40:561][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=GameThread,Call=Exists,HitOrMiss=Hit,Count=8,TimeSec=0.000077,MB=0.000000,MB/s=0.000000,Node= 0. 0: AsyncPut
+[2026.05.11-13.32.40:561][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=GameThread,Call=Put,HitOrMiss=Hit,Count=321,TimeSec=0.003675,MB=1.284450,MB/s=349.491069,Node= 0. 0: AsyncPutSync
+[2026.05.11-13.32.40:562][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=GameThread,Call=Get,HitOrMiss=Hit,Count=5784,TimeSec=1.197197,MB=290.583302,MB/s=242.719644,Node= 0. 0. 0: Hierarchical
+[2026.05.11-13.32.40:562][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=GameThread,Call=Get,HitOrMiss=Miss,Count=14,TimeSec=0.001892,MB=0.000000,MB/s=0.000000,Node= 0. 0. 0: Hierarchical
+[2026.05.11-13.32.40:562][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=OthrThread,Call=Get,HitOrMiss=Hit,Count=27,TimeSec=0.011233,MB=2.275244,MB/s=202.546359,Node= 0. 0. 0: Hierarchical
+[2026.05.11-13.32.40:562][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=OthrThread,Call=Put,HitOrMiss=Hit,Count=1,TimeSec=0.010216,MB=0.008204,MB/s=0.803131,Node= 0. 0. 0: Hierarchical
+[2026.05.11-13.32.40:563][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=GameThread,Call=Exists,HitOrMiss=Hit,Count=8,TimeSec=0.000051,MB=0.000000,MB/s=0.000000,Node= 0. 0. 0: Hierarchical
+[2026.05.11-13.32.40:563][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=OthrThread,Call=Exists,HitOrMiss=Hit,Count=321,TimeSec=0.045912,MB=0.000000,MB/s=0.000000,Node= 0. 0. 0: Hierarchical
+[2026.05.11-13.32.40:563][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=OthrThread,Call=Exists,HitOrMiss=Miss,Count=1,TimeSec=0.000099,MB=0.000000,MB/s=0.000000,Node= 0. 0. 0: Hierarchical
+[2026.05.11-13.32.40:563][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=GameThread,Call=Get,HitOrMiss=Hit,Count=184,TimeSec=0.001819,MB=6.249696,MB/s=3435.597701,Node= 0. 0. 0. 0. 0: MemoryBackend.C:/Users/rft30/AppData/Local/UnrealEngine/4.15/DerivedDataCache/Boot.ddc
+[2026.05.11-13.32.40:565][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=GameThread,Call=Exists,HitOrMiss=Hit,Count=184,TimeSec=0.000260,MB=0.000000,MB/s=0.000000,Node= 0. 0. 0. 0. 0: MemoryBackend.C:/Users/rft30/AppData/Local/UnrealEngine/4.15/DerivedDataCache/Boot.ddc
+[2026.05.11-13.32.40:565][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=GameThread,Call=Exists,HitOrMiss=Miss,Count=5622,TimeSec=0.000362,MB=0.000000,MB/s=0.000000,Node= 0. 0. 0. 0. 0: MemoryBackend.C:/Users/rft30/AppData/Local/UnrealEngine/4.15/DerivedDataCache/Boot.ddc
+[2026.05.11-13.32.40:565][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=OthrThread,Call=Exists,HitOrMiss=Miss,Count=349,TimeSec=0.000203,MB=0.000000,MB/s=0.000000,Node= 0. 0. 0. 0. 0: MemoryBackend.C:/Users/rft30/AppData/Local/UnrealEngine/4.15/DerivedDataCache/Boot.ddc
+[2026.05.11-13.32.40:566][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=GameThread,Call=Get,HitOrMiss=Hit,Count=1413,TimeSec=0.061224,MB=37.986465,MB/s=620.448539,Node= 0. 0. 0. 1. 0: PakFile.../../../Games/ConanSandbox/DerivedDataCache/Compressed.ddp
+[2026.05.11-13.32.40:567][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=OthrThread,Call=Get,HitOrMiss=Hit,Count=27,TimeSec=0.001737,MB=0.721602,MB/s=415.358568,Node= 0. 0. 0. 1. 0: PakFile.../../../Games/ConanSandbox/DerivedDataCache/Compressed.ddp
+[2026.05.11-13.32.40:567][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=GameThread,Call=Exists,HitOrMiss=Hit,Count=1464,TimeSec=0.002829,MB=0.000000,MB/s=0.000000,Node= 0. 0. 0. 1. 0: PakFile.../../../Games/ConanSandbox/DerivedDataCache/Compressed.ddp
+[2026.05.11-13.32.40:568][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=GameThread,Call=Exists,HitOrMiss=Miss,Count=4342,TimeSec=0.007549,MB=0.000000,MB/s=0.000000,Node= 0. 0. 0. 1. 0: PakFile.../../../Games/ConanSandbox/DerivedDataCache/Compressed.ddp
+[2026.05.11-13.32.40:568][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=OthrThread,Call=Exists,HitOrMiss=Hit,Count=27,TimeSec=0.002399,MB=0.000000,MB/s=0.000000,Node= 0. 0. 0. 1. 0: PakFile.../../../Games/ConanSandbox/DerivedDataCache/Compressed.ddp
+[2026.05.11-13.32.40:568][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=OthrThread,Call=Exists,HitOrMiss=Miss,Count=323,TimeSec=0.001086,MB=0.000000,MB/s=0.000000,Node= 0. 0. 0. 1. 0: PakFile.../../../Games/ConanSandbox/DerivedDataCache/Compressed.ddp
+[2026.05.11-13.32.40:568][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=OthrThread,Call=Put,HitOrMiss=Miss,Count=141,TimeSec=0.025906,MB=0.000000,MB/s=0.000000,Node= 0. 0. 0. 2: AsyncPut
+[2026.05.11-13.32.40:568][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=GameThread,Call=Put,HitOrMiss=Miss,Count=141,TimeSec=0.002202,MB=0.000000,MB/s=0.000000,Node= 0. 0. 0. 2: AsyncPutSync
+[2026.05.11-13.32.40:570][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=GameThread,Call=Get,HitOrMiss=Hit,Count=4187,TimeSec=0.594209,MB=244.546514,MB/s=411.549455,Node= 0. 0. 0. 2. 0: CorruptionWrapper
+[2026.05.11-13.32.40:570][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=OthrThread,Call=Put,HitOrMiss=Hit,Count=1,TimeSec=0.010214,MB=0.008204,MB/s=0.803280,Node= 0. 0. 0. 2. 0: CorruptionWrapper
+[2026.05.11-13.32.40:570][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=GameThread,Call=Exists,HitOrMiss=Hit,Count=4187,TimeSec=0.351362,MB=0.000000,MB/s=0.000000,Node= 0. 0. 0. 2. 0: CorruptionWrapper
+[2026.05.11-13.32.40:571][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=GameThread,Call=Exists,HitOrMiss=Miss,Count=14,TimeSec=0.001831,MB=0.000000,MB/s=0.000000,Node= 0. 0. 0. 2. 0: CorruptionWrapper
+[2026.05.11-13.32.40:571][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=OthrThread,Call=Exists,HitOrMiss=Hit,Count=462,TimeSec=0.069963,MB=0.000000,MB/s=0.000000,Node= 0. 0. 0. 2. 0: CorruptionWrapper
+[2026.05.11-13.32.40:571][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=OthrThread,Call=Exists,HitOrMiss=Miss,Count=1,TimeSec=0.000095,MB=0.000000,MB/s=0.000000,Node= 0. 0. 0. 2. 0: CorruptionWrapper
+[2026.05.11-13.32.40:571][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=GameThread,Call=Get,HitOrMiss=Hit,Count=4187,TimeSec=0.477993,MB=244.610402,MB/s=511.744202,Node= 0. 0. 0. 2. 0. 0: FileSystem.C:/Users/rft30/AppData/Local/UnrealEngine/Common/DerivedDataCache
+[2026.05.11-13.32.40:571][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=OthrThread,Call=Put,HitOrMiss=Hit,Count=1,TimeSec=0.010204,MB=0.008220,MB/s=0.805507,Node= 0. 0. 0. 2. 0. 0: FileSystem.C:/Users/rft30/AppData/Local/UnrealEngine/Common/DerivedDataCache
+[2026.05.11-13.32.40:571][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=GameThread,Call=Exists,HitOrMiss=Hit,Count=4187,TimeSec=0.350533,MB=0.000000,MB/s=0.000000,Node= 0. 0. 0. 2. 0. 0: FileSystem.C:/Users/rft30/AppData/Local/UnrealEngine/Common/DerivedDataCache
+[2026.05.11-13.32.40:572][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=GameThread,Call=Exists,HitOrMiss=Miss,Count=14,TimeSec=0.001820,MB=0.000000,MB/s=0.000000,Node= 0. 0. 0. 2. 0. 0: FileSystem.C:/Users/rft30/AppData/Local/UnrealEngine/Common/DerivedDataCache
+[2026.05.11-13.32.40:572][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=OthrThread,Call=Exists,HitOrMiss=Hit,Count=462,TimeSec=0.069848,MB=0.000000,MB/s=0.000000,Node= 0. 0. 0. 2. 0. 0: FileSystem.C:/Users/rft30/AppData/Local/UnrealEngine/Common/DerivedDataCache
+[2026.05.11-13.32.40:573][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=OthrThread,Call=Exists,HitOrMiss=Miss,Count=2,TimeSec=0.000167,MB=0.000000,MB/s=0.000000,Node= 0. 0. 0. 2. 0. 0: FileSystem.C:/Users/rft30/AppData/Local/UnrealEngine/Common/DerivedDataCache
+[2026.05.11-13.32.40:573][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=GameThread,Call=Get,HitOrMiss=Miss,Count=5798,TimeSec=0.001909,MB=0.000000,MB/s=0.000000,Node= 0. 0. 1: MemoryBackend.
+[2026.05.11-13.32.40:573][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=OthrThread,Call=Get,HitOrMiss=Miss,Count=27,TimeSec=0.000049,MB=0.000000,MB/s=0.000000,Node= 0. 0. 1: MemoryBackend.
+[2026.05.11-13.32.40:574][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=GameThread,Call=Put,HitOrMiss=Hit,Count=321,TimeSec=0.000592,MB=1.284450,MB/s=2167.847388,Node= 0. 0. 1: MemoryBackend.
+[2026.05.11-13.32.40:574][  0]LogCookModCommandlet:Display: DDC.Usage,ThreadName=GameThread,Call=Exists,HitOrMiss=Miss,Count=329,TimeSec=0.000100,MB=0.000000,MB/s=0.000000,Node= 0. 0. 1: MemoryBackend.
+[2026.05.11-13.32.40:575][  0]LogCookModCommandlet:Display: DDC.Summary,TotalGetHits=5811,TotalGets=5825,TotalHitPct=0.997597,LocalHitPct=0.718798,SharedHitPct=0.000000,OtherHitPct=0.278798,MissPct=0.002403
+[2026.05.11-13.32.40:575][  0]LogCookModCommandlet:Display: Texture.Usage,ThreadName=GameThread,Call=AsyncWait,HitOrMiss=Hit,Count=8,TimeSec=0.000090,MB=0.049870,MB/s=554.732937,Node=Inline
+[2026.05.11-13.32.40:575][  0]LogCookModCommandlet:Display: Texture.Usage,ThreadName=OthrThread,Call=AsyncWait,HitOrMiss=Hit,Count=19,TimeSec=0.006142,MB=2.218822,MB/s=361.277595,Node=Streaming
+[2026.05.11-13.32.40:575][  0]LogCookModCommandlet:Display: StaticMesh.Usage,ThreadName=GameThread,Call=SyncWork,HitOrMiss=Hit,Count=188,TimeSec=0.657953,MB=73.654810,MB/s=111.945346,Node=
+[2026.05.11-13.32.40:576][  0]LogCookModCommandlet:Display: SoundWave.Usage,ThreadName=GameThread,Call=SyncWork,HitOrMiss=Hit,Count=2257,TimeSec=0.456639,MB=67.355681,MB/s=147.503291,Node=
+[2026.05.11-13.32.40:576][  0]LogCookModCommandlet:Display: ShaderCompiler,BlockingTimeSec=0.000000,AsyncCompileTimeSec=66.419317,GlobalBeginCompileShaderTimeSec=1.263544,GlobalBeginCompileShaderCalls=2116,ProcessAsyncResultsTimeSec=0.000509
+[2026.05.11-13.32.40:576][  0]LogCookModCommandlet:Display: PhysX.Usage,ThreadName=GameThread,Call=SyncWork,HitOrMiss=Hit,Count=413,TimeSec=0.085370,MB=2.926034,MB/s=34.274573,Node=BodySetup
+[2026.05.11-13.32.40:576][  0]LogCookModCommandlet:Display: SubUVAnimation.Usage,ThreadName=GameThread,Call=SyncWork,HitOrMiss=Hit,Count=15,TimeSec=0.003017,MB=0.012207,MB/s=4.045546,Node=
+[2026.05.11-13.32.40:576][  0]LogCookModCommandlet:Display: MeshMaterial.Misc,ShadersCompiled=2103
+[2026.05.11-13.32.40:576][  0]LogCookModCommandlet:Display: MaterialShader.Usage,ThreadName=GameThread,Call=SyncWork,HitOrMiss=Hit,Count=120,TimeSec=0.274564,MB=30.133141,MB/s=109.749059,Node=
+[2026.05.11-13.32.40:578][  0]LogCookModCommandlet:Display: MaterialShader.Usage,ThreadName=GameThread,Call=SyncWork,HitOrMiss=Miss,Count=0,TimeSec=0.020384,MB=0.000000,MB/s=0.000000,Node=
+[2026.05.11-13.32.40:578][  0]LogCookModCommandlet:Display: MaterialShader.Misc,ShadersCompiled=13
+[2026.05.11-13.32.40:578][  0]LogCookModCommandlet:Display: GlobalShader.Misc,ShadersCompiled=0
+[2026.05.11-13.32.40:579][  0]LogCookModCommandlet:Display: DistanceField.Usage,ThreadName=GameThread,Call=AsyncWait,HitOrMiss=Miss,Count=0,TimeSec=0.000027,MB=0.000000,MB/s=0.000000,Node=
+[2026.05.11-13.32.40:579][  0]LogCookModCommandlet:Display: ReflectionCapture.Usage,ThreadName=GameThread,Call=SyncWork,HitOrMiss=Hit,Count=1,TimeSec=0.001022,MB=0.499992,MB/s=489.372977,Node=
+[2026.05.11-13.32.40:579][  0]LogCookModCommandlet:Display: NavCollision.Usage,ThreadName=GameThread,Call=SyncWork,HitOrMiss=Hit,Count=165,TimeSec=0.039988,MB=3.419633,MB/s=85.516050,Node=
+[2026.05.11-13.32.40:580][  0]LogCookModCommandlet:Display: LandscapeCollision.Usage,ThreadName=GameThread,Call=SyncWork,HitOrMiss=Hit,Count=448,TimeSec=0.094584,MB=1.786743,MB/s=18.890583,Node=Heightfield
+[2026.05.11-13.32.40:580][  0]LogCookModCommandlet:Display: Cook.Profile,Path= 0,CookWallTimeSec=0.000000
+[2026.05.11-13.32.40:580][  0]LogCookModCommandlet:Display: Cook.Profile,Path= 0. 0,StartupWallTimeSec=0.000000
+[2026.05.11-13.32.40:580][  0]LogCookModCommandlet:Display: Cook.Profile,Path= 0. 1,NewCookTimeSec=0.000000
+[2026.05.11-13.32.40:580][  0]LogCookModCommandlet:Display: Cook.Profile,Path= 0. 1. 0,StartCookByTheBookTimeSec=0.000000
+[2026.05.11-13.32.40:581][  0]LogCookModCommandlet:Display: Cook.Profile,Path= 0. 1. 0. 0,GameCookModificationDelegateTimeSec=0.000000
+[2026.05.11-13.32.40:581][  0]LogCookModCommandlet:Display: Cook.Profile,Path= 0. 1. 1,TickCookOnTheSideTimeSec=104.457384
+[2026.05.11-13.32.40:581][  0]LogCookModCommandlet:Display: Cook.Profile,Path= 0. 1. 1. 0,TickCookOnTheSideLoadPackagesTimeSec=57.897603
+[2026.05.11-13.32.40:581][  0]LogCookModCommandlet:Display: Cook.Profile,Path= 0. 1. 1. 1,TickCookOnTheSideSaveCookedPackageTimeSec=45.706720
+[2026.05.11-13.32.40:581][  0]LogCookModCommandlet:Display: Cook.Profile,Path= 0. 1. 1. 1. 0,TickCookOnTheSideResolveRedirectorsTimeSec=45.105586
+[2026.05.11-13.32.40:582][  0]LogCookModCommandlet:Display: Cook.Profile,Path= 0. 1. 1. 2,TickCookOnTheSideBeginPackageCacheForCookedPlatformDataTimeSec=0.000382
+[2026.05.11-13.32.40:582][  0]LogCookModCommandlet:Display: Cook.Profile,Path= 0. 1. 1. 3,TickCookOnTheSideFinishPackageCacheForCookedPlatformDataTimeSec=0.067238
+[2026.05.11-13.32.40:582][  0]LogCookModCommandlet:Display: Cook.Profile,Path= 0. 1. 2,TickLoopGCTimeSec=0.000000
+[2026.05.11-13.32.40:582][  0]LogCookModCommandlet:Display: Cook.Profile,Path= 0. 1. 3,TickLoopRecompileShaderRequestsTimeSec=0.000000
+[2026.05.11-13.32.40:582][  0]LogCookModCommandlet:Display: Cook.Profile,Path= 0. 1. 4,TickLoopShaderProcessAsyncResultsTimeSec=0.000000
+[2026.05.11-13.32.40:582][  0]LogCookModCommandlet:Display: Cook.Profile,Path= 0. 1. 5,TickLoopProcessDeferredCommandsTimeSec=0.000000
+[2026.05.11-13.32.40:583][  0]LogCookModCommandlet:Display: Cook.Profile,Path= 0. 1. 6,TickLoopTickCommandletStatsTimeSec=0.000000
+[2026.05.11-13.32.40:583][  0]LogCookModCommandlet:Display: Package.Load,NumPackagesLoaded=4951,LoadPackageTimeSec=110.546138
+[2026.05.11-13.32.40:583][  0]LogCookModCommandlet:Display: Package.Save,NumPackagesSaved=41,SavePackageTimeSec=0.309405,TagPackageExportsPresaveTimeSec=0.060264,TagPackageExportsTimeSec=0.028276,ResetLoadersForSaveTimeSec=0.000288,TagPackageExportsGetObjectsWithOuter=0.001389,TagPackageExportsGetObjectsWithMarks=0.000070,SerializeImportsTimeSec=0.000000,SortExportsSeekfreeInnerTimeSec=0.116378,SerializeExportsTimeSec=0.032828,SerializeBulkDataTimeSec=0.001790,AsyncWriteTimeSec=0.000696,MBWritten=4.152611
+[2026.05.11-13.32.40:583][  0]LogInit:Display: 
+[2026.05.11-13.32.40:583][  0]LogInit:Display: Warning/Error Summary (Unique only)
+[2026.05.11-13.32.40:584][  0]LogInit:Display: -----------------------------------
+[2026.05.11-13.32.40:584][  0]LogInit:Display: LogOnline:Warning: OSS: No Id specified for Login, one will be generated.
+[2026.05.11-13.32.40:584][  0]LogInit:Display: LogShaderCompilers:Warning: Cannot use SNDBS Shader Compiler as it is not installed on this machine.
+[2026.05.11-13.32.40:584][  0]LogInit:Display: LogConsoleManager:Warning: Console object named 'dp.Override.Restore' already exists but is being registered again, but we weren't expected it to be! (FConsoleManager::AddConsoleObject)
+[2026.05.11-13.32.40:584][  0]LogInit:Display: LogSilentEventsWorker:Warning: Failed move operation on SilentEvents log when attempting upload.
+[2026.05.11-13.32.40:585][  0]LogInit:Display: Persistence:Warning: Warning Code: Game database compression is not available on this platform: Platform does not have database compression.
+[2026.05.11-13.32.40:585][  0]LogInit:Display: LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeVisit'
+[2026.05.11-13.32.40:585][  0]LogInit:Display: LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeVisit': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeVisit'
+[2026.05.11-13.32.40:585][  0]LogInit:Display: LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengeVisit.DT_BattlePassChallengeVisit'
+[2026.05.11-13.32.40:585][  0]LogInit:Display: LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeKill'
+[2026.05.11-13.32.40:586][  0]LogInit:Display: LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeKill': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeKill'
+[2026.05.11-13.32.40:586][  0]LogInit:Display: LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengeKill.DT_BattlePassChallengeKill'
+[2026.05.11-13.32.40:587][  0]LogInit:Display: LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeBuff'
+[2026.05.11-13.32.40:587][  0]LogInit:Display: LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeBuff': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeBuff'
+[2026.05.11-13.32.40:587][  0]LogInit:Display: LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengeBuff.DT_BattlePassChallengeBuff'
+[2026.05.11-13.32.40:588][  0]LogInit:Display: LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeItem'
+[2026.05.11-13.32.40:588][  0]LogInit:Display: LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeItem': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeItem'
+[2026.05.11-13.32.40:588][  0]LogInit:Display: LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengeItem.DT_BattlePassChallengeItem'
+[2026.05.11-13.32.40:588][  0]LogInit:Display: LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeHarvest'
+[2026.05.11-13.32.40:589][  0]LogInit:Display: LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeHarvest': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeHarvest'
+[2026.05.11-13.32.40:589][  0]LogInit:Display: LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengeHarvest.DT_BattlePassChallengeHarvest'
+[2026.05.11-13.32.40:589][  0]LogInit:Display: LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeCraft'
+[2026.05.11-13.32.40:590][  0]LogInit:Display: LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeCraft': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeCraft'
+[2026.05.11-13.32.40:590][  0]LogInit:Display: LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengeCraft.DT_BattlePassChallengeCraft'
+[2026.05.11-13.32.40:590][  0]LogInit:Display: LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeEvent'
+[2026.05.11-13.32.40:590][  0]LogInit:Display: LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeEvent': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeEvent'
+[2026.05.11-13.32.40:591][  0]LogInit:Display: LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengeEvent.DT_BattlePassChallengeEvent'
+[2026.05.11-13.32.40:591][  0]LogInit:Display: LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeBounty'
+[2026.05.11-13.32.40:591][  0]LogInit:Display: LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeBounty': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeBounty'
+[2026.05.11-13.32.40:591][  0]LogInit:Display: LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengeBounty.DT_BattlePassChallengeBounty'
+[2026.05.11-13.32.40:591][  0]LogInit:Display: LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeRitual'
+[2026.05.11-13.32.40:592][  0]LogInit:Display: LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeRitual': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeRitual'
+[2026.05.11-13.32.40:592][  0]LogInit:Display: LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengeRitual.DT_BattlePassChallengeRitual'
+[2026.05.11-13.32.40:593][  0]LogInit:Display: LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeEmblem'
+[2026.05.11-13.32.40:593][  0]LogInit:Display: LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeEmblem': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeEmblem'
+[2026.05.11-13.32.40:594][  0]LogInit:Display: LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengeEmblem.DT_BattlePassChallengeEmblem'
+[2026.05.11-13.32.40:594][  0]LogInit:Display: LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeCoffer'
+[2026.05.11-13.32.40:594][  0]LogInit:Display: LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeCoffer': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeCoffer'
+[2026.05.11-13.32.40:594][  0]LogInit:Display: LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengeCoffer.DT_BattlePassChallengeCoffer'
+[2026.05.11-13.32.40:594][  0]LogInit:Display: LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengePurge'
+[2026.05.11-13.32.40:595][  0]LogInit:Display: LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengePurge': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengePurge'
+[2026.05.11-13.32.40:595][  0]LogInit:Display: LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengePurge.DT_BattlePassChallengePurge'
+[2026.05.11-13.32.40:595][  0]LogInit:Display: LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengePlaceable'
+[2026.05.11-13.32.40:596][  0]LogInit:Display: LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengePlaceable': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengePlaceable'
+[2026.05.11-13.32.40:596][  0]LogInit:Display: LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengePlaceable.DT_BattlePassChallengePlaceable'
+[2026.05.11-13.32.40:596][  0]LogInit:Display: LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeRescue'
+[2026.05.11-13.32.40:596][  0]LogInit:Display: LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengeRescue': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengeRescue'
+[2026.05.11-13.32.40:596][  0]LogInit:Display: LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengeRescue.DT_BattlePassChallengeRescue'
+[2026.05.11-13.32.40:596][  0]LogInit:Display: LogLinker:Warning: Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengePatron'
+[2026.05.11-13.32.40:597][  0]LogInit:Display: LogUObjectGlobals:Warning: Failed to load '/Game/DLC/Special/Challenges/DT_BattlePassChallengePatron': Can't find file '/Game/DLC/Special/Challenges/DT_BattlePassChallengePatron'
+[2026.05.11-13.32.40:597][  0]LogInit:Display: LogUObjectGlobals:Warning: Failed to find object 'Object /Game/DLC/Special/Challenges/DT_BattlePassChallengePatron.DT_BattlePassChallengePatron'
+[2026.05.11-13.32.40:597][  0]LogInit:Display: NOTE: Only first 50 warnings displayed.
+[2026.05.11-13.32.40:597][  0]LogInit:Display: 
+[2026.05.11-13.32.40:597][  0]LogInit:Display: Success - 0 error(s), 130 warning(s)
+[2026.05.11-13.32.40:597][  0]LogInit:Display: 
+Execution of commandlet took:  115.20 seconds
+[2026.05.11-13.32.40:602][  0]LogExit: Preparing to exit.
+[2026.05.11-13.32.44:549][  0]LogExit: Editor shut down
+[2026.05.11-13.32.44:735][  0]LogTemp:Display: Removed shader map 0x00000189A7FB9800 from material 0x00000189A7F6A800
+[2026.05.11-13.32.44:737][  0]LogTemp:Display: Removed shader map 0x00000189A4DB7800 from material 0x00000189A30B1300
+[2026.05.11-13.32.44:737][  0]LogTemp:Display: Removed shader map 0x00000189A4DB5000 from material 0x00000189A30B0280
+[2026.05.11-13.32.44:737][  0]LogTemp:Display: Removed shader map 0x00000189A3062400 from material 0x00000189A2F82800
+[2026.05.11-13.32.44:737][  0]LogTemp:Display: Removed shader map 0x00000189A2EC5000 from material 0x00000189A3CA5300
+[2026.05.11-13.32.44:737][  0]LogTemp:Display: Removed shader map 0x00000189A2EC5000 from material 0x00000189A4DCAB00
+[2026.05.11-13.32.44:737][  0]LogTemp:Display: Removed shader map 0x00000189A2EC5000 from material 0x00000189A2FA3E80
+[2026.05.11-13.32.44:738][  0]LogTemp:Display: Removed shader map 0x00000189A2EC5000 from material 0x00000189A3CA6800
+[2026.05.11-13.32.44:738][  0]LogTemp:Display: Removed shader map 0x00000189A2EC5000 from material 0x00000189A2FA3880
+[2026.05.11-13.32.44:738][  0]LogTemp:Display: Removed shader map 0x00000189B24B3000 from material 0x00000189B24A7280
+[2026.05.11-13.32.44:739][  0]LogTemp:Display: Removed shader map 0x00000189AF124C00 from material 0x00000189B097CD00
+[2026.05.11-13.32.44:739][  0]LogTemp:Display: Removed shader map 0x00000189AF127000 from material 0x00000189AE868400
+[2026.05.11-13.32.44:739][  0]LogTemp:Display: Removed shader map 0x00000189AD94C800 from material 0x00000189AE869900
+[2026.05.11-13.32.44:739][  0]LogTemp:Display: Removed shader map 0x00000189AD94EC00 from material 0x00000189AD92FB80
+[2026.05.11-13.32.44:739][  0]LogTemp:Display: Removed shader map 0x00000189AD58B000 from material 0x00000189AD13B280
+[2026.05.11-13.32.44:739][  0]LogTemp:Display: Removed shader map 0x00000189AB593000 from material 0x00000189AB198E80
+[2026.05.11-13.32.44:740][  0]LogTemp:Display: Removed shader map 0x00000189AA421800 from material 0x00000189AA3F7B80
+[2026.05.11-13.32.47:137][  0]LogExit: Object subsystem successfully closed.
+[2026.05.11-13.32.47:215][  0]LogModuleManager: Shutting down and abandoning module BlueprintNativeCodeGen (406)
+[2026.05.11-13.32.47:215][  0]LogModuleManager: Shutting down and abandoning module NetworkFileSystem (404)
+[2026.05.11-13.32.47:215][  0]LogModuleManager: Shutting down and abandoning module PackageDependencyInfo (402)
+[2026.05.11-13.32.47:247][  0]LogModuleManager: Shutting down and abandoning module HoudiniEngineEditor (400)
+[2026.05.11-13.32.47:247][  0]LogHoudiniEngineEditor: Shutting down the Houdini Engine Editor module.
+[2026.05.11-13.32.47:247][  0]LogModuleManager: Shutting down and abandoning module MatineeToLevelSequence (398)
+[2026.05.11-13.32.47:247][  0]LogModuleManager: Shutting down and abandoning module LevelSequenceEditor (396)
+[2026.05.11-13.32.47:247][  0]LogModuleManager: Shutting down and abandoning module PlacementMode (395)
+[2026.05.11-13.32.47:247][  0]LogModuleManager: Shutting down and abandoning module WmfMediaEditor (392)
+[2026.05.11-13.32.47:247][  0]LogModuleManager: Shutting down and abandoning module MfMediaFactory (390)
+[2026.05.11-13.32.47:247][  0]LogModuleManager: Shutting down and abandoning module Media (389)
+[2026.05.11-13.32.47:247][  0]LogModuleManager: Shutting down and abandoning module MfMediaEditor (386)
+[2026.05.11-13.32.47:247][  0]LogModuleManager: Shutting down and abandoning module AvfMediaEditor (384)
+[2026.05.11-13.32.47:247][  0]LogModuleManager: Shutting down and abandoning module AndroidMediaEditor (382)
+[2026.05.11-13.32.47:247][  0]LogModuleManager: Shutting down and abandoning module CharacterAI (380)
+[2026.05.11-13.32.47:247][  0]LogModuleManager: Shutting down and abandoning module AudioCapture (378)
+[2026.05.11-13.32.47:247][  0]LogModuleManager: Shutting down and abandoning module SequenceRecorder (377)
+[2026.05.11-13.32.47:247][  0]LogModuleManager: Shutting down and abandoning module Persona (376)
+[2026.05.11-13.32.47:247][  0]LogModuleManager: Shutting down and abandoning module AnimGraph (375)
+[2026.05.11-13.32.47:247][  0]LogModuleManager: Shutting down and abandoning module SmartSnapping (370)
+[2026.05.11-13.32.47:247][  0]LogModuleManager: Shutting down and abandoning module Niagara (368)
+[2026.05.11-13.32.47:247][  0]LogModuleManager: Shutting down and abandoning module StreamingPauseRendering (366)
+[2026.05.11-13.32.47:247][  0]LogModuleManager: Shutting down and abandoning module AIModule (364)
+[2026.05.11-13.32.47:247][  0]LogModuleManager: Shutting down and abandoning module GameplayDebugger (363)
+[2026.05.11-13.32.47:247][  0]LogModuleManager: Shutting down and abandoning module AITestSuite (361)
+[2026.05.11-13.32.47:247][  0]LogModuleManager: Shutting down and abandoning module VivoxCore (358)
+[2026.05.11-13.32.47:247][  0]VivoxCore: FVivoxCoreModule::ShutdownModule
+[2026.05.11-13.32.47:248][  0]LogModuleManager: Shutting down and abandoning module RconPlugin (356)
+[2026.05.11-13.32.47:248][  0]LogModuleManager: Shutting down and abandoning module FuncomLiveServicesNetDriver (354)
+[2026.05.11-13.32.47:248][  0]LogModuleManager: Shutting down and abandoning module DWModDevKit (352)
+[2026.05.11-13.32.47:248][  0]LogModuleManager: Shutting down and abandoning module DreamworldMods (351)
+[2026.05.11-13.32.47:248][  0]LogModuleManager: Shutting down and abandoning module SmoketestFramework (348)
+[2026.05.11-13.32.47:248][  0]LogModuleManager: Shutting down and abandoning module UE4DreamworldEditor (346)
+[2026.05.11-13.32.47:248][  0]LogModuleManager: Shutting down and abandoning module DialoguePluginEditor (344)
+[2026.05.11-13.32.47:248][  0]LogModuleManager: Shutting down and abandoning module SimplygonGUI (342)
+[2026.05.11-13.32.47:248][  0]LogModuleManager: Shutting down and abandoning module ProceduralMeshComponentEditor (340)
+[2026.05.11-13.32.47:248][  0]LogModuleManager: Shutting down and abandoning module ProceduralMeshComponent (338)
+[2026.05.11-13.32.47:248][  0]LogModuleManager: Shutting down and abandoning module Ansel (336)
+[2026.05.11-13.32.47:248][  0]LogModuleManager: Shutting down and abandoning module MobilePatchingUtils (334)
+[2026.05.11-13.32.47:248][  0]LogModuleManager: Shutting down and abandoning module HoudiniEngineRuntime (332)
+[2026.05.11-13.32.47:248][  0]LogHoudiniEngine: Shutting down the Houdini Engine module.
+[2026.05.11-13.32.47:249][  0]LogModuleManager: Shutting down and abandoning module CustomMeshComponent (330)
+[2026.05.11-13.32.47:249][  0]LogModuleManager: Shutting down and abandoning module ArchVisCharacter (328)
+[2026.05.11-13.32.47:249][  0]LogModuleManager: Shutting down and abandoning module ExternalDirectory (324)
+[2026.05.11-13.32.47:249][  0]LogModuleManager: Shutting down and abandoning module Rejoin (322)
+[2026.05.11-13.32.47:249][  0]LogModuleManager: Shutting down and abandoning module Hotfix (320)
+[2026.05.11-13.32.47:249][  0]LogModuleManager: Shutting down and abandoning module Lobby (318)
+[2026.05.11-13.32.47:249][  0]LogModuleManager: Shutting down and abandoning module Party (316)
+[2026.05.11-13.32.47:249][  0]LogModuleManager: Shutting down and abandoning module Qos (314)
+[2026.05.11-13.32.47:249][  0]LogModuleManager: Shutting down and abandoning module MediaPlayerEditor (312)
+[2026.05.11-13.32.47:249][  0]LogModuleManager: Shutting down and abandoning module GraniteMaterialConverter (310)
+[2026.05.11-13.32.47:249][  0]LogModuleManager: Shutting down and abandoning module ContentBrowser (309)
+[2026.05.11-13.32.47:249][  0]LogModuleManager: Shutting down and abandoning module CollectionManager (308)
+[2026.05.11-13.32.47:249][  0]LogDirectoryWatcher: A directory notification for 'C:/Users/rft30/AppData/Local/ConanSandbox/Saved/Collections/' was aborted.
+[2026.05.11-13.32.47:249][  0]LogModuleManager: Shutting down and abandoning module GraniteSDKEditor (304)
+[2026.05.11-13.32.47:249][  0]LogModuleManager: Shutting down and abandoning module SsfImporter (302)
+[2026.05.11-13.32.47:249][  0]LogModuleManager: Shutting down and abandoning module HTML5Networking (300)
+[2026.05.11-13.32.47:249][  0]LogModuleManager: Shutting down and abandoning module AlembicImporter (298)
+[2026.05.11-13.32.47:249][  0]LogModuleManager: Shutting down and abandoning module AlembicLibrary (297)
+[2026.05.11-13.32.47:250][  0]LogModuleManager: Shutting down and abandoning module SuperSearchEditor (294)
+[2026.05.11-13.32.47:250][  0]LogModuleManager: Shutting down and abandoning module SuperSearch (293)
+[2026.05.11-13.32.47:250][  0]LogModuleManager: Shutting down and abandoning module SpeedTreeImporter (290)
+[2026.05.11-13.32.47:250][  0]LogModuleManager: Shutting down and abandoning module PluginBrowser (288)
+[2026.05.11-13.32.47:250][  0]LogModuleManager: Shutting down and abandoning module MobileLauncherProfileWizard (286)
+[2026.05.11-13.32.47:250][  0]LogModuleManager: Shutting down and abandoning module EpicSurvey (284)
+[2026.05.11-13.32.47:250][  0]LogModuleManager: Shutting down and abandoning module VisualStudioSourceCodeAccess (282)
+[2026.05.11-13.32.47:250][  0]LogModuleManager: Shutting down and abandoning module DesktopPlatform (281)
+[2026.05.11-13.32.47:250][  0]LogModuleManager: Shutting down and abandoning module UObjectPlugin (278)
+[2026.05.11-13.32.47:250][  0]LogModuleManager: Shutting down and abandoning module SubversionSourceControl (276)
+[2026.05.11-13.32.47:250][  0]LogModuleManager: Shutting down and abandoning module PerforceSourceControl (274)
+[2026.05.11-13.32.47:250][  0]LogModuleManager: Shutting down and abandoning module GitSourceControl (272)
+[2026.05.11-13.32.47:250][  0]LogModuleManager: Shutting down and abandoning module SourceControl (271)
+[2026.05.11-13.32.47:250][  0]LogModuleManager: Shutting down and abandoning module LightPropagationVolumeEditor (268)
+[2026.05.11-13.32.47:250][  0]LogModuleManager: Shutting down and abandoning module PaperTiledImporter (266)
+[2026.05.11-13.32.47:250][  0]LogModuleManager: Shutting down and abandoning module PaperSpriteSheetImporter (264)
+[2026.05.11-13.32.47:250][  0]LogModuleManager: Shutting down and abandoning module Paper2DEditor (262)
+[2026.05.11-13.32.47:250][  0]LogModuleManager: Shutting down and abandoning module MeshPaint (261)
+[2026.05.11-13.32.47:250][  0]LogModuleManager: Shutting down and abandoning module ConanSandbox (258)
+[2026.05.11-13.32.47:250][  0]LogModuleManager: Shutting down and abandoning module EnvironmentQueryEditor (257)
+[2026.05.11-13.32.47:250][  0]LogModuleManager: Shutting down and abandoning module ConanSandboxEditor (254)
+[2026.05.11-13.32.47:250][  0]LogModuleManager: Shutting down and abandoning module DialoguePlugin (252)
+[2026.05.11-13.32.47:250][  0]LogModuleManager: Shutting down and abandoning module ReplacementVolume (250)
+[2026.05.11-13.32.47:250][  0]LogModuleManager: Shutting down and abandoning module LevelEditor (249)
+[2026.05.11-13.32.47:250][  0]LogModuleManager: Shutting down and abandoning module PixelInspectorModule (248)
+[2026.05.11-13.32.47:250][  0]LogModuleManager: Shutting down and abandoning module GraniteMaterialBaker (246)
+[2026.05.11-13.32.47:250][  0]LogModuleManager: Shutting down and abandoning module MainFrame (244)
+[2026.05.11-13.32.47:251][  0]LogModuleManager: Shutting down and abandoning module HotReload (243)
+[2026.05.11-13.32.47:251][  0]LogDirectoryWatcher: A directory notification for 'C:/ConanDevKit/ConanExilesDevKit/Games/ConanSandbox/Binaries/Win64' was aborted.
+[2026.05.11-13.32.47:251][  0]LogModuleManager: Shutting down and abandoning module DirectoryWatcher (242)
+[2026.05.11-13.32.47:251][  0]LogModuleManager: Shutting down and abandoning module PhysXVehiclesEditor (236)
+[2026.05.11-13.32.47:251][  0]LogModuleManager: Shutting down and abandoning module PhysXVehicles (234)
+[2026.05.11-13.32.47:251][  0]LogModuleManager: Shutting down and abandoning module LocationServicesBPLibrary (232)
+[2026.05.11-13.32.47:251][  0]LogModuleManager: Shutting down and abandoning module CableComponent (230)
+[2026.05.11-13.32.47:251][  0]LogModuleManager: Shutting down and abandoning module UdpMessaging (228)
+[2026.05.11-13.32.47:251][  0]LogModuleManager: Shutting down and abandoning module TcpMessaging (226)
+[2026.05.11-13.32.47:251][  0]LogModuleManager: Shutting down and abandoning module PlayFabCpp (224)
+[2026.05.11-13.32.47:251][  0]LogModuleManager: Shutting down and abandoning module PlayFabCommon (223)
+[2026.05.11-13.32.47:251][  0]LogModuleManager: Shutting down and abandoning module GameplayTagsEditor (220)
+[2026.05.11-13.32.47:251][  0]LogModuleManager: Shutting down and abandoning module FacialAnimationEditor (218)
+[2026.05.11-13.32.47:251][  0]LogModuleManager: Shutting down and abandoning module FacialAnimation (216)
+[2026.05.11-13.32.47:251][  0]LogModuleManager: Shutting down and abandoning module LightPropagationVolumeRuntime (214)
+[2026.05.11-13.32.47:251][  0]LogModuleManager: Shutting down and abandoning module Paper2D (212)
+[2026.05.11-13.32.47:251][  0]LogModuleManager: Shutting down and abandoning module GeometryCache (210)
+[2026.05.11-13.32.47:251][  0]LogModuleManager: Shutting down and abandoning module GeometryCacheEd (209)
+[2026.05.11-13.32.47:251][  0]LogModuleManager: Shutting down and abandoning module MediaAssets (206)
+[2026.05.11-13.32.47:251][  0]LogModuleManager: Shutting down and abandoning module GameLiveStreaming (204)
+[2026.05.11-13.32.47:251][  0]LogModuleManager: Shutting down and abandoning module Blutility (202)
+[2026.05.11-13.32.47:251][  0]LogModuleManager: Shutting down and abandoning module IntroTutorials (200)
+[2026.05.11-13.32.47:251][  0]LogModuleManager: Shutting down and abandoning module VREditor (198)
+[2026.05.11-13.32.47:251][  0]LogModuleManager: Shutting down and abandoning module GameplayTasksEditor (196)
+[2026.05.11-13.32.47:251][  0]LogModuleManager: Shutting down and abandoning module BehaviorTreeEditor (194)
+[2026.05.11-13.32.47:251][  0]LogModuleManager: Shutting down and abandoning module FunctionalTesting (192)
+[2026.05.11-13.32.47:251][  0]LogModuleManager: Shutting down and abandoning module CollisionAnalyzer (190)
+[2026.05.11-13.32.47:251][  0]LogModuleManager: Shutting down and abandoning module UMG (188)
+[2026.05.11-13.32.47:251][  0]LogModuleManager: Shutting down and abandoning module UMGEditor (187)
+[2026.05.11-13.32.47:251][  0]LogModuleManager: Shutting down and abandoning module Sequencer (186)
+[2026.05.11-13.32.47:251][  0]LogModuleManager: Shutting down and abandoning module AssetTools (184)
+[2026.05.11-13.32.47:251][  0]LogModuleManager: Shutting down and abandoning module SlateReflector (180)
+[2026.05.11-13.32.47:251][  0]LogModuleManager: Shutting down and abandoning module Slate (178)
+[2026.05.11-13.32.47:251][  0]LogModuleManager: Shutting down and abandoning module SourceCodeAccess (176)
+[2026.05.11-13.32.47:251][  0]LogModuleManager: Shutting down and abandoning module HeadMountedDisplay (174)
+[2026.05.11-13.32.47:251][  0]LogModuleManager: Shutting down and abandoning module XAudio2 (172)
+[2026.05.11-13.32.47:251][  0]LogModuleManager: Shutting down and abandoning module Networking (170)
+[2026.05.11-13.32.47:251][  0]LogModuleManager: Shutting down and abandoning module Core (168)
+[2026.05.11-13.32.47:251][  0]LogModuleManager: Shutting down and abandoning module AssetRegistry (166)
+[2026.05.11-13.32.47:252][  0]LogModuleManager: Shutting down and abandoning module UE4Dreamworld (164)
+[2026.05.11-13.32.47:261][  0]LogModuleManager: Shutting down and abandoning module MessageLog (162)
+[2026.05.11-13.32.47:262][  0]LogModuleManager: Shutting down and abandoning module WorkspaceMenuStructure (161)
+[2026.05.11-13.32.47:262][  0]LogModuleManager: Shutting down and abandoning module EditorStyle (158)
+[2026.05.11-13.32.47:264][  0]LogModuleManager: Shutting down and abandoning module KismetCompiler (156)
+[2026.05.11-13.32.47:264][  0]LogModuleManager: Shutting down and abandoning module PhysXFormats (154)
+[2026.05.11-13.32.47:264][  0]LogModuleManager: Shutting down and abandoning module MeshUtilities (152)
+[2026.05.11-13.32.47:264][  0]LogModuleManager: Shutting down and abandoning module SimplygonSwarm (151)
+[2026.05.11-13.32.47:264][  0]LogModuleManager: Shutting down and abandoning module SimplygonMeshReduction (149)
+[2026.05.11-13.32.47:265][  0]LogModuleManager: Shutting down and abandoning module QuadricMeshReduction (147)
+[2026.05.11-13.32.47:265][  0]LogModuleManager: Shutting down and abandoning module PropertyEditor (145)
+[2026.05.11-13.32.47:265][  0]LogModuleManager: Shutting down and abandoning module DerivedDataCache (142)
+[2026.05.11-13.32.47:369][  0]LogDerivedDataCache: Shutdown
+[2026.05.11-13.32.47:369][  0]LogModuleManager: Shutting down and abandoning module TargetPlatform (140)
+[2026.05.11-13.32.47:369][  0]LogModuleManager: Shutting down and abandoning module VulkanShaderFormat (139)
+[2026.05.11-13.32.47:369][  0]LogModuleManager: Shutting down and abandoning module ShaderFormatOpenGL (137)
+[2026.05.11-13.32.47:369][  0]LogModuleManager: Shutting down and abandoning module ShaderFormatD3D (135)
+[2026.05.11-13.32.47:369][  0]LogModuleManager: Shutting down and abandoning module MetalShaderFormat (133)
+[2026.05.11-13.32.47:369][  0]LogModuleManager: Shutting down and abandoning module TextureFormatUncompressed (131)
+[2026.05.11-13.32.47:369][  0]LogModuleManager: Shutting down and abandoning module TextureFormatPVR (129)
+[2026.05.11-13.32.47:369][  0]LogModuleManager: Shutting down and abandoning module TextureFormatDXT (127)
+[2026.05.11-13.32.47:369][  0]LogModuleManager: Shutting down and abandoning module TextureFormatIntelISPCTexComp (125)
+[2026.05.11-13.32.47:370][  0]LogModuleManager: Shutting down and abandoning module TextureFormatASTC (123)
+[2026.05.11-13.32.47:370][  0]LogModuleManager: Shutting down and abandoning module ImageWrapper (122)
+[2026.05.11-13.32.47:370][  0]LogModuleManager: Shutting down and abandoning module AudioFormatOpus (119)
+[2026.05.11-13.32.47:370][  0]LogModuleManager: Shutting down and abandoning module AudioFormatOgg (117)
+[2026.05.11-13.32.47:370][  0]LogModuleManager: Shutting down and abandoning module AudioFormatADPCM (115)
+[2026.05.11-13.32.47:370][  0]LogModuleManager: Shutting down and abandoning module LinuxTargetPlatform (113)
+[2026.05.11-13.32.47:370][  0]LogModuleManager: Shutting down and abandoning module LinuxServerTargetPlatform (111)
+[2026.05.11-13.32.47:370][  0]LogModuleManager: Shutting down and abandoning module LinuxNoEditorTargetPlatform (109)
+[2026.05.11-13.32.47:370][  0]LogModuleManager: Shutting down and abandoning module LinuxClientTargetPlatform (107)
+[2026.05.11-13.32.47:370][  0]LogModuleManager: Shutting down and abandoning module TVOSTargetPlatform (105)
+[2026.05.11-13.32.47:370][  0]LogModuleManager: Shutting down and abandoning module Messaging (103)
+[2026.05.11-13.32.47:370][  0]LogModuleManager: Shutting down and abandoning module IOSTargetPlatform (101)
+[2026.05.11-13.32.47:370][  0]LogModuleManager: Shutting down and abandoning module HTML5TargetPlatform (99)
+[2026.05.11-13.32.47:370][  0]LogModuleManager: Shutting down and abandoning module Android_PVRTCTargetPlatform (97)
+[2026.05.11-13.32.47:370][  0]LogModuleManager: Shutting down and abandoning module Android_MultiTargetPlatform (95)
+[2026.05.11-13.32.47:370][  0]LogModuleManager: Shutting down and abandoning module Android_ETC2TargetPlatform (93)
+[2026.05.11-13.32.47:370][  0]LogModuleManager: Shutting down and abandoning module Android_ETC1TargetPlatform (91)
+[2026.05.11-13.32.47:370][  0]LogModuleManager: Shutting down and abandoning module Android_DXTTargetPlatform (89)
+[2026.05.11-13.32.47:370][  0]LogModuleManager: Shutting down and abandoning module Android_ATCTargetPlatform (87)
+[2026.05.11-13.32.47:370][  0]LogModuleManager: Shutting down and abandoning module Android_ASTCTargetPlatform (85)
+[2026.05.11-13.32.47:370][  0]LogModuleManager: Shutting down and abandoning module AndroidTargetPlatform (83)
+[2026.05.11-13.32.47:370][  0]LogModuleManager: Shutting down and abandoning module WindowsTargetPlatform (81)
+[2026.05.11-13.32.47:370][  0]LogModuleManager: Shutting down and abandoning module WindowsServerTargetPlatform (79)
+[2026.05.11-13.32.47:370][  0]LogModuleManager: Shutting down and abandoning module WindowsNoEditorTargetPlatform (77)
+[2026.05.11-13.32.47:370][  0]LogModuleManager: Shutting down and abandoning module WindowsClientTargetPlatform (75)
+[2026.05.11-13.32.47:370][  0]LogModuleManager: Shutting down and abandoning module MacTargetPlatform (73)
+[2026.05.11-13.32.47:370][  0]LogModuleManager: Shutting down and abandoning module MacServerTargetPlatform (71)
+[2026.05.11-13.32.47:370][  0]LogModuleManager: Shutting down and abandoning module MacNoEditorTargetPlatform (69)
+[2026.05.11-13.32.47:370][  0]LogModuleManager: Shutting down and abandoning module MacClientTargetPlatform (67)
+[2026.05.11-13.32.47:370][  0]LogModuleManager: Shutting down and abandoning module AllDesktopTargetPlatform (65)
+[2026.05.11-13.32.47:370][  0]LogModuleManager: Shutting down and abandoning module NullDrv (62)
+[2026.05.11-13.32.47:370][  0]LogModuleManager: Shutting down and abandoning module ExampleDeviceProfileSelector (60)
+[2026.05.11-13.32.47:370][  0]LogModuleManager: Shutting down and abandoning module DWModDevKitPostConfigInit (58)
+[2026.05.11-13.32.47:370][  0]LogModuleManager: Shutting down and abandoning module FuncomTelemetry (56)
+[2026.05.11-13.32.47:370][  0]LogModuleManager: Shutting down and abandoning module NVIDIAGfeSDK (54)
+[2026.05.11-13.32.47:370][  0]LogModuleManager: Shutting down and abandoning module OnlineBlueprintSupport (52)
+[2026.05.11-13.32.47:370][  0]LogModuleManager: Shutting down and abandoning module OnlineSubsystem (48)
+[2026.05.11-13.32.47:370][  0]LogOnline:Display: OSS: FOnlineSubsystemNull::Shutdown()
+[2026.05.11-13.32.47:371][  0]LogOnline:Display: Unloading online subsystem: Fls
+[2026.05.11-13.32.47:395][  0]LogOnline:Display: Unloading online subsystem: NULL
+[2026.05.11-13.32.47:414][  0]LogOnline:Display: Unloading online subsystem: STEAM
+[2026.05.11-13.32.47:434][  0]LogModuleManager: Shutting down and abandoning module OnlineSubsystemFLS (43)
+[2026.05.11-13.32.47:434][  0]LogModuleManager: Shutting down and abandoning module HTTP (41)
+[2026.05.11-13.32.47:465][  0]LogModuleManager: Shutting down and abandoning module SSL (40)
+[2026.05.11-13.32.47:465][  0]LogModuleManager: Shutting down and abandoning module VersionOsd (36)
+[2026.05.11-13.32.47:465][  0]LogModuleManager: Shutting down and abandoning module SourceServerQueriesClient (34)
+[2026.05.11-13.32.47:465][  0]LogModuleManager: Shutting down and abandoning module SourceServerQueries (32)
+[2026.05.11-13.32.47:465][  0]LogModuleManager: Shutting down and abandoning module AudioEditor (30)
+[2026.05.11-13.32.47:465][  0]LogModuleManager: Shutting down and abandoning module TextureCompressor (28)
+[2026.05.11-13.32.47:465][  0]LogModuleManager: Shutting down and abandoning module ShaderCore (26)
+[2026.05.11-13.32.47:465][  0]LogModuleManager: Shutting down and abandoning module Landscape (24)
+[2026.05.11-13.32.47:465][  0]LogModuleManager: Shutting down and abandoning module SlateRHIRenderer (22)
+[2026.05.11-13.32.47:465][  0]LogModuleManager: Shutting down and abandoning module OpenGLDrv (20)
+[2026.05.11-13.32.47:465][  0]LogModuleManager: Shutting down and abandoning module D3D11RHI (18)
+[2026.05.11-13.32.47:465][  0]LogModuleManager: Shutting down and abandoning module AnimGraphRuntime (16)
+[2026.05.11-13.32.47:465][  0]LogModuleManager: Shutting down and abandoning module Renderer (14)
+[2026.05.11-13.32.47:465][  0]LogModuleManager: Shutting down and abandoning module Engine (12)
+[2026.05.11-13.32.47:465][  0]LogModuleManager: Shutting down and abandoning module CoreUObject (10)
+[2026.05.11-13.32.47:465][  0]LogModuleManager: Shutting down and abandoning module NetworkFile (8)
+[2026.05.11-13.32.47:465][  0]LogModuleManager: Shutting down and abandoning module StreamingFile (6)
+[2026.05.11-13.32.47:465][  0]LogModuleManager: Shutting down and abandoning module SandboxFile (4)
+[2026.05.11-13.32.47:465][  0]LogModuleManager: Shutting down and abandoning module PakFile (2)
+[2026.05.11-13.32.47:478][  0]LogExit: Exiting.
+[2026.05.11-13.32.47:485][  0]Log file closed, 05/11/26 09:32:47

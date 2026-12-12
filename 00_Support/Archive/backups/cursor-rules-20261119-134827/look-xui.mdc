@@ -1,0 +1,29 @@
+---
+description: >
+  7D2D XUi/HUD/menu layout. READ before pause UI, HUD XML, XUi_InGame,
+  XUi_Menu, XUi_Common, simplebutton, label wrap, font_size, xui scale 1.255,
+  plates/sprites, borders, fills, fill caps, icons, colors, or UI canvas mocks.
+globs: "**/XUi*/**,**/XUi_Common/**,**/*windows.xml,**/styles.xml"
+alwaysApply: false
+---
+
+# 7D2D XUi — read before UI work
+
+Plain markdown on purpose. Small rule, details load only for UI work.
+
+1. Read `00_Support/.ProgressNotes/UIGuide/CHEATSHEET.md` before any UI edit.
+2. Run `00_Support/.ProgressNotes/UIGuide/SELF-CHECK.md` before and after every edit. Report each line.
+3. Facts: `00_Support/.ProgressNotes/UIGuide/VERIFIED-FACTS.md`. Tabs: `00_Support/.ProgressNotes/UIGuide/TABS.md`. Use them. Never re-guess.
+4. Hard limit in the way: `00_Support/.ProgressNotes/UIGuide/KNOWN-TRICKS.md` first. Never undo a trick without asking.
+5. Purple Book page: also use its own rules and generator. Purple Book wins on that page.
+
+## Look-here
+- HUD xpath: `02_ActiveBuild/AGF-V3-SERVER-1HUDPlus-*/Config/XUi_InGame/`
+- Styles: `Config/XUi_Common/styles.xml` `agfFeat*HV`
+- Compat: `02_ActiveBuild/zzzzzAGF-V3-COMPAT-*/Config/XUi_InGame/`
+- Menu lifecycle: `00_DLL-Projects/Projects/DLL_NoEAC-AudioOptionsPlus/MCP-7D2D-Menu-Influence-Guide.md`
+- NGUI: game `Managed/NGUI.dll` (`UIRoot`, `UILabel.ProcessText`, `NGUIText.WrapText`)
+- Conditionals: `.cursor/rules/look-conditional.mdc`
+- Tabs / pause windows: `00_Support/.ProgressNotes/UIGuide/TABS.md`
+
+Every fact from the old version of this rule is kept in VERIFIED-FACTS.md, rows F1-F17.

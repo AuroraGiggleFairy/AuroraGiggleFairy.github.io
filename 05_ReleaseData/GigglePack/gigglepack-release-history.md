@@ -1,5 +1,11 @@
 # GigglePack Release Changelog
 
+## GigglePack v2.0.0 (December 12, 2026 2:01pm)
+- Updated for 7 Days to Die version 3.5.
+- Significant mod updates, including 23 new mods.
+
+---
+
 ## GigglePack v1.1.0 (October 12, 2026 5:52pm)
 ### Summary: +2 new, ~7 updated, =0 renamed, -2 removed
 - **New Mods**

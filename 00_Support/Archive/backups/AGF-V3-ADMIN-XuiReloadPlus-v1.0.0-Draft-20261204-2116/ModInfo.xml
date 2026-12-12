@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xml>
+    <Name value="AGF-XuiReloadPlus"/>
+    <DisplayName value="AGF Xui Reload Plus"/>
+    <Version value="1.0.0"/>
+    <Description value="XUI Reload reloads localization, optional mod skip, and crash fixes."/>
+    <Author value="AuroraGiggleFairy (AGF)"/>
+    <Website value="https://auroragigglefairy.github.io/"/>
+    <SkipWithAntiCheat value="true"/>
+</xml>

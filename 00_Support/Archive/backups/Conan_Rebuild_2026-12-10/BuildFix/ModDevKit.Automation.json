@@ -1,0 +1,11 @@
+{
+  "Version": 7,
+  "RuntimeVersion": "10.0.7",
+  "ProjectPath": "..\\..\\Source\\Programs\\AutomationTool\\ModDevKit\\ModDevKit.Automation.csproj",
+  "TargetBuildTime": "2026-11-07T23:14:24.1151344-07:00",
+  "TargetConfiguration": "Development",
+  "TargetPath": "..\\..\\..\\..\\Binaries\\DotNET\\AutomationTool\\AutomationScripts\\ModDevKit\\net10.0\\ModDevKit.Automation.dll",
+  "ProjectReferencesAndTimes": [],
+  "Dependencies": [],
+  "Globs": []
+}

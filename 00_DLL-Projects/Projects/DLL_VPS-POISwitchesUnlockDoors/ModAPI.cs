@@ -2,6 +2,7 @@ using System;
 using HarmonyLib;
 using UnityEngine;
 
+// POI Switches Unlock Doors entry point: applies the Harmony patches when the game starts.
 namespace POISwitchesUnlockDoors
 {
 	public class ModAPI : IModApi

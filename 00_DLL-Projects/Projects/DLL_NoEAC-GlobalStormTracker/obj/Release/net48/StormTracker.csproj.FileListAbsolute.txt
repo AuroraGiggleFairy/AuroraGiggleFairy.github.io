@@ -14,3 +14,5 @@ c:\GitHub\7D2D-Mods\00_DLL-Projects\Projects\DLL_NoEAC-GlobalStormTracker\obj\Re
 c:\GitHub\7D2D-Mods\00_DLL-Projects\Projects\DLL_NoEAC-GlobalStormTracker\obj\Release\net48\StormTracker.sourcelink.json
 c:\GitHub\7D2D-Mods\00_DLL-Projects\Projects\DLL_NoEAC-GlobalStormTracker\obj\Release\net48\StormTracker.dll
 c:\GitHub\7D2D-Mods\00_DLL-Projects\Projects\DLL_NoEAC-GlobalStormTracker\obj\Release\net48\StormTracker.pdb
+C:\workspace-tmp\quality-fix-20261209\dll\buildout\DLL_NoEAC-GlobalStormTracker\StormTracker.dll
+C:\workspace-tmp\quality-fix-20261209\dll\buildout\DLL_NoEAC-GlobalStormTracker\StormTracker.pdb

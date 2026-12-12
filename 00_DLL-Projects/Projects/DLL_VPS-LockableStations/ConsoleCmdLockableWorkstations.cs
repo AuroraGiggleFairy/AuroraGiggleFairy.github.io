@@ -4,6 +4,7 @@ using System.Reflection;
 using Platform;
 using UnityEngine;
 
+// Lockable Stations command for chat and console, for locking and unlocking stations.
 namespace LockableWorkstations
 {
 	public class ConsoleCmdLockableWorkstations : ConsoleCmdAbstract
@@ -120,6 +121,9 @@ namespace LockableWorkstations
 				case "pin":
 				case "code":
 					HandleCodeCommand(world, _params, senderEntityId, senderUserId, isAdmin);
+					return;
+				case "ui":
+					HandleUiQuery(world, _params, senderEntityId, senderUserId);
 					return;
 				default:
 					Out(Err("Use /agfls"));
@@ -333,13 +337,13 @@ namespace LockableWorkstations
 
 		private static void HandleLockToggle(World world, int senderEntityId, PlatformUserIdentifierAbs senderUserId, bool isAdmin, bool lockNow)
 		{
-			if (!TryResolveFocusedTarget(world, senderEntityId, out _, out TileEntityLockAdapter adapter, out Vector3i targetPos, out string error))
+			if (!TryResolveFocusedTarget(world, senderEntityId, out _, out TileEntityLockAdapter adapter, out Vector3i targetPos, out string error, createIfMissing: lockNow))
 			{
 				Out(Err(error));
 				return;
 			}
 
-			if (!CanManage(world, adapter, senderUserId, isAdmin))
+			if (!LockableWorkstationHelpers.CanChangeLock(world, adapter, senderUserId, isAdmin, lockNow))
 			{
 				Out(Err("You are not the owner/admin for this workstation."));
 				return;
@@ -351,7 +355,10 @@ namespace LockableWorkstations
 			}
 
 			adapter.SetLocked(lockNow);
-			Out(Ok("Lockable Stations = " + (lockNow ? "LOCKED" : "UNLOCKED")));
+			if (!LockableWorkstationHybridRouting.HasEnhancedUi(senderEntityId))
+			{
+				Out(Ok("Lockable Stations = " + (lockNow ? "LOCKED" : "UNLOCKED")));
+			}
 		}
 
 		private static void HandleCodeCommand(World world, List<string> args, int senderEntityId, PlatformUserIdentifierAbs senderUserId, bool isAdmin)
@@ -362,13 +369,12 @@ namespace LockableWorkstations
 				return;
 			}
 
-			if (!TryResolveFocusedTarget(world, senderEntityId, out _, out TileEntityLockAdapter adapter, out Vector3i targetPos, out string error))
+			string action = args[1]?.Trim().ToLowerInvariant() ?? string.Empty;
+			if (!TryResolveFocusedTarget(world, senderEntityId, out _, out TileEntityLockAdapter adapter, out Vector3i targetPos, out string error, createIfMissing: action == "set"))
 			{
 				Out(Err(error));
 				return;
 			}
-
-			string action = args[1]?.Trim().ToLowerInvariant() ?? string.Empty;
 			switch (action)
 			{
 				case "set":
@@ -378,7 +384,7 @@ namespace LockableWorkstations
 						return;
 					}
 
-					if (!CanManage(world, adapter, senderUserId, isAdmin))
+					if (!CanManagePin(world, adapter, senderUserId, isAdmin))
 					{
 						Out(Err("You are not the owner/admin for this workstation."));
 						return;
@@ -398,7 +404,7 @@ namespace LockableWorkstations
 					Out(Ok("Keypad code set"));
 					return;
 				case "clear":
-					if (!CanManage(world, adapter, senderUserId, isAdmin))
+					if (!CanManagePin(world, adapter, senderUserId, isAdmin))
 					{
 						Out(Err("You are not the owner/admin for this workstation."));
 						return;
@@ -438,27 +444,40 @@ namespace LockableWorkstations
 			}
 		}
 
-		private static bool CanManage(World world, TileEntityLockAdapter adapter, PlatformUserIdentifierAbs senderUserId, bool isAdmin)
+		private static bool CanManagePin(World world, TileEntityLockAdapter adapter, PlatformUserIdentifierAbs senderUserId, bool isAdmin)
 		{
 			if (adapter == null)
 			{
 				return false;
 			}
 
-			if (isAdmin)
+			if (isAdmin || adapter.IsOwner(senderUserId))
 			{
 				return true;
 			}
 
-			if (adapter.GetOwner() == null)
-			{
-				return true;
-			}
-
-			return senderUserId != null && LockableWorkstationHelpers.IsOwnerOrAcl(world, adapter, senderUserId);
+			return adapter.GetOwner() == null;
 		}
 
-		private static bool TryResolveFocusedTarget(World world, int senderEntityId, out TileEntity tileEntity, out TileEntityLockAdapter adapter, out Vector3i pos, out string error)
+		private static void HandleUiQuery(World world, List<string> args, int senderEntityId, PlatformUserIdentifierAbs senderUserId)
+		{
+			LockableWorkstationHybridRouting.MarkEnhancedUi(senderEntityId);
+			Vector3i pos;
+			if (args != null && args.Count >= 4
+				&& int.TryParse(args[1], out int x) && int.TryParse(args[2], out int y) && int.TryParse(args[3], out int z))
+			{
+				pos = LockableWorkstationHelpers.ResolveParentIfChild(world, 0, new Vector3i(x, y, z));
+			}
+			else if (!TryResolveFocusedTarget(world, senderEntityId, out _, out _, out pos, out _, createIfMissing: false))
+			{
+				Out("AGF-LS-UI 0,0,0 0");
+				return;
+			}
+
+			Out(LockableWorkstationHelpers.FormatUiReply(world, pos, senderEntityId, senderUserId));
+		}
+
+		private static bool TryResolveFocusedTarget(World world, int senderEntityId, out TileEntity tileEntity, out TileEntityLockAdapter adapter, out Vector3i pos, out string error, bool createIfMissing = false)
 		{
 			tileEntity = null;
 			adapter = null;
@@ -520,8 +539,8 @@ namespace LockableWorkstations
 
 			hitPos = LockableWorkstationHelpers.ResolveParentIfChild(world, 0, hitPos);
 
-			if (!LockableWorkstationHelpers.TryGetAdapter(world, 0, hitPos, out tileEntity, out adapter)
-				&& !TryFindNearbyLockable(world, hitPos, out hitPos, out tileEntity, out adapter))
+			if (!LockableWorkstationHelpers.TryGetAdapter(world, 0, hitPos, out tileEntity, out adapter, createIfMissing)
+				&& !TryFindNearbyLockable(world, hitPos, out hitPos, out tileEntity, out adapter, createIfMissing))
 			{
 				error = "Focused block is not a supported lockable workstation.";
 				return false;
@@ -531,7 +550,7 @@ namespace LockableWorkstations
 			return true;
 		}
 
-		private static bool TryFindNearbyLockable(World world, Vector3i centerPos, out Vector3i targetPos, out TileEntity tileEntity, out TileEntityLockAdapter adapter)
+		private static bool TryFindNearbyLockable(World world, Vector3i centerPos, out Vector3i targetPos, out TileEntity tileEntity, out TileEntityLockAdapter adapter, bool createIfMissing = false)
 		{
 			targetPos = Vector3i.zero;
 			tileEntity = null;
@@ -544,7 +563,7 @@ namespace LockableWorkstations
 					for (int z = centerPos.z - 2; z <= centerPos.z + 2; z++)
 					{
 						Vector3i candidate = LockableWorkstationHelpers.ResolveParentIfChild(world, 0, new Vector3i(x, y, z));
-						if (LockableWorkstationHelpers.TryGetAdapter(world, 0, candidate, out tileEntity, out adapter))
+						if (LockableWorkstationHelpers.TryGetAdapter(world, 0, candidate, out tileEntity, out adapter, createIfMissing))
 						{
 							targetPos = candidate;
 							return true;

@@ -1,6 +1,7 @@
 using System;
 using HarmonyLib;
 
+// Gyro Flight Modes entry point: applies the Harmony patches when the game starts.
 namespace GyroFlightModes
 {
 	public class ModAPI : IModApi

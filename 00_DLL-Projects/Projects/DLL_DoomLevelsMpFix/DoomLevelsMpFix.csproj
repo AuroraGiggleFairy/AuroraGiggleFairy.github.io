@@ -15,12 +15,6 @@
     <HarmonyDll Condition="Exists('$(SevenDaysToDieDir)\Mods\0_TFP_Harmony\0Harmony.dll')">$(SevenDaysToDieDir)\Mods\0_TFP_Harmony\0Harmony.dll</HarmonyDll>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Remove="_decomp_autopickup\**" />
-    <None Include="_decomp_autopickup\**" />
-    <Compile Remove="_decomp_EntityAsyncManager\**" />
-    <None Include="_decomp_EntityAsyncManager\**" />
-  </ItemGroup>
-  <ItemGroup>
     <Reference Include="0Harmony">
       <HintPath>$(HarmonyDll)</HintPath>
       <Private>False</Private>

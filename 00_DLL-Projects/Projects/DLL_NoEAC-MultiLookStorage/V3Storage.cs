@@ -1,6 +1,8 @@
 using System;
 using System.Reflection;
 using System.Runtime.CompilerServices;
+using HarmonyLib;
+using Platform;
 
 namespace MultiLookStorage
 {
@@ -61,6 +63,19 @@ namespace MultiLookStorage
 
 			return type.GetField(name, flags)?.GetValue(instance);
 		}
+
+		internal static void SetMember(Type type, object instance, string name, object value)
+		{
+			const BindingFlags flags = BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
+			PropertyInfo property = type.GetProperty(name, flags);
+			if (property != null && property.CanWrite)
+			{
+				property.SetValue(instance, value, null);
+				return;
+			}
+
+			type.GetField(name, flags)?.SetValue(instance, value);
+		}
 	}
 
 	internal static class StorageAccess
@@ -74,6 +89,80 @@ namespace MultiLookStorage
 
 			GameVersion.Initialize();
 			return GameVersion.UseV33 ? OwnedV33(storage) : OwnedV32(storage);
+		}
+
+		internal static bool IsPlayerPlaced(TEFeatureStorage storage)
+		{
+			return storage?.Parent != null && storage.Parent.PlayerPlaced;
+		}
+
+		internal static bool ProtectFromClient(TEFeatureStorage storage)
+		{
+			return IsPlayerOwned(storage) || IsPlayerPlaced(storage) || GetCompositeOwner(storage) != null || LooksLikePlayerCrate(storage);
+		}
+
+		internal static bool LooksLikePlayerCrate(TEFeatureStorage storage)
+		{
+			string name = storage?.lootListName;
+			if (string.IsNullOrEmpty(name))
+			{
+				return false;
+			}
+
+			return name.IndexOf("player", StringComparison.OrdinalIgnoreCase) >= 0
+				|| name.IndexOf("Writable", StringComparison.OrdinalIgnoreCase) >= 0;
+		}
+
+		internal static PlatformUserIdentifierAbs GetCompositeOwner(TEFeatureStorage storage)
+		{
+			return storage?.Parent?.Owner;
+		}
+
+		internal static void SetCompositeOwner(TileEntityComposite composite, PlatformUserIdentifierAbs owner)
+		{
+			if (composite == null || owner == null)
+			{
+				return;
+			}
+
+			PropertyInfo property = AccessTools.Property(typeof(TileEntityComposite), "Owner");
+			property?.SetValue(composite, owner);
+		}
+
+		internal static void TryAssignOwnerFromPlayer(TEFeatureStorage storage, int playerId)
+		{
+			if (storage?.Parent == null || playerId <= 0)
+			{
+				return;
+			}
+
+			PersistentPlayerList list = GameManager.Instance?.persistentPlayers;
+			PersistentPlayerData data = list?.GetPlayerDataFromEntityID(playerId);
+			if (data?.PrimaryId == null)
+			{
+				return;
+			}
+
+			SetCompositeOwner(storage.Parent, data.PrimaryId);
+			KeepPlayerOwned(storage);
+		}
+
+		internal static void KeepPlayerOwned(TEFeatureStorage storage)
+		{
+			if (storage == null)
+			{
+				return;
+			}
+
+			GameVersion.Initialize();
+			if (GameVersion.UseV33)
+			{
+				KeepOwnedV33(storage);
+			}
+			else
+			{
+				KeepOwnedV32(storage);
+			}
 		}
 
 		internal static ItemStack[] Items(TEFeatureStorage storage)
@@ -98,6 +187,118 @@ namespace MultiLookStorage
 			return GameVersion.UseV33 ? LocksV33(storage) : LocksV32(storage);
 		}
 
+		internal static PackedBoolArray CloneLocks(TEFeatureStorage storage)
+		{
+			PackedBoolArray locks = SlotLocks(storage);
+			if (locks == null)
+			{
+				return null;
+			}
+
+			try
+			{
+				return locks.Clone();
+			}
+			catch
+			{
+				PackedBoolArray copy = new PackedBoolArray(locks.Length);
+				for (int i = 0; i < locks.Length; i++)
+				{
+					copy[i] = locks[i];
+				}
+
+				return copy;
+			}
+		}
+
+		internal static void ApplyLocks(TEFeatureStorage storage, bool[] bits)
+		{
+			PackedBoolArray live = SlotLocks(storage);
+			if (storage == null || live == null || bits == null)
+			{
+				return;
+			}
+
+			if (live.Length != bits.Length)
+			{
+				live.Length = bits.Length;
+			}
+
+			for (int i = 0; i < bits.Length && i < live.Length; i++)
+			{
+				live[i] = bits[i];
+			}
+		}
+
+		internal static bool[] BitsFromLocks(PackedBoolArray locks)
+		{
+			if (locks == null)
+			{
+				return null;
+			}
+
+			bool[] bits = new bool[locks.Length];
+			for (int i = 0; i < locks.Length; i++)
+			{
+				bits[i] = locks[i];
+			}
+
+			return bits;
+		}
+
+		internal static bool LocksEqual(PackedBoolArray locks, bool[] bits)
+		{
+			int left = locks == null ? 0 : locks.Length;
+			int right = bits == null ? 0 : bits.Length;
+			int max = left > right ? left : right;
+			for (int i = 0; i < max; i++)
+			{
+				bool a = locks != null && i < locks.Length && locks[i];
+				bool b = bits != null && i < bits.Length && bits[i];
+				if (a != b)
+				{
+					return false;
+				}
+			}
+
+			return true;
+		}
+
+		internal static void Sort(TEFeatureStorage storage)
+		{
+			if (storage == null)
+			{
+				return;
+			}
+
+			GameVersion.Initialize();
+			if (GameVersion.UseV33)
+			{
+				SortV33(storage);
+			}
+			else
+			{
+				ItemStack[] sorted = StackSortUtil.CombineAndSortStacks(Items(storage), 0, SlotLocks(storage));
+				ItemStack[] live = Items(storage);
+				if (sorted == null || live == null)
+				{
+					return;
+				}
+
+				int count = sorted.Length < live.Length ? sorted.Length : live.Length;
+				for (int i = 0; i < count; i++)
+				{
+					storage.UpdateSlot(i, sorted[i] ?? ItemStack.Empty.Clone());
+				}
+			}
+		}
+
+		[MethodImpl(MethodImplOptions.NoInlining)]
+		private static void SortV33(TEFeatureStorage storage)
+		{
+			storage.ItemGrid?.Sort();
+		}
+
 		internal static TEFeatureStorage LootOf(XUi xui)
 		{
 			if (xui == null)
@@ -117,6 +318,28 @@ namespace MultiLookStorage
 		}
 
 		[MethodImpl(MethodImplOptions.NoInlining)]
+		private static void KeepOwnedV33(TEFeatureStorage storage)
+		{
+			ItemStackGrid grid = storage.ItemGrid;
+			if (grid == null)
+			{
+				return;
+			}
+
+			if (!grid.PlayerOwned)
+			{
+				grid.PlayerOwned = true;
+				grid.Touch();
+				storage.SetModified();
+			}
+		}
+
+		private static void KeepOwnedV32(TEFeatureStorage storage)
+		{
+			GameVersion.SetMember(typeof(TEFeatureStorage), storage, "bPlayerStorage", true);
+		}
+
+		[MethodImpl(MethodImplOptions.NoInlining)]
 		private static ItemStack[] ItemsV33(TEFeatureStorage storage)
 		{
 			return storage.ItemGrid?.items;
@@ -132,6 +355,64 @@ namespace MultiLookStorage
 		private static TEFeatureStorage LootV33(XUi xui)
 		{
 			return xui.LootContainer;
+		}
+
+		[MethodImpl(MethodImplOptions.NoInlining)]
+		internal static ItemStackGrid CreateTempGrid()
+		{
+			return ItemStackGrid.Create(new Vector2i(1, 1), XUiC_ItemStack.StackLocationTypes.Backpack, false, false, null);
+		}
+
+		internal static ItemStack[] BagItems(Bag bag)
+		{
+			if (bag == null)
+			{
+				return null;
+			}
+
+			GameVersion.Initialize();
+			return GameVersion.UseV33 ? BagItemsV33(bag) : GameVersion.Member(typeof(Bag), bag, "items") as ItemStack[]
+				?? typeof(Bag).GetMethod("GetSlots", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)?.Invoke(bag, null) as ItemStack[];
+		}
+
+		[MethodImpl(MethodImplOptions.NoInlining)]
+		private static ItemStack[] BagItemsV33(Bag bag)
+		{
+			return bag.ItemGrid?.items;
+		}
+
+		internal static PackedBoolArray BagLocks(Bag bag)
+		{
+			if (bag == null)
+			{
+				return null;
+			}
+
+			GameVersion.Initialize();
+			return GameVersion.UseV33 ? BagLocksV33(bag) : GameVersion.Member(typeof(Bag), bag, "LockedSlots") as PackedBoolArray;
+		}
+
+		[MethodImpl(MethodImplOptions.NoInlining)]
+		private static PackedBoolArray BagLocksV33(Bag bag)
+		{
+			return bag.LockedSlots;
+		}
+
+		internal static ItemStack[] ToolbeltItems(Inventory inventory)
+		{
+			if (inventory == null)
+			{
+				return null;
+			}
+
+			GameVersion.Initialize();
+			return GameVersion.UseV33 ? ToolbeltItemsV33(inventory) : typeof(Inventory).GetMethod("GetSlots", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)?.Invoke(inventory, null) as ItemStack[];
+		}
+
+		[MethodImpl(MethodImplOptions.NoInlining)]
+		private static ItemStack[] ToolbeltItemsV33(Inventory inventory)
+		{
+			return inventory.ItemGrid?.items;
 		}
 
 		private static bool OwnedV32(TEFeatureStorage storage)

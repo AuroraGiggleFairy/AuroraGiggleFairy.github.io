@@ -1,0 +1,9 @@
+<AGF-HUDPlus>
+
+
+
+	<!-- 1. INVENTORY. A CLOSED BOOK AND A READ BOOK USE A GREEN TYPE ICON. -->
+	<insertafter xpath="/items/item/property[@name='AltItemTypeIcon' and @value='book_read']">
+		<property name="AltItemTypeIconColor" value="0,255,0,180" />
+	</insertafter>
+</AGF-HUDPlus>

@@ -1,0 +1,20 @@
+<AGFVanillaPlus-SmeltingPlus>
+
+
+
+	<!-- 1. LABEL MATERIAL. CHANGE JUSTIFY. -->
+	<setattribute xpath="/templates/forge_material/table/label[@name='material']" name="justify">Right</setattribute>
+
+
+
+	<!-- 2. CHANGE /TEMPLATES/FORGE_MATERIAL/TABLE COLS. -->
+	<set xpath="/templates/forge_material/table/@cols">3</set>
+
+
+
+	<!-- 3. LABEL MATERIAL. ADD SPACE. -->
+	<insertafter xpath="/templates/forge_material/table/label[@name='material']">
+		<label depth="2" name="space" style="workstation.agf"/>
+	</insertafter>
+
+</AGFVanillaPlus-SmeltingPlus>

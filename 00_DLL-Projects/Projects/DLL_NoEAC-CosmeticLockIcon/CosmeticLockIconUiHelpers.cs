@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Reflection;
 using UnityEngine;
 
+// Shared UI helpers for Cosmetic Lock Icon, such as cache keys, colors and player lookups.
 public static class CosmeticLockIconUiHelpers
 {
 	private const BindingFlags InstanceFlags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
@@ -12,7 +13,6 @@ public static class CosmeticLockIconUiHelpers
 	private static readonly Dictionary<Type, MethodInfo> FormatMethodCache = new Dictionary<Type, MethodInfo>();
 	private static readonly string[] TintFormatterFieldNames = new string[]
 	{
-		"altitemtypeiconcolorFormatter",
 		"iconTypeIconTintFormatter"
 	};
 

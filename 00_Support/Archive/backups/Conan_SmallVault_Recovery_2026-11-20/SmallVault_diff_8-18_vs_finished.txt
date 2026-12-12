@@ -1,0 +1,22 @@
+Small Vault - editable 8:18 AM save vs finished (cooked 10:58 AM May 11, 2026)
+Values read with UAssetAPI (patched for Funcom package version 512). Units are Unreal units (cm).
+
+BP_PL_Chest_Vault_small  (component | property | 8:18 editable | finished)
+PlacementCheckBox                  | Box Extent        | 235, 235, 130        | 171, 171, 76
+PlacementCheckBox                  | Location Z        | 188.76               | 110.35   (X 0, Y 1.995 unchanged)
+CheckCornersBox                    | Location Z        | 253.06               | 147.94   (Box Extent 1,1,76 unchanged)
+CheckForContactBox                 | Box Extent        | 390, 390, 15.6       | 228, 228, 9.12
+CheckForContactBox                 | Location Z        | 30.74                | 17.97
+OverlappingBuildingBlockerBoxCheck | Box Extent        | 390, 390, 195        | 228, 228, 114
+OverlappingBuildingBlockerBoxCheck | Location Z        | 207.27               | 121.17
+ExclusivePlacementSphere           | Sphere Radius     | 20.8                 | 12.16
+CharacterOverlapChecker            | Box Extent        | 20.8, 20.8, 20.8     | not overridden (parent default)
+CheckWaterBox                      | Scale             | 0.65, 0.65, 0.65     | not overridden (parent default 1,1,1)
+
+Identical in both: mesh SM_tier3_vault scale 0.38 (StaticMesh + SkeletalMesh), DirectionIndicatorMesh scale 0.4875/0.65/0.65,
+Hitbox, AILOD 9500, storage sounds, all class defaults (GetCornerPositionLengthMod 1.8, MaxHealth 120000, TemplateId 90853,
+BuildModeRotationOffset yaw 90, lockable/locked, MaxDistanceToPlaceObject 15000, etc.), BuildSockets, collision profiles,
+and all 5 functions' logic (CanAccessContainer, GetCanBeDismantled, IsRecruit, GetIsLockable, construction script).
+
+ModControllerSmallVault: no gameplay differences. Only editor-only data differs (ActorLabel, sprite, graph data).
+Function ModDataTableOperations logic is identical. No change needed.

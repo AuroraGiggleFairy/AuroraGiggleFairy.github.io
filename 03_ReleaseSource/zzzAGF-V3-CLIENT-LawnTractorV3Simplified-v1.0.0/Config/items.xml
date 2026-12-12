@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AGF-LawnTractorV3Simplified>
+
+
+
+	<!-- 1. IF AGF-LAWNTRACTORV3FIX LOADED. CHANGE ITEM MODVEHICLELAWNTRACTORPLANTCOLLECTORSCHEMATIC CREATIVEMODE. -->
+	<conditional>
+		<if cond="mod_loaded('AGF-LawnTractorV3Fix')">
+			<!-- Extra schematics stay defined for old saves. Hide them from Creative. -->
+			<set xpath="/items/item[@name='modVehicleLawnTractorPlantCollectorSchematic']/property[@name='CreativeMode']/@value">None</set>
+			<set xpath="/items/item[@name='modVehicleLawnTractorCropsCollectorSchematic']/property[@name='CreativeMode']/@value">None</set>
+			<set xpath="/items/item[@name='modVehicleLawnTractorCropsProtectorSchematic']/property[@name='CreativeMode']/@value">None</set>
+			<set xpath="/items/item[@name='modVehicleLawnTractorCropsReseederSchematic']/property[@name='CreativeMode']/@value">None</set>
+			<set xpath="/items/item[@name='modVehicleLawnTractorGoreCollectorSchematic']/property[@name='CreativeMode']/@value">None</set>
+		</if>
+	</conditional>
+
+</AGF-LawnTractorV3Simplified>

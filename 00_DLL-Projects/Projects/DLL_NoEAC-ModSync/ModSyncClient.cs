@@ -26,6 +26,7 @@ namespace ModSync
 		private static byte[][] manifestChunks;
 		private static int manifestChunksIn;
 		private static List<ManifestEntry> manifest;
+		private static List<string> ignored;
 		private static int manifestVersion;
 		private static int rechecks;
 		private static List<int> needed;
@@ -38,6 +39,11 @@ namespace ModSync
 		private static HashSet<int> verified;
 		private static bool selfUpdate;
 		private static string selfFolder = "";
+		private static bool gameMismatch;
+		private static int serverRelease;
+		private static int serverMajor;
+		private static int serverMinor;
+		private static string serverVersionLabel = "";
 		private static ModSyncHashCache hashes;
 		private static DateTime lastProgress = DateTime.MinValue;
 		private static DateTime downloadStarted = DateTime.UtcNow;
@@ -63,6 +69,7 @@ namespace ModSync
 			manifestChunks = null;
 			manifestChunksIn = 0;
 			manifest = null;
+			ignored = null;
 			needed = null;
 			extraMods = null;
 			staleFiles = null;
@@ -73,8 +80,23 @@ namespace ModSync
 			verified = null;
 			selfUpdate = false;
 			selfFolder = "";
+			gameMismatch = false;
+			serverVersionLabel = "";
 			currentFileIndex = -1;
 			state = State.Idle;
+		}
+
+		/// <summary>
+		/// The server game does not match this one. Set after Begin, which clears it.
+		/// ModSync may still update itself. Mod files wait until the game matches.
+		/// </summary>
+		public static void NoteGameMismatch(int release, int major, int minor, string label)
+		{
+			gameMismatch = true;
+			serverRelease = release;
+			serverMajor = major;
+			serverMinor = minor;
+			serverVersionLabel = string.IsNullOrEmpty(label) ? "the server version" : label;
 		}
 
 		private static void Progress(string text)
@@ -103,6 +125,13 @@ namespace ModSync
 
 		private static void Fail(string reason)
 		{
+			ClearAttempts();
+			string hint = PendingHint();
+			if (hint.Length > 0)
+			{
+				reason = reason + "\n\n" + hint;
+			}
+
 			ModSyncCommon.Error(reason);
 			Reset();
 			try
@@ -159,6 +188,7 @@ namespace ModSync
 			try
 			{
 				manifest = ModSyncCommon.DeserializeManifest(packed);
+				ignored = ModSyncCommon.ReadIgnorePaths(packed);
 			}
 			catch (Exception ex)
 			{
@@ -183,6 +213,17 @@ namespace ModSync
 				}
 			}
 
+			if (gameMismatch && selfUpdate)
+			{
+				ModSyncCommon.Info("Game version differs. Updating ModSync first.");
+			}
+
+			if (gameMismatch && !selfUpdate && manifestVersion != ModSyncCommon.TooOldManifestVersion)
+			{
+				BeginGameInstallUpdate();
+				return;
+			}
+
 			CompareAndRequest();
 		}
 
@@ -200,6 +241,40 @@ namespace ModSync
 		///
 		/// Collected on every join. The dated folder is the copy a player can put back.
 		/// </summary>
+		/// <summary>
+		/// The running ModSync folder is normally protected. When the server's folder has a
+		/// different name, that protection is what leaves the old copy in place. Drop it so
+		/// the apply pass can move it aside and install the server folder.
+		/// </summary>
+		private static bool ServerUsesAnotherModSync(HashSet<string> serverMods)
+		{
+			if (ModSyncCommon.OwnModFolder.Length == 0 || !ModSyncCommon.IsModSyncFolder(ModSyncCommon.OwnModFolder))
+			{
+				return false;
+			}
+
+			foreach (string folder in serverMods)
+			{
+				if (ModSyncCommon.IsModSyncFolder(folder)
+					&& !folder.Equals(ModSyncCommon.OwnModFolder, StringComparison.OrdinalIgnoreCase))
+				{
+					return true;
+				}
+			}
+
+			return false;
+		}
+
+		private static bool KeepThisFolder(string name, bool replaceOwn)
+		{
+			if (replaceOwn && name.Equals(ModSyncCommon.OwnModFolder, StringComparison.OrdinalIgnoreCase))
+			{
+				return false;
+			}
+
+			return ModSyncCommon.IsProtectedFolder(name);
+		}
+
 		private static void FindUnwanted(string modsDir)
 		{
 			extraMods = new List<string>();
@@ -224,11 +299,13 @@ namespace ModSync
 				}
 			}
 
+			bool replaceOwn = ServerUsesAnotherModSync(serverMods);
 			string[] dirs = Directory.GetDirectories(modsDir);
 			for (int i = 0; i < dirs.Length; i++)
 			{
 				string name = Path.GetFileName(dirs[i]);
-				if (!serverMods.Contains(name) && !ModSyncCommon.IsProtectedFolder(name))
+				if (!serverMods.Contains(name) && !KeepThisFolder(name, replaceOwn)
+					&& !ModSyncCommon.IgnoreKeepsFolder(name, ignored))
 				{
 					extraMods.Add(dirs[i]);
 				}
@@ -238,7 +315,8 @@ namespace ModSync
 			for (int i = 0; i < local.Length; i++)
 			{
 				string rel = ModSyncCommon.NormalizeRel(local[i].Substring(modsDir.Length));
-				if (onServer.Contains(rel) || ModSyncCommon.IsProtected(rel))
+				if (onServer.Contains(rel) || ModSyncCommon.IsProtected(rel)
+					|| ModSyncCommon.IsIgnoredPath(rel, ignored))
 				{
 					continue;
 				}
@@ -289,7 +367,7 @@ namespace ModSync
 
 			if (hashes == null)
 			{
-				hashes = new ModSyncHashCache(Path.Combine(ModSyncCommon.GameDir, "ModSync-Hashes.txt"));
+				hashes = new ModSyncHashCache(ModSyncCommon.HashesPath);
 			}
 
 			for (int i = 0; i < manifest.Count; i++)
@@ -391,14 +469,16 @@ namespace ModSync
 				return;
 			}
 
-			// Counts only attempts that made no headway, so a repeatedly interrupted big
-			// download is not mistaken for a stuck loop.
-			if (BumpAttempts(bytesWanted) > MaxAttempts)
+			// Three joins with the same leftover bytes: the download folder is stale or
+			// blocked. Wipe it and try again. Never lock the player out of the shortcut.
+			if (SameStuck(bytesWanted))
 			{
-				Fail("Tried " + MaxAttempts + " times without getting any further.\n"
-					+ "Check that the game folder is not read-only and that the disk is not full.");
-				return;
+				ModSyncCommon.Info("Same leftover files as last time. Clearing the download folder and trying again.");
+				ClearStaging();
+				ClearAttempts();
 			}
+
+			BumpAttempts(bytesWanted);
 
 			try
 			{
@@ -739,6 +819,299 @@ namespace ModSync
 		}
 
 		/// <summary>
+		/// ModSync on this game is already the server's. Update a tool-made copy from Steam
+		/// when Steam is that version, then join again. Otherwise tell the player what to set.
+		/// </summary>
+		private static void BeginGameInstallUpdate()
+		{
+			string label = serverVersionLabel;
+			state = State.Finishing;
+			ModSyncCommon.Info("Game version differs. Server is " + label + ".");
+
+			try
+			{
+				SingletonMonoBehaviour<ConnectionManager>.Instance.Disconnect();
+			}
+			catch (Exception)
+			{
+			}
+
+			string gameDir = ModSyncCommon.GameDir;
+			string steam = GameInstall.FindSteamGame();
+			int release = 0;
+			int major = 0;
+			int minor = 0;
+			int build = 0;
+			bool haveSteam = !string.IsNullOrEmpty(steam)
+				&& GameInstall.TryReadVersion(steam, out release, out major, out minor, out build);
+			bool same = haveSteam && release == serverRelease && major == serverMajor && minor == serverMinor;
+			bool toolCopy = GameInstall.IsToolCopy(gameDir) && !GameInstall.SameFolder(gameDir, steam);
+
+			if (!haveSteam)
+			{
+				ModSyncCommon.Info("Steam 7 Days to Die was not found, or its version could not be read.");
+			}
+			else if (same)
+			{
+				ModSyncCommon.Info("Steam install matches the server.");
+			}
+			else
+			{
+				ModSyncCommon.Info("Steam install does not match the server.");
+			}
+
+			if (toolCopy && same && GameInstall.SteamEngineOk(steam))
+			{
+				Progress("Updating game files from Steam.\nThe game will close and start again.");
+				ClearAttempts();
+				try
+				{
+					LaunchGameUpdateApplier(steam);
+				}
+				catch (Exception ex)
+				{
+					Fail("Could not start the game update: " + ex.Message);
+					return;
+				}
+
+				UnityEngine.Application.Quit();
+				return;
+			}
+
+			if (toolCopy && same)
+			{
+				ShowVersionNote("Steam 7 Days to Die is missing files. In Steam, verify the game files, then join again.");
+				return;
+			}
+
+			ShowVersionNote("Update the Steam install of 7 Days to Die to " + label + ", then try joining the server again.");
+		}
+
+		private static void ShowVersionNote(string note)
+		{
+			ClearAttempts();
+			ModSyncCommon.Warn(note);
+			Reset();
+			try
+			{
+				SingletonMonoBehaviour<ConnectionManager>.Instance.Disconnect();
+				GameManager.Instance.ShowMessageServerAuthFailed(note);
+			}
+			catch (Exception)
+			{
+			}
+		}
+
+		/// <summary>
+		/// Game files are locked while the game runs, so a helper waits for exit, copies
+		/// them from Steam, and starts this same join again.
+		/// </summary>
+		private static void LaunchGameUpdateApplier(string steamDir)
+		{
+			if (!GameInstall.IsWindows())
+			{
+				LaunchUnixGameUpdateApplier(steamDir);
+				return;
+			}
+
+			string gameDir = ModSyncCommon.GameDir;
+			string exe = Path.Combine(gameDir, "7DaysToDie.exe");
+			int pid = Process.GetCurrentProcess().Id;
+			string args = RelaunchArgs();
+			string applyDir = ApplyWorkDir();
+			string bat = NewApplyPath(applyDir, "ModSync-Apply", ".bat");
+			StringBuilder sb = new StringBuilder();
+			sb.AppendLine("@echo off");
+			sb.AppendLine("title ModSync - updating game files");
+			sb.AppendLine("echo.");
+			sb.AppendLine("echo   Updating game files from Steam.");
+			sb.AppendLine("echo   The game will start again by itself. Please wait.");
+			sb.AppendLine("echo.");
+			sb.AppendLine(":waitloop");
+			sb.AppendLine("tasklist /fi \"PID eq " + pid + "\" 2>nul | find \"" + pid + "\" >nul");
+			sb.AppendLine("if not errorlevel 1 (");
+			sb.AppendLine("  timeout /t 1 /nobreak >nul");
+			sb.AppendLine("  goto waitloop");
+			sb.AppendLine(")");
+			sb.AppendLine("timeout /t 2 /nobreak >nul");
+			sb.AppendLine("echo   Copying game files...");
+			sb.Append("robocopy \"" + steamDir + "\" \"" + gameDir + "\" /E /FFT /R:1 /W:1 /NFL /NDL /NP /NJH /NJS");
+			sb.Append(" /XD Mods logs UserData ModSync ModSync-Removed ModSync-Staging");
+			sb.Append(" /XF ModSync-Attempts.txt ModSync-Managed.txt ModSync-Backup.txt ModSync-Pack.txt ModSync-Hashes.txt");
+			sb.AppendLine(" ModSync-Apply.bat ModSync-LockList.txt ModSync-LockCheck.ps1 ModSync-Locked.txt ModSync-Remove.txt ModSync-Replace.txt");
+			sb.AppendLine("if errorlevel 8 goto failed");
+			sb.AppendLine("start \"\" \"" + exe + "\" " + args);
+			sb.AppendLine("del /f /q \"%~f0\" >nul 2>&1");
+			sb.AppendLine("exit");
+			sb.AppendLine(":failed");
+			sb.AppendLine("echo.");
+			sb.AppendLine("echo   The game files could not be copied.");
+			sb.AppendLine("echo.");
+			sb.AppendLine("pause");
+			sb.AppendLine("del /f /q \"%~f0\" >nul 2>&1");
+			sb.AppendLine("exit");
+			WriteApplyText(bat, sb.ToString(), BatEncoding);
+
+			ProcessStartInfo psi = new ProcessStartInfo(bat);
+			psi.UseShellExecute = true;
+			psi.WorkingDirectory = gameDir;
+			Process.Start(psi);
+		}
+
+		/// <summary>
+		/// Same Steam copy as Windows. The helper is a shell script, and the game
+		/// binary is the one this player is already running.
+		/// </summary>
+		private static void LaunchUnixGameUpdateApplier(string steamDir)
+		{
+			string gameDir = ModSyncCommon.GameDir;
+			string binary = CurrentPlayerBinary(gameDir);
+			if (binary.Length == 0)
+			{
+				throw new IOException("Could not find the game to start again.");
+			}
+
+			int pid = Process.GetCurrentProcess().Id;
+			string applyDir = ApplyWorkDir();
+			string script = NewApplyPath(applyDir, "ModSync-Apply", ".sh");
+			StringBuilder args = new StringBuilder();
+			string[] argv = Environment.GetCommandLineArgs();
+			for (int i = 1; i < argv.Length; i++)
+			{
+				if (args.Length > 0)
+				{
+					args.Append(' ');
+				}
+
+				args.Append(ShellQuote(argv[i]));
+			}
+
+			StringBuilder sb = new StringBuilder();
+			sb.AppendLine("#!/bin/sh");
+			sb.AppendLine("echo");
+			sb.AppendLine("echo \"  Updating game files from Steam.\"");
+			sb.AppendLine("echo \"  The game will start again by itself. Please wait.\"");
+			sb.AppendLine("echo");
+			sb.AppendLine("while kill -0 " + pid + " 2>/dev/null; do");
+			sb.AppendLine("  sleep 1");
+			sb.AppendLine("done");
+			sb.AppendLine("sleep 2");
+			sb.AppendLine("echo \"  Copying game files...\"");
+			sb.AppendLine("if ! command -v rsync >/dev/null 2>&1; then");
+			sb.AppendLine("  echo");
+			sb.AppendLine("  echo \"  The game files could not be copied.\"");
+			sb.AppendLine("  echo");
+			sb.AppendLine("  exit 1");
+			sb.AppendLine("fi");
+			sb.Append("rsync -a");
+			sb.Append(" --exclude Mods --exclude logs --exclude UserData --exclude ModSync --exclude ModSync-Removed --exclude ModSync-Staging");
+			sb.Append(" --exclude ModSync-Attempts.txt --exclude ModSync-Managed.txt --exclude ModSync-Backup.txt");
+			sb.Append(" --exclude ModSync-Pack.txt --exclude ModSync-Hashes.txt --exclude 'ModSync-Apply-*'");
+			sb.Append(" --exclude ModSync-LockList.txt --exclude ModSync-LockCheck.ps1 --exclude ModSync-Locked.txt");
+			sb.Append(" --exclude ModSync-Remove.txt --exclude ModSync-Replace.txt --exclude ModSync-Play.sh");
+			sb.AppendLine(" " + ShellQuote(steamDir.TrimEnd('/', '\\') + "/") + " " + ShellQuote(gameDir.TrimEnd('/', '\\') + "/"));
+			sb.AppendLine("if [ $? -ne 0 ]; then");
+			sb.AppendLine("  echo");
+			sb.AppendLine("  echo \"  The game files could not be copied.\"");
+			sb.AppendLine("  echo");
+			sb.AppendLine("  exit 1");
+			sb.AppendLine("fi");
+			sb.AppendLine("nohup " + ShellQuote(binary) + (args.Length > 0 ? " " + args : "") + " >/dev/null 2>&1 &");
+			sb.AppendLine("rm -f " + ShellQuote(script));
+			sb.AppendLine("exit 0");
+			WriteApplyText(script, sb.ToString().Replace("\r\n", "\n").Replace("\r", "\n"), new UTF8Encoding(false));
+
+			ProcessStartInfo psi = new ProcessStartInfo("/bin/sh");
+			psi.Arguments = ShellQuote(script);
+			psi.UseShellExecute = false;
+			psi.WorkingDirectory = gameDir;
+			Process.Start(psi);
+		}
+
+		private static string CurrentPlayerBinary(string gameDir)
+		{
+			try
+			{
+				string path = Process.GetCurrentProcess().MainModule.FileName;
+				if (!string.IsNullOrEmpty(path) && File.Exists(path))
+				{
+					return path;
+				}
+			}
+			catch (Exception)
+			{
+			}
+
+			if (GameInstall.IsMac())
+			{
+				string macos = Path.Combine(gameDir, "7DaysToDie.app", "Contents", "MacOS");
+				if (!Directory.Exists(macos))
+				{
+					return "";
+				}
+
+				string best = "";
+				long size = -1;
+				string[] files = Directory.GetFiles(macos);
+				for (int i = 0; i < files.Length; i++)
+				{
+					if (files[i].EndsWith(".dsym", StringComparison.OrdinalIgnoreCase))
+					{
+						continue;
+					}
+
+					long len = new FileInfo(files[i]).Length;
+					if (len > size)
+					{
+						size = len;
+						best = files[i];
+					}
+				}
+
+				return best;
+			}
+
+			string[] names = new string[] { "7DaysToDie.x86_64", "7DaysToDie.x86", "7DaysToDie.exe" };
+			for (int i = 0; i < names.Length; i++)
+			{
+				string path = Path.Combine(gameDir, names[i]);
+				if (File.Exists(path))
+				{
+					return path;
+				}
+			}
+
+			return "";
+		}
+
+		private static string ShellQuote(string text)
+		{
+			if (text == null)
+			{
+				return "''";
+			}
+
+			return "'" + text.Replace("'", "'\\''") + "'";
+		}
+
+		private static string RelaunchArgs()
+		{
+			string[] argv = Environment.GetCommandLineArgs();
+			StringBuilder args = new StringBuilder();
+			for (int i = 1; i < argv.Length; i++)
+			{
+				if (args.Length > 0)
+				{
+					args.Append(' ');
+				}
+
+				args.Append(argv[i].IndexOf(' ') >= 0 ? "\"" + argv[i] + "\"" : argv[i]);
+			}
+
+			return args.ToString();
+		}
+
+		/// <summary>
 		/// Installs only the newer ModSync, sets the previous copy aside, and starts the
 		/// same shortcut again. The next join does the normal mod check.
 		/// </summary>
@@ -782,7 +1155,7 @@ namespace ModSync
 			string modsDir = ModSyncCommon.ModsDir;
 			int pid = Process.GetCurrentProcess().Id;
 			string stamp = DateTime.Now.ToString("yyyy-MM-dd HHmmss");
-			string removedDir = Path.Combine(gameDir, "ModSync-Removed", stamp);
+			string removedDir = Path.Combine(ModSyncCommon.DataDir, "ModSync-Removed", stamp);
 			string stagingFolder = Path.Combine(ModSyncCommon.StagingDir, selfFolder);
 			bool haveStaging = Directory.Exists(stagingFolder);
 
@@ -804,7 +1177,7 @@ namespace ModSync
 				for (int i = 0; i < dirs.Length; i++)
 				{
 					string name = Path.GetFileName(dirs[i]);
-					if (!name.StartsWith(ModSyncCommon.ModFolderPrefix, StringComparison.OrdinalIgnoreCase))
+					if (!ModSyncCommon.IsModSyncFolder(name))
 					{
 						continue;
 					}
@@ -832,10 +1205,11 @@ namespace ModSync
 				lockFiles.AddRange(Directory.GetFiles(ModSyncCommon.StagingDir, "*", SearchOption.AllDirectories));
 			}
 
-			string bat = Path.Combine(gameDir, "ModSync-Apply.bat");
-			string lockList = Path.Combine(gameDir, "ModSync-LockList.txt");
-			string lockScript = Path.Combine(gameDir, "ModSync-LockCheck.ps1");
-			string lockResult = Path.Combine(gameDir, "ModSync-Locked.txt");
+			string applyDir = ApplyWorkDir();
+			string bat = NewApplyPath(applyDir, "ModSync-Apply", ".bat");
+			string lockList = NewApplyPath(applyDir, "ModSync-LockList", ".txt");
+			string lockScript = NewApplyPath(applyDir, "ModSync-LockCheck", ".ps1");
+			string lockResult = NewApplyPath(applyDir, "ModSync-Locked", ".txt");
 			StringBuilder sb = new StringBuilder();
 			sb.AppendLine("@echo off");
 			sb.AppendLine("title ModSync - updating ModSync");
@@ -853,8 +1227,8 @@ namespace ModSync
 
 			if (lockFiles.Count > 0)
 			{
-				File.WriteAllLines(lockList, lockFiles.ToArray(), new UTF8Encoding(true));
-				File.WriteAllText(lockScript, LockCheckScript, new UTF8Encoding(true));
+				WriteApplyLines(lockList, lockFiles.ToArray(), new UTF8Encoding(true));
+				WriteApplyText(lockScript, LockCheckScript, new UTF8Encoding(true));
 				sb.AppendLine("if not exist \"" + lockList + "\" goto :nolock");
 				sb.AppendLine("del /f /q \"" + lockResult + "\" >nul 2>&1");
 				sb.AppendLine("powershell -NoProfile -ExecutionPolicy Bypass -File \"" + lockScript + "\" -ListFile \"" + lockList + "\" -ModsDir \"" + modsDir + "\" -ResultFile \"" + lockResult + "\"");
@@ -896,7 +1270,7 @@ namespace ModSync
 				sb.AppendLine("exit");
 			}
 
-			File.WriteAllText(bat, sb.ToString(), BatEncoding);
+			WriteApplyText(bat, sb.ToString(), BatEncoding);
 			ProcessStartInfo psi = new ProcessStartInfo(bat);
 			psi.UseShellExecute = true;
 			psi.WorkingDirectory = gameDir;
@@ -924,9 +1298,8 @@ namespace ModSync
 				args.Append(argv[i].IndexOf(' ') >= 0 ? "\"" + argv[i] + "\"" : argv[i]);
 			}
 
-			// Kept beside the game rather than in TEMP: a user folder with accented characters
-			// mangles inside a batch file and the whole script silently does nothing.
-			string bat = Path.Combine(gameDir, "ModSync-Apply.bat");
+			string applyDir = ApplyWorkDir();
+			string bat = NewApplyPath(applyDir, "ModSync-Apply", ".bat");
 			StringBuilder sb = new StringBuilder();
 			sb.AppendLine("@echo off");
 			sb.AppendLine("title ModSync - installing server mods");
@@ -945,13 +1318,13 @@ namespace ModSync
 			string modsDir = ModSyncCommon.ModsDir;
 			// One folder per join, so a later sync cannot mix with an earlier rescue.
 			string stamp = DateTime.Now.ToString("yyyy-MM-dd HHmmss");
-			string removedDir = Path.Combine(gameDir, "ModSync-Removed", stamp);
+			string removedDir = Path.Combine(ModSyncCommon.DataDir, "ModSync-Removed", stamp);
 			List<string> replaced = ListFilesStagingWillReplace(modsDir, removedDir);
 			string userMods = ModSyncCommon.UserModsDir;
 			string userBackup = ModSyncCommon.UserModsNeedSetAside() ? ModSyncCommon.UserModsBackupDir(stamp) : null;
-			string lockList = Path.Combine(gameDir, "ModSync-LockList.txt");
-			string lockScript = Path.Combine(gameDir, "ModSync-LockCheck.ps1");
-			string lockResult = Path.Combine(gameDir, "ModSync-Locked.txt");
+			string lockList = NewApplyPath(applyDir, "ModSync-LockList", ".txt");
+			string lockScript = NewApplyPath(applyDir, "ModSync-LockCheck", ".ps1");
+			string lockResult = NewApplyPath(applyDir, "ModSync-Locked", ".txt");
 			List<string> lockFiles = FilesTheApplyWillTouch(modsDir, replaced);
 			if (!string.IsNullOrEmpty(userMods) && Directory.Exists(userMods))
 			{
@@ -959,8 +1332,8 @@ namespace ModSync
 			}
 			if (lockFiles.Count > 0)
 			{
-				File.WriteAllLines(lockList, lockFiles.ToArray(), new UTF8Encoding(true));
-				File.WriteAllText(lockScript, LockCheckScript, new UTF8Encoding(true));
+				WriteApplyLines(lockList, lockFiles.ToArray(), new UTF8Encoding(true));
+				WriteApplyText(lockScript, LockCheckScript, new UTF8Encoding(true));
 				sb.AppendLine("if not exist \"" + lockList + "\" goto :nolock");
 				sb.AppendLine("del /f /q \"" + lockResult + "\" >nul 2>&1");
 				sb.AppendLine("powershell -NoProfile -ExecutionPolicy Bypass -File \"" + lockScript + "\" -ListFile \"" + lockList + "\" -ModsDir \"" + modsDir + "\" -ResultFile \"" + lockResult + "\"");
@@ -1021,8 +1394,8 @@ namespace ModSync
 					pairs[i] = staleFiles[i] + "|" + Path.Combine(removedDir, rel);
 				}
 
-				string listFile = Path.Combine(gameDir, "ModSync-Remove.txt");
-				File.WriteAllLines(listFile, pairs, BatEncoding);
+				string listFile = Path.Combine(applyDir, "ModSync-Remove.txt");
+				WriteApplyLines(listFile, pairs, BatEncoding);
 
 				sb.AppendLine("echo   Clearing " + staleFiles.Count + " old file(s) out of mods the server keeps...");
 				sb.AppendLine("for /f \"usebackq tokens=1,2 delims=|\" %%A in (\"" + listFile + "\") do (");
@@ -1038,8 +1411,8 @@ namespace ModSync
 
 			if (replaced.Count > 0)
 			{
-				string listFile = Path.Combine(gameDir, "ModSync-Replace.txt");
-				File.WriteAllLines(listFile, replaced.ToArray(), BatEncoding);
+				string listFile = Path.Combine(applyDir, "ModSync-Replace.txt");
+				WriteApplyLines(listFile, replaced.ToArray(), BatEncoding);
 
 				sb.AppendLine("echo   Saving " + replaced.Count + " file(s) the server is about to replace...");
 				sb.AppendLine("for /f \"usebackq tokens=1,2 delims=|\" %%A in (\"" + listFile + "\") do (");
@@ -1065,14 +1438,14 @@ namespace ModSync
 			sb.AppendLine("exit");
 			if (lockFiles.Count > 0)
 			{
-				string hashFile = Path.Combine(gameDir, "ModSync-Hashes.txt");
+				string hashFile = ModSyncCommon.HashesPath;
 				sb.AppendLine(":fileopen");
 				sb.AppendLine("echo.");
 				sb.AppendLine("echo   Nothing was changed.");
 				sb.AppendLine("rmdir /s /q \"" + ModSyncCommon.StagingDir + "\" >nul 2>&1");
 				sb.AppendLine("del /f /q \"" + hashFile + "\" >nul 2>&1");
-				sb.AppendLine("del /f /q \"" + Path.Combine(gameDir, "ModSync-Remove.txt") + "\" >nul 2>&1");
-				sb.AppendLine("del /f /q \"" + Path.Combine(gameDir, "ModSync-Replace.txt") + "\" >nul 2>&1");
+				sb.AppendLine("del /f /q \"" + Path.Combine(applyDir, "ModSync-Remove.txt") + "\" >nul 2>&1");
+				sb.AppendLine("del /f /q \"" + Path.Combine(applyDir, "ModSync-Replace.txt") + "\" >nul 2>&1");
 				sb.AppendLine("del /f /q \"" + lockScript + "\" \"" + lockList + "\" \"" + lockResult + "\" >nul 2>&1");
 				sb.AppendLine("echo.");
 				sb.AppendLine("pause");
@@ -1080,7 +1453,7 @@ namespace ModSync
 				sb.AppendLine("exit");
 			}
 
-			File.WriteAllText(bat, sb.ToString(), BatEncoding);
+			WriteApplyText(bat, sb.ToString(), BatEncoding);
 
 			ProcessStartInfo psi = new ProcessStartInfo(bat);
 			psi.UseShellExecute = true;
@@ -1217,6 +1590,39 @@ namespace ModSync
 			return sb.ToString();
 		}
 
+		private static string ApplyWorkDir()
+		{
+			Directory.CreateDirectory(ModSyncCommon.DataDir);
+			return ModSyncCommon.DataDir;
+		}
+
+		private static string NewApplyPath(string dir, string prefix, string ext)
+		{
+			return Path.Combine(dir, prefix + "-" + Guid.NewGuid().ToString("N").Substring(0, 8) + ext);
+		}
+
+		private static void WriteApplyText(string path, string text, Encoding enc)
+		{
+			if (File.Exists(path))
+			{
+				File.SetAttributes(path, FileAttributes.Normal);
+				File.Delete(path);
+			}
+
+			File.WriteAllText(path, text, enc);
+		}
+
+		private static void WriteApplyLines(string path, string[] lines, Encoding enc)
+		{
+			if (File.Exists(path))
+			{
+				File.SetAttributes(path, FileAttributes.Normal);
+				File.Delete(path);
+			}
+
+			File.WriteAllLines(path, lines, enc);
+		}
+
 		/// <summary>cmd reads a batch file in the console codepage, not the ANSI one.</summary>
 		private static Encoding BatEncoding
 		{
@@ -1235,42 +1641,70 @@ namespace ModSync
 
 		private static string AttemptsFile
 		{
-			get { return Path.Combine(ModSyncCommon.GameDir, "ModSync-Attempts.txt"); }
+			get { return ModSyncCommon.AttemptsPath; }
 		}
 
 		/// <summary>
 		/// Counts consecutive attempts that got nowhere. A big download that keeps being cut off
-		/// still shrinks the remaining bytes each time, and that counts as progress, so only a
-		/// genuinely stuck install (read-only folder, full disk) ever hits the limit.
+		/// still shrinks the remaining bytes each time, and that counts as progress.
+		/// Hitting the cap wipes staging and tries again. Fail always clears this file so
+		/// a player never has to delete it.
 		/// </summary>
-		private static int BumpAttempts(long remaining)
+		private static bool ReadAttempts(out int n, out long last)
 		{
-			int n = 0;
-			long last = long.MaxValue;
-
+			n = 0;
+			last = long.MaxValue;
 			try
 			{
-				if (File.Exists(AttemptsFile))
+				if (!File.Exists(AttemptsFile))
 				{
-					string[] parts = File.ReadAllText(AttemptsFile).Trim().Split('|');
-					if (parts.Length > 0)
-					{
-						int.TryParse(parts[0], out n);
-					}
-					if (parts.Length < 2 || !long.TryParse(parts[1], out last))
-					{
-						last = long.MaxValue;
-					}
+					return false;
 				}
 
-				n = remaining < last ? 1 : n + 1;
+				string[] parts = File.ReadAllText(AttemptsFile).Trim().Split('|');
+				if (parts.Length > 0)
+				{
+					int.TryParse(parts[0], out n);
+				}
+
+				if (parts.Length < 2 || !long.TryParse(parts[1], out last))
+				{
+					last = long.MaxValue;
+				}
+
+				return true;
+			}
+			catch (Exception)
+			{
+				return false;
+			}
+		}
+
+		private static bool SameStuck(long remaining)
+		{
+			int n;
+			long last;
+			if (!ReadAttempts(out n, out last))
+			{
+				return false;
+			}
+
+			return remaining > 0L && remaining == last && n >= MaxAttempts;
+		}
+
+		private static void BumpAttempts(long remaining)
+		{
+			int n;
+			long last;
+			ReadAttempts(out n, out last);
+			n = remaining < last ? 1 : n + 1;
+			try
+			{
 				File.WriteAllText(AttemptsFile, n + "|" + remaining);
 			}
 			catch (Exception)
 			{
 			}
-
-			return n;
 		}
 
 		private static void ClearAttempts()
@@ -1285,6 +1719,81 @@ namespace ModSync
 			catch (Exception)
 			{
 			}
+		}
+
+		private static void ClearStaging()
+		{
+			try
+			{
+				string dir = ModSyncCommon.StagingDir;
+				if (Directory.Exists(dir))
+				{
+					Directory.Delete(dir, true);
+				}
+			}
+			catch (Exception ex)
+			{
+				ModSyncCommon.Warn("Could not clear the download folder: " + ex.Message);
+			}
+		}
+
+		private static string PendingHint()
+		{
+			StringBuilder sb = new StringBuilder();
+			int listed = 0;
+			if (needed != null && manifest != null)
+			{
+				for (int i = 0; i < needed.Count; i++)
+				{
+					int index = needed[i];
+					if (index < 0 || index >= manifest.Count)
+					{
+						continue;
+					}
+
+					if (listed == 0)
+					{
+						sb.Append("Still need:\n");
+					}
+
+					if (listed >= 8)
+					{
+						sb.Append("  ...and ").Append(needed.Count - listed).Append(" more\n");
+						break;
+					}
+
+					sb.Append("  Mods\\").Append(manifest[index].RelPath.Replace('/', '\\')).Append('\n');
+					listed++;
+				}
+			}
+
+			if (extraMods != null && extraMods.Count > 0)
+			{
+				if (sb.Length > 0)
+				{
+					sb.Append('\n');
+				}
+
+				sb.Append("This copy has extra mods this server does not run:\n");
+				int extraListed = extraMods.Count < 6 ? extraMods.Count : 6;
+				for (int i = 0; i < extraListed; i++)
+				{
+					sb.Append("  ").Append(Path.GetFileName(extraMods[i])).Append('\n');
+				}
+
+				if (extraMods.Count > 6)
+				{
+					sb.Append("  ...and ").Append(extraMods.Count - 6).Append(" more\n");
+				}
+			}
+
+			if (sb.Length == 0)
+			{
+				return "";
+			}
+
+			sb.Append("\nClose the game and use the server shortcut again.");
+			return sb.ToString().TrimEnd();
 		}
 	}
 }

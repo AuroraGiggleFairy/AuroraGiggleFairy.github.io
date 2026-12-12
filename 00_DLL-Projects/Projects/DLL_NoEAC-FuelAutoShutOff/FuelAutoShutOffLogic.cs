@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.CompilerServices;
 
 namespace FuelAutoShutOff
 {
@@ -7,11 +8,43 @@ namespace FuelAutoShutOff
 	/// Productive craft/smelt finishing extinguishes.
 	/// Keep-burning (heat / screamer bait) only when craft queue is empty and
 	/// primary smelting slots are empty. Leftover smelt input with full bins extinguishes.
+	/// Each station also remembers whether it has done productive work since it was lit,
+	/// so finishing is still caught if the last item vanishes on a tick the one-tick check missed.
 	/// </summary>
 	public static class FuelAutoShutOffLogic
 	{
 		public const int ModuleFuel = 3;
 		public const int ModuleMaterialInput = 4;
+
+		// Stations that did productive work since they were lit. Weak keys: a station that
+		// unloads or is destroyed drops out of the table on its own.
+		private sealed class WorkMark
+		{
+		}
+
+		private static readonly ConditionalWeakTable<TileEntityWorkstation, WorkMark> WorkedSinceLit =
+			new ConditionalWeakTable<TileEntityWorkstation, WorkMark>();
+
+		public static bool HasWorkedSinceLit(TileEntityWorkstation station)
+		{
+			return station != null && WorkedSinceLit.TryGetValue(station, out _);
+		}
+
+		public static void MarkWorkedSinceLit(TileEntityWorkstation station)
+		{
+			if (station != null && !WorkedSinceLit.TryGetValue(station, out _))
+			{
+				WorkedSinceLit.Add(station, new WorkMark());
+			}
+		}
+
+		public static void ClearWorkedSinceLit(TileEntityWorkstation station)
+		{
+			if (station != null)
+			{
+				WorkedSinceLit.Remove(station);
+			}
+		}
 
 		public static bool IsServerContext()
 		{
@@ -85,7 +118,7 @@ namespace FuelAutoShutOff
 		/// <summary>
 		/// Extinguish when productive work ends, or when smelt slots still hold items
 		/// that cannot proceed (for example full material bins). Heat-only burns stay on
-		/// unless productive work finished this tick.
+		/// unless productive work was seen this tick or earlier since the station was lit.
 		/// </summary>
 		public static bool ShouldExtinguish(
 			TileEntityWorkstation station,

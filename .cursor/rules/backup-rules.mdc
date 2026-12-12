@@ -1,0 +1,16 @@
+---
+description: After a project rule changes, copy that file to the OneDrive backup folder.
+alwaysApply: true
+---
+
+# Rule backup
+
+Source is `c:\GitHub\7D2D-Mods\.cursor\rules`.
+Backup is `C:\Users\rft30\OneDrive\AGF\Coding Work\Backup_CursorRules`.
+
+When a file in the source is added, edited, or removed, update the backup in the same turn.
+
+- Copy the changed file to the same file name in the backup folder.
+- If the file was removed from the source, delete that file name from the backup.
+- Leave every other backup file as it is.
+- Change the source first. Then copy. Do not edit the backup as the place a rule is written.

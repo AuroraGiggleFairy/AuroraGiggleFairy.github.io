@@ -1,0 +1,27 @@
+<AGF-AutoRun>
+
+
+
+	<!-- 1. IF AGF-1HUDPLUS LOADED OR FRANTICDANSCLEANERHUD1080 LOADED, ELSE. ADD WINDOW HUDRIGHTSTATBARS AUTORUNVEHICLEVANILLA, FLIGHTASSISTVANILLA. -->
+	<conditional>
+		<if cond="mod_loaded('AGF-1HUDPlus') or mod_loaded('FranticDansCleanerHUD1080')">
+		</if>
+		<else>
+			<append xpath="/windows/window[@name='HUDRightStatBars']">
+				<rect name="autorunVehicleVanilla" pos="-181,146" width="171" height="36" disableautobackground="true" controller="HUDStatBar" visible="{autorunVehicleVisible}">
+					<sprite depth="20" color="0,0,0,255" type="sliced"/>
+					<sprite depth="21" pos="3,-3" width="165" height="30" color="36,36,36,255" type="sliced"/>
+					<label depth="22" pos="127,-18" width="119" height="26" font_size="22" justify="right" pivot="right" overflow="shrinkcontent" color="[white]" text="{autorunStatusText}"/>
+					<sprite depth="22" atlas="{uiatlas}" sprite="{autorunStatusIcon}" size="22,22" pos="141,-7" foregroundlayer="true"/>
+				</rect>
+				<rect name="flightAssistVanilla" pos="-181,186" width="171" height="36" disableautobackground="true" controller="HUDStatBar" visible="{flaVehicleFlightAssistVisible}">
+					<sprite depth="20" color="0,0,0,255" type="sliced"/>
+					<sprite depth="21" pos="3,-3" width="165" height="30" color="36,36,36,255" type="sliced"/>
+					<label depth="22" pos="127,-18" width="119" height="26" font_size="22" justify="right" pivot="right" overflow="shrinkcontent" color="[white]" text="{flaVehicleFlightAssistModeText}"/>
+					<sprite depth="22" atlas="{uiatlas}" sprite="ui_game_symbol_gyrocopter" size="22,22" pos="141,-7" foregroundlayer="true"/>
+				</rect>
+			</append>
+		</else>
+	</conditional>
+
+</AGF-AutoRun>

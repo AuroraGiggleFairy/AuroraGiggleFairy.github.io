@@ -1,0 +1,18 @@
+{
+	"name": "AGF_SmallVault",
+	"description": "The vault is HUGE!\n\nNow there is a compact option that fits on a 2x2 foundations.\n\nUnlocks with regular vault, same stats, just physically smaller.",
+	"changeNote": "",
+	"author": "AuroraGiggleFairy",
+	"authorUrl": "",
+	"versionMajor": 1,
+	"versionMinor": 0,
+	"versionBuild": 0,
+	"bRequiresLoadOnStartup": false,
+	"steamPublishedFileId": "3724142274",
+	"steamTestLivePublishedFileId": "3724178257",
+	"steamVisibility": 0,
+	"folderName": "AGF_SmallVault",
+	"revisionNumber": 1891197,
+	"snapshotId": 44838,
+	"fileSize": 0
+}

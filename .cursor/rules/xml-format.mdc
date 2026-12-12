@@ -1,0 +1,22 @@
+---
+description: Aurora's hand format for mod Config XML. For the quality pass, which runs before the 3.5 publish. Read before reformatting or checking XML layout.
+alwaysApply: false
+---
+
+# XML format
+
+Use this for the quality pass, which runs before the 3.5 publish. Do not reformat files before that pass unless Aurora asks.
+
+1. Indent like Notepad++ XML Tools Pretty Print. Use tabs, one tab per level.
+2. The root wrapper follows mod-edit.mdc: `AGF-` plus the last part of the ModInfo Name, like `<AGF-DoorsPlus>`.
+3. Put 3 blank lines before a big section (`1.`).
+4. Put 2 blank lines before a mid section (`1.1`).
+5. Put 1 blank line between different appends, sets, or removes inside the same section. This is her V1 HUDPlus style. She prefers it over the current tight style.
+6. Labels are comments in caps with the section number and detail: `<!-- 1.2 TITLE IN CAPS. DETAIL. -->`
+7. Localization follows her localization rules (mod-localization.mdc).
+
+Reference: `02_ActiveBuild\AGF-V3-SERVER-1HUDPlus-v6.6.2\Config\XUi_InGame\windows.xml` shows the numbered labels and section gaps.
+
+## Open item
+
+HUDPlus windows.xml has drifted in sections 12 to 14, where gaps are only 1 blank line. Ask Aurora during the pass whether to fix that.

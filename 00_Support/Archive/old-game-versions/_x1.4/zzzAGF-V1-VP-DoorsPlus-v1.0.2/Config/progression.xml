@@ -1,0 +1,13 @@
+<AGFVanillaPlus-DoorsPlus>
+
+
+
+	<!--Making the new powered doors' recipe unlock as intended with crafting electrician-->
+		<append xpath="/progression/crafting_skills/crafting_skill[@name='craftingElectrician']/effect_group/passive_effect[@level='55,100']/@tags">,miscwoodPoweredDoorVariantHelper,miscironPoweredDoorVariantHelper,miscsteelPoweredDoorVariantHelper</append>
+		<set xpath="/progression/crafting_skills/crafting_skill[@name='craftingElectrician']/display_entry[@icon='batterybank']/unlock_entry/@item">batterybank,carBattery,metalReinforcedWoodDrawBridgePowered,miscwoodPoweredDoorVariantHelper,miscironPoweredDoorVariantHelper,miscsteelPoweredDoorVariantHelper</set>
+
+
+
+</AGFVanillaPlus-DoorsPlus>
+
+ 

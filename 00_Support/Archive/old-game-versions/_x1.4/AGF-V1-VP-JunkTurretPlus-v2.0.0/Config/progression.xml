@@ -1,0 +1,11 @@
+<AGFVanillaPlus-JunkTurretPlus>
+
+			<!--perkTurrets, each level adds 50 magazine capacity-->
+			<set xpath="/progression/perks/perk[@name='perkTurrets']/effect_group/passive_effect[@name='MagazineSize']/@level">1,2,3,4,5</set><!--improvement-->
+			<set xpath="/progression/perks/perk[@name='perkTurrets']/effect_group/passive_effect[@name='MagazineSize']/@value">50,100,150,200,250</set><!--improvement-->
+
+				<!--default is 10 per tier level up to 50-->
+
+</AGFVanillaPlus-JunkTurretPlus>
+
+ 

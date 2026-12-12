@@ -3,6 +3,7 @@ using System.Reflection;
 using HarmonyLib;
 using UnityEngine;
 
+// Party Group Plus HUD: sorts and colors the party list on screen.
 namespace PartyGroupPlus
 {
 	public static class PartyGroupPlusHud

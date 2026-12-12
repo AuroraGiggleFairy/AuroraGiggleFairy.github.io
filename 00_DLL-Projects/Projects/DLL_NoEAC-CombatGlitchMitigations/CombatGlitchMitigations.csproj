@@ -39,8 +39,6 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Compile Remove="_decomp\**" />
-    <None Include="_decomp\**" />
     <None Include="WORKFLOW-CombatGlitchMitigations.md" />
   </ItemGroup>
 </Project>

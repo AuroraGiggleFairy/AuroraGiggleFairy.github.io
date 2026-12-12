@@ -1,5 +1,6 @@
 using System;
 
+// Small logging helper for Sorting Cart, so log lines share one prefix.
 namespace SortingCart
 {
 	internal static class Log

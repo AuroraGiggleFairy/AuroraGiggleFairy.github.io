@@ -1,6 +1,6 @@
-# AGF-V3-CLIENT-EnhancedAGF v5.0.1
+# AGF-V3-CLIENT-EnhancedAGF v6.0.0
 ### 7DaysToDieMods Details
-Generated: 2026-10-12  05:52 PM
+Generated: 2026-12-12  02:13 PM
 
 Description is for **Import**, not Edit paste.
 
@@ -47,6 +47,12 @@ Server / client / both:
 Client Side Only
 ```
 
+Mod category (from the helper file, informational):
+
+```text
+CLIENT
+```
+
 ---
 
 ## 4) Description
@@ -64,7 +70,7 @@ Client-side enhancement add-on for AGF mods when EAC is off.
 <h2><span style="color:#8DB580">Mod Scope</span></h2>
 
 <ul>
-<li><span style="color:#DDCDFA"><strong>7d2d Version:</strong></span> 3</li>
+<li><span style="color:#DDCDFA"><strong>7d2d Version:</strong></span> 3.5</li>
 <li><span style="color:#DDCDFA"><strong>Languages Supported:</strong></span> All 13 game-supported languages.</li>
 <li><span style="color:#DDCDFA"><strong>Mod Type:</strong></span> Client-Side (EAC Off)
 <ul>
@@ -90,8 +96,9 @@ Client-side enhancement add-on for AGF mods when EAC is off.
 
 <ul>
 <li>One client-side add-on for AGF enhancements plus extra features that players can toggle.</li>
-<li>Currently enhances HUDPlus, PurpleBook, and ScreamerAlert.</li>
-<li>Also adds enhanced interaction prompts.</li>
+<li>Currently enhances HUDPlus, PurpleBook, ScreamerAlert, Visual Entity Tracker, Lockable Stations, and Sorting Cart.</li>
+<li>Backpack view customizations: Fit or Scroll view, and Default or Wide width.</li>
+<li>Per-player UI customizations: menu colors, interaction prompts, kill counters, and more.</li>
 </ul>
 
 <span style="color:#5F5980">──────────────────────────────────────────────────────────────</span>
@@ -102,23 +109,38 @@ Client-side enhancement add-on for AGF mods when EAC is off.
 <li>Client-side behavior:</li>
 <li>This is a client-side enhancement DLL.</li>
 <li>Server-only install has no effect and does not require clients to install it.</li>
-<li>In multiplayer, only players with local install receive these enhancements.</li>
-<li>HUDPlus-1Main enhancements:</li>
-<li>Adds expanded stats display for AGF-1HUDPlus.</li>
-<li>Includes stats such as cold resist, core temperature, heat resist, loot stage, inventory slots used, armor resist, explosive resist, crit resist, and current block/entity damage.</li>
+<li>In multiplayer, only players who install it get these enhancements.</li>
+<li>HUDPlus enhancements:</li>
+<li>Adds an expanded stats display, including cold and heat resist, core temperature, loot stage, inventory slots used, and current block/entity damage.</li>
+<li>Adds player kill, zombie kill, and death counters beside the stat bars, each turned on or off per player.</li>
+<li>Expands the held-item display to show ammo loaded in the current clip, total ammo carried, how many full reloads are left, and how much of each usable ammo type the player has.</li>
+<li>Shows the paintbrush's current mode while the player holds it.</li>
+<li>Adds Inventory View settings, opened from the wrench icon on the backpack: choose Fit or Scroll view and Default or Wide width.</li>
+<li>Each player can pick a menu background color and opacity in Options > Video > UI.</li>
 <li>PurpleBook enhancements:</li>
-<li>Keeps PurpleBook Paging Header buttons visible and functional.</li>
+<li>Keeps the top menu tabs showing in the PurpleBook schematics window, with Schematics selected, so players can switch to other menus from there.</li>
 <li>ScreamerAlert enhancements:</li>
-<li>Adds a dedicated UI location for screamer alerts.</li>
-<li>Provides live tracking of screamers and screamer-horde zombies.</li>
-<li>Offers an option to show the number of nearby screamers/horde zombies.</li>
-<li>Interaction prompts enhancements:</li>
-<li>Adds a header plate behind the vanilla look-at prompt, plus a details card with extra status rows.</li>
-<li>Chat /agfep full, partial, or off. Full shows header and details, partial shows the header only, off uses the vanilla prompt.</li>
+<li>Shows screamer alerts in their own spot on screen instead of in chat.</li>
+<li>Each player can choose Off, On, or Count. Count adds how many screamers or screamer-horde zombies are nearby, updated live.</li>
+<li>Set it in Options > Video > UI or with chat /agfsa.</li>
+<li>Visual Entity Tracker enhancements:</li>
+<li>Each player can turn the tracker On or Off in Options > Video > UI.</li>
+<li>Needs HUDPlus, Visual Entity Tracker, and the VET addon.</li>
+<li>Lockable Stations enhancements:</li>
+<li>Station prompts show whether it is Locked, Unlocked, or Secured.</li>
+<li>Holding the use key on a station shows Lock, Unlock, and Keypad, the same as on storage boxes.</li>
+<li>Sorting Cart enhancements:</li>
+<li>Adds a "Sort into nearby containers" button to the backpack and container windows.</li>
+<li>The button only shows when a Sorting Cart is inside the land claim the player is standing in.</li>
+<li>Interaction prompt enhancements:</li>
+<li>Adds a background behind the look-at prompt, plus a details card with extra info.</li>
+<li>Each player picks Vanilla, Background, or Details in Options > Video > UI, or with chat /agfep.</li>
+<li>Extra info includes workstation smelting and fuel, storage slots and owner, vehicle seats, turret and drone status, trap targets, power draw, loot refresh day, and crop growth stage.</li>
 <li>Ongoing updates:</li>
 <li>As AGF updates existing mods or releases more mods, this mod will likely receive additional updates.</li>
 <li>Non-AGF support:</li>
-<li>When both EnhancedAGF and zzzAGF-Special-Compatibilities are used, features are provided for the following mods: Doom Survival and Dishong Tower Challenge.</li>
+<li>Doom Survival: when Dan's Doom HUD is installed, adds the Doom face icon and keeps the Doom HUD health, armor, food, water, and belt window up in vehicles and after death.</li>
+<li>Dishong Tower Challenge: shows the player's floor level, day or night, and similar HUDPlus-style info.</li>
 </ul>
 
 <span style="color:#5F5980">──────────────────────────────────────────────────────────────</span>
@@ -282,13 +304,21 @@ Upload these:
 Version:
 
 ```text
-5.0.1
+6.0.0
 ```
 
 Text field (plain text only — do not copy a code fence; that becomes a code block on the site).
 The site joins a single Enter into one line. Keep the blank line between entries:
 
-Updated Growth Stage detection
+Set up for 7d2d version 3.5.
+
+Added per-player UI options in Options > Video > UI.
+
+Added Inventory View settings for the HUDPlus backpack.
+
+Expanded enhancements for HUDPlus, ScreamerAlert, Visual Entity Tracker, Lockable Stations, and Sorting Cart.
+
+Significant amount of fixes and upgrades.
 
 ---
 
@@ -315,7 +345,7 @@ Mod Type: Client-Side (EAC Off): EAC off is required, each player installs it on
 Version of Mod:
 
 ```text
-5.0.1
+6.0.0
 ```
 
 ---

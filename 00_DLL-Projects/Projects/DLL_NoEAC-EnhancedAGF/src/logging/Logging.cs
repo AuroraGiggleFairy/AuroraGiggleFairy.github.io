@@ -1,4 +1,4 @@
-﻿/*Copyright 2021 Christopher Beda
+/*Copyright 2021 Christopher Beda
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
@@ -63,12 +63,12 @@ public static class Logging
     public static void Error(string message)
     {
         string mess = string.Format("[{0}] {1}", logTag, message);
-        Log.Error(mess);
+        UnityEngine.Debug.LogError(mess);
     }
 
     public static void Error(string TAG, string message)
     {
         string mess = string.Format("[{0}] [{1}] {2}", logTag, TAG, message);
-        Log.Error(mess);
+        UnityEngine.Debug.LogError(mess);
     }
 }

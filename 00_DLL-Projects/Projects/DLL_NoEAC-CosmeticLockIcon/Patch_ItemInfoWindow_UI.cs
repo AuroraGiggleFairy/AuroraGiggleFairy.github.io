@@ -1,11 +1,12 @@
 using HarmonyLib;
 
+// Shows the cosmetic lock icon in the item info window.
 [HarmonyPatch(typeof(XUiC_ItemInfoWindow), "GetBindingValueInternal")]
 public class Patch_ItemInfoWindow_UI
 {
 	private static bool Prefix(ref bool __result, XUiC_ItemInfoWindow __instance, ref string value, string bindingName)
 	{
-		bool isIconBinding = bindingName == "itemtypeicon" || bindingName == "altitemtypeicon";
+		bool isIconBinding = bindingName == "itemtypeicon" || bindingName == "altitemtypeicon" || bindingName == "hasitemtypeicon";
 		bool isTintBinding = bindingName == "itemtypeicontint" || bindingName == "altitemtypeiconcolor";
 		if (!isIconBinding && !isTintBinding)
 		{

@@ -1,0 +1,8 @@
+<AGFVanillaPlus-ZombieCorpseLeaveQuicker>
+
+
+
+	<!-- 1. ZOMBIE BODIES DISAPPEAR MORE QUICKLY FOR PERFORMANCE REASONS. -->
+	<set xpath="/entity_classes/entity_class/property[@name='TimeStayAfterDeath'][@value='30']/@value">10</set> <!--DEFAULT is 30 seconds.-->
+
+</AGFVanillaPlus-ZombieCorpseLeaveQuicker>

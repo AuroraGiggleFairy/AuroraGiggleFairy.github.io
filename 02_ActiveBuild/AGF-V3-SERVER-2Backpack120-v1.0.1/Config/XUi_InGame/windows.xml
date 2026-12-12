@@ -1,0 +1,25 @@
+<AGF-Backpack120>
+
+
+
+	<!-- 1. WINDOW WINDOWLOOTING. CHANGE QUEUE. -->
+	<!-- Loot window needs one cell per death bag slot (8 x 19 = 152). Raises rows only, so the width stays as other mods set it. -->
+	<set xpath="/windows/window[@name='windowLooting']/rect[@name='content']/scrollview/grid[@name='queue']/@rows">19</set>
+
+
+
+	<!--
+	1. HUD PLUS IS INSTALLED: NO UI CHANGES HERE. HUD PLUS HOLDS ITS OWN BACKPACK120 LAYOUTS.
+	2. ELSE PLAIN VANILLA: ONLY THE LOOT ROWS LINE ABOVE RUNS. THE SCROLL GRIDS ALREADY HAVE 192 CELLS.
+	VANILLA NO-SCROLL LAYOUTS (15 BY 8, WINDOW 760) LIVE IN NO SCROLL BACKPACK.
+	-->
+	<conditional>
+		<if cond="mod_loaded('AGF-1HUDPlus') or mod_loaded('AGF-HUDPlus-1Main')">
+			<!-- 1. HUD PLUS IS INSTALLED. BLANK ON PURPOSE. HUD PLUS HOLDS ITS OWN BACKPACK120 LAYOUTS (WITH AND WITHOUT NO SCROLL), GATED ON mod_loaded('AGF-2Backpack120'). -->
+		</if>
+		<else>
+			<!-- 2. PLAIN VANILLA: NO UI CHANGES. THE BAG SCROLLS. VANILLA NO-SCROLL LAYOUTS LIVE IN NO SCROLL BACKPACK. -->
+		</else>
+	</conditional>
+
+</AGF-Backpack120>

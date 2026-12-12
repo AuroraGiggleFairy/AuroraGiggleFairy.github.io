@@ -1,0 +1,43 @@
+<AGF-Backpack192>
+
+	<!-- Backpack slot adds. Large quality 6 reaches 192. Each is double vanilla. -->
+	<conditional>
+		<if cond="mod_loaded('AGF-BackpackMin60')">
+			<!-- Backpack Min60 is installed. Start is 120. -->
+			<!-- backpackSmall totals: 124, 128, 132, 136, 140, 144 -->
+			<set xpath="/items/item[@name='backpackSmall']/effect_group/passive_effect[@name='BagSize']/@value">4,8,12,16,20,24</set>
+			<set xpath="/items/item[@name='backpackSmall']/effect_group/display_value[@name='dSlotCount']/@value">4,8,12,16,20,24</set>
+			<!-- backpackMedium totals: 148, 152, 156, 160, 164, 168 -->
+			<set xpath="/items/item[@name='backpackMedium']/effect_group/passive_effect[@name='BagSize']/@value">28,32,36,40,44,48</set>
+			<set xpath="/items/item[@name='backpackMedium']/effect_group/display_value[@name='dSlotCount']/@value">28,32,36,40,44,48</set>
+			<!-- backpackLarge totals: 172, 176, 180, 184, 188, 192 -->
+			<set xpath="/items/item[@name='backpackLarge']/effect_group/passive_effect[@name='BagSize']/@value">52,56,60,64,68,72</set>
+			<set xpath="/items/item[@name='backpackLarge']/effect_group/display_value[@name='dSlotCount']/@value">52,56,60,64,68,72</set>
+		</if>
+		<else>
+			<!-- Start is 96. -->
+			<!-- backpackSmall totals: 100, 104, 108, 112, 120, 128 -->
+			<set xpath="/items/item[@name='backpackSmall']/effect_group/passive_effect[@name='BagSize']/@value">4,8,12,16,24,32</set>
+			<set xpath="/items/item[@name='backpackSmall']/effect_group/display_value[@name='dSlotCount']/@value">4,8,12,16,24,32</set>
+			<!-- backpackMedium totals: 132, 136, 140, 144, 152, 160 -->
+			<set xpath="/items/item[@name='backpackMedium']/effect_group/passive_effect[@name='BagSize']/@value">36,40,44,48,56,64</set>
+			<set xpath="/items/item[@name='backpackMedium']/effect_group/display_value[@name='dSlotCount']/@value">36,40,44,48,56,64</set>
+			<!-- backpackLarge totals: 164, 168, 172, 176, 184, 192 -->
+			<set xpath="/items/item[@name='backpackLarge']/effect_group/passive_effect[@name='BagSize']/@value">68,72,76,80,88,96</set>
+			<set xpath="/items/item[@name='backpackLarge']/effect_group/display_value[@name='dSlotCount']/@value">68,72,76,80,88,96</set>
+		</else>
+	</conditional>
+
+	<!-- Outfit free slots by tier. Vanilla is 1, 2, 3, 4, 5, 10. -->
+	<set xpath="/items/item[@name='armorLumberjackOutfit']/effect_group/passive_effect[@name='CarryCapacity']/@value">2,4,6,8,10,20</set>
+	<set xpath="/items/item[@name='armorLumberjackOutfit']/effect_group/display_value[@name='dCarryCapacity']/@value">2,4,6,8,10,20</set>
+	<set xpath="/items/item[@name='armorScavengerOutfit']/effect_group/passive_effect[@name='CarryCapacity']/@value">2,4,6,8,10,20</set>
+	<set xpath="/items/item[@name='armorScavengerOutfit']/effect_group/display_value[@name='dCarryCapacity']/@value">2,4,6,8,10,20</set>
+	<set xpath="/items/item[@name='armorNomadOutfit']/effect_group/passive_effect[@name='CarryCapacity']/@value">2,4,6,8,10,20</set>
+	<set xpath="/items/item[@name='armorNomadOutfit']/effect_group/display_value[@name='dCarryCapacity']/@value">2,4,6,8,10,20</set>
+
+	<!-- Shown numbers on Steroids and Chicken Nuggets. Vanilla is 96. -->
+	<set xpath="/items/item[@name='drugSteroids']/effect_group/display_value[@name='dCarryCapacity']/@value">192</set>
+	<set xpath="/items/item[@name='foodChickenNuggets']/effect_group/display_value[@name='dCarryCapacity']/@value">192</set>
+
+</AGF-Backpack192>

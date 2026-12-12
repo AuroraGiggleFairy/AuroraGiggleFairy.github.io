@@ -18,6 +18,7 @@ namespace ExpandedInteractionPrompts
         public const string IconLock = "ui_game_symbol_lock";
         public const string IconUnlock = "ui_game_symbol_unlock";
         public const string IconPlayer = "ui_game_symbol_player";
+        public const string IconBounds = "ui_game_symbol_frames";
         public const string IconSeats = "ui_game_symbol_seats";
         public const string IconCraft = "ui_game_symbol_hammer";
         public const string IconCookware = "ui_game_symbol_cookware";
@@ -25,6 +26,7 @@ namespace ExpandedInteractionPrompts
         public const string IconRepair = "ui_game_symbol_wrench";
         public const string IconGas = "ui_game_symbol_gas";
         public const string IconPower = "ui_game_symbol_electric_switch";
+        public const string IconPlug = "ui_game_symbol_electric_plugin";
         public const string IconMaxOutput = "ui_game_symbol_electric_max_power";
         public const string IconWatts = "ui_game_symbol_electric_power";
         public const string IconAmmo = "ui_game_symbol_pistol";
@@ -45,6 +47,9 @@ namespace ExpandedInteractionPrompts
         public const string ColorMuted = "9a9a9a";
         public const string ColorQueueUsed = "decea3";
         public const string ColorOn = "59f266";
+        // Wired view: Color.yellow when the block is receiving power, Color.grey when it is not.
+        public const string ColorPowerLive = "ffff00";
+        public const string ColorPowerDead = "808080";
         // Vanilla XUi selectedColor / beige for selected targeting buttons.
         public const string ColorTargetSelected = "decea3";
         // HUDPlus right-HUD vehicle bars.
@@ -59,6 +64,7 @@ namespace ExpandedInteractionPrompts
         public const int SlotL1 = 2;
         public const int SlotR1 = 3;
         public const int SlotL2 = 4;
+        public const int SlotPower = SlotL2;
         public const int SlotR2 = 5;
         // Cells 0-5 are drawn before the owner, so this empty vehicle cell sits on the pill above the owner.
         public const int SlotAboveOwner = SlotR2;
@@ -79,15 +85,7 @@ namespace ExpandedInteractionPrompts
 
         public static bool ShouldShowOwner()
         {
-            if (GameManager.IsDedicatedServer)
-                return true;
-
-            PersistentPlayerList list = GameManager.Instance?.GetPersistentPlayerList()
-                ?? GameManager.Instance?.persistentPlayers;
-            if (list?.Players == null)
-                return false;
-
-            return list.Players.Count > 1;
+            return true;
         }
 
         public static bool TryApplyDeniedLockPrompt(ref string result, WorldBase world, Vector3i blockPos)
@@ -252,12 +250,12 @@ namespace ExpandedInteractionPrompts
 
         public static string FormatOutput(int used, int total, int slot = SlotR0)
         {
-            return FormatIconRow(IconLoot, FormatBagCount(used, total), slot, blink: used > 0);
+            return FormatIconRow(IconLoot, PromptLine("xuiPromptOutput", FormatBagCount(used, total)), slot, blink: used > 0);
         }
 
         public static string FormatSlots(int used, int total, int slot = SlotL0, string icon = null)
         {
-            return FormatIconRow(string.IsNullOrEmpty(icon) ? IconLoot : icon, FormatBagCount(used, total), slot);
+            return FormatIconRow(string.IsNullOrEmpty(icon) ? IconLoot : icon, PromptLine("xuiPromptSlots", FormatBagCount(used, total)), slot);
         }
 
         // Power banks / generators: fill the item slots. Incomplete (including empty) is orange; full is grey.
@@ -366,19 +364,36 @@ namespace ExpandedInteractionPrompts
 
         public static string FormatSmelting(int used, int total, int slot = SlotL1)
         {
-            return FormatIconRow(IconSmelt, FormatQueueCount(used, total), slot, blink: used > 0);
+            return FormatIconRow(IconSmelt, PromptLine("xuiPromptSmelting", FormatQueueCount(used, total)), slot, blink: used > 0);
         }
 
         public static string FormatSeats(int seats, int slot = SlotR1)
         {
-            return FormatIconRow(IconSeats, seats.ToString(), slot);
+            return FormatIconRow(IconSeats, PromptLine("xuiPromptSeats", seats.ToString()), slot);
         }
 
         public static string FormatOwner(string ownerName)
         {
             if (!ShouldShowOwner() || string.IsNullOrEmpty(ownerName))
                 return null;
-            return FormatIconRow(IconPlayer, ownerName, SlotOwner);
+            return FormatIconRow(IconPlayer, PromptLine("xuiPromptOwner", ownerName), SlotOwner);
+        }
+
+        static string PromptLine(string key, string value)
+        {
+            string format = Localization.Get(key);
+            if (string.IsNullOrEmpty(format) || format == key)
+                return value;
+            return string.Format(format, value);
+        }
+
+        public static string FormatClaimBounds(bool showing, int slot = SlotL0)
+        {
+            return FormatIconRow(
+                IconBounds,
+                Localization.Get(showing ? "xuiBoundsOnAGF" : "xuiBoundsOffAGF"),
+                slot,
+                showing ? ColorOn : ColorMuted);
         }
 
         public static string FormatLock(bool locked, int slot = SlotLock)
@@ -481,6 +496,34 @@ namespace ExpandedInteractionPrompts
                 isOn ? Localization.Get("xuiOnAGF") : Localization.Get("xuiOffAGF"),
                 SlotL0,
                 isOn ? ColorOn : ColorLocked);
+        }
+
+        public static string TryFormatPowerDraw(WorldBase world, Vector3i blockPos)
+        {
+            if (world == null)
+                return null;
+
+            blockPos = LockableStationsClient.ResolveParentIfChild(world, blockPos);
+            BlockValue blockValue = world.GetBlock(blockPos);
+            if (!(blockValue.Block is BlockPowered poweredBlock))
+                return null;
+
+            int watts = poweredBlock.RequiredPower;
+            bool isPowered = false;
+            if (world.GetTileEntity(blockPos) is TileEntityPowered powered)
+            {
+                watts = powered.PowerUsed;
+                isPowered = powered.IsPowered;
+            }
+
+            if (watts < 0)
+                return null;
+
+            string text = watts + "W";
+            if (isPowered)
+                return FormatIconRow(IconPlug, Colorize(ColorPowerLive, text), SlotPower);
+
+            return FormatIconRow(IconPlug, text, SlotPower, ColorPowerDead);
         }
 
         public static string FormatDroneOrder(bool isFollow, int slot)
@@ -842,21 +885,60 @@ namespace ExpandedInteractionPrompts
             if (data == null)
                 data = GameManager.Instance?.persistentPlayers?.GetPlayerData(owner);
 
+            return DisplayName(data);
+        }
+
+        public static string ResolveLandClaimOwnerName(TEFeatureLandClaim claim)
+        {
+            if (claim == null)
+                return null;
+
+            Vector3i pos = claim.ToWorldPos();
+            PersistentPlayerList players = GameManager.Instance?.persistentPlayers
+                ?? GameManager.Instance?.GetPersistentPlayerList();
+            string name = DisplayName(players?.GetLandProtectionBlockOwner(pos));
+            if (!string.IsNullOrEmpty(name))
+                return name;
+
+            return ResolveOwnerName(claim.Parent?.Owner);
+        }
+
+        private static string DisplayName(PersistentPlayerData data)
+        {
             string name = data?.PlayerName?.DisplayName;
             if (string.IsNullOrEmpty(name))
                 return null;
             return name;
         }
 
+        public static string AppendDetailRow(string prompt, string row)
+        {
+            if (string.IsNullOrEmpty(row))
+                return prompt;
+            if (string.IsNullOrEmpty(prompt))
+                return prompt;
+
+            SplitPrompt(prompt, out string header, out string details);
+            if (string.IsNullOrEmpty(details))
+                return header + SplitToken + row;
+            return header + SplitToken + row + "\n" + details;
+        }
+
         public static string BuildPrompt(string header, List<string> lines)
         {
+            SplitPrompt(header, out string cleanHeader, out string existing);
             var sb = new StringBuilder();
-            sb.Append(header ?? string.Empty);
+            sb.Append(cleanHeader ?? string.Empty);
             sb.Append(SplitToken);
+            bool first = true;
+            if (!string.IsNullOrEmpty(existing))
+            {
+                sb.Append(existing);
+                first = false;
+            }
             if (lines == null)
                 return sb.ToString();
 
-            bool first = true;
             for (int i = 0; i < lines.Count; i++)
             {
                 if (string.IsNullOrEmpty(lines[i]))
@@ -981,20 +1063,35 @@ namespace ExpandedInteractionPrompts
     [HarmonyPatch(typeof(TEFeatureStorage), nameof(TEFeatureStorage.GetActivationText))]
     public static class Patch_TEFeatureStorage_GetActivationText
     {
+        private static Vector3i s_lookPos;
+        private static float s_lookAt;
+        private static string s_lookText;
+        private static bool s_lookValid;
+
         public static void Postfix(ref string __result, TEFeatureStorage __instance, string _activateHotkeyMarkup, string _focusedTileEntityName)
         {
             if (!PromptFeatureFlags.EnableSecureLootPrompt)
                 return;
             if (__instance == null)
                 return;
-            var items = StoragePromptAccess.Items(__instance);
-            if (items == null)
-                return;
-            if (PromptStateHelpers.IsDeniedStoragePrompt(__result))
-                return;
 
-            if (!StoragePromptAccess.IsPlayerStorage(__instance) && !StoragePromptAccess.IsTouched(__instance))
+            Vector3i lookPos = __instance.ToWorldPos();
+            if (s_lookValid && lookPos.Equals(s_lookPos) && Time.unscaledTime - s_lookAt < 0.25f)
+            {
+                __result = s_lookText;
                 return;
+            }
+
+            var items = StoragePromptAccess.Items(__instance);
+            if (items == null || PromptStateHelpers.IsDeniedStoragePrompt(__result)
+                || (!StoragePromptAccess.IsPlayerStorage(__instance) && !StoragePromptAccess.IsTouched(__instance)))
+            {
+                s_lookValid = true;
+                s_lookPos = lookPos;
+                s_lookAt = Time.unscaledTime;
+                s_lookText = __result;
+                return;
+            }
             int used = PromptStateHelpers.CountUsedSlots(items);
             var lines = new List<string>
             {
@@ -1015,6 +1112,10 @@ namespace ExpandedInteractionPrompts
             }
 
             __result = PromptStateHelpers.BuildPrompt(__result, lines);
+            s_lookValid = true;
+            s_lookPos = lookPos;
+            s_lookAt = Time.unscaledTime;
+            s_lookText = __result;
         }
     }
 
@@ -1300,9 +1401,32 @@ namespace ExpandedInteractionPrompts
             lines.Add(PromptStateHelpers.FormatDroneOrder(
                 __instance.OrderState == EntityDrone.Orders.Follow, PromptStateHelpers.SlotL1));
             lines.Add(PromptStateHelpers.FormatQuietMode(__instance.isQuietMode, PromptStateHelpers.SlotR1));
+            lines.Add(PromptStateHelpers.FormatLock(__instance.isLocked));
 
             string ownerLine = PromptStateHelpers.FormatOwner(
                 PromptStateHelpers.ResolveOwnerName(__instance.OwnerID ?? __instance.GetOwner()));
+            if (!string.IsNullOrEmpty(ownerLine))
+                lines.Add(ownerLine);
+
+            __result = PromptStateHelpers.BuildPrompt(__result, lines);
+        }
+    }
+
+    // Land claim text is returned before the storage feature, so the loot owner row never runs.
+    [HarmonyPatch(typeof(TEFeatureLandClaim), nameof(TEFeatureLandClaim.GetActivationText))]
+    public static class Patch_TEFeatureLandClaim_GetActivationText
+    {
+        public static void Postfix(TEFeatureLandClaim __instance, ref string __result)
+        {
+            if (__instance == null || string.IsNullOrEmpty(__result))
+                return;
+
+            var lines = new List<string>
+            {
+                PromptStateHelpers.FormatClaimBounds(__instance.ShowBounds)
+            };
+            string ownerLine = PromptStateHelpers.FormatOwner(
+                PromptStateHelpers.ResolveLandClaimOwnerName(__instance));
             if (!string.IsNullOrEmpty(ownerLine))
                 lines.Add(ownerLine);
 

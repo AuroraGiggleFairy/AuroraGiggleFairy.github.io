@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Reflection;
 
+// Cosmetic Lock Icon helpers: find the right lock icon and color for cosmetic armor items.
 public static class ArmorIconUIHarmonyPatches
 {
 	private const BindingFlags InstanceFlags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
@@ -39,11 +40,20 @@ public static class ArmorIconUIHarmonyPatches
 		{
 			return false;
 		}
-		if (bindingName == "itemtypeicon" || bindingName == "altitemtypeicon")
+		if (bindingName == "itemtypeicon" || bindingName == "altitemtypeicon" || bindingName == "hasitemtypeicon")
 		{
-			bool flag = IsCosmeticUnlocked(player, itemClassArmor);
-			icon = (flag ? itemClassArmor.AltItemTypeIcon : itemClassArmor.ItemTypeIcon);
-			return !string.IsNullOrEmpty(icon);
+			bool unlocked = IsCosmeticUnlocked(player, itemClassArmor);
+			if (bindingName == "hasitemtypeicon")
+			{
+				if (!unlocked)
+				{
+					return false;
+				}
+				icon = "False";
+				return true;
+			}
+			icon = (unlocked ? string.Empty : itemClassArmor.ItemTypeIcon);
+			return unlocked || !string.IsNullOrEmpty(icon);
 		}
 		return false;
 	}
@@ -165,6 +175,55 @@ public static class ArmorIconUIHarmonyPatches
 		return false;
 	}
 
+	private static PropertyInfo itemValueMetaProp;
+	private static FieldInfo itemValueMetaField;
+	private static bool itemValueMetaResolved;
+	private static readonly object MetaLock = new object();
+
+	private static int GetItemValueMeta(ItemValue itemValue)
+	{
+		if (itemValue == null)
+		{
+			return 0;
+		}
+
+		if (!itemValueMetaResolved)
+		{
+			lock (MetaLock)
+			{
+				if (!itemValueMetaResolved)
+				{
+					itemValueMetaProp = typeof(ItemValue).GetProperty("Meta", InstanceFlags);
+					if (itemValueMetaProp == null)
+					{
+						itemValueMetaField = typeof(ItemValue).GetField("Meta", InstanceFlags);
+					}
+					itemValueMetaResolved = true;
+				}
+			}
+		}
+
+		try
+		{
+			if (itemValueMetaProp != null)
+			{
+				object val = itemValueMetaProp.GetValue(itemValue, null);
+				return val is int ? (int)val : 0;
+			}
+			if (itemValueMetaField != null)
+			{
+				object val = itemValueMetaField.GetValue(itemValue);
+				return val is int ? (int)val : 0;
+			}
+		}
+		catch
+		{
+			return 0;
+		}
+
+		return 0;
+	}
+
 	private static bool HasMagnitudeMetadata(ItemValue itemValue)
 	{
 		if (itemValue == null)
@@ -187,7 +246,7 @@ public static class ArmorIconUIHarmonyPatches
 			return true;
 		}
 
-		return itemValue.Meta > 0;
+		return GetItemValueMeta(itemValue) > 0;
 	}
 
 	private static bool HasStarBasedIcon(ItemClass itemClass)

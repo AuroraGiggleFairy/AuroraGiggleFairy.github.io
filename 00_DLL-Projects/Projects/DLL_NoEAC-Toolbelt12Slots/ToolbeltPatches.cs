@@ -8,6 +8,7 @@ using System.Linq;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 
+// Toolbelt 12 Slots: adds slots and key bindings to the toolbelt, with paths for each game version.
 namespace Toolbelt12Slots
 {
 	public static class ToolbeltConstants
@@ -196,6 +197,13 @@ namespace Toolbelt12Slots
 			}
 
 			InstalledActions installed = InstalledBySet.GetOrCreateValue(actions);
+			if (!Patch_GameOptionsControls_Load.IsRunningLoadControls
+				&& ActionHasBindings(installed.Slot11)
+				&& ActionHasBindings(installed.Slot12))
+			{
+				return;
+			}
+
 			EnsureCycleActionsSortAfterSlots(actions);
 
 			PlayerActionData.ActionUserData slot1UserData = actions.InventorySlot1.UserData as PlayerActionData.ActionUserData;
@@ -264,7 +272,7 @@ namespace Toolbelt12Slots
 					installed.Slot11.AddDefaultBinding(Key.Minus);
 				}
 				AddInventoryActionIfMissing(actions.InventoryActions, installed.Slot11, actions.InventorySlot10);
-				AddRebindableActionIfMissing(actions, installed.Slot11);
+				AddRebindableActionIfMissing(actions, installed.Slot11, actions.InventorySlot10);
 				if (createdSlot11 || Patch_GameOptionsControls_Load.IsRunningLoadControls)
 				{
 					TryRestoreStoredSlotBinding(installed.Slot11, slot11: true);
@@ -294,7 +302,7 @@ namespace Toolbelt12Slots
 					installed.Slot12.AddDefaultBinding(Key.Equals);
 				}
 				AddInventoryActionIfMissing(actions.InventoryActions, installed.Slot12, installed.Slot11 ?? actions.InventorySlot10);
-				AddRebindableActionIfMissing(actions, installed.Slot12);
+				AddRebindableActionIfMissing(actions, installed.Slot12, installed.Slot11 ?? actions.InventorySlot10);
 				if (createdSlot12 || Patch_GameOptionsControls_Load.IsRunningLoadControls)
 				{
 					TryRestoreStoredSlotBinding(installed.Slot12, slot11: false);
@@ -343,6 +351,20 @@ namespace Toolbelt12Slots
 
 			MoveActionToCycleGroup(actions.InventorySlotLeft);
 			MoveActionToCycleGroup(actions.InventorySlotRight);
+			// 3.3+ added InventoryPagePrev/InventoryPageNext; looked up by name so older game versions still load.
+			MoveActionToCycleGroup(GetOptionalAction(actions, "InventoryPagePrev"));
+			MoveActionToCycleGroup(GetOptionalAction(actions, "InventoryPageNext"));
+		}
+
+		private static PlayerAction GetOptionalAction(PlayerActionsLocal actions, string fieldName)
+		{
+			if (actions == null)
+			{
+				return null;
+			}
+
+			FieldInfo field = AccessTools.Field(typeof(PlayerActionsLocal), fieldName);
+			return field?.GetValue(actions) as PlayerAction;
 		}
 
 		private static void MoveActionToCycleGroup(PlayerAction action)
@@ -477,7 +499,7 @@ namespace Toolbelt12Slots
 			inventoryActions.Add(action);
 		}
 
-		private static void AddRebindableActionIfMissing(PlayerActionsLocal actions, PlayerAction action)
+		private static void AddRebindableActionIfMissing(PlayerActionsLocal actions, PlayerAction action, PlayerAction insertAfter = null)
 		{
 			if (actions == null || action == null)
 			{
@@ -496,12 +518,27 @@ namespace Toolbelt12Slots
 				return;
 			}
 
-			if (rebindableActions.Contains(action))
+			if (!rebindableActions.Contains(action))
+			{
+				rebindableActions.Add(action);
+			}
+
+			// Slot 11 goes right after Slot 10, and Slot 12 right after Slot 11, ahead of the page actions.
+			// Move it only when it is not already directly after its anchor.
+			if (insertAfter == null)
 			{
 				return;
 			}
 
-			rebindableActions.Add(action);
+			int currentIndex = rebindableActions.IndexOf(action);
+			int anchorIndex = rebindableActions.IndexOf(insertAfter);
+			if (anchorIndex < 0 || currentIndex == anchorIndex + 1)
+			{
+				return;
+			}
+
+			rebindableActions.RemoveAt(currentIndex);
+			rebindableActions.Insert(rebindableActions.IndexOf(insertAfter) + 1, action);
 		}
 
 		internal static void RemoveFromRebindableList(PlayerActionsLocal actions, PlayerAction action)
@@ -900,6 +937,24 @@ namespace Toolbelt12Slots
 			File.WriteAllLines(SlotBindingStorePath, map.Select(kvp => kvp.Key + "=" + kvp.Value).ToArray());
 		}
 
+		private static bool ActionHasBindings(PlayerAction action)
+		{
+			if (action == null)
+			{
+				return false;
+			}
+
+			foreach (BindingSource binding in action.Bindings)
+			{
+				if (binding != null)
+				{
+					return true;
+				}
+			}
+
+			return false;
+		}
+
 	}
 
 	// 3.0-3.2 only. 3.3 removed these getters and sizes the belt from ToolbeltConfig.
@@ -924,6 +979,7 @@ namespace Toolbelt12Slots
 		}
 	}
 
+	// Changes the toolbelt slot offset on older game versions, so 12 slots fit.
 	[HarmonyPatch]
 	public class Patch_Inventory_SHIFT_KEY_SLOT_OFFSET
 	{
@@ -966,25 +1022,22 @@ namespace Toolbelt12Slots
 		}
 	}
 
-	// Ensure our dynamic actions always have bindings whenever the game checks slot presses.
-	// GameOptionsControls.Load() called at startup wipes our bindings, and the stale action
-	// objects remain in InventoryActions list but won't respond to input because InControl
-	// removed them from its internal active-action set. Checking on each frame's slot-press
-	// query catches this so the keys are usable immediately after the first press attempt fails.
+	// Makes sure the extra slot actions exist before the game checks slot key presses.
 	[HarmonyPatch(typeof(PlayerActionsLocal), "get_InventorySlotWasPressed")]
 	public class Patch_PlayerActionsLocal_get_InventorySlotWasPressed
 	{
-		[HarmonyPrefix]
 		public static void Prefix(PlayerActionsLocal __instance)
 		{
-			if (__instance != null)
+			if (__instance == null)
 			{
-				ToolbeltExtendedActions.EnsureInstalled(__instance);
+				return;
 			}
+
+			ToolbeltExtendedActions.EnsureInstalled(__instance);
 		}
 	}
-	// No patch on InventorySlotWasPressed: let vanilla evaluate slot keypresses.
 
+	// Adds the extra slot key actions after vanilla creates its actions.
 	[HarmonyPatch(typeof(PlayerActionsLocal), "CreateActions")]
 	public class Patch_PlayerActionsLocal_CreateActions
 	{
@@ -995,6 +1048,7 @@ namespace Toolbelt12Slots
 		}
 	}
 
+	// Adds the extra slot key actions when the player actions object is built.
 	[HarmonyPatch(typeof(PlayerActionsLocal), MethodType.Constructor)]
 	public class Patch_PlayerActionsLocal_Ctor
 	{
@@ -1005,6 +1059,7 @@ namespace Toolbelt12Slots
 		}
 	}
 
+	// Adds the extra slot keys to the controls options screen.
 	[HarmonyPatch(typeof(XUiC_OptionsControls), "createControlsEntries")]
 	public class Patch_XUiC_OptionsControls_createControlsEntries
 	{
@@ -1016,6 +1071,7 @@ namespace Toolbelt12Slots
 		}
 	}
 
+	// Adds the extra slot keys to the controller options screen.
 	[HarmonyPatch(typeof(XUiC_OptionsController), "createControlsEntries")]
 	public class Patch_XUiC_OptionsController_createControlsEntries
 	{
@@ -1027,6 +1083,7 @@ namespace Toolbelt12Slots
 	}
 
 
+	// Saves the extra slot key bindings with the game's controls.
 	[HarmonyPatch(typeof(GameOptionsControls), "Save")]
 	public class Patch_GameOptionsControls_Save
 	{
@@ -1046,6 +1103,7 @@ namespace Toolbelt12Slots
 		}
 	}
 
+	// Marks that controls are loading, so the extra slot bindings load right.
 	[HarmonyPatch(typeof(GameOptionsControls), "Load")]
 	public class Patch_GameOptionsControls_Load
 	{
@@ -1107,6 +1165,7 @@ namespace Toolbelt12Slots
 		}
 	}
 
+	// Saves an extra slot key right after the player binds it.
 	[HarmonyPatch(typeof(XUiC_OptionsControlsNewBinding), "onBindingReceived")]
 	public class Patch_XUiC_OptionsControlsNewBinding_onBindingReceived
 	{

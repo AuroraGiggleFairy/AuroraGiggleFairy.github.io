@@ -1,3 +1,4 @@
+// Checks if the Visual Entity Tracker mod is loaded.
 namespace VisualEntityTrackerAddon
 {
     public static class VisualEntityTrackerPresence

@@ -1,6 +1,6 @@
-# AGF-V3-SERVER-LargerStorageOption v1.2.2
+# AGF-V3-SERVER-LargerStorageOption v1.2.4
 ### 7DaysToDieMods Details
-Generated: 2026-10-12  05:52 PM
+Generated: 2026-12-12  02:13 PM
 
 Description is for **Import**, not Edit paste.
 
@@ -47,6 +47,12 @@ Server / client / both:
 Server Side Only
 ```
 
+Mod category (from the helper file, informational):
+
+```text
+SERVER
+```
+
 ---
 
 ## 4) Description
@@ -64,7 +70,7 @@ Adds larger writable storage with 15 shapes, 3x health, break-to-pickup.
 <h2><span style="color:#8DB580">Mod Scope</span></h2>
 
 <ul>
-<li><span style="color:#DDCDFA"><strong>7d2d Version:</strong></span> 3</li>
+<li><span style="color:#DDCDFA"><strong>7d2d Version:</strong></span> 3.5</li>
 <li><span style="color:#DDCDFA"><strong>Languages Supported:</strong></span> All 13 game-supported languages.</li>
 <li><span style="color:#DDCDFA"><strong>Mod Type:</strong></span> Server-Side (EAC-Friendly)
 <ul>
@@ -266,13 +272,13 @@ Upload these:
 Version:
 
 ```text
-1.2.2
+1.2.4
 ```
 
 Text field (plain text only — do not copy a code fence; that becomes a code block on the site).
 The site joins a single Enter into one line. Keep the blank line between entries:
 
-Corrected localization file.
+Updated for 7 Days to Die version 3.5.
 
 ---
 
@@ -299,7 +305,7 @@ Mod Type: Server-Side (EAC-Friendly): Server install works for all joining playe
 Version of Mod:
 
 ```text
-1.2.2
+1.2.4
 ```
 
 ---

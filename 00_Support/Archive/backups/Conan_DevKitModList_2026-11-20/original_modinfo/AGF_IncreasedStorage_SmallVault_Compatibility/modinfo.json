@@ -1,0 +1,24 @@
+{
+	"name": "AGF Compatibility_IncreasedStorage SmallVault ",
+	"description": "This is a patch for using \"AGF Small Vault\" that sets Small Vault capacity to match \"AGF Increased Base Storage Capacity\" values.\r\n\r\nIt changes:\r\n- Small Vault capacity to 600 (matching IncreasedBaseStorageCapacity for the vanilla Vault).\r\n\r\nRequires:\r\n- \"AGF Small Vault\"\r\n\r\nLoad order:\r\n- \"AGF Small Vault\"\r\n- \"AGF Compatibility_IncreasedStorage SmallVault \"\r\n\r\nOptional Note:\r\n- \"AGF Increased Base Storage Capacity\" is not required; this patch can be used with \"AGF Small Vault\" alone.\r\n\r\n(last edited 06/09/2026)",
+	"changeNote": "",
+	"author": "AuroraGiggleFairy",
+	"authorUrl": "",
+	"versionMajor": 1,
+	"versionMinor": 0,
+	"versionBuild": 1,
+	"bRequiresLoadOnStartup": false,
+	"steamPublishedFileId": "",
+	"steamTestLivePublishedFileId": "",
+	"steamWorkshopFileIds":
+	{
+		"mainClient": "3724768338",
+		"publicBetaClient": "3724768505"
+	},
+	"steamVisibility": 0,
+	"folderName": "AGF_IncreasedStorage_SmallVault_Compatibility",
+	"devkitRevisionNumber": 1001,
+	"devkitSnapshotId": 0,
+	"fileSize": 0,
+	"minimumVersion": "Enhanced"
+}

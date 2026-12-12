@@ -1,0 +1,40 @@
+﻿Backup created: 2026-11-20 13:15:05
+Source: C:\Program Files\Epic Games\CEUE5Devkit\UE4\Content\Mods
+
+DIR: AGF_BraggingRightsLevels  LastWrite=11/20/2026 13:13:12  Attr=Directory
+DIR: AGF_SmallVault  LastWrite=11/20/2026 13:13:36  Attr=Directory
+
+===== Recursive files =====
+D  \AGF_BraggingRightsLevels
+D  \AGF_SmallVault
+D  \AGF_BraggingRightsLevels\Content
+D  \AGF_BraggingRightsLevels\Local
+D  \AGF_BraggingRightsLevels\Shared
+F  \AGF_BraggingRightsLevels\modinfo.json  1098 bytes  11/19/2026 17:07:41
+F  \AGF_BraggingRightsLevels\Preview.png  26150 bytes  11/19/2026 17:07:57
+D  \AGF_BraggingRightsLevels\Content\Collections
+D  \AGF_BraggingRightsLevels\Content\Developers
+D  \AGF_BraggingRightsLevels\Content\Developers\rft30
+D  \AGF_BraggingRightsLevels\Content\Developers\rft30\Collections
+F  \AGF_BraggingRightsLevels\Local\AGF_AttributePointProgression.uasset  61247 bytes  11/19/2026 15:59:15
+F  \AGF_BraggingRightsLevels\Local\AGF_FeatsPerLevel.uasset  32069 bytes  11/19/2026 16:01:34
+F  \AGF_BraggingRightsLevels\Local\AGF_XPRange.uasset  88371 bytes  11/19/2026 16:01:44
+F  \AGF_BraggingRightsLevels\Local\BP_AGFMerge.uasset  36915 bytes  11/19/2026 16:06:08
+F  \AGF_BraggingRightsLevels\Local\CookInfo.ini  513 bytes  11/19/2026 16:08:30
+F  \AGF_BraggingRightsLevels\Local\MergeAttribute.uasset  2277 bytes  11/19/2026 15:59:09
+F  \AGF_BraggingRightsLevels\Local\MergeFeats.uasset  2224 bytes  11/19/2026 16:00:11
+F  \AGF_BraggingRightsLevels\Local\MergeXP.uasset  2234 bytes  11/19/2026 16:01:09
+F  \AGF_BraggingRightsLevels\Local\Preview.uasset  24755 bytes  11/19/2026 17:18:51
+D  \AGF_SmallVault\Content
+D  \AGF_SmallVault\Local
+D  \AGF_SmallVault\Shared
+F  \AGF_SmallVault\active.txt  0 bytes  11/20/2026 13:13:12
+F  \AGF_SmallVault\modinfo.json  759 bytes  11/19/2026 17:24:28
+F  \AGF_SmallVault\Preview.png  26150 bytes  05/11/2026 10:58:56
+D  \AGF_SmallVault\Content\Collections
+D  \AGF_SmallVault\Content\Developers
+D  \AGF_SmallVault\Content\Developers\rft30
+D  \AGF_SmallVault\Content\Developers\rft30\Collections
+F  \AGF_SmallVault\Local\BP_PL_Chest_Vault_small.uasset  148465 bytes  05/11/2026 08:18:13
+F  \AGF_SmallVault\Local\CookInfo.ini  153 bytes  11/19/2026 17:24:28
+F  \AGF_SmallVault\Local\ModControllerSmallVault.uasset  35996 bytes  05/11/2026 09:56:25

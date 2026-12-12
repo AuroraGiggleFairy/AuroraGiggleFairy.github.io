@@ -3,6 +3,7 @@ using System;
 using HarmonyLib;
 using UnityEngine;
 
+// Screamer Alert entry point: applies the patches and starts the alert controller.
 namespace ScreamerAlert
 {
 public class ModAPI : IModApi

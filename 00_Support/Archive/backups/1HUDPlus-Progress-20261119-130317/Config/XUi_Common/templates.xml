@@ -1,0 +1,23 @@
+<AGF-HUDPlus>
+
+	<!-- 1. BUTTON BORDER OPACITY. DEFAULT 1 FADES WITH THE SLIDER. 0 KEEPS THE LINE SOLID. -->
+	<setattribute xpath="/templates/simplebutton" name="borderopacitymod">1</setattribute>
+	<setattribute xpath="/templates/simplebutton/rect/sprite[@name='border']" name="globalopacitymod">${borderopacitymod}</setattribute>
+
+
+	<!-- 2. PAGING ICONS. THE BLACK RING IS THE PARENT. THE ICON FACE IS THE CHILD DRAWN ON TOP. HOVER SCALE GROWS BOTH. OTHER ICONS LEAVE IT OFF. -->
+	<setattribute xpath="/templates/iconbutton" name="showborder">false</setattribute>
+	<append xpath="/templates/iconbutton/sprite">
+		<sprite name="black" depth="1" pos="0,0" width="${width}" height="${height}" pivot="${pivot}" sprite="${sprite}" type="${type}" color="0,0,0,255" globalopacitymod="0" foregroundlayer="true" visible="${showborder}">
+			<sprite name="ring0" depth="1" pos="-1,0" width="${width}" height="${height}" pivot="${pivot}" sprite="${sprite}" type="${type}" color="0,0,0,255" globalopacitymod="0" foregroundlayer="true"/>
+			<sprite name="ring1" depth="1" pos="1,0" width="${width}" height="${height}" pivot="${pivot}" sprite="${sprite}" type="${type}" color="0,0,0,255" globalopacitymod="0" foregroundlayer="true"/>
+			<sprite name="ring2" depth="1" pos="0,1" width="${width}" height="${height}" pivot="${pivot}" sprite="${sprite}" type="${type}" color="0,0,0,255" globalopacitymod="0" foregroundlayer="true"/>
+			<sprite name="ring3" depth="1" pos="0,-1" width="${width}" height="${height}" pivot="${pivot}" sprite="${sprite}" type="${type}" color="0,0,0,255" globalopacitymod="0" foregroundlayer="true"/>
+			<sprite name="ring4" depth="1" pos="-1,1" width="${width}" height="${height}" pivot="${pivot}" sprite="${sprite}" type="${type}" color="0,0,0,255" globalopacitymod="0" foregroundlayer="true"/>
+			<sprite name="ring5" depth="1" pos="1,1" width="${width}" height="${height}" pivot="${pivot}" sprite="${sprite}" type="${type}" color="0,0,0,255" globalopacitymod="0" foregroundlayer="true"/>
+			<sprite name="ring6" depth="1" pos="-1,-1" width="${width}" height="${height}" pivot="${pivot}" sprite="${sprite}" type="${type}" color="0,0,0,255" globalopacitymod="0" foregroundlayer="true"/>
+			<sprite name="ring7" depth="1" pos="1,-1" width="${width}" height="${height}" pivot="${pivot}" sprite="${sprite}" type="${type}" color="0,0,0,255" globalopacitymod="0" foregroundlayer="true"/>
+			<sprite name="face" depth="10" pos="0,0" width="${width}" height="${height}" pivot="${pivot}" sprite="${sprite}" type="${type}" foregroundlayer="true" color="{% !btn_enabled ? color(${color_disabled}) : (defined('btn_selected') and btn_selected ? color(${color_selected}) : (btn_hovered ? color(${color_hovered}) : color(${color_default}) ) ) }"/>
+		</sprite>
+	</append>
+</AGF-HUDPlus>

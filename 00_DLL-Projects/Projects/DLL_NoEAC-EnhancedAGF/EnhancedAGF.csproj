@@ -36,6 +36,10 @@
       <HintPath>$(SevenDaysToDieDir)\7DaysToDie_Data\Managed\UnityEngine.CoreModule.dll</HintPath>
       <Private>False</Private>
     </Reference>
+    <Reference Include="UnityEngine.InputLegacyModule">
+      <HintPath>$(SevenDaysToDieDir)\7DaysToDie_Data\Managed\UnityEngine.InputLegacyModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
     <Reference Include="UnityEngine.PhysicsModule">
       <HintPath>$(SevenDaysToDieDir)\7DaysToDie_Data\Managed\UnityEngine.PhysicsModule.dll</HintPath>
       <Private>False</Private>
@@ -50,8 +54,8 @@
     </Reference>
   </ItemGroup>
   <PropertyGroup>
-    <ActiveBuildDir>$(MSBuildProjectDirectory)\..\..\..\02_ActiveBuild\AGF-V3-CLIENT-EnhancedAGF-v5.0.1</ActiveBuildDir>
-    <GameModDir>$(SevenDaysToDieDir)\Mods\AGF-V3-CLIENT-EnhancedAGF-v5.0.1</GameModDir>
+    <ActiveBuildDir>$(MSBuildProjectDirectory)\..\..\..\02_ActiveBuild\AGF-V3-CLIENT-EnhancedAGF-v5.1.1</ActiveBuildDir>
+    <GameModDir>$(SevenDaysToDieDir)\Mods\AGF-V3-CLIENT-EnhancedAGF-v5.1.1</GameModDir>
     <MainGameDir>C:\Program Files (x86)\Steam\steamapps\common\7 Days To Die</MainGameDir>
     <DoomTestHudDir>C:\Program Files (x86)\Steam\steamapps\common\7 Days to Die - Doom Test\Mods\zzz-FranticDansHUDbyAGF</DoomTestHudDir>
   </PropertyGroup>
@@ -59,8 +63,9 @@
     <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ActiveBuildDir)" SkipUnchangedFiles="false" Condition="Exists('$(ActiveBuildDir)')" />
     <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(GameModDir)" SkipUnchangedFiles="false" Condition="Exists('$(GameModDir)')" />
     <!-- Same game build as the main install. DLL only, so the HUD mod's other files stay put. -->
-    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(DoomTestHudDir)" SkipUnchangedFiles="false" Condition="'$(SevenDaysToDieDir)' == '$(MainGameDir)' and Exists('$(DoomTestHudDir)\EnhancedAGF.dll')" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(DoomTestHudDir)" SkipUnchangedFiles="false" Condition="'$(CopyDoomHud)' == 'true' and '$(SevenDaysToDieDir)' == '$(MainGameDir)' and Exists('$(DoomTestHudDir)\EnhancedAGF.dll')" />
     <Copy SourceFiles="$(ActiveBuildDir)\Config\Localization.csv" DestinationFolder="$(GameModDir)\Config" SkipUnchangedFiles="false" Condition="'$(SevenDaysToDieDir)' == '$(MainGameDir)' and Exists('$(ActiveBuildDir)\Config\Localization.csv')" />
     <Copy SourceFiles="$(ActiveBuildDir)\Config\XUi_InGame\windows.xml" DestinationFolder="$(GameModDir)\Config\XUi_InGame" SkipUnchangedFiles="false" Condition="'$(SevenDaysToDieDir)' == '$(MainGameDir)' and Exists('$(ActiveBuildDir)\Config\XUi_InGame\windows.xml')" />
+    <Copy SourceFiles="$(ActiveBuildDir)\Config\XUi_Menu\windows.xml" DestinationFolder="$(GameModDir)\Config\XUi_Menu" SkipUnchangedFiles="false" Condition="'$(SevenDaysToDieDir)' == '$(MainGameDir)' and Exists('$(ActiveBuildDir)\Config\XUi_Menu\windows.xml')" />
   </Target>
 </Project>

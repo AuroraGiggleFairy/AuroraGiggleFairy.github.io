@@ -1,0 +1,21 @@
+<AGFVanillaPlus-SmeltingPlus>
+
+
+
+	<!-- 1. CRAFTING SKILL CRAFTINGWORKSTATIONS. ADD TAGS RESOURCESCRAPIRONADVSMELT,RESOURCESCRAPB. -->
+	<append xpath="/progression/crafting_skills/crafting_skill[@name='craftingWorkstations']/effect_group/passive_effect[@tags='toolForgeCrucible']/@tags">,resourceScrapIronAdvSmelt,resourceScrapBrassAdvSmelt,resourceScrapLeadAdvSmelt</append>
+
+
+
+	<!-- 2. IF GAME 1.2.0 OR NEWER AND GAME OLDER THAN 1.2.5, AND OTHER CASES. ADD CRAFTING SKILL CRAFTINGWORKSTATIONS ITEM RESOURCESCRAPIRONADVSMELT,RESOURCESCRAPB. -->
+	<conditional>
+		<if cond="game_version() &gt;= version(1,2,0) and game_version() &lt; version(1,2,5)">
+			<!--Adding the advanced smelting metals to progression-->
+			<append xpath="/progression/crafting_skills/crafting_skill[@name='craftingWorkstations']/display_entry[@icon='toolForgeCrucible']/unlock_entry/@item">,resourceScrapIronAdvSmelt,resourceScrapBrassAdvSmelt,resourceScrapLeadAdvSmelt</append>
+		</if>
+		<if cond="game_version() &gt;= version(1,2,5)">
+			<append xpath="/progression/crafting_skills/crafting_skill[@name='craftingWorkstations']/display_entry[5]/unlock_entry[2]/@item">,resourceScrapIronAdvSmelt,resourceScrapBrassAdvSmelt,resourceScrapLeadAdvSmelt</append>
+		</if>
+	</conditional>
+
+</AGFVanillaPlus-SmeltingPlus>

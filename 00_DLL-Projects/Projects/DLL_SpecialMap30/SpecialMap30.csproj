@@ -15,8 +15,6 @@
     <HarmonyDll Condition="Exists('$(SevenDaysToDieDir)\Mods\0_TFP_Harmony\0Harmony.dll')">$(SevenDaysToDieDir)\Mods\0_TFP_Harmony\0Harmony.dll</HarmonyDll>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Remove="_decomp_doomlevels\**" />
-    <None Include="_decomp_doomlevels\**" />
     <None Include="Config\**" />
   </ItemGroup>
   <ItemGroup>

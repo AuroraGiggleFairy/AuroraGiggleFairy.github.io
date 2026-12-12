@@ -1,0 +1,15 @@
+c:\GitHub\7D2D-Mods\00_Support\WorkspaceData\Scratch\SignDataLookup\FindString\obj\Debug\net8.0\FindString.GeneratedMSBuildEditorConfig.editorconfig
+c:\GitHub\7D2D-Mods\00_Support\WorkspaceData\Scratch\SignDataLookup\FindString\obj\Debug\net8.0\FindString.AssemblyInfoInputs.cache
+c:\GitHub\7D2D-Mods\00_Support\WorkspaceData\Scratch\SignDataLookup\FindString\obj\Debug\net8.0\FindString.AssemblyInfo.cs
+c:\GitHub\7D2D-Mods\00_Support\WorkspaceData\Scratch\SignDataLookup\FindString\obj\Debug\net8.0\FindString.csproj.CoreCompileInputs.cache
+c:\GitHub\7D2D-Mods\00_Support\WorkspaceData\Scratch\SignDataLookup\FindString\obj\Debug\net8.0\FindString.sourcelink.json
+c:\GitHub\7D2D-Mods\00_Support\WorkspaceData\Scratch\SignDataLookup\FindString\bin\Debug\net8.0\FindString.exe
+c:\GitHub\7D2D-Mods\00_Support\WorkspaceData\Scratch\SignDataLookup\FindString\bin\Debug\net8.0\FindString.deps.json
+c:\GitHub\7D2D-Mods\00_Support\WorkspaceData\Scratch\SignDataLookup\FindString\bin\Debug\net8.0\FindString.runtimeconfig.json
+c:\GitHub\7D2D-Mods\00_Support\WorkspaceData\Scratch\SignDataLookup\FindString\bin\Debug\net8.0\FindString.dll
+c:\GitHub\7D2D-Mods\00_Support\WorkspaceData\Scratch\SignDataLookup\FindString\bin\Debug\net8.0\FindString.pdb
+c:\GitHub\7D2D-Mods\00_Support\WorkspaceData\Scratch\SignDataLookup\FindString\obj\Debug\net8.0\FindString.dll
+c:\GitHub\7D2D-Mods\00_Support\WorkspaceData\Scratch\SignDataLookup\FindString\obj\Debug\net8.0\refint\FindString.dll
+c:\GitHub\7D2D-Mods\00_Support\WorkspaceData\Scratch\SignDataLookup\FindString\obj\Debug\net8.0\FindString.pdb
+c:\GitHub\7D2D-Mods\00_Support\WorkspaceData\Scratch\SignDataLookup\FindString\obj\Debug\net8.0\FindString.genruntimeconfig.cache
+c:\GitHub\7D2D-Mods\00_Support\WorkspaceData\Scratch\SignDataLookup\FindString\obj\Debug\net8.0\ref\FindString.dll

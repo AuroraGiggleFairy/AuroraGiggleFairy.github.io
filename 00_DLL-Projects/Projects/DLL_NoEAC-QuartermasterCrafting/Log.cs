@@ -1,5 +1,6 @@
 using System;
 
+// Small logging helper for Quartermaster Crafting, so log lines share one prefix.
 namespace QuartermasterCrafting
 {
 	internal static class Log

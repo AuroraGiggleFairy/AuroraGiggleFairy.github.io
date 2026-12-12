@@ -1,0 +1,18 @@
+<AGF-Backpack120>
+
+
+
+	<!-- 1. EFFECTS THAT REMOVE THE SLOWDOWN. VANILLA IS 96. -->
+	<set xpath="/buffs/buff[@name='god']/effect_group/passive_effect[@name='CarryCapacity']/@value">120</set>
+
+	<set xpath="/buffs/buff[@name='buffChickenNuggets']/effect_group/passive_effect[@name='CarryCapacity']/@value">120</set>
+
+	<set xpath="/buffs/buff[@name='buffDrugSteroids']/effect_group/passive_effect[@name='CarryCapacity']/@value">120</set>
+
+
+
+	<!-- 2. SLOWDOWN PER SLOT OVER THE LIMIT. VANILLA IS 0.011 (0.011 X 64 SLOTS = 70% SLOWER WHEN FULL). -->
+	<!-- Slots over the limit are 120 - 40 = 80 (vanilla 96 - 32 = 64), so 0.00875 per slot keeps full at 70%. -->
+	<set xpath="/buffs/buff[@name='buffEncumberedInv']/effect_group/triggered_effect[@operation='multiply']/@value">0.00875</set>
+
+</AGF-Backpack120>

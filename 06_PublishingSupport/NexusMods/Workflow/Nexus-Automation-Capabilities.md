@@ -33,7 +33,7 @@ Primary evidence:
 - Yes.
 - Wired: `SCRIPT-AuditNexusMods.py` / `RUN-Nexus-Status.bat` writes `Nexus-Status.md` + `.json`
 - Discovery: GraphQL author/name list first, then v1 `search=` fallback (old `name=` returns HTTP 422)
-- Matching uses PublishHelp `{ModName}.md` titles (`AGF - V3 - Category - Name`)
+- Matching uses PublishHelp `{ModName}.md` titles. Current name style: `AGF - Mod Name - V[version]`, where version is TESTED_GAME_VERSION, copied as-is from ModInfo DisplayName (e.g. `AGF - Shovels Plus - V3.5`). The Nexus file name and BBCode banner heading in the packets still use the old style `AGF - V3 - SCOPE - ModName` (e.g. `AGF - V3 - BOTH - ShovelsPlus`).
 - Also: `--mode check-live` / `discover-groups`
 
 ## Day-to-day workflow (minimal Nexus site work)

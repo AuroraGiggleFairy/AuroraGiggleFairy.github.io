@@ -11,8 +11,8 @@
   </PropertyGroup>
   <PropertyGroup>
     <DraftModDir>$(MSBuildProjectDirectory)\..\..\..\01_Draft\AGF-VPS-LootTimerHolds-v0.0.1</DraftModDir>
-    <ActiveBuildDir>$(MSBuildProjectDirectory)\..\..\..\02_ActiveBuild\AGF-VPS-LootTimerHolds-v0.0.1</ActiveBuildDir>
-    <GameModDir>$(SevenDaysToDieDir)\Mods\AGF-VPS-LootTimerHolds-v0.0.1</GameModDir>
+    <ActiveBuildDir>$(MSBuildProjectDirectory)\..\..\..\02_ActiveBuild\AGF-V3-SERVER-LootTimerHolds-v1.0.1</ActiveBuildDir>
+    <GameModDir>$(SevenDaysToDieDir)\Mods\AGF-V3-SERVER-LootTimerHolds-v1.0.1</GameModDir>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)' == 'Release'">
     <Optimize>true</Optimize>

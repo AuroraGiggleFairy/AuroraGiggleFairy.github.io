@@ -1,0 +1,5 @@
+Name,Count,IDs,GUICategories,EquipLocations,ArmorTypes,WikiInventoryID,WikiKnowledgeID,RecommendedKeepIDs,RecommendedDropIDs,Status
+Camel Saddle Heavy,2,"2718,2723",Armor,14,1000,,,,,LikelyParallelInventoryIDs
+Camel Saddle Light,2,"2716,2721",Armor,14,10,,,,,LikelyParallelInventoryIDs
+Camel Saddle Medium,2,"2717,2722",Armor,14,75,,,,,LikelyParallelInventoryIDs
+Gurnakhi Saddle,2,"1074,864",Saddle,,,,,,,LikelyParallelInventoryIDs

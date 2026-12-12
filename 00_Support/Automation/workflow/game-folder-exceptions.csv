@@ -1,0 +1,19 @@
+Match,Kind,WhenInstalled,Note
+AGF-BackpackPlus-,prefix,remove,Backpacks stay out of the Steam Mods folder
+AGF-4Modders-,prefix,remove,4Modders stay out of the game root
+AGF-HUDPluszOther-,prefix,remove,HUDPluszOther stays out of the game root
+pre33,place,remove,Pre-3.3 pack mods stay out of the Steam Mods folder
+AGF-Requested-,prefix,refresh,Requested mods are not added. Refresh only when that mod is already installed
+zzzAGF-Requested-,prefix,refresh,Requested mods are not added. Refresh only when that mod is already installed
+AGF-SmallerInteractionPrompt,modinfo,refresh,Requested
+AGF-TinyBuffsPopUp,modinfo,refresh,Requested
+AGF-LootStaysOnEmpty,modinfo,refresh,Requested
+COMPAT,scope,refresh,Compatibility mods are not added. Refresh only when that mod is already installed
+AGF-COMPAT-,modinfo-prefix,refresh,A compatibility ModInfo name is not added. Refresh only when that mod is already installed
+1,below-version,refresh,Versions under 1 are not added. Refresh only when that mod is already installed
+.Optionals-Client,folder,remove,Unpacked optional folder is removed from the Steam Mods folder. The mods themselves still copy
+.Optionals-Pre3.3,folder,remove,Unpacked optional folder is removed from the Steam Mods folder
+.Optionals-Requested,folder,remove,Unpacked optional folder is removed from the Steam Mods folder
+.Optionals-Compat,folder,remove,Unpacked optional folder is removed from the Steam Mods folder
+.Optionals-Admin,folder,remove,Unpacked optional folder is removed from the Steam Mods folder
+AGF-2HUDPlusColor-,modinfo-prefix,refresh,HUDPlus menu colors ship inside HUDPlus/.OptionalColors. Not added. Refresh only when already installed

@@ -1,6 +1,6 @@
-# AGF-V3-CLIENT-AudioOptionsPlus v2.1.1
+# AGF-V3-CLIENT-AudioOptionsPlus v2.1.2
 ### 7DaysToDieMods Details
-Generated: 2026-10-12  05:52 PM
+Generated: 2026-12-12  02:13 PM
 
 Description is for **Import**, not Edit paste.
 
@@ -47,6 +47,12 @@ Server / client / both:
 Client Side Only
 ```
 
+Mod category (from the helper file, informational):
+
+```text
+CLIENT
+```
+
 ---
 
 ## 4) Description
@@ -64,7 +70,7 @@ Adds audio tabs for custom volume controls and animal pain sounds.
 <h2><span style="color:#8DB580">Mod Scope</span></h2>
 
 <ul>
-<li><span style="color:#DDCDFA"><strong>7d2d Version:</strong></span> 3</li>
+<li><span style="color:#DDCDFA"><strong>7d2d Version:</strong></span> 3.5</li>
 <li><span style="color:#DDCDFA"><strong>Languages Supported:</strong></span> All 13 game-supported languages.</li>
 <li><span style="color:#DDCDFA"><strong>Mod Type:</strong></span> Client-Side (EAC Off)
 <ul>
@@ -73,7 +79,7 @@ Adds audio tabs for custom volume controls and animal pain sounds.
 <li>Also works in singleplayer.</li>
 </ul></li>
 <li><span style="color:#DDCDFA"><strong>Safe to install on existing game:</strong></span> Yes (Safe)</li>
-<li><span style="color:#DDCDFA"><strong>Safe to remove from existing game:</strong></span> Unknown</li>
+<li><span style="color:#DDCDFA"><strong>Safe to remove from existing game:</strong></span> Yes (Safe)</li>
 <li><span style="color:#DDCDFA"><strong>Dependencies:</strong></span>
 <ul>
 <li><span style="color:#DDCDFA"><strong>MOD 1:</strong></span> 0_TFP_Harmony (built-in game mod)
@@ -255,13 +261,13 @@ Upload these:
 Version:
 
 ```text
-2.1.1
+2.1.2
 ```
 
 Text field (plain text only — do not copy a code fence; that becomes a code block on the site).
 The site joins a single Enter into one line. Keep the blank line between entries:
 
-Mod name overhaul.
+Updated for 7 Days to Die version 3.5.
 
 ---
 
@@ -288,7 +294,7 @@ Mod Type: Client-Side (EAC Off): EAC off is required, each player installs it on
 Version of Mod:
 
 ```text
-2.1.1
+2.1.2
 ```
 
 ---

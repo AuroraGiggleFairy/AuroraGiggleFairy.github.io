@@ -18,9 +18,9 @@ import urllib.request
 import zipfile
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass, field
-from typing import Dict, List, Optional, Set, Tuple
+from typing import Callable, Dict, List, Optional, Set, Tuple
 import xml.etree.ElementTree as ET
-from xml.sax.saxutils import escape
+from xml.sax.saxutils import escape, unescape
 
 # =============================================================
 # CONFIG
@@ -122,12 +122,58 @@ GAME_OPTIONALS_PRE33_DIR = ".Optionals-Pre3.3"
 GAME_OPTIONALS_REQUESTED_DIR = ".Optionals-Requested"
 GAME_OPTIONALS_COMPAT_DIR = ".Optionals-Compat"
 GAME_OPTIONALS_ADMIN_DIR = ".Optionals-Admin"
+GAME_FOLDER_EXCEPTIONS_CSV = os.path.join(WORKFLOW_DIR, "game-folder-exceptions.csv")
 GIGGLEPACK_OPTIONAL_PLACES = frozenset({"client", "pre33", "requested", "compat", "admin"})
 GIGGLEPACK_REQUESTED_MODINFO_NAMES = frozenset({
     "AGF-SmallerInteractionPrompt",
     "AGF-TinyBuffsPopUp",
     "AGF-LootStaysOnEmpty",
 })
+# Aurora (Dec 12, 2026): Backpack 120 and Backpack 192 ship in .Optionals-Requested of every Giggle Pack variant.
+# Backpack Min 60 and No Scroll Backpack stay in the root. Pack-only: this list does NOT change gigglepack_place,
+# gigglepack_keeps_game_root, or the Steam Mods folder copy rules.
+GIGGLEPACK_VARIANT_OPTIONAL_REQUESTED_MODINFO_NAMES = frozenset({
+    "AGF-2Backpack120",
+    "AGF-2Backpack192",
+})
+GIGGLEPACK_LAWN_TRACTOR_MODINFO_PREFIX = "AGF-LawnTractor"
+# Giggle Pack ships as three ready-to-unzip variants. All three share ONE Giggle Pack version and ONE changelog.
+# Each row: (variant key, pack zip base name, table download label, table "Who Installs" lines, table "EAC" lines).
+# The label, who, and EAC text can be edited in TEMPLATE-CategoryDescriptions.md (Label:/Who:/EAC:); these are the fallbacks.
+GIGGLEPACK_VARIANT_SERVER_EAC_FRIENDLY = "server-eac-friendly"
+GIGGLEPACK_VARIANT_SERVER_EAC_OFF = "server-eac-off"
+GIGGLEPACK_VARIANT_SERVER_CLIENT_EAC_OFF = "server-client-eac-off"
+GIGGLEPACK_VARIANTS = (
+    (
+        GIGGLEPACK_VARIANT_SERVER_EAC_FRIENDLY,
+        "00_GigglePack_ServerEACFriendly",
+        "Giggle Pack: Server Side (Basic)",
+        ("Joining players install nothing",),
+        ("Allows EAC On (Singleplayer, P2P, & Dedicated)",),
+    ),
+    (
+        GIGGLEPACK_VARIANT_SERVER_EAC_OFF,
+        "00_GigglePack_ServerEACOff",
+        "Giggle Pack: Server Side (Expanded)",
+        ("Joining players install nothing",),
+        ("Dedicated: Allows EAC On", "P2P & Singleplayer: EAC must be Off"),
+    ),
+    (
+        GIGGLEPACK_VARIANT_SERVER_CLIENT_EAC_OFF,
+        "00_GigglePack_All",
+        "Giggle Pack: All Mods",
+        ("Everyone installs the mods",),
+        ("EAC must be Off",),
+    ),
+)
+GIGGLEPACK_PACK_NAMES = tuple(row[1] for row in GIGGLEPACK_VARIANTS)
+GIGGLEPACK_PACK_NAME_BY_VARIANT = {row[0]: row[1] for row in GIGGLEPACK_VARIANTS}
+GIGGLEPACK_VARIANT_OPTIONAL_DIRS = (
+    GAME_OPTIONALS_PRE33_DIR,
+    GAME_OPTIONALS_REQUESTED_DIR,
+    GAME_OPTIONALS_COMPAT_DIR,
+    GAME_OPTIONALS_ADMIN_DIR,
+)
 RELEASE_META_DIR_NAME = ".release"
 GIGGLEPACK_RELEASE_DATA_DIR = "GigglePack"
 GIGGLEPACK_RELEASE_ROOT_DIR = os.path.join(VS_CODE_ROOT, "05_ReleaseData", GIGGLEPACK_RELEASE_DATA_DIR)
@@ -144,6 +190,8 @@ GIGGLEPACK_CANONICAL_ZIP = "00_GigglePack_All.zip"
 GIGGLEPACK_VERSIONED_ZIP_PREFIX = "AGF-GigglePack-v"
 LEGACY_FINAL_GIGGLEPACK_ZIP = "AGF-7d2d-v2.6-GigglePack-Final.zip"
 LEGACY_FINAL_CATEGORY_KEY = "AGF 7d2d v2.6 GigglePack FINAL"
+LEGACY_V14_GIGGLEPACK_ZIP = "AGF-7d2d-v1.4-GigglePack-Final.zip"
+LEGACY_V14_CATEGORY_KEY = "AGF 7d2d v1.4 GigglePack FINAL"
 MAIN_README_SCOPES = ("SERVER", "CLIENT", "BOTH", "COMPAT", "ADMIN")
 MAIN_README_SECTIONS = (
     ("SERVER", ("SERVER",)),
@@ -159,6 +207,11 @@ SECTION_DOWNLOAD_PACKS = (
 )
 GIGGLEPACK_BASELINE_VERSION = "0.1.0"
 GIGGLEPACK_MAJOR_BUMP_MARKER = "gigglepack-major-bump.txt"
+# Optional file in 05_ReleaseData\GigglePack. Each non-empty line becomes a free-form changelog bullet for the next
+# finalized release (instead of the automatic New/Updated/Renamed/Removed lists). Deleted after a real finalize.
+GIGGLEPACK_CUSTOM_NOTES_FILE = "gigglepack-custom-notes.txt"
+# The main README shows only this many Giggle Pack releases. The history file keeps every release.
+GIGGLEPACK_README_CHANGELOG_LIMIT = 1
 DISCORD_WEBHOOK_ENV_VAR = "AGF_DISCORD_WEBHOOK_URL"
 GIGGLEPACK_V100_FOCUS_MODS = (
     "AGF-NoEAC-ExpandedInteractionPrompts",
@@ -170,67 +223,32 @@ ZIP_STORED_MOD_BASES = {
 }
 README_COMPAT_FIELDS = (
     "TESTED_GAME_VERSION",
-    "EAC_FRIENDLY",
-    "SERVER_SIDE_PLAYER",
-    "SERVER_SIDE_DEDICATED",
-    "CLIENT_SIDE",
     "MOD_TYPE_ID",
     "SAFE_TO_INSTALL",
     "SAFE_TO_REMOVE",
-    "UNIQUE",
     "QUOTE_FILE",
 )
 
 COMPAT_CSV_FIELD_ORDER = [
     "MOD_NAME",
     "MOD_TYPE_ID",
+    "SCOPE_OVERRIDE",
     "TESTED_GAME_VERSION",
+    "BETA",
     "SAFE_TO_INSTALL",
     "SAFE_TO_REMOVE",
-    "UNIQUE",
     "QUOTE_FILE",
-    "EAC_FRIENDLY",
-    "SERVER_SIDE_PLAYER",
-    "SERVER_SIDE_DEDICATED",
-    "CLIENT_SIDE",
     "DEPENDENCIES",
     "PREVIOUS_MOD_NAME",
     "FOLDER_BASE",
 ]
-CSV_BLANK_FIELDS = frozenset({"PREVIOUS_MOD_NAME", "FOLDER_BASE"})
+CSV_BLANK_FIELDS = frozenset({"PREVIOUS_MOD_NAME", "FOLDER_BASE", "BETA", "SCOPE_OVERRIDE"})
 
 DEFAULT_MOD_TYPE_LINE_BY_ID = {
     "1": "Server-side (EAC-friendly): Server install works for all joining players; EAC on or off. (Also works in singleplayer.)",
     "2": "Server-Side (EAC Varies): Server install works for all joining players; dedicated EAC on or off; otherwise EAC off required.",
     "3": "Server/Client-side (Required): EAC off required; host and joining players must install it. (Also works in singleplayer.)",
     "4": "Client-side (Only): EAC off required; server install has no effect; install on each player PC. (Also works in singleplayer.)",
-}
-
-MOD_TYPE_COMPAT_BY_ID = {
-    "1": {
-        "EAC_FRIENDLY": "Yes",
-        "SERVER_SIDE_PLAYER": "Yes",
-        "SERVER_SIDE_DEDICATED": "Yes",
-        "CLIENT_SIDE": "None",
-    },
-    "2": {
-        "EAC_FRIENDLY": "Dedicated",
-        "SERVER_SIDE_PLAYER": "Yes",
-        "SERVER_SIDE_DEDICATED": "Yes",
-        "CLIENT_SIDE": "None",
-    },
-    "3": {
-        "EAC_FRIENDLY": "No",
-        "SERVER_SIDE_PLAYER": "No",
-        "SERVER_SIDE_DEDICATED": "No",
-        "CLIENT_SIDE": "Required",
-    },
-    "4": {
-        "EAC_FRIENDLY": "No",
-        "SERVER_SIDE_PLAYER": "N/A",
-        "SERVER_SIDE_DEDICATED": "N/A",
-        "CLIENT_SIDE": "Only",
-    },
 }
 
 FAIL_FAST_ENABLED = True
@@ -989,6 +1007,7 @@ class RunStats:
     mod_zips_created: int = 0
     pack_zips_created: int = 0
     promoted_to_publish_ready: int = 0
+    skipped_tbd_mods: int = 0
     warnings: int = 0
     errors: int = 0
 
@@ -1000,6 +1019,7 @@ class Logger:
         self.stats = RunStats()
         self._messages: List[str] = []
         self._action_needed: List[str] = []
+        self._skipped: List[str] = []
         self._lock = threading.Lock()
 
     def _emit(self, level: str, message: str) -> None:
@@ -1030,6 +1050,20 @@ class Logger:
     def get_action_needed_lines(self) -> List[str]:
         with self._lock:
             return list(self._action_needed)
+
+    def record_tbd_skip(self, mod_name: str, reason: str) -> None:
+        # Record a TBD skip for the run summary and manifest. This is not an error.
+        line = f"Skipped (TBD category/mod type): {mod_name} - {reason}"
+        with self._lock:
+            if line in self._skipped:
+                return
+            self._skipped.append(line)
+            self.stats.skipped_tbd_mods += 1
+        self._emit("INFO", line)
+
+    def get_skipped_lines(self) -> List[str]:
+        with self._lock:
+            return list(self._skipped)
 
     def _extract_mod_changes(self) -> List[Tuple[str, str]]:
         """Build a deduplicated list of mod changes detected in this run's log messages."""
@@ -1098,6 +1132,13 @@ class Logger:
             lines.append("=== SUMMARY ===")
             for key, value in self.stats.__dict__.items():
                 lines.append(f"{key}: {value}")
+            lines.append("")
+            lines.append("=== SKIPPED (TBD category/mod type) ===")
+            skipped_lines = self.get_skipped_lines()
+            if skipped_lines:
+                lines.extend(skipped_lines)
+            else:
+                lines.append("none")
             lines.append("")
             lines.append("=== MOD CHANGES ===")
             lines.extend(self.get_mod_change_summary_lines())
@@ -1182,6 +1223,21 @@ def transaction_snapshot_dir(path: str) -> str:
     return backup_path
 
 
+def transaction_snapshot_file(path: str) -> None:
+    """Record a single file's pre-run state once per transaction so rollback restores it."""
+    txn = CURRENT_TRANSACTION
+    if not txn or not txn.enabled or txn.rolling_back:
+        return
+    if any(a.get("kind") == "restore_file" and a.get("path") == path for a in txn.actions):
+        return
+    backup = ""
+    if os.path.isfile(path):
+        snap_id = len(txn.actions) + 1
+        backup = os.path.join(txn.rollback_root, f"file-snapshot-{snap_id}-{os.path.basename(path)}")
+        shutil.copy2(path, backup)
+    txn.actions.append({"kind": "restore_file", "path": path, "backup": backup})
+
+
 def rollback_transaction(log: Logger) -> None:
     if not CURRENT_TRANSACTION or not CURRENT_TRANSACTION.enabled:
         return
@@ -1222,6 +1278,14 @@ def rollback_transaction(log: Logger) -> None:
                 if path and backup and os.path.exists(backup):
                     os.makedirs(os.path.dirname(path), exist_ok=True)
                     shutil.copytree(backup, path)
+            elif kind == "restore_file":
+                path = action.get("path", "")
+                backup = action.get("backup", "")
+                if path and backup and os.path.isfile(backup):
+                    os.makedirs(os.path.dirname(path), exist_ok=True)
+                    shutil.copy2(backup, path)
+                elif path and not backup and os.path.isfile(path):
+                    os.remove(path)
             elif kind == "restore_quarantined":
                 path = action.get("path", "")
                 quarantine = action.get("quarantine", "")
@@ -1416,8 +1480,347 @@ def gigglepack_place(folder_name: str) -> str:
     return ""
 
 
-def gigglepack_keeps_game_root(folder_name: str) -> bool:
-    """Server, client, both, and admin are copied into the Steam Mods folder. Compatibility, backpacks, and requested mods are not added."""
+def is_gigglepack_lawn_tractor_mod(folder_name: str) -> bool:
+    """Lawn Tractor mods and their patch guard need OCB Lawn Tractor, so the all-mods Giggle Pack keeps them in .Optionals-Compat."""
+    if get_base_mod_name(folder_name) == LAWN_GUARD_NAME:
+        return True
+    return gigglepack_modinfo_name(folder_name).startswith(GIGGLEPACK_LAWN_TRACTOR_MODINFO_PREFIX)
+
+
+_gigglepack_mod_type_cache: Optional[Dict[str, str]] = None
+
+
+def gigglepack_mod_type_ids() -> Dict[str, str]:
+    """MOD_NAME -> MOD_TYPE_ID from the compatibility CSV (read once)."""
+    global _gigglepack_mod_type_cache
+    if _gigglepack_mod_type_cache is None:
+        type_ids: Dict[str, str] = {}
+        try:
+            _fields, rows = load_compat_csv()
+            for row in rows:
+                name = str(row.get("MOD_NAME", "")).strip()
+                if name:
+                    type_ids[name] = str(row.get("MOD_TYPE_ID", "")).strip()
+        except Exception:
+            type_ids = {}
+        _gigglepack_mod_type_cache = type_ids
+    return _gigglepack_mod_type_cache
+
+
+def gigglepack_mod_dir(folder_name: str) -> str:
+    """Folder on disk for a pack mod (ReleaseSource first), or empty when it is not on disk."""
+    for root in (PUBLISH_READY, STAGING, IN_PROGRESS, BACKPACK_FINAL_DIR):
+        candidate = os.path.join(root, folder_name)
+        if os.path.isdir(candidate):
+            return candidate
+    return ""
+
+
+def gigglepack_folder_has_dll(folder_name: str) -> Optional[bool]:
+    """True when the mod folder has a .dll anywhere inside it, False when it has none, None when the folder is not on disk."""
+    mod_dir = gigglepack_mod_dir(folder_name)
+    if not mod_dir:
+        return None
+    for _root, _dirs, files in os.walk(mod_dir):
+        if any(name.lower().endswith(".dll") for name in files):
+            return True
+    return False
+
+
+def gigglepack_needs_eac_off(folder_name: str) -> bool:
+    """True when a mod cannot ship in the EAC Friendly Giggle Pack.
+
+    A .dll in the mod folder, or a compatibility CSV MOD_TYPE_ID of 2, 3, or 4, means EAC off.
+    A mod that is missing from disk and has no type 1 row also counts as EAC off (safe side).
+    """
+    has_dll = gigglepack_folder_has_dll(folder_name)
+    if has_dll:
+        return True
+    type_id = gigglepack_mod_type_ids().get(gigglepack_modinfo_name(folder_name), "")
+    if type_id in ("2", "3", "4"):
+        return True
+    if has_dll is False:
+        return False
+    return type_id != "1"
+
+
+def gigglepack_variant_place(folder_name: str, variant: str) -> str:
+    """Where a mod sits in one Giggle Pack variant: "root", a .Optionals-* folder name, or empty when that variant leaves it out."""
+    place = gigglepack_place(folder_name)
+    if not place:
+        return ""
+    server_only = variant in (GIGGLEPACK_VARIANT_SERVER_EAC_FRIENDLY, GIGGLEPACK_VARIANT_SERVER_EAC_OFF)
+    if is_gigglepack_lawn_tractor_mod(folder_name):
+        return "" if server_only else GAME_OPTIONALS_COMPAT_DIR
+    if gigglepack_modinfo_name(folder_name) in GIGGLEPACK_VARIANT_OPTIONAL_REQUESTED_MODINFO_NAMES:
+        return GAME_OPTIONALS_REQUESTED_DIR
+    if place == "client":
+        return "" if server_only else "root"
+    if variant == GIGGLEPACK_VARIANT_SERVER_EAC_FRIENDLY:
+        if place == "admin" or gigglepack_needs_eac_off(folder_name):
+            return ""
+    if place == "root":
+        return "root"
+    return {
+        "pre33": GAME_OPTIONALS_PRE33_DIR,
+        "requested": GAME_OPTIONALS_REQUESTED_DIR,
+        "compat": GAME_OPTIONALS_COMPAT_DIR,
+        "admin": GAME_OPTIONALS_ADMIN_DIR,
+    }.get(place, "")
+
+
+def build_gigglepack_variant_pack(
+    variant: str,
+    pack_name: str,
+    folders: List[str],
+) -> Tuple[str, List[str], Optional[Dict[str, List[str]]]]:
+    """One Giggle Pack variant zip: root mods load in Mods, .Optionals-* folders stay off until moved out."""
+    root: List[str] = []
+    optionals: Dict[str, List[str]] = {name: [] for name in GIGGLEPACK_VARIANT_OPTIONAL_DIRS}
+    seen: Set[str] = set()
+    for folder in folders:
+        if folder in seen:
+            continue
+        seen.add(folder)
+        spot = gigglepack_variant_place(folder, variant)
+        if spot == "root":
+            root.append(folder)
+        elif spot in optionals:
+            optionals[spot].append(folder)
+    kept = {name: mods for name, mods in optionals.items() if mods}
+    return pack_name, root, kept or None
+
+
+def gigglepack_versioned_zip_name(pack_name: str, release_version: str) -> str:
+    """AGF-GigglePack-vX.Y.Z.zip for the all-mods pack (unchanged), AGF-GigglePack-{Variant}-vX.Y.Z.zip for the others."""
+    if f"{pack_name}.zip" == GIGGLEPACK_CANONICAL_ZIP:
+        return f"{GIGGLEPACK_VERSIONED_ZIP_PREFIX}{release_version}.zip"
+    suffix = pack_name.replace("00_GigglePack_", "", 1)
+    return f"AGF-GigglePack-{suffix}-v{release_version}.zip"
+
+
+# TEMPLATE-CategoryDescriptions.md keys for the text beside each Giggle Pack download. A missing or empty key uses the default.
+GIGGLEPACK_DESCRIPTION_KEYS = {
+    GIGGLEPACK_VARIANT_SERVER_EAC_FRIENDLY: "GIGGLE PACK - SERVER EAC FRIENDLY",
+    GIGGLEPACK_VARIANT_SERVER_EAC_OFF: "GIGGLE PACK - SERVER EAC OFF",
+    GIGGLEPACK_VARIANT_SERVER_CLIENT_EAC_OFF: "GIGGLE PACK - ALL",
+}
+
+
+def parse_gigglepack_table_fields(text: str) -> Dict[str, List[str]]:
+    """Read Label:/Who:/EAC: lines of one Giggle Pack key. Extra lines under a field continue that field (one table line each)."""
+    fields: Dict[str, List[str]] = {"label": [], "who": [], "eac": []}
+    current = ""
+    for raw in str(text or "").splitlines():
+        line = raw.strip()
+        if not line:
+            continue
+        match = re.match(r"^(Label|Who|EAC)\s*:\s*(.*)$", line, flags=re.IGNORECASE)
+        if match:
+            current = match.group(1).lower()
+            value = match.group(2).strip()
+            if value:
+                fields[current].append(value)
+        elif current:
+            fields[current].append(line)
+    return fields
+
+
+def gigglepack_table_rows(cat_desc: Optional[Dict[str, str]] = None) -> List[Dict[str, object]]:
+    """One row per Giggle Pack variant: pack name, label, who lines, eac lines. Missing fields fall back to GIGGLEPACK_VARIANTS."""
+    source = cat_desc or {}
+    rows: List[Dict[str, object]] = []
+    for variant_key, pack_name, default_label, default_who, default_eac in GIGGLEPACK_VARIANTS:
+        fields = parse_gigglepack_table_fields(source.get(GIGGLEPACK_DESCRIPTION_KEYS.get(variant_key, ""), ""))
+        rows.append(
+            {
+                "variant": variant_key,
+                "pack_name": pack_name,
+                "label": " ".join(fields["label"]) or default_label,
+                "who": fields["who"] or list(default_who),
+                "eac": fields["eac"] or list(default_eac),
+            }
+        )
+    return rows
+
+
+def gigglepack_cell_html(lines: object) -> str:
+    """Escape each line and join with <br> (GitHub Pages renders <br> inside table cells in every browser)."""
+    return "<br>".join(escape(str(line)) for line in lines)  # type: ignore[union-attr]
+
+
+def load_gigglepack_custom_notes(path: str) -> List[str]:
+    """Non-empty lines of gigglepack-custom-notes.txt (a leading '- ' is dropped). Empty list when the file is missing or blank."""
+    if not os.path.isfile(path):
+        return []
+    try:
+        with open(path, "r", encoding="utf-8-sig") as f:
+            raw_lines = f.read().splitlines()
+    except Exception:
+        return []
+    notes: List[str] = []
+    for raw in raw_lines:
+        text = raw.strip()
+        if text.startswith("- "):
+            text = text[2:].strip()
+        if text:
+            notes.append(text)
+    return notes
+
+
+def build_gigglepack_download_line(
+    release_version: str,
+    cat_desc: Optional[Dict[str, str]] = None,
+    changelog_html: str = "",
+) -> str:
+    """Main README Giggle Pack download block: one HTML table (Download | Who Installs | EAC), plus the changelog as its last row.
+    """
+    download_header = f"Download (GigglePack v{escape(release_version)})" if release_version else "Download"
+    table: List[str] = [
+        "<table>",
+        "<thead><tr>",
+        f'<th align="left">{download_header}</th>',
+        '<th align="left">Who Installs</th>',
+        '<th align="left">EAC</th>',
+        "</tr></thead>",
+        "<tbody>",
+    ]
+    for row in gigglepack_table_rows(cat_desc):
+        url = escape(zip_download_link(str(row["pack_name"]) + ".zip"), {'"': "&quot;"})
+        table.extend(
+            [
+                "<tr>",
+                f'<td valign="top"><a href="{url}"><b>\u2b07\ufe0f {escape(str(row["label"]))}</b></a></td>',
+                f'<td valign="top">{gigglepack_cell_html(row["who"])}</td>',
+                f'<td valign="top">{gigglepack_cell_html(row["eac"])}</td>',
+                "</tr>",
+            ]
+        )
+    changelog_lines = [line.strip() for line in str(changelog_html or "").splitlines() if line.strip()]
+    if changelog_lines:
+        # Pure HTML inside the cell (no markdown="1"), so GitHub Pages and every browser render it the same way.
+        changelog_lines = [line.replace('<details markdown="1">', "<details>") for line in changelog_lines]
+        table.extend(["<tr>", '<td colspan="3">'] + changelog_lines + ["</td>", "</tr>"])
+    table.extend(["</tbody>", "</table>"])
+    return "\n".join(table)
+
+
+def gigglepack_download_text_lines() -> List[str]:
+    """Plain-text download lines for the fallback Discord post."""
+    return [
+        f"Download ({label}): {zip_download_link(pack_name + '.zip')}"
+        for _variant, pack_name, label, _who, _eac in GIGGLEPACK_VARIANTS
+    ]
+
+
+@dataclass(frozen=True)
+class GameFolderException:
+    match: str
+    kind: str
+    when_installed: str
+    note: str
+
+
+_game_folder_exceptions_cache: Optional[List[GameFolderException]] = None
+
+
+def load_game_folder_exceptions() -> List[GameFolderException]:
+    """Read the game-folder exceptions list. An empty list leaves the older copy rules in place."""
+    global _game_folder_exceptions_cache
+    if _game_folder_exceptions_cache is not None:
+        return _game_folder_exceptions_cache
+
+    rows: List[GameFolderException] = []
+    if os.path.isfile(GAME_FOLDER_EXCEPTIONS_CSV):
+        with open(GAME_FOLDER_EXCEPTIONS_CSV, "r", encoding="utf-8-sig", newline="") as handle:
+            reader = csv.DictReader(handle)
+            for raw_row in reader:
+                match = (raw_row.get("Match") or "").strip()
+                kind = (raw_row.get("Kind") or "").strip().lower()
+                when_installed = (raw_row.get("WhenInstalled") or "").strip().lower()
+                note = (raw_row.get("Note") or "").strip()
+                if not match or kind not in ("prefix", "base", "modinfo", "modinfo-prefix", "scope", "place", "below-version", "folder"):
+                    continue
+                if when_installed not in ("remove", "refresh"):
+                    continue
+                rows.append(GameFolderException(match, kind, when_installed, note))
+
+    _game_folder_exceptions_cache = rows
+    return rows
+
+
+def matching_game_folder_exception(
+    folder_name: str,
+    mod_path: str = "",
+    rows: Optional[List[GameFolderException]] = None,
+) -> Optional[GameFolderException]:
+    """Return the first exceptions-list row that matches this mod."""
+    source = load_game_folder_exceptions() if rows is None else rows
+    for row in source:
+        if game_folder_exception_matches(row, folder_name, mod_path):
+            return row
+    return None
+
+
+def game_folder_exception_matches(row: GameFolderException, folder_name: str, mod_path: str = "") -> bool:
+    if row.kind == "prefix":
+        base_name = get_base_mod_name(folder_name)
+        return folder_name.startswith(row.match) or base_name.startswith(row.match)
+    if row.kind == "base":
+        return get_base_mod_name(folder_name) == row.match or folder_name == row.match
+    if row.kind == "scope":
+        return readme_scope_from_folder(folder_name) == row.match
+    if row.kind == "modinfo":
+        if gigglepack_modinfo_name(folder_name) == row.match:
+            return True
+        if not mod_path:
+            return False
+        mod_name, _version = parse_modinfo(os.path.join(mod_path, "ModInfo.xml"), "")
+        return mod_name == row.match
+    if row.kind == "modinfo-prefix":
+        if gigglepack_modinfo_name(folder_name).startswith(row.match):
+            return True
+        if not mod_path:
+            return False
+        mod_name, _version = parse_modinfo(os.path.join(mod_path, "ModInfo.xml"), "")
+        return mod_name.startswith(row.match)
+    if row.kind == "place":
+        return gigglepack_place(folder_name) == row.match
+    if row.kind == "folder":
+        return folder_name == row.match
+    if row.kind == "below-version":
+        version_text = game_folder_version_text(folder_name, mod_path)
+        if not version_text:
+            return False
+        try:
+            major = int(version_text.split(".", 1)[0])
+            limit = int(row.match)
+        except Exception:
+            return False
+        return major < limit
+    return False
+
+
+def game_folder_version_text(folder_name: str, mod_path: str = "") -> str:
+    """Version used by the below-version exception. ModInfo wins, then the folder suffix."""
+    if mod_path:
+        version = get_modinfo_version(mod_path)
+        if version:
+            return version
+    for root in (STAGING, PUBLISH_READY, IN_PROGRESS, BACKPACK_FINAL_DIR):
+        candidate = os.path.join(root, folder_name)
+        if os.path.isdir(candidate):
+            version = get_modinfo_version(candidate)
+            if version:
+                return version
+    match = re.search(r"-v(\d+(?:\.\d+)*)$", folder_name)
+    return match.group(1) if match else ""
+
+
+def gigglepack_keeps_game_root(folder_name: str, mod_path: str = "") -> bool:
+    """Server, client, both, and admin are copied into the Steam Mods folder. The exceptions list is checked first."""
+    if matching_game_folder_exception(folder_name, mod_path) is not None:
+        return False
     place = gigglepack_place(folder_name)
     if place in ("root", "client", "admin"):
         return True
@@ -1430,6 +1833,9 @@ def gigglepack_keeps_game_root(folder_name: str) -> bool:
 
 def game_mod_updates_when_present(folder_name: str, mod_path: str = "") -> bool:
     """Requested and compatibility mods are refreshed only when that mod is already in the Steam Mods folder."""
+    exception = matching_game_folder_exception(folder_name, mod_path)
+    if exception is not None:
+        return exception.when_installed == "refresh"
     if gigglepack_place(folder_name) in ("requested", "compat"):
         return True
     if not mod_path:
@@ -1539,6 +1945,7 @@ def save_draft_promotion_baseline(
 
     try:
         os.makedirs(os.path.dirname(DRAFT_PROMOTION_BASELINE_PATH), exist_ok=True)
+        transaction_snapshot_file(DRAFT_PROMOTION_BASELINE_PATH)
         with open(DRAFT_PROMOTION_BASELINE_PATH, "w", encoding="utf-8") as f:
             json.dump(baseline, f, indent=2, sort_keys=True)
     except Exception as ex:
@@ -1582,9 +1989,176 @@ def get_modinfo_display_name(modinfo_path: str, fallback_name: str) -> str:
     return fallback_name
 
 
-def format_version_for_display(version: str, display_name: str) -> str:
+def is_compat_beta(value: str) -> bool:
+    """True when the helper-file BETA column is X."""
+    return str(value or "").strip().upper() == "X"
+
+
+def compat_beta_flags(rows):
+    """Map helper MOD_NAME and FOLDER_BASE values to the BETA flag."""
+    flags = {}
+    for row in rows:
+        flag = is_compat_beta(row.get("BETA", ""))
+        for key in (row.get("MOD_NAME", ""), row.get("FOLDER_BASE", "")):
+            name = str(key or "").strip()
+            if name:
+                flags[name] = flag
+    return flags
+
+
+# Mod category (scope). Derived from MOD_TYPE_ID; the helper-file SCOPE_OVERRIDE column
+# (ADMIN, COMPAT, or a future category) wins when it is set. A blank override is normal.
+# TBD is never guessed: it stays visible so Aurora can decide.
+SCOPE_FROM_MOD_TYPE = {"1": "SERVER", "2": "SERVER", "3": "BOTH", "4": "CLIENT"}
+_TBD_SKIP_INDEX: Optional[Dict[str, str]] = None
+
+
+def derived_scope(mod_type_id) -> str:
+    """SERVER / BOTH / CLIENT from MOD_TYPE_ID, or 'TBD' for TBD, blank or invalid values."""
+    return SCOPE_FROM_MOD_TYPE.get(str(mod_type_id or "").strip(), "TBD")
+
+
+def effective_scope(row) -> str:
+    """SCOPE_OVERRIDE when set, otherwise the scope derived from MOD_TYPE_ID."""
+    data = row or {}
+    override = str(data.get("SCOPE_OVERRIDE", "") or "").strip().upper()
+    if override and override not in {"TBD", "MISSINGDATA"}:
+        return override
+    return derived_scope(data.get("MOD_TYPE_ID", ""))
+
+
+def effective_scope_map(rows):
+    """Map helper MOD_NAME and FOLDER_BASE values to the effective scope."""
+    scopes = {}
+    for row in rows:
+        scope = effective_scope(row)
+        for key in (row.get("MOD_NAME", ""), row.get("FOLDER_BASE", "")):
+            name = str(key or "").strip()
+            if name:
+                scopes[name] = scope
+    return scopes
+
+
+def scope_decisions_needed(rows):
+    """(mod name, MOD_TYPE_ID, effective scope, reason) for mods whose scope or type is TBD."""
+    needed = []
+    for row in rows:
+        name = str(row.get("MOD_NAME", "") or "").strip()
+        if not name:
+            continue
+        type_id = str(row.get("MOD_TYPE_ID", "") or "").strip() or "TBD"
+        scope = effective_scope(row)
+        if scope == "TBD":
+            needed.append((name, type_id, scope, f"category TBD (MOD_TYPE_ID {type_id})"))
+        elif derived_scope(type_id) == "TBD":
+            needed.append((name, type_id, scope, f"MOD_TYPE_ID {type_id} (category {scope} from override)"))
+    needed.sort(key=lambda item: item[0].lower())
+    return needed
+
+
+def print_needs_a_decision_block(log, when: str) -> None:
+    """List mods whose category or mod type is TBD. They are skipped; the run continues."""
+    try:
+        _, rows = load_compat_csv()
+    except Exception as ex:
+        log.warn(f"Needs a decision ({when}): could not read the helper CSV: {ex}")
+        return
+    needed = scope_decisions_needed(rows)
+    print(f"\n=== NEEDS A DECISION ({when}) ===")
+    if not needed:
+        print("None: every mod has a category and a mod type.")
+        return
+    print(f"{len(needed)} mod(s) have a TBD category or mod type (skipped for this run):")
+    for name, _type_id, _scope, reason in needed:
+        print(f"- {name}: {reason}")
+        log.record_tbd_skip(name, reason)
+
+
+def clear_tbd_skip_index() -> None:
+    """Drop the cached TBD skip map so the next lookup rereads the helper CSV."""
+    global _TBD_SKIP_INDEX
+    _TBD_SKIP_INDEX = None
+
+
+def _tbd_name_keys(*names: str) -> List[str]:
+    """Folder, base, and scheme-token spellings used to match a helper CSV row."""
+    keys: List[str] = []
+    seen = set()
+    scheme_re = re.compile(
+        r"^(?:0|z+)?AGF-V\d+-(?:SERVER|CLIENT|BOTH|ADMIN|COMPAT|TBD)-(.+)$"
+    )
+    for raw in names:
+        text = str(raw or "").strip()
+        if not text:
+            continue
+        base = get_base_mod_name(text)
+        candidates = [text, base]
+        match = scheme_re.match(base)
+        if match:
+            token = match.group(1)
+            candidates.append(token)
+            candidates.append(f"AGF-{token}")
+            if "COMPAT" in text.upper():
+                candidates.append(f"AGF-COMPAT-{token}")
+        for candidate in candidates:
+            if candidate and candidate not in seen:
+                seen.add(candidate)
+                keys.append(candidate)
+    return keys
+
+
+def build_tbd_skip_index(rows) -> Dict[str, str]:
+    """Map MOD_NAME, FOLDER_BASE, and related name keys to the TBD skip reason."""
+    reasons = {
+        name: reason
+        for name, _type_id, _scope, reason in scope_decisions_needed(rows)
+    }
+    index: Dict[str, str] = {}
+    for row in rows:
+        name = str(row.get("MOD_NAME", "") or "").strip()
+        if name not in reasons:
+            continue
+        reason = reasons[name]
+        folder_base = str(row.get("FOLDER_BASE", "") or "").strip()
+        for key in _tbd_name_keys(name, folder_base):
+            index[key] = reason
+    return index
+
+
+def tbd_skip_index() -> Dict[str, str]:
+    """Cached skip map from the helper CSV. Empty if the CSV cannot be read."""
+    global _TBD_SKIP_INDEX
+    if _TBD_SKIP_INDEX is not None:
+        return _TBD_SKIP_INDEX
+    try:
+        _, rows = load_compat_csv()
+    except Exception:
+        _TBD_SKIP_INDEX = {}
+        return _TBD_SKIP_INDEX
+    _TBD_SKIP_INDEX = build_tbd_skip_index(rows)
+    return _TBD_SKIP_INDEX
+
+
+def tbd_skip_reason(folder_name: str, folder_path: str = "") -> Optional[str]:
+    """Reason to skip this folder, or None if it should be processed."""
+    index = tbd_skip_index()
+    if not index:
+        return None
+    for key in _tbd_name_keys(folder_name):
+        if key in index:
+            return index[key]
+    if folder_path:
+        modinfo_path = os.path.join(folder_path, "ModInfo.xml")
+        mod_name, _ = parse_modinfo(modinfo_path, "")
+        for key in _tbd_name_keys(mod_name):
+            if key in index:
+                return index[key]
+    return None
+
+
+def format_version_for_display(version: str, is_beta: bool) -> str:
     version_text = (version or "0.0.0").strip()
-    if "BETA" in (display_name or "") and not version_text.endswith("-BETA"):
+    if is_beta and not version_text.endswith("-BETA"):
         return f"{version_text}-BETA"
     return version_text
 
@@ -1851,6 +2425,7 @@ def write_run_manifest(log: Logger, mode: str, dry_run: bool, exit_code: int, lo
             "stats": log.stats.__dict__,
             "action_needed": log.get_action_needed_lines(),
             "mod_changes": log.get_mod_change_summary_lines(),
+            "skipped": log.get_skipped_lines(),
         }
         atomic_write_json(manifest_path, payload, ensure_ascii=False, indent=2)
 
@@ -1894,13 +2469,26 @@ def hash_directory(path: str) -> str:
     return h.hexdigest()
 
 
-def scan_mod_folders(base_dir: str) -> Dict[str, str]:
+def scan_mod_folders_all(base_dir: str) -> Dict[str, str]:
+    """Every AGF-prefixed folder in base_dir, including TBD category or type."""
     if not os.path.isdir(base_dir):
         return {}
     return {
         name: os.path.join(base_dir, name)
         for name in os.listdir(base_dir)
         if os.path.isdir(os.path.join(base_dir, name)) and is_agf_mod(name)
+    }
+
+
+def scan_mod_folders(base_dir: str) -> Dict[str, str]:
+    """AGF folders this run should process. TBD category or MOD_TYPE_ID are omitted."""
+    folders = scan_mod_folders_all(base_dir)
+    if not tbd_skip_index():
+        return folders
+    return {
+        name: path
+        for name, path in folders.items()
+        if tbd_skip_reason(name, path) is None
     }
 
 
@@ -2214,6 +2802,25 @@ def _wrap_text_to_width(text: str, width: int, major_divider: str, minor_divider
     return "\n".join(wrapped)
 
 
+_LITERAL_STAR_TOKEN = "\ue000"  # private-use character: stands in for an escaped \\* while text is processed
+
+
+def strip_markdown_emphasis(text: str) -> str:
+    """Remove real markdown emphasis markers but keep literal asterisks.
+
+    Removed: `code` pairs, ~~strike~~ pairs, **bold** pairs, *italic* pairs, and a "*" list marker at the
+    start of a line. Kept: a lone "*" (for example "Left Alt + Numpad *"), i.e. a star that is not part of
+    a matched pair. An explicit escape "\\*" always gives a literal "*".
+    """
+    text = text.replace("\\*", _LITERAL_STAR_TOKEN)
+    text = re.sub(r"`([^`\n]*)`", r"\1", text)
+    text = re.sub(r"~~(?=\S)([^\n]+?)(?<=\S)~~", r"\1", text)
+    text = re.sub(r"^([ \t]*)\*(?=[ \t])", r"\1", text, flags=re.MULTILINE)
+    text = re.sub(r"\*\*(?=\S)([^\n]+?)(?<=\S)\*\*", r"\1", text)
+    text = re.sub(r"\*(?=[^\s*])([^*\n]+?)(?<=[^\s*])\*", r"\1", text)
+    return text.replace(_LITERAL_STAR_TOKEN, "*")
+
+
 def markdown_to_text(md: str) -> str:
     wrap_width = 72
     major_divider = "=" * wrap_width
@@ -2223,7 +2830,7 @@ def markdown_to_text(md: str) -> str:
     md = re.sub(r"!\[[^\]]*\]\([^\)]*\)", "", md)
     md = re.sub(r"<!--[\s\S]*?-->", "", md)
     md = re.sub(r"\[([^\]]+)\]\(([^\)]+)\)", r"\1: \2", md)
-    md = re.sub(r"[`*~]", "", md)
+    md = strip_markdown_emphasis(md)
     md = re.sub(r"^[ \t]*---+[ \t]*\r?$", minor_divider, md, flags=re.MULTILINE)
     md = re.sub(r"^#+\s*", "", md, flags=re.MULTILINE)
     md = re.sub(r"^>\s?", "", md, flags=re.MULTILINE)
@@ -2293,7 +2900,7 @@ def format_changelog_text(changelog_block: str, include_h1: bool = True) -> str:
 
         cleaned = re.sub(r"^#+\s*", "", stripped)
         cleaned = re.sub(r"\[([^\]]+)\]\(([^\)]+)\)", r"\1: \2", cleaned)
-        cleaned = re.sub(r"[`*~]", "", cleaned).strip()
+        cleaned = strip_markdown_emphasis(cleaned).strip()
         if not cleaned:
             continue
         if re.fullmatch(r"[=-]{10,}", cleaned):
@@ -3099,7 +3706,7 @@ def sync_modinfo_description_from_summary(
     escaped_summary = escape(summary, {'"': "&quot;"})
     updated_text, substitutions = re.subn(
         r'(<Description\s+value=")[^"]*("\s*/>)',
-        rf'\1{escaped_summary}\2',
+        lambda m: m.group(1) + escaped_summary + m.group(2),
         xml_text,
         count=1,
     )
@@ -3184,6 +3791,116 @@ def sync_modinfo_description_from_summary(
     )
 
 
+# ModInfo DisplayName step. Keep this spacing logic in step with SCRIPT-MakeNewMod.py
+# (spaced_token, pretty_display_name, DISPLAY_NAME_OVERRIDES, display_game_line).
+# Format: "AGF - Mod Name - V<TESTED_GAME_VERSION as written>", "AGF - COMPAT Name - V3.4" for compat,
+# "BETA - " in front when the helper BETA column is X. Blank, TBD or MISSINGDATA version gives V3.
+DISPLAY_NAME_SKIP_PREFIXES = ("AGF-VP-", "AGF-4Modders-")
+# Party Group Plus: Aurora is cleaning up its BETA title herself, so the step leaves it alone for now.
+DISPLAY_NAME_SKIP_NAMES = frozenset({"AGF-PartyGroupPlus"})
+DISPLAY_NAME_OVERRIDES = {
+    "AGF-2Backpack120": "Backpack 120",
+    "AGF-2Backpack192": "Backpack 192",
+    "AGF-2BackpackMin60": "Backpack Min 60",
+    "AGF-BMKillCounter": "BM Kill Counter",
+    "AGF-LawnTractorV3Simplified": "Lawn Tractor V3 Simplified",
+}
+DISPLAY_NAME_STYLE_RE = re.compile(r"^(?:BETA - )?AGF - (?:COMPAT )?(.+?) - V\d+(?:\.\d+)?$")
+DISPLAY_NAME_GLUE_RE = re.compile(r"[a-z][A-Z]|[A-Za-z]\d|\d[A-Za-z]|[A-Z]{2}[a-z]")
+DISPLAY_NAME_TAG_RE = re.compile(r'(<DisplayName\s+value\s*=\s*")([^"]*)(")')
+
+
+def spaced_display_token(token: str) -> str:
+    """Split a token into words: Min60 -> Min 60, BMKill -> BM Kill."""
+    token = re.sub(r"(?<=[a-z])(?=[A-Z])", " ", token)
+    token = re.sub(r"(?<=[A-Z])(?=[A-Z][a-z])", " ", token)
+    token = re.sub(r"(?<=[A-Za-z])(?=\d)", " ", token)
+    token = re.sub(r"(?<=\d)(?=[A-Za-z])", " ", token)
+    return token.replace("-", " ").strip()
+
+
+def display_game_line(tested_game_version: str) -> str:
+    """V<TESTED_GAME_VERSION as written>: 3.4 -> V3.4, 3.5 -> V3.5, 3 -> V3. Blank/TBD/MISSINGDATA -> V3."""
+    value = str(tested_game_version or "").strip()
+    if re.fullmatch(r"\d+(?:\.\d+)?", value):
+        return f"V{value}"
+    return "V3"
+
+
+def display_name_step_skips(mod_name: str) -> bool:
+    return (
+        not mod_name.startswith("AGF-")
+        or mod_name in DISPLAY_NAME_SKIP_NAMES
+        or mod_name.startswith(DISPLAY_NAME_SKIP_PREFIXES)
+    )
+
+
+def build_modinfo_display_name(mod_name: str, current_display_name: str, tested_game_version: str, is_beta: bool) -> str:
+    """Proposed DisplayName, or '' when the step skips this mod. Never touches <Name>."""
+    if display_name_step_skips(mod_name):
+        return ""
+    token = mod_name[len("AGF-"):]
+    is_compat = token.startswith("COMPAT-")
+    if is_compat:
+        token = token[len("COMPAT-"):]
+    else:
+        token = re.sub(r"^\d(?=[A-Z])", "", token)  # leading load-order digit is not part of the name
+    existing = DISPLAY_NAME_STYLE_RE.match(str(current_display_name or "").strip())
+    if mod_name in DISPLAY_NAME_OVERRIDES:
+        middle = DISPLAY_NAME_OVERRIDES[mod_name]
+    elif existing and (is_compat or not DISPLAY_NAME_GLUE_RE.search(existing.group(1))):
+        middle = existing.group(1)  # already correctly spaced: keep Aurora's wording
+    else:
+        middle = spaced_display_token(token)
+    label = "COMPAT " if is_compat else ""
+    beta = "BETA - " if is_beta else ""
+    return f"{beta}AGF - {label}{middle} - {display_game_line(tested_game_version)}"
+
+
+def sync_modinfo_display_name(
+    modinfo_path: str,
+    mod_name: str,
+    tested_game_version: str,
+    is_beta: bool,
+    dry_run: bool,
+    log: Logger,
+) -> bool:
+    """Write the generated DisplayName into ModInfo.xml. Returns True when a change was (or would be) made.
+
+    Only the DisplayName value changes: <Name>, line endings and everything else stay as they are.
+    Dry-run writes nothing. 03_ReleaseSource copies are not written by this step.
+    """
+    if display_name_step_skips(mod_name) or is_path_within(modinfo_path, PUBLISH_READY):
+        return False
+    folder = os.path.basename(os.path.dirname(modinfo_path))
+    try:
+        with open(modinfo_path, "r", encoding="utf-8", newline="") as f:
+            text = f.read()
+    except Exception as ex:
+        log.warn(f"Could not read ModInfo for DisplayName sync in {folder}: {ex}")
+        return False
+
+    matches = DISPLAY_NAME_TAG_RE.findall(text)
+    if len(matches) != 1:
+        log.warn(f"DisplayName sync skipped for {folder}: expected one <DisplayName value=...> tag, found {len(matches)}")
+        return False
+
+    current = unescape(matches[0][1], {"&quot;": '"', "&apos;": "'"})
+    proposed = build_modinfo_display_name(mod_name, current, tested_game_version, is_beta)
+    if not proposed or proposed == current:
+        return False
+
+    if dry_run:
+        log.info(f"[DRYRUN] Would sync ModInfo DisplayName for {folder}: {current!r} -> {proposed!r}")
+        return True
+
+    new_value = escape(proposed, {'"': "&quot;"})
+    updated = DISPLAY_NAME_TAG_RE.sub(lambda m: f"{m.group(1)}{new_value}{m.group(3)}", text, count=1)
+    atomic_write_text(modinfo_path, updated, encoding="utf-8", newline="")
+    log.info(f"Synced ModInfo DisplayName for {folder}: {current!r} -> {proposed!r}")
+    return True
+
+
 def zip_download_link(zip_name: str) -> str:
     return f"{BASE_DOWNLOAD_URL}/{zip_name}"
 
@@ -3253,6 +3970,13 @@ def render_discord_post_from_template(
         "LATEST_ZIP_URL": canonical_download_url,
         "DOWNLOAD_URL": canonical_download_url,
         "DOWNLOAD_FILE_LABEL": release_file_label,
+        "SERVER_EAC_FRIENDLY_URL": zip_download_link(
+            GIGGLEPACK_PACK_NAME_BY_VARIANT[GIGGLEPACK_VARIANT_SERVER_EAC_FRIENDLY] + ".zip"
+        ),
+        "SERVER_EAC_OFF_URL": zip_download_link(GIGGLEPACK_PACK_NAME_BY_VARIANT[GIGGLEPACK_VARIANT_SERVER_EAC_OFF] + ".zip"),
+        "SERVER_CLIENT_EAC_OFF_URL": zip_download_link(
+            GIGGLEPACK_PACK_NAME_BY_VARIANT[GIGGLEPACK_VARIANT_SERVER_CLIENT_EAC_OFF] + ".zip"
+        ),
         "NEW_COUNT": str(len(new_mod_entries)),
         "UPDATED_COUNT": str(len(updated_mod_entries)),
         "RENAMED_COUNT": str(len(renamed_mod_entries)),
@@ -3359,7 +4083,7 @@ def get_modinfo_names_for_dirs(mod_dirs: Tuple[str, ...]) -> set[str]:
     """Helper-table keys. These are ModInfo Name values, not the versioned folder."""
     mod_names: set[str] = set()
     for mod_dir in mod_dirs:
-        for folder_name, mod_path in scan_mod_folders(mod_dir).items():
+        for folder_name, mod_path in scan_mod_folders_all(mod_dir).items():
             modinfo_path = os.path.join(mod_path, "ModInfo.xml")
             mod_name, _ = parse_modinfo(modinfo_path, "")
             if mod_name:
@@ -4176,7 +4900,7 @@ def remember_live_folder_names(
     live_name_by_base: Dict[str, str] = {}
     live_base_by_name: Dict[str, str] = {}
     for mod_dir in scan_dirs:
-        for folder_name, mod_path in scan_mod_folders(mod_dir).items():
+        for folder_name, mod_path in scan_mod_folders_all(mod_dir).items():
             mod_name, _ = parse_modinfo(os.path.join(mod_path, "ModInfo.xml"), "")
             if not mod_name:
                 continue
@@ -4250,6 +4974,7 @@ def save_compat_csv(fieldnames: List[str], rows: List[Dict[str, str]], dry_run: 
     writer.writeheader()
     writer.writerows(rows)
     atomic_write_text(COMPAT_CSV, csv_buffer.getvalue(), encoding="utf-8", newline="")
+    clear_tbd_skip_index()
 
 
 def normalize_compat_csv(
@@ -4273,14 +4998,9 @@ def normalize_compat_csv(
         fieldnames.append("DEPENDENCIES")
 
     compatibility_fields = [
-        "EAC_FRIENDLY",
-        "SERVER_SIDE_PLAYER",
-        "SERVER_SIDE_DEDICATED",
-        "CLIENT_SIDE",
         "MOD_TYPE_ID",
         "SAFE_TO_INSTALL",
         "SAFE_TO_REMOVE",
-        "UNIQUE",
     ]
     for compat_field in compatibility_fields:
         if compat_field not in fieldnames:
@@ -4352,24 +5072,6 @@ def normalize_compat_csv(
         return not text or text.upper() in {"MISSINGDATA", "TBD", "0"}
 
     for row in rows:
-        legacy_server_side = str(row.get("SERVER_SIDE", "")).strip()
-        server_side_player = str(row.get("SERVER_SIDE_PLAYER", "")).strip()
-        server_side_dedicated = str(row.get("SERVER_SIDE_DEDICATED", "")).strip()
-
-        # Legacy mapping: one SERVER_SIDE value feeds both new host columns.
-        if _is_missing(server_side_player) and not _is_missing(legacy_server_side):
-            row["SERVER_SIDE_PLAYER"] = legacy_server_side
-            server_side_player = legacy_server_side
-        if _is_missing(server_side_dedicated) and not _is_missing(legacy_server_side):
-            row["SERVER_SIDE_DEDICATED"] = legacy_server_side
-
-        client_required = str(row.get("CLIENT_REQUIRED", "")).strip()
-        client_side = str(row.get("CLIENT_SIDE", "")).strip()
-
-        if _is_missing(client_side) and not _is_missing(client_required):
-            row["CLIENT_SIDE"] = client_required
-            client_side = client_required
-
         mod_type_id = str(row.get("MOD_TYPE_ID", "") or "").strip()
         if not mod_type_id:
             row["MOD_TYPE_ID"] = "TBD"
@@ -4380,15 +5082,10 @@ def normalize_compat_csv(
         if _is_missing(mod_type_id):
             continue
 
-        derived_compat = MOD_TYPE_COMPAT_BY_ID.get(mod_type_id)
-        if not derived_compat:
+        if mod_type_id not in DEFAULT_MOD_TYPE_LINE_BY_ID:
             log.warn(
-                f"Invalid MOD_TYPE_ID '{mod_type_id}' for {row.get('MOD_NAME', 'UNKNOWN')}; keeping existing compatibility values"
+                f"Invalid MOD_TYPE_ID '{mod_type_id}' for {row.get('MOD_NAME', 'UNKNOWN')}; keeping existing values"
             )
-            continue
-
-        for compat_field, compat_value in derived_compat.items():
-            row[compat_field] = compat_value
 
     save_compat_csv(fieldnames, rows, dry_run, log)
     return rows
@@ -4649,7 +5346,6 @@ def generate_mod_readmes(
 
             mod_name, mod_version = parse_modinfo(modinfo_path, folder_name)
             mod_display_name = get_modinfo_display_name(modinfo_path, mod_name)
-            mod_version_display = format_version_for_display(mod_version, mod_display_name)
             mod_description = resolve_mod_description(mod_path, modinfo_path)
             sync_modinfo_description_from_summary(modinfo_path, mod_description, dry_run, log)
             base_name = get_base_mod_name(folder_name)
@@ -4658,16 +5354,10 @@ def generate_mod_readmes(
 
             compat = compat_data.get(mod_name, {})
             tested_game_version = compat.get("TESTED_GAME_VERSION", "MISSINGDATA")
-            eac_friendly = compat.get("EAC_FRIENDLY", "MISSINGDATA")
-            server_side_player = compat.get("SERVER_SIDE_PLAYER", "MISSINGDATA")
-            if not server_side_player or server_side_player == "MISSINGDATA":
-                server_side_player = compat.get("SERVER_SIDE", "MISSINGDATA")
-            server_side_dedicated = compat.get("SERVER_SIDE_DEDICATED", "MISSINGDATA")
-            if not server_side_dedicated or server_side_dedicated == "MISSINGDATA":
-                server_side_dedicated = compat.get("SERVER_SIDE", "MISSINGDATA")
-            client_side = compat.get("CLIENT_SIDE", "MISSINGDATA")
-            if not client_side or client_side == "MISSINGDATA":
-                client_side = compat.get("CLIENT_REQUIRED", "MISSINGDATA")
+            is_beta = is_compat_beta(compat.get("BETA", ""))
+            if sync_modinfo_display_name(modinfo_path, mod_name, tested_game_version, is_beta, dry_run, log) and not dry_run:
+                mod_display_name = get_modinfo_display_name(modinfo_path, mod_name)
+            mod_version_display = format_version_for_display(mod_version, is_beta)
             mod_type_id = str(compat.get("MOD_TYPE_ID", "MISSINGDATA") or "").strip()
             if mod_type_id == "0":
                 mod_type_id = "TBD"
@@ -4682,7 +5372,6 @@ def generate_mod_readmes(
             dependencies_value = compat.get("DEPENDENCIES", "MISSINGDATA")
             dependencies_block = format_dependencies_block_for_readme(dependencies_value)
             harmony_requirement_warning_block = ""
-            unique = compat.get("UNIQUE", "MISSINGDATA")
 
             quote_file_name = compat.get("QUOTE_FILE", f"{mod_name}.txt")
             quote_file_path = os.path.join(QUOTES_DIR, quote_file_name)
@@ -4722,16 +5411,10 @@ def generate_mod_readmes(
                     readme_content = readme_content.replace("\n\n{{QUOTE}}\n\n", "\n\n")
                     readme_content = readme_content.replace("{{QUOTE}}", "")
             readme_content = readme_content.replace("{{TESTED_GAME_VERSION}}", tested_game_version)
-            readme_content = readme_content.replace("{{EAC_FRIENDLY}}", eac_friendly)
-            readme_content = readme_content.replace("{{SERVER_SIDE_PLAYER}}", server_side_player)
-            readme_content = readme_content.replace("{{SERVER_SIDE_DEDICATED}}", server_side_dedicated)
-            readme_content = readme_content.replace("{{CLIENT_SIDE}}", client_side)
             readme_content = readme_content.replace("{{MOD_TYPE_ID}}", mod_type_id)
             readme_content = readme_content.replace("{{MOD_TYPE_LINE}}", mod_type_line)
             readme_content = readme_content.replace("{{MOD_TYPE_BLOCK}}", mod_type_block)
             # Backward compatibility for older templates.
-            readme_content = readme_content.replace("{{SERVER_SIDE}}", server_side_player)
-            readme_content = readme_content.replace("{{CLIENT_REQUIRED}}", client_side)
             readme_content = readme_content.replace("{{MOD_TYPE}}", mod_type_line)
             readme_content = readme_content.replace("{{SAFE_TO_INSTALL}}", safe_to_install)
             readme_content = readme_content.replace("{{SAFE_TO_REMOVE}}", safe_to_remove)
@@ -4740,7 +5423,6 @@ def generate_mod_readmes(
                 HARMONY_REQUIREMENT_WARNING_PLACEHOLDER,
                 harmony_requirement_warning_block,
             )
-            readme_content = readme_content.replace("{{UNIQUE}}", unique)
 
             readme_md_path = os.path.join(mod_path, "README.md")
             readme_txt_path = os.path.join(mod_path, "README.txt")
@@ -5153,22 +5835,34 @@ def push_back_pulled_mods(mods_pulled_from_game: List[Tuple[str, str]], dry_run:
             )
             continue
 
-        if not gigglepack_keeps_game_root(pushed_folder_name):
-            if game_mod_updates_when_present(pushed_folder_name):
+        pushback_exception = matching_game_folder_exception(pushed_folder_name, resolved_ws_path)
+        if not gigglepack_keeps_game_root(pushed_folder_name, resolved_ws_path):
+            if game_mod_updates_when_present(pushed_folder_name, resolved_ws_path):
                 installed_name = gigglepack_modinfo_name(pushed_folder_name)
                 already_installed = any(
                     parse_modinfo(os.path.join(game_path, "ModInfo.xml"), "")[0] == installed_name
                     for game_path in scan_mod_folders(GAME_MODS).values()
                 )
                 if not already_installed:
-                    log.info(
-                        f"Pushback skipped for {mod_name}: requested or compatibility mod is not already in the Steam Mods folder"
-                    )
+                    if pushback_exception is not None:
+                        log.info(
+                            f"Pushback skipped for {mod_name}: on the game-folder exceptions list "
+                            f"and not already in the Steam Mods folder ({pushback_exception.note})"
+                        )
+                    else:
+                        log.info(
+                            f"Pushback skipped for {mod_name}: requested or compatibility mod is not already in the Steam Mods folder"
+                        )
                     continue
             else:
-                log.info(
-                    f"Pushback skipped for {mod_name}: backpacks stay out of the Steam Mods folder"
-                )
+                if pushback_exception is not None:
+                    log.info(
+                        f"Pushback skipped for {mod_name}: on the game-folder exceptions list ({pushback_exception.note})"
+                    )
+                else:
+                    log.info(
+                        f"Pushback skipped for {mod_name}: backpacks stay out of the Steam Mods folder"
+                    )
                 continue
 
         if mod_name != pushed_folder_name:
@@ -5217,18 +5911,32 @@ def push_staging_mods_to_game(mod_bases: Set[str], dry_run: bool, log: Logger, r
             )
             continue
 
+        exception = matching_game_folder_exception(folder_name, staging_path)
+        if exception is not None and exception.when_installed != "refresh":
+            log.info(
+                f"Targeted game sync skipped for {folder_name}: on the game-folder exceptions list ({exception.note})"
+            )
+            continue
+
         place = gigglepack_place(folder_name)
+        refresh_only = exception is not None or place in ("requested", "compat")
         installed_name = ""
-        if place in ("requested", "compat"):
+        if refresh_only:
             installed_name = gigglepack_modinfo_name(folder_name)
             already_installed = any(
                 parse_modinfo(os.path.join(game_path, "ModInfo.xml"), "")[0] == installed_name
                 for game_path in scan_mod_folders(GAME_MODS).values()
             )
             if not already_installed:
-                log.info(
-                    f"Targeted game sync skipped for {folder_name}: requested or compatibility mod is not already in the Steam Mods folder"
-                )
+                if exception is not None:
+                    log.info(
+                        f"Targeted game sync skipped for {folder_name}: on the game-folder exceptions list "
+                        f"and not already in the Steam Mods folder ({exception.note})"
+                    )
+                else:
+                    log.info(
+                        f"Targeted game sync skipped for {folder_name}: requested or compatibility mod is not already in the Steam Mods folder"
+                    )
                 continue
             for game_folder, game_path in list(scan_mod_folders(GAME_MODS).items()):
                 if game_folder == folder_name:
@@ -5240,7 +5948,7 @@ def push_staging_mods_to_game(mod_bases: Set[str], dry_run: bool, log: Logger, r
             log.info(f"Targeted game sync skipped for {folder_name}: backpacks stay out of the Steam Mods folder")
             continue
 
-        if not gigglepack_keeps_game_root(folder_name) and place not in ("requested", "compat"):
+        if not gigglepack_keeps_game_root(folder_name, staging_path) and not refresh_only:
             log.info(f"Targeted game sync skipped for optional pack mod: {folder_name}")
             continue
 
@@ -5323,7 +6031,7 @@ def refresh_installed_requested_and_compat(
     pulled: List[Tuple[str, str]] = []
     sources: Dict[str, Tuple[str, str]] = {}
     for folder, path in staging_folders.items():
-        if gigglepack_place(folder) not in ("requested", "compat"):
+        if not game_mod_updates_when_present(folder, path):
             continue
         mod_name = gigglepack_modinfo_name(folder)
         if mod_name:
@@ -5374,13 +6082,20 @@ def refresh_installed_requested_and_compat(
 
 def remove_game_pack_optionals(dry_run: bool, log: Logger) -> None:
     """Drop the unpacked optional folders from the Steam Mods folder. The Giggle Pack zip still carries them."""
-    for label in (
-        GAME_OPTIONALS_CLIENT_DIR,
-        GAME_OPTIONALS_PRE33_DIR,
-        GAME_OPTIONALS_REQUESTED_DIR,
-        GAME_OPTIONALS_COMPAT_DIR,
-        GAME_OPTIONALS_ADMIN_DIR,
-    ):
+    labels = [
+        row.match
+        for row in load_game_folder_exceptions()
+        if row.kind == "folder" and row.when_installed == "remove"
+    ]
+    if not labels:
+        labels = [
+            GAME_OPTIONALS_CLIENT_DIR,
+            GAME_OPTIONALS_PRE33_DIR,
+            GAME_OPTIONALS_REQUESTED_DIR,
+            GAME_OPTIONALS_COMPAT_DIR,
+            GAME_OPTIONALS_ADMIN_DIR,
+        ]
+    for label in labels:
         path = os.path.join(GAME_MODS, label)
         if not os.path.isdir(path):
             continue
@@ -5396,6 +6111,7 @@ def sync_staging_and_game(dry_run: bool, log: Logger) -> List[Tuple[str, str]]:
     log.info("Mode sync-work: Sync Staging <-> Game by version")
     log.info(
         "Policy: the Steam Mods folder gets server, client, both, and admin mods. "
+        "The game-folder exceptions list is checked first. "
         "Drafts stay out. Compatibility, backpacks, and the requested mods are not added. "
         "A requested or compatibility mod already in that folder is refreshed."
     )
@@ -5424,7 +6140,7 @@ def sync_staging_and_game(dry_run: bool, log: Logger) -> List[Tuple[str, str]]:
         if game_mod_updates_when_present(game_folder, game_path):
             log.info(f"sync-work keep: requested or compatibility mod already in the Steam Mods folder: {game_folder}")
             continue
-        if not gigglepack_keeps_game_root(game_folder):
+        if not gigglepack_keeps_game_root(game_folder, game_path):
             if maybe_remove_dir(game_path, dry_run, log):
                 log.info(f"sync-work cleanup: removed backpack or other unpacked mod from the Steam Mods folder: {game_folder}")
             continue
@@ -5446,7 +6162,7 @@ def sync_staging_and_game(dry_run: bool, log: Logger) -> List[Tuple[str, str]]:
     # Sync allowed game-root mods by version.
     allowed_staging_root: Dict[str, str] = {}
     for folder, path in staging_folders.items():
-        if not gigglepack_keeps_game_root(folder):
+        if not gigglepack_keeps_game_root(folder, path):
             continue
         allowed_staging_root[folder] = path
 
@@ -5606,7 +6322,7 @@ def sync_staging_and_game(dry_run: bool, log: Logger) -> List[Tuple[str, str]]:
     final_allowed_staging_root: Dict[str, str] = {}
 
     for folder, path in final_staging_folders.items():
-        if not gigglepack_keeps_game_root(folder):
+        if not gigglepack_keeps_game_root(folder, path):
             continue
         final_allowed_staging_root[folder] = path
 
@@ -5850,6 +6566,17 @@ def promote_staging_to_publish_ready(dry_run: bool, log: Logger) -> None:
                 cleared_previous.update(pending["previous_keys"])
     clear_previous_mod_names(cleared_previous, dry_run, log)
 
+    # Prune ReleaseSource folders no longer in ActiveBuild (keep COMPAT mods).
+    if staging_folders:
+        staging_bases = {get_base_mod_name(f) for f in staging_folders}
+        for pub_folder, pub_path in sorted(scan_mod_folders(PUBLISH_READY).items()):
+            if "-COMPAT-" in pub_folder:
+                continue
+            if get_base_mod_name(pub_folder) in staging_bases:
+                continue
+            if maybe_remove_dir(pub_path, dry_run, log):
+                log.info(f"Removed stale release folder not in ActiveBuild: {pub_folder}")
+
 
 def cleanup_release_legacy_4modders_renames(dry_run: bool, log: Logger) -> None:
     """Remove legacy ReleaseSource folders that were renamed into AGF-4Modders equivalents."""
@@ -6000,7 +6727,8 @@ def cleanup_older_versions_in_dir(base_dir: str, dry_run: bool, log: Logger) -> 
 # STEP 6: ZIP MODS + PACKS
 # =============================================================
 def collect_publishready_folders() -> List[str]:
-    return sorted(scan_mod_folders(PUBLISH_READY).keys())
+    """ReleaseSource mods that are their own download. HUDPlus menu colors are skipped (they ship inside HUDPlus)."""
+    return sorted(name for name in scan_mod_folders(PUBLISH_READY) if not is_hudplus_color_mod(name))
 
 
 def build_zip_arcname(*parts: str) -> str:
@@ -6017,6 +6745,12 @@ def build_zip_arcname(*parts: str) -> str:
 
 LAWN_TRACTOR_ZIP_BASE = "zzzAGF-V3-CLIENT-LawnTractorV3Fix"
 LAWN_GUARD_NAME = "0AGF-V3-CLIENT-LawnTractorPatchGuard"
+
+
+def is_hudplus_color_mod(folder: str) -> bool:
+    """HUDPlus menu colors live inside the HUDPlus folder (.OptionalColors). Skip any top-level copy so it is never its own download."""
+    base = get_base_mod_name(folder)
+    return "2HUDPlusColor-" in base or "1HUDPlusColor" in base
 
 
 def find_lawn_guard_dir() -> str:
@@ -6153,6 +6887,7 @@ def section_download_folders(all_folders: List[str], section_key: str) -> List[s
 
 
 def build_pack_definitions(all_folders: List[str]) -> List[Tuple[str, List[str], Optional[Dict[str, List[str]]]]]:
+    all_folders = [f for f in all_folders if not is_hudplus_color_mod(f)]
     backpackplus_mods = [f for f in all_folders if is_backpack_mod(f)]
     if not backpackplus_mods:
         backpackplus_mods = backpack_final_folders()
@@ -6168,33 +6903,19 @@ def build_pack_definitions(all_folders: List[str]) -> List[Tuple[str, List[str],
     packs: List[Tuple[str, List[str], Optional[Dict[str, List[str]]]]] = []
     packs.append(("00_BackpackPlus_All", backpackplus_mods, None))
 
-    giggle_root: List[str] = []
-    giggle_client: List[str] = []
-    giggle_pre33: List[str] = list(backpackplus_mods)
-    giggle_requested: List[str] = []
-    giggle_compat: List[str] = []
-    giggle_admin: List[str] = []
-    for folder in all_folders:
-        place = gigglepack_place(folder)
-        if place == "root":
-            giggle_root.append(folder)
-        elif place == "client":
-            giggle_client.append(folder)
-        elif place == "requested":
-            giggle_requested.append(folder)
-        elif place == "compat":
-            giggle_compat.append(folder)
-        elif place == "admin":
-            giggle_admin.append(folder)
-    giggle_optionals = {
-        GAME_OPTIONALS_CLIENT_DIR: giggle_client,
-        GAME_OPTIONALS_PRE33_DIR: giggle_pre33,
-        GAME_OPTIONALS_REQUESTED_DIR: giggle_requested,
-        GAME_OPTIONALS_COMPAT_DIR: giggle_compat,
-        GAME_OPTIONALS_ADMIN_DIR: giggle_admin,
-    }
-    giggle_optionals = {k: v for k, v in giggle_optionals.items() if v}
-    packs.append(("00_GigglePack_All", giggle_root, giggle_optionals or None))
+    # Giggle Pack: three variant zips (Server EAC Friendly, Server EAC Off, Server & Client EAC Off = all mods).
+    giggle_candidates: List[str] = list(all_folders)
+    for folder in backpackplus_mods:
+        if folder not in giggle_candidates:
+            giggle_candidates.append(folder)
+    if any(is_gigglepack_lawn_tractor_mod(f) for f in giggle_candidates) and not any(
+        get_base_mod_name(f) == LAWN_GUARD_NAME for f in giggle_candidates
+    ):
+        guard_path = find_lawn_guard_dir()
+        if guard_path:
+            giggle_candidates.append(os.path.basename(guard_path))
+    for variant_key, variant_pack_name, _label, _who, _eac in GIGGLEPACK_VARIANTS:
+        packs.append(build_gigglepack_variant_pack(variant_key, variant_pack_name, giggle_candidates))
     for section_key, pack_name, _label in SECTION_DOWNLOAD_PACKS:
         packs.append((pack_name, section_download_folders(all_folders, section_key), None))
 
@@ -6546,6 +7267,8 @@ def generate_gigglepack_release_artifacts(
 
     marker_path = os.path.join(release_meta_dir, GIGGLEPACK_MAJOR_BUMP_MARKER)
     major_bump_requested = os.path.isfile(marker_path)
+    custom_notes_path = os.path.join(release_meta_dir, GIGGLEPACK_CUSTOM_NOTES_FILE)
+    custom_notes = load_gigglepack_custom_notes(custom_notes_path)
 
     all_folders = collect_publishready_folders()
     packs = build_pack_definitions(all_folders)
@@ -6590,6 +7313,7 @@ def generate_gigglepack_release_artifacts(
 
     is_baseline_release = not prev_state
     append_latest_mode = bool(append_to_latest_release and not is_baseline_release)
+    use_custom_notes = bool(custom_notes) and not append_latest_mode
     if append_to_latest_release and is_baseline_release:
         log.warn(
             "Append-latest requested but no prior GigglePack release state exists; "
@@ -6646,10 +7370,18 @@ def generate_gigglepack_release_artifacts(
     versioned_zip_name = f"{GIGGLEPACK_VERSIONED_ZIP_PREFIX}{release_version}.zip"
     versioned_zip_path = os.path.join(ZIP_OUTPUT, versioned_zip_name)
 
-    if dry_run:
-        log.info(f"[DRYRUN] Would copy {GIGGLEPACK_CANONICAL_ZIP} -> {versioned_zip_name}")
-    else:
-        shutil.copy2(canonical_zip_path, versioned_zip_path)
+    variant_versioned_zips: Dict[str, str] = {}
+    for _variant_key, variant_pack_name, _label, _who, _eac in GIGGLEPACK_VARIANTS:
+        variant_source_name = f"{variant_pack_name}.zip"
+        variant_target_name = gigglepack_versioned_zip_name(variant_pack_name, release_version)
+        variant_versioned_zips[variant_pack_name] = variant_target_name
+        variant_source_path = os.path.join(ZIP_OUTPUT, variant_source_name)
+        if dry_run:
+            log.info(f"[DRYRUN] Would copy {variant_source_name} -> {variant_target_name}")
+        elif os.path.isfile(variant_source_path):
+            shutil.copy2(variant_source_path, os.path.join(ZIP_OUTPUT, variant_target_name))
+        else:
+            log.warn(f"GigglePack variant zip missing, versioned copy skipped: {variant_source_name}")
 
     new_mod_entries: List[Dict[str, str]] = [
         {"mod": mod_name, "to": new_ver}
@@ -6668,12 +7400,8 @@ def generate_gigglepack_release_artifacts(
         for mod_name, old_ver in removed_mods
     ]
 
-    beta_display_by_base: Dict[str, bool] = {}
-    for folder_name, folder_path in scan_mod_folders(PUBLISH_READY).items():
-        modinfo_path = os.path.join(folder_path, "ModInfo.xml")
-        mod_name, _ = parse_modinfo(modinfo_path, folder_name)
-        display_name = get_modinfo_display_name(modinfo_path, mod_name)
-        beta_display_by_base[get_base_mod_name(folder_name)] = "BETA" in display_name
+    _, compat_rows = load_compat_csv()
+    beta_display_by_base = compat_beta_flags(compat_rows)
 
     def maybe_beta_display(mod_name: str, version_value: str) -> str:
         if beta_display_by_base.get(mod_name, False) and not str(version_value).endswith("-BETA"):
@@ -6829,7 +7557,7 @@ def generate_gigglepack_release_artifacts(
     if not discord_text:
         fallback_chunks: List[str] = [
             f"GigglePack v{release_version} - {now_display}",
-            f"Download: {zip_download_link(GIGGLEPACK_CANONICAL_ZIP)}",
+            *gigglepack_download_text_lines(),
             (
                 f"Change summary: +{len(new_mod_lines)} new, ~{len(updated_existing_lines)} updated, "
                 f"={len(renamed_lines)} renamed, -{len(removed_lines)} removed"
@@ -6878,6 +7606,12 @@ def generate_gigglepack_release_artifacts(
         markdown_lines.append("  - None")
 
     new_markdown_entry = "\n".join(markdown_lines).strip()
+    if use_custom_notes:
+        # Free-form bullets, same style as the v1.0.0 entry: no Summary line and no New/Updated/Renamed/Removed lists.
+        new_markdown_entry = "\n".join(
+            [f"## GigglePack v{release_version} ({now_display})"] + [f"- {note}" for note in custom_notes]
+        ).strip()
+        log.info(f"GigglePack v{release_version}: using {len(custom_notes)} custom changelog bullets from {GIGGLEPACK_CUSTOM_NOTES_FILE}")
 
     existing_entries: List[str] = []
     if os.path.isfile(markdown_path):
@@ -6924,6 +7658,7 @@ def generate_gigglepack_release_artifacts(
         "renamed_mods": state_renamed_mod_entries,
         "removed_mods": state_removed_mod_entries,
         "versioned_zip": versioned_zip_name,
+        "variant_zips": variant_versioned_zips,
         "change_counts": {
             "new_mods": len(state_new_mod_entries),
             "updated_existing_mods": len(state_updated_mod_entries),
@@ -6934,6 +7669,10 @@ def generate_gigglepack_release_artifacts(
 
     if dry_run:
         log.info(f"[DRYRUN] Would write state file: {state_path}")
+        if major_bump_requested and not append_latest_mode:
+            log.info(f"[DRYRUN] Would consume major bump marker (left in place): {marker_path}")
+        if use_custom_notes:
+            log.info(f"[DRYRUN] Would consume custom notes file (left in place): {custom_notes_path}")
     else:
         os.makedirs(release_meta_dir, exist_ok=True)
         atomic_write_json(state_path, state_payload, ensure_ascii=True, indent=2)
@@ -6943,6 +7682,12 @@ def generate_gigglepack_release_artifacts(
                 log.info(f"Consumed major bump marker: {marker_path}")
             except Exception as ex:
                 log.warn(f"Could not remove major bump marker {marker_path}: {ex}")
+        if use_custom_notes:
+            try:
+                os.remove(custom_notes_path)
+                log.info(f"Consumed custom changelog notes: {custom_notes_path}")
+            except Exception as ex:
+                log.warn(f"Could not remove custom changelog notes {custom_notes_path}: {ex}")
 
     return {
         "has_update": has_update,
@@ -6971,6 +7716,7 @@ def create_all_zips(dry_run: bool, workers: int, log: Logger) -> List[str]:
 
     preserved_zips = {
         LEGACY_FINAL_GIGGLEPACK_ZIP,
+        LEGACY_V14_GIGGLEPACK_ZIP,
         "00_BackpackPlus_All.zip",
         "AGF-BackpackPlus-060Slots.zip",
         "AGF-BackpackPlus-072Slots.zip",
@@ -7159,7 +7905,8 @@ def build_mod_entry(
 
     name, version = parse_modinfo(modinfo_path, folder_name)
     display_name = get_modinfo_display_name(modinfo_path, name)
-    version_display = format_version_for_display(version, display_name)
+    compat_row = (compat_map or {}).get(name) or (compat_map or {}).get(get_base_mod_name(folder_name)) or {}
+    version_display = format_version_for_display(version, is_compat_beta(compat_row.get("BETA", "")))
     desc = resolve_mod_description(mod_path, modinfo_path)
     link = zip_download_link(f"{get_base_mod_name(folder_name)}.zip")
 
@@ -7321,7 +8068,7 @@ def load_recent_gigglepack_release_entries(limit: int = 3) -> List[Dict[str, obj
 
 
 def build_gigglepack_readme_release_lines(state: Dict[str, object]) -> List[str]:
-    history_entries = load_recent_gigglepack_release_entries(limit=3)
+    history_entries = load_recent_gigglepack_release_entries(limit=GIGGLEPACK_README_CHANGELOG_LIMIT)
     if not history_entries and not state:
         return []
 
@@ -7527,7 +8274,7 @@ def build_gigglepack_readme_release_lines(state: Dict[str, object]) -> List[str]
     changelog_html = "".join(detail_bits)
 
     lines.extend([
-        "<details markdown=\"1\"><summary><i>Changelog (latest 3 releases)</i></summary>",
+        "<details markdown=\"1\"><summary><i>Changelog (latest release)</i></summary>",
         changelog_html,
         "</details>",
     ])
@@ -7623,11 +8370,13 @@ def generate_main_readme(dry_run: bool, log: Logger) -> None:
 
     giggle_release_state = load_gigglepack_release_state()
     giggle_release_version = str(giggle_release_state.get("gigglepack_version", "")).strip()
-    giggle_download_label = f"[**⬇️ DOWNLOAD ALL AGF MODS**]({zip_download_link('00_GigglePack_All.zip')})"
-    if giggle_release_version:
-        giggle_download_label += f" **(GigglePack v{giggle_release_version})**"
 
     giggle_release_lines = build_gigglepack_readme_release_lines(giggle_release_state)
+    giggle_download_label = build_gigglepack_download_line(
+        giggle_release_version,
+        cat_desc,
+        "\n".join(giggle_release_lines) if giggle_release_lines else "",
+    )
 
     giggle_template = DEFAULT_MAIN_README_CATEGORY_TEMPLATE
     if os.path.isfile(GIGGLE_PACK_TEMPLATE_PATH):
@@ -7638,8 +8387,10 @@ def generate_main_readme(dry_run: bool, log: Logger) -> None:
             log.warn(f"Could not read GigglePack template {GIGGLE_PACK_TEMPLATE_PATH}: {ex}")
 
     giggle_title = category_heading(cat_desc, "GIGGLE PACK", "Giggle Pack")
+    # One editable section: [GIGGLE PACK] holds the whole description above the table, including the dot-folder line.
     giggle_description = cat_desc.get("GIGGLE PACK", "All AGF mods in one convenient download.")
-    giggle_changelog = "\n".join(giggle_release_lines) if giggle_release_lines else ""
+    # The changelog now sits in the last row of the download table, so the old placeholder renders empty.
+    giggle_changelog = ""
     add_toc(giggle_title)
 
     giggle_block = re.sub(r"<!--.*?-->", "", giggle_template, flags=re.DOTALL)
@@ -7692,6 +8443,20 @@ def generate_main_readme(dry_run: bool, log: Logger) -> None:
         )
     )
 
+    legacy_v14_title = category_heading(cat_desc, LEGACY_V14_CATEGORY_KEY, "7d2d v1.4 Giggle Pack")
+    add_toc(legacy_v14_title)
+    md.extend(
+        render_main_readme_category_block(
+            category_template,
+            legacy_v14_title,
+            f"[**⬇️ Download AGF 7D2D v1.4 Final**]({zip_download_link(LEGACY_V14_GIGGLEPACK_ZIP)})",
+            cat_desc.get(
+                LEGACY_V14_CATEGORY_KEY,
+                "Everything AGF made for 7d2d 1.4 in a frozen final snapshot.",
+            ),
+        )
+    )
+
     modlist_str = "\n".join(md)
     main_content = main_content.replace("{{MOD_LIST_TOC}}", "\n".join(toc_lines))
     main_content = re.sub(
@@ -7722,6 +8487,509 @@ def generate_main_readme(dry_run: bool, log: Logger) -> None:
 # =============================================================
 # VALIDATION
 # =============================================================
+def self_test_hudplus_color_folder_zip(log: Logger) -> bool:
+    """Zip HUDPlus from a temp ReleaseSource and check .OptionalColors rides inside it and a color never gets its own zip."""
+    global PUBLISH_READY, ZIP_OUTPUT
+    saved_paths = (PUBLISH_READY, ZIP_OUTPUT)
+    hudplus = "AGF-V3-SERVER-1HUDPlus-v6.6.2"
+    color = "AGF-V3-SERVER-2HUDPlusColor-Brick-v0.0.1"
+    inner = f"{hudplus}/.OptionalColors/{color}/ModInfo.xml"
+    with tempfile.TemporaryDirectory() as temp_root:
+        try:
+            PUBLISH_READY = os.path.join(temp_root, "release")
+            ZIP_OUTPUT = os.path.join(temp_root, "zips")
+            os.makedirs(ZIP_OUTPUT, exist_ok=True)
+            atomic_write_text(os.path.join(PUBLISH_READY, hudplus, "ModInfo.xml"), "<xml/>\n", encoding="utf-8")
+            atomic_write_text(os.path.join(PUBLISH_READY, hudplus, ".OptionalColors", color, "ModInfo.xml"), "<xml/>\n", encoding="utf-8")
+            atomic_write_text(os.path.join(PUBLISH_READY, color, "ModInfo.xml"), "<xml/>\n", encoding="utf-8")
+            folders = collect_publishready_folders()
+            _zip_name, ok = zip_mod_folder(hudplus, False, log)
+            ok = zip_category("00_SERVER_All", [hudplus], None, False, log) and ok
+            ok = zip_category("00_Test_All", [], {".Optionals-Test": [hudplus]}, False, log) and ok
+            names: Dict[str, Set[str]] = {}
+            for zip_name in ("AGF-V3-SERVER-1HUDPlus.zip", "00_SERVER_All.zip", "00_Test_All.zip"):
+                with zipfile.ZipFile(os.path.join(ZIP_OUTPUT, zip_name)) as zipf:
+                    names[zip_name] = set(zipf.namelist())
+            return (
+                ok
+                and folders == [hudplus]
+                and not os.path.exists(os.path.join(ZIP_OUTPUT, "AGF-V3-SERVER-2HUDPlusColor-Brick.zip"))
+                and inner in names["AGF-V3-SERVER-1HUDPlus.zip"]
+                and inner in names["00_SERVER_All.zip"]
+                and f".Optionals-Test/{inner}" in names["00_Test_All.zip"]
+                and not any(name.startswith(color + "/") for zip_names in names.values() for name in zip_names)
+            )
+        finally:
+            PUBLISH_READY, ZIP_OUTPUT = saved_paths
+
+
+def self_test_gigglepack_live_active_build() -> List[Tuple[str, bool]]:
+    """Read-only check on the real Active Build folder names. Nothing is written."""
+    if not os.path.isdir(STAGING):
+        return [("live active build gigglepack check skipped (no Active Build folder)", True)]
+    folders = sorted(
+        name
+        for name in os.listdir(STAGING)
+        if os.path.isdir(os.path.join(STAGING, name)) and name.startswith(AGF_PREFIXES) and not is_hudplus_color_mod(name)
+    )
+    packs = {name: (roots, optionals or {}) for name, roots, optionals in build_pack_definitions(folders)}
+    all_name = GIGGLEPACK_PACK_NAME_BY_VARIANT[GIGGLEPACK_VARIANT_SERVER_CLIENT_EAC_OFF]
+    friendly_name = GIGGLEPACK_PACK_NAME_BY_VARIANT[GIGGLEPACK_VARIANT_SERVER_EAC_FRIENDLY]
+    all_roots, all_optionals = packs.get(all_name, ([], {}))
+    counts: Dict[str, int] = {}
+    for folder in list(all_roots) + [f for mods in all_optionals.values() for f in mods]:
+        counts[folder] = counts.get(folder, 0) + 1
+    lawn = {f for f in folders if is_gigglepack_lawn_tractor_mod(f)}
+    admin = {f for f in folders if readme_scope_from_folder(f) == "ADMIN"}
+    requested = {
+        f
+        for f in folders
+        if gigglepack_place(f) == "requested"
+        or gigglepack_modinfo_name(f) in GIGGLEPACK_VARIANT_OPTIONAL_REQUESTED_MODINFO_NAMES
+    }
+    bp120 = {f for f in folders if gigglepack_modinfo_name(f) == "AGF-2Backpack120"}
+    bp192 = {f for f in folders if gigglepack_modinfo_name(f) == "AGF-2Backpack192"}
+    bpmin60 = {f for f in folders if gigglepack_modinfo_name(f) == "AGF-2BackpackMin60"}
+    variant_packs_live = [packs.get(name, ([], {})) for name in GIGGLEPACK_PACK_NAMES]
+    friendly_roots, friendly_optionals = packs.get(friendly_name, ([], {}))
+    friendly_all = list(friendly_roots) + [f for mods in friendly_optionals.values() for f in mods]
+    return [
+        (
+            f"live active build: all {len(folders)} mods are in the all-mods gigglepack exactly once",
+            bool(folders) and all(counts.get(f, 0) == 1 for f in folders),
+        ),
+        ("live active build: lawn tractor mods sit in .Optionals-Compat", lawn <= set(all_optionals.get(GAME_OPTIONALS_COMPAT_DIR, []))),
+        ("live active build: admin mods sit in .Optionals-Admin", admin == set(all_optionals.get(GAME_OPTIONALS_ADMIN_DIR, []))),
+        ("live active build: requested mods sit in .Optionals-Requested", requested == set(all_optionals.get(GAME_OPTIONALS_REQUESTED_DIR, []))),
+        ("live active build: no DLL mod in the EAC friendly gigglepack", not any(gigglepack_folder_has_dll(f) for f in friendly_all)),
+        (
+            "live active build: backpack 120 and backpack 192 sit in .Optionals-Requested of all 3 gigglepack variants",
+            bool(bp120) and bool(bp192) and all(
+                (bp120 | bp192) <= set(opt.get(GAME_OPTIONALS_REQUESTED_DIR, [])) and not ((bp120 | bp192) & set(roots))
+                for roots, opt in variant_packs_live
+            ),
+        ),
+        (
+            "live active build: backpack min 60 stays in the root of all 3 gigglepack variants",
+            bool(bpmin60) and all(bpmin60 <= set(roots) for roots, _opt in variant_packs_live),
+        ),
+    ]
+
+
+def self_test_gigglepack_variants(log: Logger) -> List[Tuple[str, bool]]:
+    """Build and zip the three Giggle Pack variants from temp fixtures and check where every mod lands."""
+    global PUBLISH_READY, ZIP_OUTPUT, STAGING, IN_PROGRESS, BACKPACK_FINAL_DIR
+    results: List[Tuple[str, bool]] = list(self_test_gigglepack_live_active_build())
+    saved_paths = (PUBLISH_READY, ZIP_OUTPUT, STAGING, IN_PROGRESS, BACKPACK_FINAL_DIR)
+    xml_only = "AGF-V3-SERVER-XmlOnly-v1.0.0"
+    dll_server = "AGF-V3-SERVER-DllServer-v1.0.0"
+    requested = "AGF-V3-SERVER-SmallerInteractionPrompt-v2.0.2"
+    client_only = "AGF-V3-CLIENT-ClientOnly-v1.0.0"
+    both_sides = "AGF-V3-BOTH-BothSides-v1.0.0"
+    admin_tool = "AGF-V3-ADMIN-AdminTool-v1.0.0"
+    xml_compat = "zzzzzAGF-V3-COMPAT-XmlCompat-v1.0.0"
+    bp120 = "AGF-V3-SERVER-2Backpack120-v1.0.1"
+    bp192 = "AGF-V3-SERVER-2Backpack192-v1.0.1"
+    bpmin60 = "AGF-V3-SERVER-2BackpackMin60-v1.0.1"
+    lawn_guard = "0AGF-V3-CLIENT-LawnTractorPatchGuard-v1.0.2"
+    lawn_fix = "zzzAGF-V3-CLIENT-LawnTractorV3Fix-v1.1.0"
+    lawn_simple = "zzzAGF-V3-CLIENT-LawnTractorV3Simplified-v1.0.0"
+    fixtures = {
+        xml_only: ("AGF-XmlOnly", False),
+        dll_server: ("AGF-DllServer", True),
+        requested: ("AGF-SmallerInteractionPrompt", False),
+        client_only: ("AGF-ClientOnly", True),
+        both_sides: ("AGF-BothSides", True),
+        admin_tool: ("AGF-AdminTool", True),
+        xml_compat: ("AGF-COMPAT-XmlCompat", False),
+        lawn_guard: ("AGF-LawnTractorPatchGuard", True),
+        lawn_fix: ("AGF-LawnTractorV3Fix", True),
+        lawn_simple: ("AGF-LawnTractorV3Simplified", False),
+        bp120: ("AGF-2Backpack120", False),
+        bp192: ("AGF-2Backpack192", False),
+        bpmin60: ("AGF-2BackpackMin60", False),
+    }
+    expected = {
+        GIGGLEPACK_VARIANT_SERVER_EAC_FRIENDLY: {
+            "root": {xml_only, bpmin60},
+            GAME_OPTIONALS_REQUESTED_DIR: {requested, bp120, bp192},
+            GAME_OPTIONALS_COMPAT_DIR: {xml_compat},
+        },
+        GIGGLEPACK_VARIANT_SERVER_EAC_OFF: {
+            "root": {xml_only, dll_server, bpmin60},
+            GAME_OPTIONALS_REQUESTED_DIR: {requested, bp120, bp192},
+            GAME_OPTIONALS_COMPAT_DIR: {xml_compat},
+            GAME_OPTIONALS_ADMIN_DIR: {admin_tool},
+        },
+        GIGGLEPACK_VARIANT_SERVER_CLIENT_EAC_OFF: {
+            "root": {xml_only, dll_server, client_only, both_sides, bpmin60},
+            GAME_OPTIONALS_REQUESTED_DIR: {requested, bp120, bp192},
+            GAME_OPTIONALS_COMPAT_DIR: {xml_compat, lawn_guard, lawn_fix, lawn_simple},
+            GAME_OPTIONALS_ADMIN_DIR: {admin_tool},
+        },
+    }
+    with tempfile.TemporaryDirectory() as temp_root:
+        try:
+            PUBLISH_READY = os.path.join(temp_root, "release")
+            STAGING = PUBLISH_READY
+            IN_PROGRESS = os.path.join(temp_root, "draft")
+            BACKPACK_FINAL_DIR = os.path.join(temp_root, "backpacks")
+            ZIP_OUTPUT = os.path.join(temp_root, "zips")
+            os.makedirs(ZIP_OUTPUT, exist_ok=True)
+            for folder, (mod_name, has_dll) in fixtures.items():
+                atomic_write_text(
+                    os.path.join(PUBLISH_READY, folder, "ModInfo.xml"),
+                    f"<xml>\n  <Name value=\"{mod_name}\"/>\n  <Version value=\"1.0.0\"/>\n</xml>\n",
+                    encoding="utf-8",
+                )
+                if has_dll:
+                    atomic_write_text(os.path.join(PUBLISH_READY, folder, "Fixture.dll"), "fixture\n", encoding="utf-8")
+            folders = collect_publishready_folders()
+            results.append(("gigglepack variant fixtures are release folders", set(folders) == set(fixtures)))
+            packs = {name: (roots, optionals or {}) for name, roots, optionals in build_pack_definitions(folders)}
+            for variant_key, pack_name, label, _who, _eac in GIGGLEPACK_VARIANTS:
+                roots, optionals = packs.get(pack_name, ([], {}))
+                actual: Dict[str, Set[str]] = {"root": set(roots)}
+                actual.update({name: set(mods) for name, mods in optionals.items()})
+                results.append((f"{label}: exact mod placement", actual == expected[variant_key]))
+                names: List[str] = []
+                if zip_category(pack_name, roots, optionals or None, False, log):
+                    zip_path = os.path.join(ZIP_OUTPUT, f"{pack_name}.zip")
+                    if os.path.isfile(zip_path):
+                        with zipfile.ZipFile(zip_path) as zipf:
+                            names = zipf.namelist()
+                results.append((f"{label}: zip is written", bool(names)))
+                spots_by_mod: Dict[str, Set[str]] = {}
+                for entry in names:
+                    parts = entry.split("/")
+                    if parts[0].startswith(".") and len(parts) > 2:
+                        spots_by_mod.setdefault(parts[1], set()).add(parts[0])
+                    else:
+                        spots_by_mod.setdefault(parts[0], set()).add("root")
+                zip_layout: Dict[str, Set[str]] = {}
+                for mod_folder, spots in spots_by_mod.items():
+                    for spot in spots:
+                        zip_layout.setdefault(spot, set()).add(mod_folder)
+                results.append((f"{label}: zip layout matches the placement", zip_layout == expected[variant_key]))
+                results.append((f"{label}: every mod appears once", all(len(s) == 1 for s in spots_by_mod.values())))
+                if variant_key == GIGGLEPACK_VARIANT_SERVER_EAC_FRIENDLY:
+                    results.append((f"{label}: no DLL anywhere in the zip", not any(n.lower().endswith(".dll") for n in names)))
+                if variant_key == GIGGLEPACK_VARIANT_SERVER_EAC_OFF:
+                    results.append(
+                        (
+                            f"{label}: no client or both mods",
+                            not any(readme_scope_from_folder(f) in ("CLIENT", "BOTH") for f in spots_by_mod),
+                        )
+                    )
+                if variant_key == GIGGLEPACK_VARIANT_SERVER_CLIENT_EAC_OFF:
+                    results.append((f"{label}: carries every mod", set(spots_by_mod) == set(fixtures)))
+            results.append(
+                (
+                    "all-mods versioned zip name is unchanged",
+                    gigglepack_versioned_zip_name("00_GigglePack_All", "1.2.3") == "AGF-GigglePack-v1.2.3.zip",
+                )
+            )
+            results.append(
+                (
+                    "server variant versioned zip name",
+                    gigglepack_versioned_zip_name("00_GigglePack_ServerEACOff", "1.2.3") == "AGF-GigglePack-ServerEACOff-v1.2.3.zip",
+                )
+            )
+            results.append(("individual mod zip is still built", zip_mod_folder(xml_only, False, log)[1]))
+            results.append(
+                ("category download zips are still defined", all(name in packs for _key, name, _label in SECTION_DOWNLOAD_PACKS))
+            )
+        finally:
+            PUBLISH_READY, ZIP_OUTPUT, STAGING, IN_PROGRESS, BACKPACK_FINAL_DIR = saved_paths
+    return results
+
+
+def self_test_gigglepack_v2_setup(log: Logger) -> List[Tuple[str, bool]]:
+    """Editable download descriptions, major bump + custom notes finalize, and the 1-entry README changelog. Temp files only."""
+    global PUBLISH_READY, ZIP_OUTPUT, STAGING, IN_PROGRESS, BACKPACK_FINAL_DIR, GIGGLEPACK_RELEASE_ROOT_DIR, CATEGORY_DESCRIPTIONS_PATH
+    results: List[Tuple[str, bool]] = []
+    saved_paths = (
+        PUBLISH_READY, ZIP_OUTPUT, STAGING, IN_PROGRESS, BACKPACK_FINAL_DIR, GIGGLEPACK_RELEASE_ROOT_DIR, CATEGORY_DESCRIPTIONS_PATH,
+    )
+    friendly_key = GIGGLEPACK_VARIANT_SERVER_EAC_FRIENDLY
+    off_key = GIGGLEPACK_VARIANT_SERVER_EAC_OFF
+    all_key = GIGGLEPACK_VARIANT_SERVER_CLIENT_EAC_OFF
+    default_rows = {
+        row[0]: {"label": row[2], "who": list(row[3]), "eac": list(row[4])} for row in GIGGLEPACK_VARIANTS
+    }
+
+    def rows_by_variant(cat_desc):
+        return {str(r["variant"]): {"label": r["label"], "who": r["who"], "eac": r["eac"]} for r in gigglepack_table_rows(cat_desc)}
+
+    # a) table fields from the live TEMPLATE-CategoryDescriptions.md
+    live_desc = load_category_descriptions(None)
+    results.append(
+        (
+            "category descriptions file has the 3 giggle pack download keys",
+            all(live_desc.get(key, "").strip() for key in GIGGLEPACK_DESCRIPTION_KEYS.values()),
+        )
+    )
+    results.append(
+        (
+            "giggle pack intro no longer mentions 7d2d version 3.0 or the old server-side pre-arranged text",
+            "Version 3.0" not in live_desc.get("GIGGLE PACK", "") and "Pre-arranged" not in live_desc.get("GIGGLE PACK", ""),
+        )
+    )
+    results.append(
+        (
+            "category descriptions file has Label/Who/EAC for all 3 giggle pack downloads",
+            all(
+                all(parse_gigglepack_table_fields(live_desc.get(key, ""))[f] for f in ("label", "who", "eac"))
+                for key in GIGGLEPACK_DESCRIPTION_KEYS.values()
+            ),
+        )
+    )
+    results.append(("category descriptions file matches the built-in table defaults", rows_by_variant(live_desc) == default_rows))
+    results.append(("missing table keys fall back to the defaults", rows_by_variant({}) == default_rows))
+    live_table = build_gigglepack_download_line("2.0.0", live_desc)
+    results.append(
+        (
+            "giggle pack downloads render as a 3-column table (Download / Who Installs / EAC) with valign top",
+            live_table.startswith("<table>")
+            and '<th align="left">Download (GigglePack v2.0.0)</th>' in live_table
+            and '<th align="left">Who Installs</th>' in live_table
+            and '<th align="left">EAC</th>' in live_table
+            and live_table.count("<tr>") == 4
+            and live_table.count('<td valign="top">') == 9,
+        )
+    )
+    results.append(
+        (
+            "giggle pack table has the 3 download links with the new labels",
+            '<a href="' + zip_download_link("00_GigglePack_ServerEACFriendly.zip") + '"><b>\u2b07\ufe0f Giggle Pack: Server Side (Basic)</b></a>' in live_table
+            and '<a href="' + zip_download_link("00_GigglePack_ServerEACOff.zip") + '"><b>\u2b07\ufe0f Giggle Pack: Server Side (Expanded)</b></a>' in live_table
+            and '<a href="' + zip_download_link("00_GigglePack_All.zip") + '"><b>\u2b07\ufe0f Giggle Pack: All Mods</b></a>' in live_table,
+        )
+    )
+    results.append(
+        (
+            "expanded row EAC cell breaks into 2 lines with <br> and the ampersand is escaped",
+            "Dedicated: Allows EAC On<br>P2P &amp; Singleplayer: EAC must be Off" in live_table
+            and "Allows EAC On (Singleplayer, P2P, &amp; Dedicated)" in live_table,
+        )
+    )
+    results.append(("giggle pack table block does not carry the dot-folder line", "Inside each download are optional mods" not in live_table))
+    results.append(
+        (
+            "dot-folder line lives inside [GIGGLE PACK] and the separate optionals note key is gone",
+            "Inside each download are optional mods" in live_desc.get("GIGGLE PACK", "") and "GIGGLE PACK - OPTIONALS NOTE" not in live_desc,
+        )
+    )
+    sample_changelog = '<details markdown="1"><summary><i>Changelog (latest release)</i></summary>\n<ul><li>GigglePack v2.0.0<ul><li>Note</li></ul></li></ul>\n</details>'
+    table_with_log = build_gigglepack_download_line("2.0.0", live_desc, sample_changelog)
+    last_row = table_with_log.split("<tbody>", 1)[1]
+    results.append(
+        (
+            "changelog dropdown is the last row of the giggle pack table (colspan 3, pure HTML details)",
+            last_row.rfind('<td colspan="3">') > last_row.rfind("Giggle Pack: All Mods")
+            and '<td colspan="3">\n<details><summary><i>Changelog (latest release)</i></summary>' in last_row
+            and 'markdown="1"' not in last_row
+            and last_row.index("</details>") < last_row.index("</tbody>"),
+        )
+    )
+    results.append(("giggle pack table with the changelog has no blank lines inside it", "\n\n" not in table_with_log))
+    results.append(("giggle pack table without a changelog has no changelog row", 'colspan="3"' not in live_table))
+    results.append(("giggle pack table has no blank lines inside it", "\n\n" not in live_table.split("</table>", 1)[0]))
+
+    with tempfile.TemporaryDirectory() as temp_root:
+        try:
+            cat_path = os.path.join(temp_root, "TEMPLATE-CategoryDescriptions.md")
+            atomic_write_text(
+                cat_path,
+                "[category_descriptions]\n\n[GIGGLE PACK]\nIntro text.\n\nCustom dot folder note.\n\n"
+                "[GIGGLE PACK - SERVER EAC FRIENDLY]\nLabel: Custom Basic\nWho: Custom who\nEAC: Custom eac\n\n"
+                "[GIGGLE PACK - SERVER EAC OFF]\nLabel: Custom Expanded\nWho: Custom who two\nEAC: Line one\nLine <two>\n\n"
+                "[GIGGLE PACK - ALL]\nWho: Only who edited\n",
+                encoding="utf-8",
+            )
+            CATEGORY_DESCRIPTIONS_PATH = cat_path
+            custom_desc = load_category_descriptions(None)
+            custom_rows = rows_by_variant(custom_desc)
+            results.append(
+                (
+                    "edited Label, Who, and EAC override the defaults",
+                    custom_rows[friendly_key] == {"label": "Custom Basic", "who": ["Custom who"], "eac": ["Custom eac"]},
+                )
+            )
+            results.append(
+                (
+                    "multi-line EAC keeps each line and a missing Label falls back",
+                    custom_rows[off_key]["eac"] == ["Line one", "Line <two>"]
+                    and custom_rows[all_key] == {"label": default_rows[all_key]["label"], "who": ["Only who edited"], "eac": default_rows[all_key]["eac"]},
+                )
+            )
+            download_line = build_gigglepack_download_line("2.0.0", custom_desc)
+            results.append(
+                (
+                    "table shows the edited label, who, and multi-line EAC (escaped, <br>)",
+                    "\u2b07\ufe0f Custom Basic</b></a>" in download_line
+                    and "\u2b07\ufe0f Custom Expanded</b></a>" in download_line
+                    and "Line one<br>Line &lt;two&gt;" in download_line
+                    and "Only who edited" in download_line,
+                )
+            )
+            results.append(
+                (
+                    "table without a file uses the default rows",
+                    all(str(r["label"]) in build_gigglepack_download_line("2.0.0") for r in gigglepack_table_rows({})),
+                )
+            )
+            CATEGORY_DESCRIPTIONS_PATH = saved_paths[6]
+
+            # b) major bump + custom notes
+            PUBLISH_READY = os.path.join(temp_root, "release")
+            STAGING = PUBLISH_READY
+            IN_PROGRESS = os.path.join(temp_root, "draft")
+            BACKPACK_FINAL_DIR = os.path.join(temp_root, "backpacks")
+            ZIP_OUTPUT = os.path.join(temp_root, "zips")
+            GIGGLEPACK_RELEASE_ROOT_DIR = os.path.join(temp_root, "gigglepack")
+            os.makedirs(ZIP_OUTPUT, exist_ok=True)
+            os.makedirs(GIGGLEPACK_RELEASE_ROOT_DIR, exist_ok=True)
+            for folder, mod_name in (("AGF-V3-SERVER-XmlOnly-v1.0.0", "AGF-XmlOnly"), ("AGF-V3-SERVER-AnotherMod-v1.0.0", "AGF-AnotherMod")):
+                atomic_write_text(
+                    os.path.join(PUBLISH_READY, folder, "ModInfo.xml"),
+                    f"<xml>\n  <Name value=\"{mod_name}\"/>\n  <Version value=\"1.0.0\"/>\n</xml>\n",
+                    encoding="utf-8",
+                )
+            for pack_name, roots, optionals in build_pack_definitions(collect_publishready_folders()):
+                if pack_name in GIGGLEPACK_PACK_NAMES:
+                    zip_category(pack_name, roots, optionals, False, log)
+            state_path = os.path.join(GIGGLEPACK_RELEASE_ROOT_DIR, "gigglepack-release-state.json")
+            history_path = os.path.join(GIGGLEPACK_RELEASE_ROOT_DIR, "gigglepack-release-history.md")
+            marker_path = os.path.join(GIGGLEPACK_RELEASE_ROOT_DIR, GIGGLEPACK_MAJOR_BUMP_MARKER)
+            notes_path = os.path.join(GIGGLEPACK_RELEASE_ROOT_DIR, GIGGLEPACK_CUSTOM_NOTES_FILE)
+            atomic_write_json(
+                state_path,
+                {
+                    "gigglepack_version": "1.1.0",
+                    "previous_gigglepack_version": "1.0.0",
+                    "released_at": "2026-10-12 17:52:33",
+                    "mods": {"AGF-V3-SERVER-XmlOnly": "1.0.0"},
+                },
+            )
+            old_history = (
+                "# GigglePack Release Changelog\n\n"
+                "## GigglePack v1.1.0 (October 12, 2026 5:52pm)\n- Old release note one\n\n---\n\n"
+                "## GigglePack v1.0.0 (October 8, 2026 3:08pm)\n- Older release note\n"
+            )
+            atomic_write_text(history_path, old_history, encoding="utf-8")
+            atomic_write_text(marker_path, "major bump\n", encoding="utf-8")
+            atomic_write_text(notes_path, "Updated for 7 Days to Die version 3.5.\n\nSignificant mod updates, including 23 new mods.\n\n", encoding="utf-8")
+            results.append(
+                (
+                    "custom notes file keeps only the non-empty lines",
+                    load_gigglepack_custom_notes(notes_path)
+                    == ["Updated for 7 Days to Die version 3.5.", "Significant mod updates, including 23 new mods."],
+                )
+            )
+            blank_path = os.path.join(temp_root, "blank-notes.txt")
+            atomic_write_text(blank_path, "\n   \n", encoding="utf-8")
+            results.append(("blank or missing custom notes file means no custom notes", load_gigglepack_custom_notes(blank_path) == [] and load_gigglepack_custom_notes(os.path.join(temp_root, "nope.txt")) == []))
+
+            dry_result = generate_gigglepack_release_artifacts(True, log)
+            results.append(("dry run reports the major bump version 2.0.0", str(dry_result.get("release_version", "")) == "2.0.0"))
+            with open(history_path, "r", encoding="utf-8") as f:
+                history_after_dry = f.read()
+            results.append(
+                (
+                    "dry run leaves the marker, the custom notes, the history and the state untouched",
+                    os.path.isfile(marker_path)
+                    and os.path.isfile(notes_path)
+                    and history_after_dry == old_history
+                    and str(load_json_file(state_path).get("gigglepack_version", "")) == "1.1.0",
+                )
+            )
+
+            real_result = generate_gigglepack_release_artifacts(False, log)
+            with open(history_path, "r", encoding="utf-8") as f:
+                history_after = f.read()
+            newest_entry = history_after.split("\n\n---\n\n")[0]
+            results.append(("finalize bumps to v2.0.0", str(real_result.get("release_version", "")) == "2.0.0" and str(load_json_file(state_path).get("gigglepack_version", "")) == "2.0.0"))
+            results.append(
+                (
+                    "newest history entry is v2.0.0 with the 2 custom bullets and no auto-generated mod list",
+                    "## GigglePack v2.0.0 (" in newest_entry
+                    and "- Updated for 7 Days to Die version 3.5." in newest_entry
+                    and "- Significant mod updates, including 23 new mods." in newest_entry
+                    and "### Summary" not in newest_entry
+                    and "**New Mods**" not in newest_entry,
+                )
+            )
+            results.append(
+                (
+                    "older releases stay archived in the history file",
+                    "## GigglePack v1.1.0 (October 12, 2026 5:52pm)" in history_after and "## GigglePack v1.0.0 (October 8, 2026 3:08pm)" in history_after,
+                )
+            )
+            results.append(("real finalize consumes the marker and the custom notes", not os.path.exists(marker_path) and not os.path.exists(notes_path)))
+
+            # c) README renders only the newest entry
+            readme_block = "\n".join(build_gigglepack_readme_release_lines(load_gigglepack_release_state()))
+            results.append(
+                (
+                    "readme changelog shows only the latest release",
+                    "GigglePack v2.0.0" in readme_block
+                    and "GigglePack v1.1.0" not in readme_block
+                    and "GigglePack v1.0.0" not in readme_block
+                    and "latest release" in readme_block
+                    and "latest 3 releases" not in readme_block,
+                )
+            )
+            results.append(
+                (
+                    "readme changelog carries the 2 custom bullets",
+                    "<li>Updated for 7 Days to Die version 3.5.</li>" in readme_block
+                    and "<li>Significant mod updates, including 23 new mods.</li>" in readme_block,
+                )
+            )
+            results.append(("readme changelog limit is 1", GIGGLEPACK_README_CHANGELOG_LIMIT == 1))
+
+            # d) full Giggle Pack section layout, rendered into a temp README
+            global MAIN_README_PATH
+            saved_readme = MAIN_README_PATH
+            try:
+                MAIN_README_PATH = os.path.join(temp_root, "README.md")
+                CATEGORY_DESCRIPTIONS_PATH = saved_paths[6]
+                generate_main_readme(False, log)
+                with open(MAIN_README_PATH, "r", encoding="utf-8") as f:
+                    rendered = f.read()
+            finally:
+                MAIN_README_PATH = saved_readme
+                CATEGORY_DESCRIPTIONS_PATH = saved_paths[6]
+            head = rendered.find("## **Giggle Pack**")
+            section = rendered[head:] if head >= 0 else ""
+            next_heading = section.find("\n## ", 1)
+            section = section[:next_heading] if next_heading > 0 else section
+            pos_intro = section.find("All AGF mods packaged")
+            pos_note = section.find("Inside each download are optional mods")
+            pos_table = section.find("<table>")
+            pos_top = section.find("(Back to Top)")
+            results.append(
+                (
+                    "giggle pack section: the [GIGGLE PACK] description, including the dot-folder line, comes before the table",
+                    head >= 0 and 0 <= pos_intro < pos_table and 0 <= pos_note < pos_table,
+                )
+            )
+            results.append(
+                (
+                    "giggle pack section: changelog dropdown is inside the table and back to top follows the table",
+                    pos_table < section.find('<td colspan="3">') < section.find("</table>") < pos_top
+                    and section.count("<details") == 1,
+                )
+            )
+            results.append(("giggle pack section: no leftover changelog placeholder", "{{GIGGLE_CHANGELOG}}" not in section))
+        finally:
+            (
+                PUBLISH_READY, ZIP_OUTPUT, STAGING, IN_PROGRESS, BACKPACK_FINAL_DIR, GIGGLEPACK_RELEASE_ROOT_DIR, CATEGORY_DESCRIPTIONS_PATH,
+            ) = saved_paths
+    return results
+
+
 def run_self_tests(log: Logger) -> bool:
     """Run lightweight in-process reliability tests against temp fixtures."""
     log.info("Running self-test harness")
@@ -7756,7 +9024,7 @@ def run_self_tests(log: Logger) -> bool:
         os.makedirs(ext_dir, exist_ok=True)
         write_modinfo(agf_dir, "AGF-VP-FilterTest", "1.0.0")
 
-        filtered = scan_mod_folders(mods_dir)
+        filtered = scan_mod_folders_all(mods_dir)
         record("scan_mod_folders filters non-AGF mods", "AGF-VP-FilterTest-v1.0.0" in filtered and "SomeExternalMod-v9.9.9" not in filtered)
 
         name_only_dir = os.path.join(mods_dir, "AGF-VP-NameOnly-v1.0.0")
@@ -7826,22 +9094,68 @@ def run_self_tests(log: Logger) -> bool:
     record("server mod is in the gigglepack root", "AGF-V3-SERVER-FuelBurnPlus-v3.1.2" in giggle_roots)
     record("animal tracker stays in the gigglepack root", "AGF-V3-SERVER-AnimalTrackerAlwaysOn-v1.0.0" in giggle_roots)
     record("requested server mod stays out of the gigglepack root", "AGF-V3-SERVER-SmallerInteractionPrompt-v1.0.0" not in giggle_roots)
-    record("client and both share the client optional", set(giggle_optionals.get(".Optionals-Client", [])) == {
-        "AGF-V3-CLIENT-MapPlus-v1.1.2",
-        "AGF-V3-BOTH-Toolbelt12Slots-v2.3.0",
-    })
+    record(
+        "client and both load from the all-mods gigglepack root",
+        {"AGF-V3-CLIENT-MapPlus-v1.1.2", "AGF-V3-BOTH-Toolbelt12Slots-v2.3.0"} <= set(giggle_roots)
+        and ".Optionals-Client" not in giggle_optionals,
+    )
+    record("all three gigglepack variant zips are defined", all(name in packs for name in GIGGLEPACK_PACK_NAMES))
     record("requested optional has the smaller interaction prompt", giggle_optionals.get(".Optionals-Requested") == ["AGF-V3-SERVER-SmallerInteractionPrompt-v1.0.0"])
     record("backpacks sit in the pre-3.3 optional", "AGF-BackpackPlus-084Slots" in giggle_optionals.get(".Optionals-Pre3.3", []))
     record("compat sits in the compat optional", giggle_optionals.get(".Optionals-Compat") == ["zzzzzAGF-V3-COMPAT-0SCore-v1.0.0"])
     record("admin sits in the admin optional", giggle_optionals.get(".Optionals-Admin") == ["AGF-V3-ADMIN-ModSync-v0.1.3"])
     record("client mod is copied into the steam mods folder", gigglepack_keeps_game_root("AGF-V3-CLIENT-MapPlus-v1.1.2"))
     record("both mod is copied into the steam mods folder", gigglepack_keeps_game_root("AGF-V3-BOTH-Toolbelt12Slots-v2.3.0"))
-    record("admin mod is copied into the steam mods folder", gigglepack_keeps_game_root("AGF-V3-ADMIN-ModSync-v0.1.3"))
+    record("admin mod is copied into the steam mods folder", gigglepack_keeps_game_root("AGF-V3-ADMIN-ModSync-v1.0.3"))
     record("compat is not added to the steam mods folder", gigglepack_keeps_game_root("zzzzzAGF-V3-COMPAT-0SCore-v1.0.0") is False)
     record("requested is not added to the steam mods folder", gigglepack_keeps_game_root("AGF-V3-SERVER-SmallerInteractionPrompt-v1.0.0") is False)
     record("backpack is not added to the steam mods folder", gigglepack_keeps_game_root("AGF-BackpackPlus-084Slots") is False)
     record("compat already installed is refreshed", game_mod_updates_when_present("zzzzzAGF-V3-COMPAT-0SCore-v1.0.0"))
     record("requested already installed is refreshed", game_mod_updates_when_present("AGF-V3-SERVER-SmallerInteractionPrompt-v1.0.0"))
+    record(
+        "exceptions list is checked first",
+        matching_game_folder_exception("AGF-BackpackPlus-084Slots") is not None
+        and gigglepack_keeps_game_root("AGF-BackpackPlus-084Slots") is False,
+    )
+    record(
+        "a listed refresh name stays out until it is already installed",
+        matching_game_folder_exception("AGF-V3-SERVER-SmallerInteractionPrompt-v1.0.0") is not None
+        and game_mod_updates_when_present("AGF-V3-SERVER-SmallerInteractionPrompt-v1.0.0"),
+    )
+    record(
+        "a normal client mod is not on the exceptions list",
+        matching_game_folder_exception("AGF-V3-CLIENT-MapPlus-v1.1.2") is None,
+    )
+    record(
+        "a draft version is on the exceptions list",
+        matching_game_folder_exception("AGF-V3-SERVER-FuelBurnPlus-v0.4.0") is not None
+        and gigglepack_keeps_game_root("AGF-V3-SERVER-FuelBurnPlus-v0.4.0") is False
+        and game_mod_updates_when_present("AGF-V3-SERVER-FuelBurnPlus-v0.4.0"),
+    )
+    record(
+        "a compatibility ModInfo prefix is on the exceptions list",
+        matching_game_folder_exception("AGF-COMPAT-0SCore-v1.0.0") is not None
+        and game_mod_updates_when_present("AGF-COMPAT-0SCore-v1.0.0"),
+    )
+    record(
+        "helpful renames is copied into the steam mods folder",
+        matching_game_folder_exception("zzzAGF-V3-SERVER-HelpfulRenames-v3.0.2") is None
+        and gigglepack_keeps_game_root("zzzAGF-V3-SERVER-HelpfulRenames-v3.0.2"),
+    )
+    record(
+        "an unpacked optionals folder is on the exceptions list",
+        matching_game_folder_exception(".Optionals-Client") is not None
+        and matching_game_folder_exception(".Optionals-Client").when_installed == "remove",
+    )
+    record(
+        "an exceptions-list row matches a mod the normal rule would copy",
+        matching_game_folder_exception(
+            "AGF-V3-CLIENT-MapPlus-v1.1.2",
+            rows=[GameFolderException("AGF-V3-CLIENT-MapPlus", "prefix", "remove", "test")],
+        )
+        is not None
+        and gigglepack_keeps_game_root("AGF-V3-CLIENT-MapPlus-v1.1.2"),
+    )
     server_roots, _server_optionals = packs["00_SERVER_All"]
     client_roots, _client_optionals = packs["00_CLIENT_All"]
     compat_roots, _compat_optionals = packs["00_COMPAT_All"]
@@ -7864,6 +9178,33 @@ def run_self_tests(log: Logger) -> bool:
         note_previous_mod_name(previous_row, "AGF-FuelBurnPlus", "AGF-FuelBurnPlus2") is False
         and previous_row["PREVIOUS_MOD_NAME"] == "AGF-VP-FuelBurnPlus",
     )
+
+    hudplus_packs = build_pack_definitions(["AGF-V3-SERVER-1HUDPlus-v6.6.2", "AGF-V3-SERVER-2HUDPlusColor-Brick-v0.0.1"])
+    hudplus_pack_mods: Set[str] = set()
+    for _pack_name, pack_roots, pack_optionals in hudplus_packs:
+        hudplus_pack_mods.update(pack_roots)
+        for opt_mods in (pack_optionals or {}).values():
+            hudplus_pack_mods.update(opt_mods)
+    record("hudplus menu color is not listed as its own pack mod", "AGF-V3-SERVER-2HUDPlusColor-Brick-v0.0.1" not in hudplus_pack_mods)
+    record("hudplus stays in the server pack", "AGF-V3-SERVER-1HUDPlus-v6.6.2" in {n: r for n, r, _o in hudplus_packs}["00_SERVER_All"])
+    record(
+        "menu colors are skipped as their own downloads",
+        is_hudplus_color_mod("AGF-V3-SERVER-2HUDPlusColor-Slate-v1.2.0")
+        and is_hudplus_color_mod("AGF-V3-SERVER-1HUDPlusColorSlate-v1.2.0")
+        and not is_hudplus_color_mod("AGF-V3-SERVER-1HUDPlus-v6.6.2"),
+    )
+    record(
+        "menu colors are not added to the steam mods folder",
+        gigglepack_keeps_game_root("AGF-V3-SERVER-2HUDPlusColor-Brick-v1.0.0") is False
+        and game_mod_updates_when_present("AGF-V3-SERVER-2HUDPlusColor-Brick-v1.0.0"),
+    )
+    record("menu colors zip inside HUDPlus/.OptionalColors only", self_test_hudplus_color_folder_zip(log))
+
+    for check_name, check_ok in self_test_gigglepack_variants(log):
+        record(check_name, check_ok)
+
+    for check_name, check_ok in self_test_gigglepack_v2_setup(log):
+        record(check_name, check_ok)
 
     log.info(f"self-test summary: passed={passed}, failed={failed}")
     return failed == 0
@@ -7978,6 +9319,8 @@ def run_pipeline(args: argparse.Namespace) -> int:
             if manifest_path:
                 print(f"Run manifest: {manifest_path}")
             return 1
+
+        print_needs_a_decision_block(log, "start of run")
 
         if args.mode == "sync-work":
             enforce_staging_major_policy(args.dry_run, log)
@@ -8317,6 +9660,8 @@ def run_pipeline(args: argparse.Namespace) -> int:
     finally:
         finalize_transaction(success=run_success, log=log)
 
+    print_needs_a_decision_block(log, "end of run")
+
     print("\n=== RUN SUMMARY ===")
     for key, value in log.stats.__dict__.items():
         print(f"{key}: {value}")
@@ -8325,6 +9670,12 @@ def run_pipeline(args: argparse.Namespace) -> int:
     if action_needed:
         print("\n=== ACTION NEEDED ===")
         for line in action_needed:
+            print(f"- {line}")
+
+    skipped = log.get_skipped_lines()
+    if skipped:
+        print("\n=== SKIPPED (TBD category/mod type) ===")
+        for line in skipped:
             print(f"- {line}")
 
     print("\n=== MOD CHANGES ===")

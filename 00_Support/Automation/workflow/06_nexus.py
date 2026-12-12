@@ -198,15 +198,19 @@ def format_nexus_listing_title(base_name: str, mod_info: dict = None) -> str:
 
 
 def format_file_display_name(base_name: str, game_ver: str = "3") -> str:
-    """Full folder display name for Nexus Banner Header & File Details: 'AGF - V3 - SCOPE - ModName'."""
+    """Full folder display name for Nexus Banner Header & File Details: 'AGF - V<game_ver> - SCOPE - ModName'."""
     clean = re.sub(r"^[0z]+(?=AGF)", "", base_name)
-    m = re.match(r"^AGF-V\d+-(?:SERVER|CLIENT|BOTH|ADMIN|COMPAT)-.*$", clean)
+    gv = str(game_ver or "").strip().lstrip("vV")
+    ver_token = f"V{gv}" if gv else ""
+    m = re.match(r"^AGF-(V\d+(?:\.\d+)?)-(SERVER|CLIENT|BOTH|ADMIN|COMPAT)-(.*)$", clean)
     if m:
-        return " - ".join(clean.split("-"))
+        v_tok = ver_token or m.group(1)
+        rest = " - ".join(x for x in m.group(3).split("-") if x)
+        return f"AGF - {v_tok} - {m.group(2)} - {rest}"
     if clean.startswith("AGF-"):
         clean = clean[4:]
-    parts = [p for p in clean.split("-") if p]
-    return f"AGF - V{game_ver} - " + " - ".join(parts)
+    parts = [x for x in clean.split("-") if x]
+    return f"AGF - {ver_token or 'V3'} - " + " - ".join(parts)
 
 
 def format_nexus_mod_name(base_name: str, game_version: str = "", mod_info: dict = None) -> str:
@@ -544,6 +548,9 @@ def find_mod_entries() -> list:
         if not os.path.isdir(full_path) or not folder.startswith(AGF_PREFIXES):
             continue
         base_name = get_base_mod_name(folder)
+        if "2HUDPlusColor-" in base_name or "1HUDPlusColor" in base_name:
+            # HUDPlus menu colors ship inside the HUDPlus zip, not as their own listing.
+            continue
         cfg_entry = config.get(base_name, {})
         if not isinstance(cfg_entry, dict):
             cfg_entry = {}
@@ -613,7 +620,6 @@ def main() -> int:
         return 1
 
     mod_type_map = load_mod_type_map()
-    game_ver = "3"
     for m in mods:
         base_name = m["base_name"]
         folder_path = m["folder_path"]
@@ -622,6 +628,8 @@ def main() -> int:
             print(f"  [SKIP] {base_name}: no README.txt found")
             continue
         sections = parse_readme_sections(readme)
+        gv_match = re.search(r"(?im)^\s*-\s*7d2d\s+Version:\s*([0-9][0-9a-zA-Z._-]*)", readme)
+        game_ver = gv_match.group(1).strip() if gv_match else "3"
         mod_info = load_modinfo_xml(folder_path)
         listing_title = format_nexus_listing_title(base_name, mod_info)
         file_display_name = format_file_display_name(base_name, game_ver)

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xml>
+    <Name value="AGF-LawnTractorV3Fix"/>
+    <DisplayName value="AGF - Lawn Tractor Fix - V3.5"/>
+    <Version value="1.1.0"/>
+    <Description value="Patch makes OCB Lawn Mowing (v2.5.0) work on the latest 7d2d version."/>
+    <Author value="AuroraGiggleFairy (AGF)"/>
+    <Website value="https://auroragigglefairy.github.io/"/>
+    <SkipWithAntiCheat value="true"/>
+</xml>

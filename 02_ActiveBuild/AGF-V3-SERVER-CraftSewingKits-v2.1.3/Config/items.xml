@@ -1,0 +1,10 @@
+<AGF-CraftSewingKits>
+
+
+
+	<!-- 1. ITEM RESOURCESEWINGKIT. ADD UNLOCKEDBY. -->
+	<append xpath="/items/item[@name='resourceSewingKit']">
+		<property name="UnlockedBy" value="perkWasteTreasuresCloth"/>
+	</append>
+
+</AGF-CraftSewingKits>

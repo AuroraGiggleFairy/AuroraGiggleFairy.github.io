@@ -1,0 +1,59 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <OutputType>Library</OutputType>
+    <AssemblyName>SendLog2Admin</AssemblyName>
+    <RootNamespace>SendLog2Admin</RootNamespace>
+    <Optimize>true</Optimize>
+    <LangVersion>7.3</LangVersion>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <OutputPath>.\</OutputPath>
+    <DraftModDir>$(MSBuildThisFileDirectory)..\..\..\01_Draft\AGF-V3-ADMIN-SendLog2Admin-v0.0.2</DraftModDir>
+    <GameModDir>$(SevenDaysToDieDir)\Mods\AGF-V3-ADMIN-SendLog2Admin-v0.0.1</GameModDir>
+    <RelayUrlSrc>$(MSBuildThisFileDirectory)..\..\..\00_Support\SendLog2Admin\RELAY-URL.txt</RelayUrlSrc>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="0Harmony">
+      <HintPath>$(HarmonyDll)</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(SevenDaysToDieDir)\7DaysToDie_Data\Managed\Assembly-CSharp.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="LogLibrary">
+      <HintPath>$(SevenDaysToDieDir)\7DaysToDie_Data\Managed\LogLibrary.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="NGUI">
+      <HintPath>$(SevenDaysToDieDir)\7DaysToDie_Data\Managed\NGUI.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(SevenDaysToDieDir)\7DaysToDie_Data\Managed\UnityEngine.CoreModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.TextRenderingModule">
+      <HintPath>$(SevenDaysToDieDir)\7DaysToDie_Data\Managed\UnityEngine.TextRenderingModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UI">
+      <HintPath>$(SevenDaysToDieDir)\7DaysToDie_Data\Managed\UnityEngine.UI.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Include="System.Net.Http" />
+  </ItemGroup>
+  <Target Name="CopyToMods" AfterTargets="Build">
+    <MakeDir Directories="$(DraftModDir)" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(DraftModDir)" SkipUnchangedFiles="false" />
+    <Copy SourceFiles="$(RelayUrlSrc)" DestinationFiles="$(DraftModDir)\RELAY-URL.txt" SkipUnchangedFiles="false" Condition="Exists('$(RelayUrlSrc)')" />
+    <MakeDir Directories="$(GameModDir)\Config\XUi_InGame" Condition="Exists('$(SevenDaysToDieDir)\Mods')" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(GameModDir)" SkipUnchangedFiles="false" Condition="Exists('$(SevenDaysToDieDir)\Mods')" />
+    <Copy SourceFiles="$(DraftModDir)\ModInfo.xml" DestinationFolder="$(GameModDir)" SkipUnchangedFiles="false" Condition="Exists('$(SevenDaysToDieDir)\Mods')" />
+    <Copy SourceFiles="$(DraftModDir)\Config\Localization.csv" DestinationFolder="$(GameModDir)\Config" SkipUnchangedFiles="false" Condition="Exists('$(SevenDaysToDieDir)\Mods')" />
+    <Copy SourceFiles="$(RelayUrlSrc)" DestinationFiles="$(GameModDir)\RELAY-URL.txt" SkipUnchangedFiles="false" Condition="Exists('$(SevenDaysToDieDir)\Mods') And Exists('$(RelayUrlSrc)')" />
+  </Target>
+</Project>

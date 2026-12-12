@@ -1,0 +1,18 @@
+<AGF-2Weekday>
+
+
+
+	<!-- 1. IF AGF-1HUDPLUS LOADED, ELSE. CHANGE WINDOW WINDOWCOMPASS LABEL. -->
+	<!--Thanks to DragonTander, we now can easily add days of the week!-->
+	<conditional>
+		<if cond="mod_loaded('AGF-1HUDPlus')">
+			<!--HUD Plus owns weekday display.-->
+		</if>
+		<else>
+			<!--Using Vanilla HUD-->
+			<set xpath="/windows/window[@name='windowCompass']/sprite[3]/label[@depth='2']/@text">{daytitle}: [{daycolor}]{day}, {# localization('daycount_' + day%7)}[-]     {timetitle}: {time}     [{outsidetempcolor}]{outsidetemp}[-]</set>
+			<set xpath="/windows/window[@name='windowCompass']/sprite[4]/label[@depth='2']/@text">{daytitle}: [{daycolor}]{day}, {# localization('daycount_' + day%7)}[-]     {timetitle}: {time}     [{outsidetempcolor}]{outsidetemp}[-]</set>
+		</else>
+	</conditional>
+
+</AGF-2Weekday>

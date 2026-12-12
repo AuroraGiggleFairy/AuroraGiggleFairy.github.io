@@ -1,0 +1,7 @@
+<AGFVanillaPlus-DewsPlus>
+
+<!--In case you have the VP-1Core installed, makes sure the Dew collector on the crafting checklist is correct-->
+	<set xpath="//sprite[@name='itemIcon' and @sprite='cntDewCollector']/@tooltip_key">cntDewCollectorAGF</set>
+
+
+</AGFVanillaPlus-DewsPlus>

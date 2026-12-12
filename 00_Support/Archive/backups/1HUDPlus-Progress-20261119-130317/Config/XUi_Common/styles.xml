@@ -1,0 +1,94 @@
+<AGF-HUDPlus>
+
+	<!--
+	1. FEATURES MENU COLORS.
+	2. LOCK BUTTON. TURNS RED WHILE A SLOT IS BEING LOCKED.
+	3. RED ICON. USED BY THE REMOVE-WAYPOINT BUTTON.
+	4. RECIPE INSPECT. DEFAULT WIDTH WAS 603 AND HEIGHT 400. IT IS 397 WIDE AND 860 TALL SO IT MATCHES THE RECIPE COLUMN.
+	-->
+
+
+
+	<!-- 1. FEATURES MENU COLORS. -->
+	<append xpath="/styles/global">
+		<style_entry name="agfselectedColor" value="255,0,0" />
+		<style_entry name="agfFeatHeaderBg" value="95,89,128"/>
+		<style_entry name="agfFeatPageBg" value="95,89,128"/>
+		<style_entry name="agfFeatBorder" value="0,0,0"/>
+		<style_entry name="agfFeatTitle" value="141,181,128"/>
+		<style_entry name="agfFeatMotto" value="221,205,250"/>
+		<style_entry name="agfFeatTabBg" value="32,32,32"/>
+		<style_entry name="agfFeatTabBorder" value="70,70,70"/>
+		<style_entry name="agfFeatTabSelected" value="74,33,150"/>
+		<style_entry name="agfFeatPageTitle" value="141,181,128"/>
+		<style_entry name="agfFeatPageBody" value="221,205,250"/>
+		<style_entry name="agfFeatHeaderBgHV" value="20,20,20"/>
+		<style_entry name="agfFeatPageBgHV" value="26,26,26"/>
+		<style_entry name="agfFeatBoxBgHV" value="36,36,36"/>
+		<style_entry name="agfFeatBorderHV" value="102,102,102"/>
+		<style_entry name="agfFeatTitleHV" value="210,178,108"/>
+		<style_entry name="agfFeatMottoHV" value="176,176,176"/>
+		<style_entry name="agfFeatTabBgHV" value="96,96,96"/>
+		<style_entry name="agfFeatTabHoverHV" value="118,118,118"/>
+		<style_entry name="agfFeatTabBorderHV" value="0,0,0"/>
+		<style_entry name="agfFeatTabSelectedHV" value="74,33,150"/>
+		<style_entry name="agfFeatRuleHV" value="168,168,168"/>
+		<style_entry name="agfFeatPageTitleHV" value="210,178,108"/>
+		<style_entry name="agfFeatPageBodyHV" value="220,220,220"/>
+		<style_entry name="agfFeatTextHighlight" value="141,181,128"/>
+		<style_entry name="agfFeatTextBolding" value="221,205,250"/>
+		<style_entry name="agfFeatTextHighlightHV" value="210,178,108"/>
+		<style_entry name="agfFeatTextBoldingHV" value="210,178,108"/>
+	</append>
+
+
+
+	<!-- 2. LOCK BUTTON. TURNS RED WHILE A SLOT IS BEING LOCKED. -->
+	<append xpath="/styles">
+		<style type="iconbutton" name="agfLock">
+			<style_entry name="atlas" value="UIAtlas"/>
+			<style_entry name="sprite" value="[default_sprite]"/>
+			<style_entry name="defaultcolor" value="[iconColor]"/>
+			<style_entry name="hovercolor" value="[hoverColor]" />
+			<style_entry name="selectedcolor" value="[agfselectedColor]" />
+			<style_entry name="hoverscale" value="1.25" />
+		</style>
+	</append>
+
+
+
+	<!-- 3. RED ICON. USED BY THE REMOVE-WAYPOINT BUTTON. -->
+	<append xpath="/styles">
+		<style name="icon32pxRed" type="button">
+			<style_entry name="defaultcolor" value="[red]"/>
+			<style_entry name="width" value="32"/>
+			<style_entry name="height" value="32"/>
+			<style_entry name="foregroundlayer" value="true" />
+		</style>
+		<style name="icon32pxRed" type="sprite">
+			<style_entry name="color" value="[red]"/>
+			<style_entry name="width" value="32"/>
+			<style_entry name="height" value="32"/>
+			<style_entry name="foregroundlayer" value="true" />
+		</style>
+	</append>
+
+
+
+	<!-- 4. RECIPE INSPECT. DEFAULT WIDTH WAS 603 AND HEIGHT 400. IT IS 397 WIDE AND 860 TALL SO IT MATCHES THE RECIPE COLUMN. -->
+	<set xpath="/styles/style[@name='crafting.info.window']/style_entry[@name='width']/@value">397</set>
+	<set xpath="/styles/style[@name='crafting.info.window']/style_entry[@name='height']/@value">860</set>
+
+
+	<!-- 5. MENU HEADER TITLE. -->
+	<append xpath="/styles/style[@name='paging.window.name']">
+		<style_entry name="effect" value="outline8"/>
+		<style_entry name="effect_color" value="0,0,0,255"/>
+		<style_entry name="effect_distance" value="2,2"/>
+	</append>
+	<append xpath="/styles/style[@name='nonpaging.window.name']">
+		<style_entry name="effect" value="outline8"/>
+		<style_entry name="effect_color" value="0,0,0,255"/>
+		<style_entry name="effect_distance" value="2,2"/>
+	</append>
+</AGF-HUDPlus>

@@ -1,0 +1,65 @@
+Handoff Summary
+
+Goal
+
+Make mounts ignore player encumbrance slowdown in Conan Exiles.
+
+Current conclusion
+
+The reliable gameplay fix path is overriding active mount input speed clamp logic.
+Stat/buff/controller-only workarounds did not reliably control mounted slowdown in live runtime.
+
+What was tested
+
+1) Component/input swap path
+- Runtime swap path executed.
+- Vanilla mount input still received SetNewTargetSpeed calls.
+- Custom mount input did not receive those calls.
+- Result: not effective as implemented.
+
+2) Controller-driven mounted state + buff path
+- Mounted detection works: Get Player Character -> Cast BasePlayerChar -> Is Riding.
+- Add/Remove buff messages fired correctly.
+- Buff event graph callbacks were unreliable for this use case.
+- Result: not a reliable final fix.
+
+3) Controller-driven direct stat modifier path
+- Mounted/unmounted state gating works (bool-based, no spam).
+- Multiple stat IDs and restore strategies were tested (including save/restore of Encumbrance Weight).
+- HUD/flag/clamp behavior still did not reliably follow the stat override in live game.
+- Result: not a reliable final fix.
+
+4) Runtime logs and behavior
+- Is Mounted / Not Mounted transitions were confirmed in logs.
+- Buff Removed and other debug messages fired as expected.
+- Despite state logic working, mounted slowdown remained tied to clamp path behavior.
+
+Root finding
+
+Clamp behavior source is in mount input speed logic (SetNewTargetSpeed path).
+Practical endpoint: modify the active mount input clamp branch.
+
+Recommended implementation
+
+In active mount input SetNewTargetSpeed logic:
+
+- If overencumbered AND riding:
+	pass through NewTargetSpeed to Parent:SetNewTargetSpeed (no clamp).
+
+- If overencumbered AND NOT riding:
+	keep vanilla clamp Min(NewTargetSpeed, 1.0) then Parent:SetNewTargetSpeed.
+
+- If not overencumbered:
+	keep vanilla pass-through.
+
+Important constraints
+
+- Do not edit installed/base game assets directly.
+- Apply changes in mod-owned duplicated/overridden assets and route runtime to those mod assets.
+- This fix may conflict with other mods that override the same mount input blueprint/function (load order determines winner).
+
+Current status
+
+- Investigation complete.
+- Controller/stat workaround path exhausted.
+- Next action: implement/finalize mount input clamp override in mod asset and validate in singleplayer runtime.

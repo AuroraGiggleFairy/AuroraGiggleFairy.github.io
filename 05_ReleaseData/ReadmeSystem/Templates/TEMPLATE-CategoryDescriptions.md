@@ -1,9 +1,12 @@
 # Category Descriptions Template
 
 # A TITLE key is the section heading. The key without TITLE is the text under that heading.
-# Section order is the Giggle Pack header, then SERVER, CLIENT, COMPAT, ADMIN, then the 2.6 pack.
+# Section order is the Giggle Pack header, then SERVER, CLIENT, COMPAT, ADMIN, then the 2.6 pack, then the 1.4 pack.
 # CLIENT is the showcase section for both CLIENT and BOTH mods.
 # The shelf keys at the bottom are no longer used for the mod list.
+# [GIGGLE PACK] is the whole description shown above the Giggle Pack download table.
+# The three GIGGLE PACK - ... keys under it are the table rows for the Giggle Pack downloads (Label / Who / EAC).
+# Edit them here. A missing or empty key or field falls back to the script's default.
 
 [category_descriptions]
 
@@ -35,13 +38,27 @@ For server admins and overhaul creators.
 Giggle Pack
 
 [GIGGLE PACK]
-All AGF mods in one convenient download.
+All AGF mods packaged for 7 Days to Die Version 3.5.
 
-New Pack has started for 7d2d Version 3.0!
+Pick the download below that matches your server and EAC setup.
 
-Pre-arranged for immediate use as Server-Side (EAC-Friendly).
+**Please Note:** Inside each download are optional mods in `.Optionals` folders that hosts can enable by moving them into the main `Mods` folder.
 
-Non-EAC mods are inside optional folders within the pack.
+[GIGGLE PACK - SERVER EAC FRIENDLY]
+Label: Giggle Pack: Server Side (Basic)
+Who: Joining players install nothing
+EAC: Allows EAC On (Singleplayer, P2P, & Dedicated)
+
+[GIGGLE PACK - SERVER EAC OFF]
+Label: Giggle Pack: Server Side (Expanded)
+Who: Joining players install nothing
+EAC: Dedicated: Allows EAC On
+P2P & Singleplayer: EAC must be Off
+
+[GIGGLE PACK - ALL]
+Label: Giggle Pack: All Mods
+Who: Everyone installs the mods
+EAC: EAC must be Off
 
 
 
@@ -86,4 +103,10 @@ Additional requested HUD options and tweaks.
 
 [AGF 7d2d v2.6 GigglePack FINAL]
 Everything AGF made for 7d2d 2.6 is here.
+
+[AGF 7d2d v1.4 GigglePack FINAL TITLE]
+7d2d v1.4 Giggle Pack
+
+[AGF 7d2d v1.4 GigglePack FINAL]
+Everything AGF made for 7d2d 1.4 is here.
 

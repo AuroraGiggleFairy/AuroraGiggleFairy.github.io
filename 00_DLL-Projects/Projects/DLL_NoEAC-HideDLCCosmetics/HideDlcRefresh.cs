@@ -1,3 +1,4 @@
+// Refreshes local and other players' looks after hide settings change.
 public static class HideDlcRefresh
 {
 	public static void Apply()

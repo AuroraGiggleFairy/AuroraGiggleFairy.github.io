@@ -1,0 +1,13 @@
+<AGF-Backpack120>
+
+	<!-- Armor pocket free slots. Vanilla is 1, 2, 3, 4. 1.25x rounded to whole slots. -->
+	<set xpath="/item_modifiers/item_modifier[@name='modArmorStoragePocket']/effect_group/passive_effect[@name='CarryCapacity']/@value">1</set>
+	<set xpath="/item_modifiers/item_modifier[@name='modArmorStoragePocket']/effect_group/display_value[@name='dCarryCapacity']/@value">1</set>
+	<set xpath="/item_modifiers/item_modifier[@name='modArmorDoubleStoragePocket']/effect_group/passive_effect[@name='CarryCapacity']/@value">3</set>
+	<set xpath="/item_modifiers/item_modifier[@name='modArmorDoubleStoragePocket']/effect_group/display_value[@name='dCarryCapacity']/@value">3</set>
+	<set xpath="/item_modifiers/item_modifier[@name='modArmorTripleStoragePocket']/effect_group/passive_effect[@name='CarryCapacity']/@value">4</set>
+	<set xpath="/item_modifiers/item_modifier[@name='modArmorTripleStoragePocket']/effect_group/display_value[@name='dCarryCapacity']/@value">4</set>
+	<set xpath="/item_modifiers/item_modifier[@name='modArmorQuadStoragePocket']/effect_group/passive_effect[@name='CarryCapacity']/@value">5</set>
+	<set xpath="/item_modifiers/item_modifier[@name='modArmorQuadStoragePocket']/effect_group/display_value[@name='dCarryCapacity']/@value">5</set>
+
+</AGF-Backpack120>

@@ -39,5 +39,18 @@ StreamingManagement/Streaming/
 00_Support/FriendModInstaller/INSTALL-ONEDRIVE.txt
 00_Support/FriendModInstaller/INSTALL-LOG.txt
 
+# SendLog2Admin: Discord webhook and live relay URL (never commit)
+00_Support/SendLog2Admin/DISCORD-WEBHOOK.txt
+00_Support/SendLog2Admin/DISCORD-BOT-TOKEN.txt
+00_Support/SendLog2Admin/RELAY-URL.txt
+01_Draft/AGF-V3-ADMIN-SendLog2Admin-v0.0.1/DISCORD-WEBHOOK.txt
+
 # LogReader: generated player-log records (never commit)
 00_Tools/LogReader/Records/
+00_Tools/LogReader/Downloads/*
+!00_Tools/LogReader/Downloads/.gitkeep
+
+# Publishing automation profiles and caches (never commit)
+06_PublishingSupport/**/_brave_profile/
+06_PublishingSupport/**/_playwright_profile/
+06_PublishingSupport/_brave_profile/

@@ -1,5 +1,6 @@
 using System.Reflection;
 
+// Small item stack helper used by the icon patches.
 internal static class ItemStacks
 {
 	private static PropertyInfo property;

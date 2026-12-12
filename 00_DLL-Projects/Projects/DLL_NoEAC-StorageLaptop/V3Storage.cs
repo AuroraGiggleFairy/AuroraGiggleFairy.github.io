@@ -221,73 +221,22 @@ namespace StorageLaptop
 
 	internal static class StackAccess
 	{
-		private static PropertyInfo countProperty;
-		private static FieldInfo countField;
-		private static PropertyInfo valueProperty;
-		private static FieldInfo valueField;
-		private static bool resolved;
-
 		internal static int Count(ItemStack stack)
 		{
-			if (stack == null)
-			{
-				return 0;
-			}
-
-			Ensure();
-			object value = countProperty != null ? countProperty.GetValue(stack, null) : countField?.GetValue(stack);
-			return value is int count ? count : 0;
+			return stack == null ? 0 : stack.count;
 		}
 
 		internal static void SetCount(ItemStack stack, int count)
 		{
-			if (stack == null)
+			if (stack != null)
 			{
-				return;
+				stack.count = count;
 			}
-
-			Ensure();
-			if (countProperty != null && countProperty.CanWrite)
-			{
-				countProperty.SetValue(stack, count, null);
-				return;
-			}
-
-			countField?.SetValue(stack, count);
 		}
 
 		internal static ItemValue Value(ItemStack stack)
 		{
-			if (stack == null)
-			{
-				return null;
-			}
-
-			Ensure();
-			object value = valueProperty != null ? valueProperty.GetValue(stack, null) : valueField?.GetValue(stack);
-			return value as ItemValue;
-		}
-
-		private static void Ensure()
-		{
-			if (resolved)
-			{
-				return;
-			}
-
-			resolved = true;
-			const BindingFlags flags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
-			countProperty = typeof(ItemStack).GetProperty("count", flags);
-			if (countProperty == null)
-			{
-				countField = typeof(ItemStack).GetField("count", flags);
-			}
-
-			valueProperty = typeof(ItemStack).GetProperty("itemValue", flags);
-			if (valueProperty == null)
-			{
-				valueField = typeof(ItemStack).GetField("itemValue", flags);
-			}
+			return stack?.itemValue;
 		}
 	}
 }

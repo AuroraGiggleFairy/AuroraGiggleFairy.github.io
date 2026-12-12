@@ -1,0 +1,8 @@
+<AGF-HUDPlus>
+
+	<!-- SHOW ALL. THE CART HAS NO NAME AND NO LABEL, SO CHOOSING IT SHOWS EVERY ITEM. A NAMED CATEGORY FILTERS. THE TRADER WINDOW STILL ADDS ITS OWN CART. -->
+	<insertBefore xpath="/ui_display_info/trader_category_display/trader_category[@name='TCReading']">
+		<trader_category name="" icon="ui_game_symbol_shopping_cart" />
+	</insertBefore>
+
+</AGF-HUDPlus>

@@ -1,7 +1,8 @@
 """Discover ReleaseSource mods and refresh Publish-Checklist.md.
 
 Sources:
-- 03_ReleaseSource / ModInfo.xml (version, DisplayName BETA)
+- 03_ReleaseSource / ModInfo.xml (version)
+- HELPER_ModCompatibility.csv BETA column (X = beta)
 - PrimaryImageSources/{base}_01.* (screenshot yes/no)
 - Nexus-Status.json (from RUN-Nexus-Status.bat) when present
 - 7dtdmods-config.json site_mod_id + optional public API version
@@ -13,6 +14,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import csv
 import datetime as dt
 import json
 import re
@@ -30,6 +32,7 @@ PRIMARY = REPO / "00_Images" / "01_ImageWorkflow" / "PrimaryImageSources"
 CHECKLIST = HERE / "Publish-Checklist.md"
 NEXUS_STATUS = HERE / "NexusMods" / "Workflow" / "Nexus-Status.json"
 DTD_CONFIG = HERE / "7DaysToDieMods" / "Workflow" / "7dtdmods-config.json"
+COMPAT_CSV_PATH = REPO / "05_ReleaseData" / "ReadmeSystem" / "HELPER_ModCompatibility.csv"
 API_7D = "https://api.7daystodiemods.com/v1/mods"
 
 AGF_PREFIXES = ("zzzAGF-", "AGF-")
@@ -81,8 +84,23 @@ def has_screenshot(base: str) -> bool:
     return False
 
 
-def is_beta(display_name: str) -> bool:
-    return "BETA" in (display_name or "").upper()
+def is_compat_beta(value: str) -> bool:
+    """True when the helper-file BETA column is X."""
+    return str(value or "").strip().upper() == "X"
+
+
+def load_compat_beta_flags(csv_path: Path) -> dict[str, bool]:
+    flags: dict[str, bool] = {}
+    if not csv_path.is_file():
+        return flags
+    with csv_path.open("r", encoding="utf-8-sig", newline="") as handle:
+        for row in csv.DictReader(handle):
+            flag = is_compat_beta(row.get("BETA", ""))
+            for key in (row.get("MOD_NAME", ""), row.get("FOLDER_BASE", "")):
+                name = str(key or "").strip()
+                if name:
+                    flags[name] = flag
+    return flags
 
 
 def compare_versions(left: str, right: str) -> int:
@@ -236,6 +254,7 @@ def dtd_cell(
 
 def discover_mods() -> list[dict]:
     mods = []
+    beta_flags = load_compat_beta_flags(COMPAT_CSV_PATH)
     if not RELEASE.is_dir():
         raise SystemExit(f"Missing ReleaseSource: {RELEASE}")
     for folder in sorted(RELEASE.iterdir(), key=lambda p: p.name.lower()):
@@ -254,7 +273,7 @@ def discover_mods() -> list[dict]:
                 "version": ver,
                 "display": display,
                 "screenshot": has_screenshot(base),
-                "beta": is_beta(display),
+                "beta": beta_flags.get(base, False),
             }
         )
     return mods
@@ -270,7 +289,7 @@ def write_checklist(mods: list[dict], nexus: dict[str, dict], cfg: dict, *, fetc
         "Screenshot = yes if a real capture exists in `00_Images/01_ImageWorkflow/PrimaryImageSources/` "
         "(not the generated `02_ImagesFinal/*_01.png` banner).",
         "",
-        "BETA = ModInfo DisplayName contains `BETA` — skip auto upload/update unless named explicitly.",
+        "BETA = helper file BETA column is X — skip auto upload/update unless named explicitly.",
         "",
         "| Mod | Ver | Screenshot | BETA | 7dtdmods | Nexus |",
         "|---|---|---|---|---|---|",

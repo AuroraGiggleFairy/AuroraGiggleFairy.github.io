@@ -1,0 +1,1821 @@
+Mono path[0] = 'C:/Pingperfect/Users/aurorat/4936206/7DaysToDieserver_Data/Managed'
+Mono config path = 'C:/Pingperfect/Users/aurorat/4936206/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[PhysX] Initialized MultithreadedTaskDispatcher with 48 workers.
+Loading player data from C:/Pingperfect/Users/aurorat/4936206/7DaysToDieserver_Data/data.unity3d
+Initialize engine version: 2022.3.62f2 (7670c08855a9)
+[Subsystems] Discovering subsystems at path C:/Pingperfect/Users/aurorat/4936206/7DaysToDieserver_Data/UnitySubsystems
+Forcing GfxDevice: Null
+GfxDevice: creating device client; threaded=0; jobified=0
+NullGfxDevice:
+    Version:  NULL 1.0 [1.0]
+    Renderer: Null Device
+    Vendor:   Unity Technologies
+FMOD failed to get number of drivers ... : "Error initializing output device. " (60)
+FMOD failed to get number of drivers ... : "Error initializing output device. " (60)
+FMOD initialized on nosound output
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.183 seconds
+- Finished resetting the current domain, in  0.001 seconds
+ERROR: Shader Hidden/LandClaimBoundary shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+ERROR: Shader Sprites/Default shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+Microsoft Media Foundation video decoding to texture disabled: graphics device is Null, only Direct3D 11 and Direct3D 12 (only on desktop) are supported for hardware-accelerated video decoding.
+ERROR: Shader Sprites/Mask shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+Texture with ID 59 and with size 5120x1440 was too large for graphics device maximum supported texture size (4096x4096). Falling back to a dummy texture. Generate mip maps to provide lower size fallback.
+ERROR: Shader Unlit/Transparent Colored shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+ERROR: Shader Legacy Shaders/VertexLit shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Legacy Shaders/Diffuse' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Legacy Shaders/Diffuse shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Legacy Shaders/Diffuse' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+WARNING: Shader Unsupported: 'Game/Cube_UI_Glow' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Game/Cube_UI_Glow shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Game/Cube_UI_Glow' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader GUI/Text Shader shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+The referenced script on this Behaviour (Game Object 'BlockProcessor') is missing!
+[PhysX] Initialized MultithreadedTaskDispatcher with 48 workers.
+UnloadTime: 0.872800 ms
+2026-11-09T10:03:11 0.001 INF Version: V 3.3.0 (b18) Compatibility Version: V 3.3.0, Build: WindowsPlayer 64 Bit
+2026-11-09T10:03:11 0.002 INF System information:
+2026-11-09T10:03:11 0.002 INF    OS: Windows 10  (10.0.20348) 64bit
+2026-11-09T10:03:11 0.002 INF    CPU: AMD EPYC 9274F 24-Core Processor  (cores: 48)
+2026-11-09T10:03:11 0.002 INF    RAM: 392932 MB
+2026-11-09T10:03:11 0.002 INF    GPU: Null Device (128 MB)
+2026-11-09T10:03:11 0.007 INF    Graphics API: NULL 1.0 [1.0] (shader level 3.0)
+2026-11-09T10:03:11 0.008 INF Local UTC offset: -6 hours
+2026-11-09T10:03:11 0.029 INF Command line arguments: C:\Pingperfect\Users\aurorat\4936206\7DaysToDieserver.exe -quit -batchmode -nographics -ip 63.143.56.130 -port 41341 -configfile=pingperfect.xml -logfile C:\Pingperfect\Users\aurorat\4936206\7DaysToDieServer_Data\output_log.txt -dedicated
+2026-11-09T10:03:11 0.032 INF Parsing server configfile: C:/Pingperfect/Users/aurorat/4936206/7DaysToDieserver_Data/../pingperfect.xml
+2026-11-09T10:03:11 0.059 INF Parsing server configfile successfully completed
+2026-11-09T10:03:11 0.061 INF Overriding default user data path to C:\Pingperfect\Users\aurorat\4936206\
+2026-11-09T10:03:11 0.069 INF [Platform] Init
+2026-11-09T10:03:11 0.127 INF [Platform] Using native platform: Steam
+2026-11-09T10:03:11 0.128 INF [Platform] Using cross platform: EOS
+2026-11-09T10:03:11 0.128 INF [Platform] Using server platform: Steam
+2026-11-09T10:03:11 0.128 INF [Platform] Using server platform: XBL
+2026-11-09T10:03:11 0.128 INF [Platform] Using server platform: PSN
+2026-11-09T10:03:11 0.128 INF [Platform] Using server platform: LAN
+2026-11-09T10:03:11 0.132 INF Starting PlayerInputManager...
+2026-11-09T10:03:11 0.135 INF InControl (version 1.8.9 build 9376, native module = False, XInput = False)
+2026-11-09T10:03:11 0.139 INF InControl (version 1.8.9 build 9376)
+2026-11-09T10:03:11 0.283 INF UnityInputDeviceManager enabled.
+2026-11-09T10:03:11 0.304 INF [Platform] Initializing Steam
+2026-11-09T10:03:11 0.311 INF [Platform] Initializing EOS
+2026-11-09T10:03:11 0.332 INF [EOS] Initialize: Success
+2026-11-09T10:03:11 0.353 INF [Platform] Initializing XBL
+2026-11-09T10:03:11 0.354 INF [Platform] Initializing PSN
+2026-11-09T10:03:11 0.354 INF [Platform] Initializing LAN
+2026-11-09T10:03:11 0.412 INF [SaveDataUtils] InitStatic Begin
+2026-11-09T10:03:11 0.414 INF [SaveDataUtils] UserGameDataDir: C:\Pingperfect\Users\aurorat\4936206\
+2026-11-09T10:03:11 0.414 INF [SaveDataUtils] SdPlayerPrefs -> Unity
+2026-11-09T10:03:11 0.414 INF [SaveDataUtils] InitStatic Complete
+2026-11-09T10:03:11 0.453 INF Last played version: V 3.3.0
+2026-11-09T10:03:11 0.455 INF Starting dedicated server level=RWG game name=AGF Test Server 3
+2026-11-09T10:03:11 0.455 INF Maximum allowed players: 10
+2026-11-09T10:03:11 0.455 INF Game mode: GameModeSurvival
+2026-11-09T10:03:11 0.455 INF Crossplay: False
+2026-11-09T10:03:11 0.457 INF Localization language from prefs: English
+2026-11-09T10:03:12 0.774 INF Awake IsFocused: True
+2026-11-09T10:03:12 0.775 INF Awake
+2026-11-09T10:03:12 1.089 INF Dedicated server only build
+ERROR: Shader Occlusion/DepthCopy shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Standard' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Standard shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Standard' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+2026-11-09T10:03:12 1.103 INF Occlusion: Awake
+2026-11-09T10:03:12 1.106 INF Texture quality is set to 3
+ERROR: Shader Legacy Shaders/VertexLit shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Legacy Shaders/Diffuse' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Legacy Shaders/Diffuse shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Legacy Shaders/Diffuse' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+WARNING: Shader Unsupported: 'Game/Entity Tint Mask' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Game/Entity Tint Mask shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Game/Entity Tint Mask' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+2026-11-09T10:03:12 1.211 INF [MODS] Start loading from: 'C:\Pingperfect\Users\aurorat\4936206\/Mods'
+2026-11-09T10:03:12 1.219 INF [MODS]   Trying to load from folder: '0_TFP_Harmony'
+Fallback handler could not load library C:/Pingperfect/Users/aurorat/4936206/7DaysToDieserver_Data/MonoBleedingEdge/data-00000196D7277020.dll
+2026-11-09T10:03:12 1.229 INF [MODS]     Loaded assembly 0Harmony (in C:\Pingperfect\Users\aurorat\4936206\/Mods\0_TFP_Harmony\0Harmony.dll)
+Fallback handler could not load library C:/Pingperfect/Users/aurorat/4936206/7DaysToDieserver_Data/MonoBleedingEdge/data-00000196D72BDE30.dll
+2026-11-09T10:03:12 1.231 INF [MODS]     Loaded assembly Mono.Cecil (in C:\Pingperfect\Users\aurorat\4936206\/Mods\0_TFP_Harmony\Mono.Cecil.dll)
+Fallback handler could not load library C:/Pingperfect/Users/aurorat/4936206/7DaysToDieserver_Data/MonoBleedingEdge/data-00000196D7315E40.dll
+2026-11-09T10:03:12 1.233 INF [MODS]     Loaded assembly Mono.Cecil.Mdb (in C:\Pingperfect\Users\aurorat\4936206\/Mods\0_TFP_Harmony\Mono.Cecil.Mdb.dll)
+Fallback handler could not load library C:/Pingperfect/Users/aurorat/4936206/7DaysToDieserver_Data/MonoBleedingEdge/data-00000196D7320650.dll
+2026-11-09T10:03:12 1.234 INF [MODS]     Loaded assembly Mono.Cecil.Pdb (in C:\Pingperfect\Users\aurorat\4936206\/Mods\0_TFP_Harmony\Mono.Cecil.Pdb.dll)
+Fallback handler could not load library C:/Pingperfect/Users/aurorat/4936206/7DaysToDieserver_Data/MonoBleedingEdge/data-00000196D7336460.dll
+2026-11-09T10:03:12 1.235 INF [MODS]     Loaded assembly Mono.Cecil.Rocks (in C:\Pingperfect\Users\aurorat\4936206\/Mods\0_TFP_Harmony\Mono.Cecil.Rocks.dll)
+Fallback handler could not load library C:/Pingperfect/Users/aurorat/4936206/7DaysToDieserver_Data/MonoBleedingEdge/data-00000196D733D870.dll
+2026-11-09T10:03:12 1.237 INF [MODS]     Loaded assembly MonoMod.Backports (in C:\Pingperfect\Users\aurorat\4936206\/Mods\0_TFP_Harmony\MonoMod.Backports.dll)
+Fallback handler could not load library C:/Pingperfect/Users/aurorat/4936206/7DaysToDieserver_Data/MonoBleedingEdge/data-00000196D736A490.dll
+2026-11-09T10:03:12 1.238 INF [MODS]     Loaded assembly MonoMod.Core (in C:\Pingperfect\Users\aurorat\4936206\/Mods\0_TFP_Harmony\MonoMod.Core.dll)
+Fallback handler could not load library C:/Pingperfect/Users/aurorat/4936206/7DaysToDieserver_Data/MonoBleedingEdge/data-00000196DD600080.dll
+2026-11-09T10:03:12 1.240 INF [MODS]     Loaded assembly MonoMod.Iced (in C:\Pingperfect\Users\aurorat\4936206\/Mods\0_TFP_Harmony\MonoMod.Iced.dll)
+Fallback handler could not load library C:/Pingperfect/Users/aurorat/4936206/7DaysToDieserver_Data/MonoBleedingEdge/data-00000196DD69C090.dll
+2026-11-09T10:03:12 1.240 INF [MODS]     Loaded assembly MonoMod.ILHelpers (in C:\Pingperfect\Users\aurorat\4936206\/Mods\0_TFP_Harmony\MonoMod.ILHelpers.dll)
+Fallback handler could not load library C:/Pingperfect/Users/aurorat/4936206/7DaysToDieserver_Data/MonoBleedingEdge/data-00000196D73A20A0.dll
+2026-11-09T10:03:12 1.241 INF [MODS]     Loaded assembly MonoMod.RuntimeDetour (in C:\Pingperfect\Users\aurorat\4936206\/Mods\0_TFP_Harmony\MonoMod.RuntimeDetour.dll)
+Fallback handler could not load library C:/Pingperfect/Users/aurorat/4936206/7DaysToDieserver_Data/MonoBleedingEdge/data-00000196DD69DAA0.dll
+2026-11-09T10:03:12 1.243 INF [MODS]     Loaded assembly MonoMod.Utils (in C:\Pingperfect\Users\aurorat\4936206\/Mods\0_TFP_Harmony\MonoMod.Utils.dll)
+Fallback handler could not load library C:/Pingperfect/Users/aurorat/4936206/7DaysToDieserver_Data/MonoBleedingEdge/data-00000196D73B3EB0.dll
+2026-11-09T10:03:12 1.247 INF [MODS]     Loaded assembly System.ValueTuple (in C:\Pingperfect\Users\aurorat\4936206\/Mods\0_TFP_Harmony\System.ValueTuple.dll)
+Fallback handler could not load library C:/Pingperfect/Users/aurorat/4936206/7DaysToDieserver_Data/MonoBleedingEdge/data-00000196D73B50C0.dll
+2026-11-09T10:03:12 1.248 INF [MODS]     Loaded assembly TfpHarmony (in C:\Pingperfect\Users\aurorat\4936206\/Mods\0_TFP_Harmony\TfpHarmony.dll)
+2026-11-09T10:03:12 1.248 INF [MODS]     Loaded Mod: TFP_Harmony (1.1.0.4)
+2026-11-09T10:03:12 1.249 INF [MODS]   Trying to load from folder: '0AGF-V3-CLIENT-LawnTractorPatchGuard-v1.0.1'
+Fallback handler could not load library C:/Pingperfect/Users/aurorat/4936206/7DaysToDieserver_Data/MonoBleedingEdge/data-00000196D73BACE0.dll
+2026-11-09T10:03:12 1.251 INF [MODS]     Loaded assembly LawnTractorPatchGuard (in C:\Pingperfect\Users\aurorat\4936206\/Mods\0AGF-V3-CLIENT-LawnTractorPatchGuard-v1.0.1\LawnTractorPatchGuard.dll)
+2026-11-09T10:03:12 1.251 INF [MODS]     Loaded Mod: AGF-LawnTractorPatchGuard (1.0.1)
+2026-11-09T10:03:12 1.251 INF [MODS]   Trying to load from folder: 'AGF-NoEAC-TerrainLeveler-v0.0.3'
+Fallback handler could not load library C:/Pingperfect/Users/aurorat/4936206/7DaysToDieserver_Data/MonoBleedingEdge/data-00000196DD6F08B0.dll
+2026-11-09T10:03:12 1.252 INF [MODS]     Loaded assembly TerrainLeveler (in C:\Pingperfect\Users\aurorat\4936206\/Mods\AGF-NoEAC-TerrainLeveler-v0.0.3\TerrainLeveler.dll)
+2026-11-09T10:03:12 1.252 INF [MODS]     Loaded Mod: AGF-NoEAC-TerrainLeveler (0.0.3)
+2026-11-09T10:03:12 1.252 INF [MODS]   Trying to load from folder: 'AGF-V3-ADMIN-ModSync-v0.1.9'
+Fallback handler could not load library C:/Pingperfect/Users/aurorat/4936206/7DaysToDieserver_Data/MonoBleedingEdge/data-00000196DD6FCED0.dll
+2026-11-09T10:03:12 1.254 INF [MODS]     Loaded assembly ModSync (in C:\Pingperfect\Users\aurorat\4936206\/Mods\AGF-V3-ADMIN-ModSync-v0.1.9\ModSync.dll)
+2026-11-09T10:03:12 1.254 INF [MODS]     Loaded Mod: AGF-ModSync (0.1.10)
+2026-11-09T10:03:12 1.254 INF [MODS]   Trying to load from folder: 'AGF-V3-ADMIN-SendLog2Admin-v0.0.2'
+Fallback handler could not load library C:/Pingperfect/Users/aurorat/4936206/7DaysToDieserver_Data/MonoBleedingEdge/data-00000196DD7108E0.dll
+2026-11-09T10:03:12 1.255 INF [MODS]     Loaded assembly SendLog2Admin (in C:\Pingperfect\Users\aurorat\4936206\/Mods\AGF-V3-ADMIN-SendLog2Admin-v0.0.2\SendLog2Admin.dll)
+2026-11-09T10:03:12 1.255 INF [MODS]     Loaded Mod: AGF-SendLog2Admin (0.0.2)
+2026-11-09T10:03:12 1.255 INF [MODS]   Trying to load from folder: 'AGF-V3-ADMIN-Tools-v0.0.1'
+Fallback handler could not load library C:/Pingperfect/Users/aurorat/4936206/7DaysToDieserver_Data/MonoBleedingEdge/data-00000196D71B61C0.dll
+2026-11-09T10:03:12 1.256 INF [MODS]     Loaded assembly AdminTools (in C:\Pingperfect\Users\aurorat\4936206\/Mods\AGF-V3-ADMIN-Tools-v0.0.1\AdminTools.dll)
+2026-11-09T10:03:12 1.257 INF [MODS]     Loaded Mod: AGF-Tools (0.0.1)
+2026-11-09T10:03:12 1.257 INF [MODS]   Trying to load from folder: 'AGF-V3-BOTH-CosmeticLockIcon-v3.1.4'
+Fallback handler could not load library C:/Pingperfect/Users/aurorat/4936206/7DaysToDieserver_Data/MonoBleedingEdge/data-00000196DD717CF0.dll
+2026-11-09T10:03:12 1.259 INF [MODS]     Loaded assembly CosmeticLockIcon (in C:\Pingperfect\Users\aurorat\4936206\/Mods\AGF-V3-BOTH-CosmeticLockIcon-v3.1.4\CosmeticLockIcon.dll)
+2026-11-09T10:03:12 1.259 INF [MODS]     Loaded Mod: AGF-CosmeticLockIcon (3.1.4)
+2026-11-09T10:03:12 1.259 INF [MODS]   Trying to load from folder: 'AGF-V3-BOTH-DroneBackpackMode-v0.0.2'
+Fallback handler could not load library C:/Pingperfect/Users/aurorat/4936206/7DaysToDieserver_Data/MonoBleedingEdge/data-00000196DD71DF00.dll
+2026-11-09T10:03:12 1.261 INF [MODS]     Loaded assembly DroneBackpackMode (in C:\Pingperfect\Users\aurorat\4936206\/Mods\AGF-V3-BOTH-DroneBackpackMode-v0.0.2\DroneBackpackMode.dll)
+2026-11-09T10:03:12 1.261 INF [MODS]     Loaded Mod: AGF-DroneBackpackMode (0.0.2)
+2026-11-09T10:03:12 1.261 INF [MODS]   Trying to load from folder: 'AGF-V3-BOTH-GyroFlightModes-v1.0.2'
+Fallback handler could not load library C:/Pingperfect/Users/aurorat/4936206/7DaysToDieserver_Data/MonoBleedingEdge/data-00000196DD722110.dll
+2026-11-09T10:03:12 1.262 INF [MODS]     Loaded assembly GyroFlightModes (in C:\Pingperfect\Users\aurorat\4936206\/Mods\AGF-V3-BOTH-GyroFlightModes-v1.0.2\GyroFlightModes.dll)
+2026-11-09T10:03:12 1.263 INF [MODS]     Loaded Mod: AGF-GyroFlightModes (1.0.2)
+2026-11-09T10:03:12 1.263 INF [MODS]   Trying to load from folder: 'AGF-V3-BOTH-PartyGroupPlus-v1.2.5'
+Fallback handler could not load library C:/Pingperfect/Users/aurorat/4936206/7DaysToDieserver_Data/MonoBleedingEdge/data-00000196DD727720.dll
+2026-11-09T10:03:12 1.265 INF [MODS]     Loaded assembly PartyGroupPlus (in C:\Pingperfect\Users\aurorat\4936206\/Mods\AGF-V3-BOTH-PartyGroupPlus-v1.2.5\PartyGroupPlus.dll)
+2026-11-09T10:03:12 1.265 INF [MODS]     Loaded Mod: AGF-PartyGroupPlus (1.2.5)
+2026-11-09T10:03:12 1.265 INF [MODS]   Trying to load from folder: 'AGF-V3-BOTH-QuartermasterCrafting-v0.0.9'
+Fallback handler could not load library C:/Pingperfect/Users/aurorat/4936206/7DaysToDieserver_Data/MonoBleedingEdge/data-00000196DD734D30.dll
+2026-11-09T10:03:12 1.269 INF [MODS]     Loaded assembly QuartermasterCrafting (in C:\Pingperfect\Users\aurorat\4936206\/Mods\AGF-V3-BOTH-QuartermasterCrafting-v0.0.9\QuartermasterCrafting.dll)
+2026-11-09T10:03:12 1.269 INF [MODS]     Loaded Mod: AGF-QuartermasterCrafting (0.0.9)
+2026-11-09T10:03:12 1.269 INF [MODS]   Trying to load from folder: 'AGF-V3-BOTH-RepairToolsPlus-v0.0.7'
+Fallback handler could not load library C:/Pingperfect/Users/aurorat/4936206/7DaysToDieserver_Data/MonoBleedingEdge/data-00000196DD762570.dll
+2026-11-09T10:03:12 1.273 INF [MODS]     Loaded assembly RepairToolsPlus (in C:\Pingperfect\Users\aurorat\4936206\/Mods\AGF-V3-BOTH-RepairToolsPlus-v0.0.7\RepairToolsPlus.dll)
+2026-11-09T10:03:12 1.273 INF [MODS]     Loaded Mod: AGF-RepairToolsPlus (0.0.7)
+2026-11-09T10:03:12 1.273 INF [MODS]   Trying to load from folder: 'AGF-V3-BOTH-StorageLaptop-v0.0.2'
+Fallback handler could not load library C:/Pingperfect/Users/aurorat/4936206/7DaysToDieserver_Data/MonoBleedingEdge/data-00000196DD76D780.dll
+2026-11-09T10:03:12 1.274 INF [MODS]     Loaded assembly StorageLaptop (in C:\Pingperfect\Users\aurorat\4936206\/Mods\AGF-V3-BOTH-StorageLaptop-v0.0.2\StorageLaptop.dll)
+2026-11-09T10:03:12 1.275 INF [MODS]     Loaded Mod: AGF-StorageLaptop (0.0.2)
+2026-11-09T10:03:12 1.275 INF [MODS]   Trying to load from folder: 'AGF-V3-BOTH-Toolbelt12Slots-v2.3.1'
+Fallback handler could not load library C:/Pingperfect/Users/aurorat/4936206/7DaysToDieserver_Data/MonoBleedingEdge/data-00000196DD77D990.dll
+2026-11-09T10:03:12 1.276 INF [MODS]     Loaded assembly AGFToolbelt12Slots (in C:\Pingperfect\Users\aurorat\4936206\/Mods\AGF-V3-BOTH-Toolbelt12Slots-v2.3.1\AGFToolbelt12Slots.dll)
+2026-11-09T10:03:12 1.276 INF [MODS]     Loaded Mod: AGF-Toolbelt12Slots (2.3.1)
+2026-11-09T10:03:12 1.276 INF [MODS]   Trying to load from folder: 'AGF-V3-CLIENT-AudioOptionsPlus-v2.1.1'
+Fallback handler could not load library C:/Pingperfect/Users/aurorat/4936206/7DaysToDieserver_Data/MonoBleedingEdge/data-00000196DD7A79C0.dll
+2026-11-09T10:03:12 1.277 INF [MODS]     Loaded assembly AudioOptionsPlus (in C:\Pingperfect\Users\aurorat\4936206\/Mods\AGF-V3-CLIENT-AudioOptionsPlus-v2.1.1\AudioOptionsPlus.dll)
+2026-11-09T10:03:12 1.277 INF [MODS]     Loaded Mod: AGF-AudioOptionsPlus (2.1.1)
+2026-11-09T10:03:12 1.277 INF [MODS]   Trying to load from folder: 'AGF-V3-CLIENT-AutoRun-v2.2.1'
+Fallback handler could not load library C:/Pingperfect/Users/aurorat/4936206/7DaysToDieserver_Data/MonoBleedingEdge/data-00000196DD7C05D0.dll
+2026-11-09T10:03:12 1.279 INF [MODS]     Loaded assembly AutoRun (in C:\Pingperfect\Users\aurorat\4936206\/Mods\AGF-V3-CLIENT-AutoRun-v2.2.1\AutoRun.dll)
+2026-11-09T10:03:12 1.280 INF [MODS]     Loaded Mod: AGF-AutoRun (2.2.1)
+2026-11-09T10:03:12 1.280 INF [MODS]   Trying to load from folder: 'AGF-V3-CLIENT-ConsoleOpacityMod-v1.0.2'
+Fallback handler could not load library C:/Pingperfect/Users/aurorat/4936206/7DaysToDieserver_Data/MonoBleedingEdge/data-00000196DD7CE5E0.dll
+2026-11-09T10:03:12 1.282 INF [MODS]     Loaded assembly ConsoleOpacityMod (in C:\Pingperfect\Users\aurorat\4936206\/Mods\AGF-V3-CLIENT-ConsoleOpacityMod-v1.0.2\ConsoleOpacityMod.dll)
+2026-11-09T10:03:12 1.282 INF [MODS]     Loaded Mod: AGF-ConsoleOpacityMod (1.0.2)
+2026-11-09T10:03:12 1.282 INF [MODS]   Trying to load from folder: 'AGF-V3-CLIENT-EnhancedAGF-v5.1.1'
+Fallback handler could not load library C:/Pingperfect/Users/aurorat/4936206/7DaysToDieserver_Data/MonoBleedingEdge/data-00000196DD7D57F0.dll
+2026-11-09T10:03:12 1.284 INF [MODS]     Loaded assembly EnhancedAGF (in C:\Pingperfect\Users\aurorat\4936206\/Mods\AGF-V3-CLIENT-EnhancedAGF-v5.1.1\EnhancedAGF.dll)
+2026-11-09T10:03:12 1.284 INF [MODS]     Loaded Mod: AGF-EnhancedAGF (5.1.1)
+2026-11-09T10:03:12 1.284 INF [MODS]   Trying to load from folder: 'AGF-V3-CLIENT-HideDLCCosmetics-v1.1.1'
+Fallback handler could not load library C:/Pingperfect/Users/aurorat/4936206/7DaysToDieserver_Data/MonoBleedingEdge/data-00000196DD80FC10.dll
+2026-11-09T10:03:12 1.285 INF [MODS]     Loaded assembly HideDLCCosmetics (in C:\Pingperfect\Users\aurorat\4936206\/Mods\AGF-V3-CLIENT-HideDLCCosmetics-v1.1.1\HideDLCCosmetics.dll)
+2026-11-09T10:03:12 1.285 INF [MODS]     Loaded Mod: AGF-HideDLCCosmetics (1.1.1)
+2026-11-09T10:03:12 1.285 INF [MODS]   Trying to load from folder: 'AGF-V3-CLIENT-MapPlus-v1.1.3'
+Fallback handler could not load library C:/Pingperfect/Users/aurorat/4936206/7DaysToDieserver_Data/MonoBleedingEdge/data-00000196DD815E20.dll
+2026-11-09T10:03:12 1.287 INF [MODS]     Loaded assembly MapPlus (in C:\Pingperfect\Users\aurorat\4936206\/Mods\AGF-V3-CLIENT-MapPlus-v1.1.3\MapPlus.dll)
+2026-11-09T10:03:12 1.287 INF [MODS]     Loaded Mod: AGF-MapPlus (1.1.3)
+2026-11-09T10:03:12 1.287 INF [MODS]   Trying to load from folder: 'AGF-V3-CLIENT-OpenAllButton-v2.0.2'
+Fallback handler could not load library C:/Pingperfect/Users/aurorat/4936206/7DaysToDieserver_Data/MonoBleedingEdge/data-00000196DD81C230.dll
+2026-11-09T10:03:12 1.288 INF [MODS]     Loaded assembly OpenAll (in C:\Pingperfect\Users\aurorat\4936206\/Mods\AGF-V3-CLIENT-OpenAllButton-v2.0.2\OpenAll.dll)
+2026-11-09T10:03:12 1.289 INF [MODS]     Loaded Mod: AGF-OpenAllButton (2.0.2)
+2026-11-09T10:03:12 1.289 INF [MODS]   Trying to load from folder: 'AGF-V3-CLIENT-SmeltTimerOption-v1.1.1'
+Fallback handler could not load library C:/Pingperfect/Users/aurorat/4936206/7DaysToDieserver_Data/MonoBleedingEdge/data-00000196DD821040.dll
+2026-11-09T10:03:12 1.291 INF [MODS]     Loaded assembly SmeltTimerTotal (in C:\Pingperfect\Users\aurorat\4936206\/Mods\AGF-V3-CLIENT-SmeltTimerOption-v1.1.1\SmeltTimerTotal.dll)
+2026-11-09T10:03:12 1.291 INF [MODS]     Loaded Mod: AGF-SmeltTimerOption (1.1.1)
+2026-11-09T10:03:12 1.291 INF [MODS]   Trying to load from folder: 'AGF-V3-SERVER-1HUDPlus-v6.6.2'
+2026-11-09T10:03:12 1.291 INF [MODS]     Loaded Mod: AGF-1HUDPlus (6.6.2)
+2026-11-09T10:03:12 1.291 INF [MODS]   Trying to load from folder: 'AGF-V3-SERVER-2BMCounter-v4.0.3'
+2026-11-09T10:03:12 1.292 INF [MODS]     Loaded Mod: AGF-2BMCounter (4.0.3)
+2026-11-09T10:03:12 1.292 INF [MODS]   Trying to load from folder: 'AGF-V3-SERVER-2PurpleBook-v3.3.0'
+2026-11-09T10:03:12 1.292 INF [MODS]     Loaded Mod: AGF-2PurpleBook (3.3.0)
+2026-11-09T10:03:12 1.292 INF [MODS]   Trying to load from folder: 'AGF-V3-SERVER-2ShowStabilityOption-v1.0.0'
+2026-11-09T10:03:12 1.293 INF [MODS]     Loaded Mod: AGF-2ShowStabilityOption (1.0.0)
+2026-11-09T10:03:12 1.293 INF [MODS]   Trying to load from folder: 'AGF-V3-SERVER-2VisualEntityTracker-v1.2.0'
+2026-11-09T10:03:12 1.293 INF [MODS]     Loaded Mod: AGF-2VisualEntityTracker (1.2.0)
+2026-11-09T10:03:12 1.293 INF [MODS]   Trying to load from folder: 'AGF-V3-SERVER-2Weekday-v3.1.4'
+2026-11-09T10:03:12 1.293 INF [MODS]     Loaded Mod: AGF-2Weekday (3.1.4)
+2026-11-09T10:03:12 1.293 INF [MODS]   Trying to load from folder: 'AGF-V3-SERVER-3VisualEntityTrackerAddon-v1.0.2'
+Fallback handler could not load library C:/Pingperfect/Users/aurorat/4936206/7DaysToDieserver_Data/MonoBleedingEdge/data-00000196DD824250.dll
+2026-11-09T10:03:12 1.295 INF [MODS]     Loaded assembly VisualEntityTrackerAddon (in C:\Pingperfect\Users\aurorat\4936206\/Mods\AGF-V3-SERVER-3VisualEntityTrackerAddon-v1.0.2\VisualEntityTrackerAddon.dll)
+2026-11-09T10:03:12 1.295 INF [MODS]     Loaded Mod: AGF-3VisualEntityTrackerAddon (1.0.2)
+2026-11-09T10:03:12 1.295 INF [MODS]   Trying to load from folder: 'AGF-V3-SERVER-AdminModdingSupport-v2.0.1'
+2026-11-09T10:03:12 1.295 INF [MODS]     Loaded Mod: AGF-AdminModdingSupport (2.0.1)
+2026-11-09T10:03:12 1.296 INF [MODS]   Trying to load from folder: 'AGF-V3-SERVER-AlternativeRecipes-v2.0.1'
+2026-11-09T10:03:12 1.296 INF [MODS]     Loaded Mod: AGF-AlternativeRecipes (2.0.1)
+2026-11-09T10:03:12 1.296 INF [MODS]   Trying to load from folder: 'AGF-V3-SERVER-AmmoDisassembly-v2.0.2'
+2026-11-09T10:03:12 1.296 INF [MODS]     Loaded Mod: AGF-AmmoDisassembly (2.0.2)
+2026-11-09T10:03:12 1.296 INF [MODS]   Trying to load from folder: 'AGF-V3-SERVER-AnimalTrackerAlwaysOn-v1.0.1'
+2026-11-09T10:03:12 1.297 INF [MODS]     Loaded Mod: AGF-AnimalTrackerAlwaysOn (1.0.1)
+2026-11-09T10:03:12 1.297 INF [MODS]   Trying to load from folder: 'AGF-V3-SERVER-ArcheryFeathersChange-v2.0.1'
+2026-11-09T10:03:12 1.297 INF [MODS]     Loaded Mod: AGF-ArcheryFeathersChange (2.0.1)
+2026-11-09T10:03:12 1.297 INF [MODS]   Trying to load from folder: 'AGF-V3-SERVER-AutomobilesRespawn-v4.1.2'
+2026-11-09T10:03:12 1.298 INF [MODS]     Loaded Mod: AGF-AutomobilesRespawn (4.1.2)
+2026-11-09T10:03:12 1.298 INF [MODS]   Trying to load from folder: 'AGF-V3-SERVER-BackpackMin60-v1.0.0'
+2026-11-09T10:03:12 1.298 INF [MODS]     Loaded Mod: AGF-BackpackMin60 (1.0.0)
+2026-11-09T10:03:12 1.298 INF [MODS]   Trying to load from folder: 'AGF-V3-SERVER-BedrollPlus-v2.1.2'
+2026-11-09T10:03:12 1.298 INF [MODS]     Loaded Mod: AGF-BedrollPlus (2.1.2)
+2026-11-09T10:03:12 1.298 INF [MODS]   Trying to load from folder: 'AGF-V3-SERVER-BetterEggChance-v3.1.2'
+2026-11-09T10:03:12 1.299 INF [MODS]     Loaded Mod: AGF-BetterEggChance (3.1.2)
+2026-11-09T10:03:12 1.299 INF [MODS]   Trying to load from folder: 'AGF-V3-SERVER-BreakItGetIt-v2.2.1'
+2026-11-09T10:03:12 1.299 INF [MODS]     Loaded Mod: AGF-BreakItGetIt (2.2.1)
+2026-11-09T10:03:12 1.299 INF [MODS]   Trying to load from folder: 'AGF-V3-SERVER-CraftSewingKits-v2.1.2'
+2026-11-09T10:03:12 1.300 INF [MODS]     Loaded Mod: AGF-CraftSewingKits (2.1.2)
+2026-11-09T10:03:12 1.300 INF [MODS]   Trying to load from folder: 'AGF-V3-SERVER-CraftStackEngBattCells-v4.0.2'
+2026-11-09T10:03:12 1.300 INF [MODS]     Loaded Mod: AGF-CraftStackEngBattCells (4.0.2)
+2026-11-09T10:03:12 1.300 INF [MODS]   Trying to load from folder: 'AGF-V3-SERVER-CraftVitamins-v2.1.4'
+2026-11-09T10:03:12 1.301 INF [MODS]     Loaded Mod: AGF-CraftVitamins (2.1.4)
+2026-11-09T10:03:12 1.301 INF [MODS]   Trying to load from folder: 'AGF-V3-SERVER-DecorationBlock-v3.0.4'
+2026-11-09T10:03:12 1.302 INF [MODS]     Loaded Mod: AGF-DecorationBlock (3.0.4)
+2026-11-09T10:03:12 1.302 INF [MODS]   Trying to load from folder: 'AGF-V3-SERVER-DoorsPlus-v4.0.2'
+2026-11-09T10:03:12 1.302 INF [MODS]     Loaded Mod: AGF-DoorsPlus (4.0.2)
+2026-11-09T10:03:12 1.302 INF [MODS]   Trying to load from folder: 'AGF-V3-SERVER-DrinkableAcid-v3.0.2'
+2026-11-09T10:03:12 1.303 INF [MODS]     Loaded Mod: AGF-DrinkableAcid (3.0.2)
+2026-11-09T10:03:12 1.303 INF [MODS]   Trying to load from folder: 'AGF-V3-SERVER-DyesPlus-v4.1.1'
+2026-11-09T10:03:12 1.303 INF [MODS]     Loaded Mod: AGF-DyesPlus (4.1.1)
+2026-11-09T10:03:12 1.303 INF [MODS]   Trying to load from folder: 'AGF-V3-SERVER-FloraHarvester-v3.0.5'
+2026-11-09T10:03:12 1.304 INF [MODS]     Loaded Mod: AGF-FloraHarvester (3.0.5)
+2026-11-09T10:03:12 1.304 INF [MODS]   Trying to load from folder: 'AGF-V3-SERVER-FuelAutoShutOff-v1.1.1'
+Fallback handler could not load library C:/Pingperfect/Users/aurorat/4936206/7DaysToDieserver_Data/MonoBleedingEdge/data-00000196DD829860.dll
+2026-11-09T10:03:12 1.305 INF [MODS]     Loaded assembly FuelAutoShutOff (in C:\Pingperfect\Users\aurorat\4936206\/Mods\AGF-V3-SERVER-FuelAutoShutOff-v1.1.1\FuelAutoShutOff.dll)
+2026-11-09T10:03:12 1.305 INF [MODS]     Loaded Mod: AGF-FuelAutoShutOff (1.1.1)
+2026-11-09T10:03:12 1.305 INF [MODS]   Trying to load from folder: 'AGF-V3-SERVER-FuelBurnPlus-v3.1.3'
+2026-11-09T10:03:12 1.306 INF [MODS]     Loaded Mod: AGF-FuelBurnPlus (3.1.3)
+2026-11-09T10:03:12 1.306 INF [MODS]   Trying to load from folder: 'AGF-V3-SERVER-GlobalStormTracker-v2.1.3'
+Fallback handler could not load library C:/Pingperfect/Users/aurorat/4936206/7DaysToDieserver_Data/MonoBleedingEdge/data-00000196DD82C470.dll
+2026-11-09T10:03:12 1.307 INF [MODS]     Loaded assembly StormTracker (in C:\Pingperfect\Users\aurorat\4936206\/Mods\AGF-V3-SERVER-GlobalStormTracker-v2.1.3\StormTracker.dll)
+2026-11-09T10:03:12 1.307 INF [MODS]     Loaded Mod: AGF-GlobalStormTracker (2.1.3)
+2026-11-09T10:03:12 1.307 INF [MODS]   Trying to load from folder: 'AGF-V3-SERVER-HonkOpensYourDoors-v1.0.3'
+Fallback handler could not load library C:/Pingperfect/Users/aurorat/4936206/7DaysToDieserver_Data/MonoBleedingEdge/data-00000196DD82E080.dll
+2026-11-09T10:03:12 1.309 INF [MODS]     Loaded assembly HonkOpensYourDoors (in C:\Pingperfect\Users\aurorat\4936206\/Mods\AGF-V3-SERVER-HonkOpensYourDoors-v1.0.3\HonkOpensYourDoors.dll)
+2026-11-09T10:03:12 1.309 INF [MODS]     Loaded Mod: AGF-HonkOpensYourDoors (1.0.3)
+2026-11-09T10:03:12 1.309 INF [MODS]   Trying to load from folder: 'AGF-V3-SERVER-LargerStorageOption-v1.2.3'
+2026-11-09T10:03:12 1.310 INF [MODS]     Loaded Mod: AGF-LargerStorageOption (1.2.3)
+2026-11-09T10:03:12 1.310 INF [MODS]   Trying to load from folder: 'AGF-V3-SERVER-LockableStations-v1.2.3'
+Fallback handler could not load library C:/Pingperfect/Users/aurorat/4936206/7DaysToDieserver_Data/MonoBleedingEdge/data-00000196DD82FC90.dll
+2026-11-09T10:03:12 1.311 INF [MODS]     Loaded assembly CoopTrace (in C:\Pingperfect\Users\aurorat\4936206\/Mods\AGF-V3-SERVER-LockableStations-v1.2.3\CoopTrace.dll)
+Fallback handler could not load library C:/Pingperfect/Users/aurorat/4936206/7DaysToDieserver_Data/MonoBleedingEdge/data-00000196DD832AA0.dll
+2026-11-09T10:03:12 1.312 INF [MODS]     Loaded assembly LockableStations (in C:\Pingperfect\Users\aurorat\4936206\/Mods\AGF-V3-SERVER-LockableStations-v1.2.3\LockableStations.dll)
+2026-11-09T10:03:12 1.312 INF [MODS]     Loaded Mod: AGF-LockableStations (1.2.3)
+2026-11-09T10:03:12 1.312 INF [MODS]   Trying to load from folder: 'AGF-V3-SERVER-LootTimerHolds-v1.0.2'
+Fallback handler could not load library C:/Pingperfect/Users/aurorat/4936206/7DaysToDieserver_Data/MonoBleedingEdge/data-00000196D6EBA8A0.dll
+2026-11-09T10:03:12 1.314 INF [MODS]     Loaded assembly LootTimerHolds (in C:\Pingperfect\Users\aurorat\4936206\/Mods\AGF-V3-SERVER-LootTimerHolds-v1.0.2\LootTimerHolds.dll)
+2026-11-09T10:03:12 1.314 INF [MODS]     Loaded Mod: AGF-LootTimerHolds (1.0.2)
+2026-11-09T10:03:12 1.314 INF [MODS]   Trying to load from folder: 'AGF-V3-SERVER-MasterTool-v7.1.4'
+2026-11-09T10:03:12 1.315 INF [MODS]     Loaded Mod: AGF-MasterTool (7.1.4)
+2026-11-09T10:03:12 1.315 INF [MODS]   Trying to load from folder: 'AGF-V3-SERVER-MaxLevel500-v3.1.2'
+2026-11-09T10:03:12 1.315 INF [MODS]     Loaded Mod: AGF-MaxLevel500 (3.1.2)
+2026-11-09T10:03:12 1.315 INF [MODS]   Trying to load from folder: 'AGF-V3-SERVER-MiningPlus-v2.0.2'
+2026-11-09T10:03:12 1.315 INF [MODS]     Loaded Mod: AGF-MiningPlus (2.0.2)
+2026-11-09T10:03:12 1.315 INF [MODS]   Trying to load from folder: 'AGF-V3-SERVER-Mod988-v3.0.1'
+2026-11-09T10:03:12 1.316 INF [MODS]     Loaded Mod: AGF-Mod988 (3.0.1)
+2026-11-09T10:03:12 1.316 INF [MODS]   Trying to load from folder: 'AGF-V3-SERVER-ModSlotsPlus-v4.1.3'
+2026-11-09T10:03:12 1.316 INF [MODS]     Loaded Mod: AGF-ModSlotsPlus (4.1.3)
+2026-11-09T10:03:12 1.316 INF [MODS]   Trying to load from folder: 'AGF-V3-SERVER-NoScrollBackpack-v0.0.2'
+2026-11-09T10:03:12 1.317 INF [MODS]     Loaded Mod: AGF-NoScrollBackpack (0.0.2)
+2026-11-09T10:03:12 1.317 INF [MODS]   Trying to load from folder: 'AGF-V3-SERVER-PaintbrushPlus-v3.0.1'
+2026-11-09T10:03:12 1.317 INF [MODS]     Loaded Mod: AGF-PaintbrushPlus (3.0.1)
+2026-11-09T10:03:12 1.317 INF [MODS]   Trying to load from folder: 'AGF-V3-SERVER-PickupLanternsPlus-v3.1.2'
+2026-11-09T10:03:12 1.317 INF [MODS]     Loaded Mod: AGF-PickupLanternsPlus (3.1.2)
+2026-11-09T10:03:12 1.317 INF [MODS]   Trying to load from folder: 'AGF-V3-SERVER-PlayerResetQuests-v3.1.2'
+2026-11-09T10:03:12 1.318 INF [MODS]     Loaded Mod: AGF-PlayerResetQuests (3.1.2)
+2026-11-09T10:03:12 1.318 INF [MODS]   Trying to load from folder: 'AGF-V3-SERVER-POISwitchesUnlockDoors-v1.0.0'
+Fallback handler could not load library C:/Pingperfect/Users/aurorat/4936206/7DaysToDieserver_Data/MonoBleedingEdge/data-00000196D6D10CA0.dll
+2026-11-09T10:03:12 1.319 INF [MODS]     Loaded assembly POISwitchesUnlockDoors (in C:\Pingperfect\Users\aurorat\4936206\/Mods\AGF-V3-SERVER-POISwitchesUnlockDoors-v1.0.0\POISwitchesUnlockDoors.dll)
+2026-11-09T10:03:12 1.319 INF [MODS]     Loaded Mod: AGF-POISwitchesUnlockDoors (1.0.0)
+2026-11-09T10:03:12 1.319 INF [MODS]   Trying to load from folder: 'AGF-V3-SERVER-RebundleBundles-v2.1.3'
+2026-11-09T10:03:12 1.320 INF [MODS]     Loaded Mod: AGF-RebundleBundles (2.1.3)
+2026-11-09T10:03:12 1.320 INF [MODS]   Trying to load from folder: 'AGF-V3-SERVER-RecipeRottingFlesh-v2.0.1'
+2026-11-09T10:03:12 1.321 INF [MODS]     Loaded Mod: AGF-RecipeRottingFlesh (2.0.1)
+2026-11-09T10:03:12 1.321 INF [MODS]   Trying to load from folder: 'AGF-V3-SERVER-RereadableBooks-v1.0.0'
+2026-11-09T10:03:12 1.321 INF [MODS]     Loaded Mod: AGF-RereadableBooks (1.0.0)
+2026-11-09T10:03:12 1.322 INF [MODS]   Trying to load from folder: 'AGF-V3-SERVER-RestorePowerAnyTime-v2.1.2'
+2026-11-09T10:03:12 1.322 INF [MODS]     Loaded Mod: AGF-RestorePowerAnyTime (2.1.2)
+2026-11-09T10:03:12 1.322 INF [MODS]   Trying to load from folder: 'AGF-V3-SERVER-ScrapBatts4Acid-v2.1.2'
+2026-11-09T10:03:12 1.322 INF [MODS]     Loaded Mod: AGF-ScrapBatts4Acid (2.1.2)
+2026-11-09T10:03:12 1.323 INF [MODS]   Trying to load from folder: 'AGF-V3-SERVER-ScrapEquipmentFaster-v2.1.2'
+2026-11-09T10:03:12 1.323 INF [MODS]     Loaded Mod: AGF-ScrapEquipmentFaster (2.1.2)
+2026-11-09T10:03:12 1.323 INF [MODS]   Trying to load from folder: 'AGF-V3-SERVER-ScreamerAlert-v2.3.5'
+Fallback handler could not load library C:/Pingperfect/Users/aurorat/4936206/7DaysToDieserver_Data/MonoBleedingEdge/data-00000196DD8406B0.dll
+2026-11-09T10:03:12 1.325 INF [MODS]     Loaded assembly ScreamerAlert (in C:\Pingperfect\Users\aurorat\4936206\/Mods\AGF-V3-SERVER-ScreamerAlert-v2.3.5\ScreamerAlert.dll)
+2026-11-09T10:03:12 1.325 INF [MODS]     Loaded Mod: AGF-ScreamerAlert (2.3.5)
+2026-11-09T10:03:12 1.325 INF [MODS]   Trying to load from folder: 'AGF-V3-SERVER-SimplifiedStacks-v2.1.3'
+2026-11-09T10:03:12 1.326 INF [MODS]     Loaded Mod: AGF-SimplifiedStacks (2.1.3)
+2026-11-09T10:03:12 1.326 INF [MODS]   Trying to load from folder: 'AGF-V3-SERVER-SmeltingPlus-v3.0.2'
+2026-11-09T10:03:12 1.326 INF [MODS]     Loaded Mod: AGF-SmeltingPlus (3.0.2)
+2026-11-09T10:03:12 1.326 INF [MODS]   Trying to load from folder: 'AGF-V3-SERVER-SortingCart-v2.1.2'
+Fallback handler could not load library C:/Pingperfect/Users/aurorat/4936206/7DaysToDieserver_Data/MonoBleedingEdge/data-00000196DD84CAC0.dll
+2026-11-09T10:03:12 1.327 INF [MODS]     Loaded assembly SortingCart (in C:\Pingperfect\Users\aurorat\4936206\/Mods\AGF-V3-SERVER-SortingCart-v2.1.2\SortingCart.dll)
+2026-11-09T10:03:12 1.327 INF [MODS]     Loaded Mod: AGF-SortingCart (2.1.2)
+2026-11-09T10:03:12 1.327 INF [MODS]   Trying to load from folder: 'AGF-V3-SERVER-StayLongerAnimalCorpse-v3.1.2'
+2026-11-09T10:03:12 1.328 INF [MODS]     Loaded Mod: AGF-StayLongerAnimalCorpse (3.1.2)
+2026-11-09T10:03:12 1.328 INF [MODS]   Trying to load from folder: 'AGF-V3-SERVER-StayLongerPlayerBackpack-v3.1.2'
+2026-11-09T10:03:12 1.328 INF [MODS]     Loaded Mod: AGF-StayLongerPlayerBackpack (3.1.2)
+2026-11-09T10:03:12 1.328 INF [MODS]   Trying to load from folder: 'AGF-V3-SERVER-StrongerStart-v0.0.1'
+2026-11-09T10:03:12 1.329 INF [MODS]     Loaded Mod: AGF-StrongerStart (0.0.1)
+2026-11-09T10:03:12 1.329 INF [MODS]   Trying to load from folder: 'AGF-V3-SERVER-TacticalRiflePlus-v3.0.1'
+2026-11-09T10:03:12 1.329 INF [MODS]     Loaded Mod: AGF-TacticalRiflePlus (3.0.1)
+2026-11-09T10:03:12 1.329 INF [MODS]   Trying to load from folder: 'AGF-V3-SERVER-VehiclePerformance-v2.1.2'
+2026-11-09T10:03:12 1.330 INF [MODS]     Loaded Mod: AGF-VehiclePerformance (2.1.2)
+2026-11-09T10:03:12 1.330 INF [MODS]   Trying to load from folder: 'AGF-V3-SERVER-VehiclesExtraSeating-v2.1.2'
+2026-11-09T10:03:12 1.330 INF [MODS]     Loaded Mod: AGF-VehiclesExtraSeating (2.1.2)
+2026-11-09T10:03:12 1.330 INF [MODS]   Trying to load from folder: 'AGF-V3-SERVER-VehicleStoragePlus-v3.1.2'
+2026-11-09T10:03:12 1.330 INF [MODS]     Loaded Mod: AGF-VehicleStoragePlus (3.1.2)
+2026-11-09T10:03:12 1.330 INF [MODS]   Trying to load from folder: 'AGF-V3-SERVER-ZombieCorpseLeaveQuicker-v3.1.2'
+2026-11-09T10:03:12 1.331 INF [MODS]     Loaded Mod: AGF-ZombieCorpseLeaveQuicker (3.1.2)
+2026-11-09T10:03:12 1.331 INF [MODS]   Trying to load from folder: 'PathSmoothing'
+Fallback handler could not load library C:/Pingperfect/Users/aurorat/4936206/7DaysToDieserver_Data/MonoBleedingEdge/data-00000196DD869740.dll
+2026-11-09T10:03:12 1.336 INF [MODS]     Loaded assembly PathSmoothing (in C:\Pingperfect\Users\aurorat\4936206\/Mods\PathSmoothing\PathSmoothing.dll)
+2026-11-09T10:03:12 1.336 INF [MODS]     Loaded Mod: PathSmoothing (1.8.11.0)
+2026-11-09T10:03:12 1.336 INF [MODS]   Trying to load from folder: 'TFP_CommandExtensions'
+Fallback handler could not load library C:/Pingperfect/Users/aurorat/4936206/7DaysToDieserver_Data/MonoBleedingEdge/data-00000196DD861700.dll
+2026-11-09T10:03:12 1.338 INF [MODS]     Loaded assembly CommandExtensions (in C:\Pingperfect\Users\aurorat\4936206\/Mods\TFP_CommandExtensions\CommandExtensions.dll)
+2026-11-09T10:03:12 1.338 INF [MODS]     Loaded Mod: TFP_CommandExtensions (3.3.0.0)
+2026-11-09T10:03:12 1.338 INF [MODS]   Trying to load from folder: 'Xample_MarkersMod'
+Fallback handler could not load library C:/Pingperfect/Users/aurorat/4936206/7DaysToDieserver_Data/MonoBleedingEdge/data-00000196DD889EF0.dll
+2026-11-09T10:03:12 1.339 INF [MODS]     Loaded assembly MarkersMod (in C:\Pingperfect\Users\aurorat\4936206\/Mods\Xample_MarkersMod\MarkersMod.dll)
+2026-11-09T10:03:12 1.339 INF [MODS]     Loaded Mod: TFP_MarkersExample (3.3.0.0)
+2026-11-09T10:03:12 1.339 INF [MODS]   Trying to load from folder: 'ZZZ_OcbLawnTractor'
+Fallback handler could not load library C:/Pingperfect/Users/aurorat/4936206/7DaysToDieserver_Data/MonoBleedingEdge/data-00000196DD897F10.dll
+2026-11-09T10:03:12 1.340 INF [MODS]     Loaded assembly LawnMowing (in C:\Pingperfect\Users\aurorat\4936206\/Mods\ZZZ_OcbLawnTractor\LawnMowing.dll)
+2026-11-09T10:03:12 1.341 INF [MODS]     Loaded Mod: OcbLawnMowing (2.5.0)
+2026-11-09T10:03:12 1.341 INF [MODS]   Trying to load from folder: 'zzzAGF-V3-CLIENT-LawnTractorV3Fix-v1.0.1'
+Fallback handler could not load library C:/Pingperfect/Users/aurorat/4936206/7DaysToDieserver_Data/MonoBleedingEdge/data-00000196DD89DB20.dll
+2026-11-09T10:03:12 1.342 INF [MODS]     Loaded assembly LawnTractorCompanion (in C:\Pingperfect\Users\aurorat\4936206\/Mods\zzzAGF-V3-CLIENT-LawnTractorV3Fix-v1.0.1\LawnTractorCompanion.dll)
+2026-11-09T10:03:12 1.342 INF [MODS]     Loaded Mod: AGF-LawnTractorV3Fix (1.0.1)
+2026-11-09T10:03:12 1.342 INF [MODS]   Trying to load from folder: 'zzzAGF-V3-CLIENT-LawnTractorV3Simplified-v0.0.1'
+2026-11-09T10:03:12 1.342 INF [MODS]     Loaded Mod: AGF-LawnTractorV3Simplified (0.0.1)
+2026-11-09T10:03:12 1.342 INF [MODS]   Trying to load from folder: 'zzzAGF-V3-SERVER-HelpfulRenames-v3.0.2'
+2026-11-09T10:03:12 1.343 INF [MODS]     Loaded Mod: AGF-HelpfulRenames (3.0.2)
+2026-11-09T10:03:12 1.343 INF [MODS] Initializing mod code
+2026-11-09T10:03:12 1.344 INF [MODS]   Initializing mod TFP_Harmony
+2026-11-09T10:03:12 1.357 INF [MODS]     Found ModAPI in assembly TfpHarmony, creating instance
+2026-11-09T10:03:12 1.358 INF [MODS]       [Harmony] Init done
+Fallback handler could not load library C:/Pingperfect/Users/aurorat/4936206/7DaysToDieserver_Data/MonoBleedingEdge/data-00000196DE082DE0.dll
+C:\build\output\Unity-Technologies\mono\mono\eglib\gpath.c:115: assertion 'filename != NULL' failed
+
+C:\build\output\Unity-Technologies\mono\mono\eglib\gpath.c:115: assertion 'filename != NULL' failed
+
+2026-11-09T10:03:13 1.727 INF [MODS]     Initialized code in mod 'TFP_Harmony' in assembly TfpHarmony
+2026-11-09T10:03:13 1.727 INF [MODS]   Initializing mod AGF-LawnTractorPatchGuard
+2026-11-09T10:03:13 1.727 INF [MODS]     Found ModAPI in assembly LawnTractorPatchGuard, creating instance
+2026-11-09T10:03:13 1.742 INF [LawnTractorV3Fix] OCB SetItemValueMods guard is installed.
+2026-11-09T10:03:13 1.742 INF [MODS]     Initialized code in mod 'AGF-LawnTractorPatchGuard' in assembly LawnTractorPatchGuard
+2026-11-09T10:03:13 1.742 INF [MODS]   Initializing mod AGF-NoEAC-TerrainLeveler
+2026-11-09T10:03:13 1.742 INF [MODS]     Found ModAPI in assembly TerrainLeveler, creating instance
+[TerrainLeveler] Initializing AGF Terrain Leveler Mod...
+[TerrainLeveler] Initialization complete.
+2026-11-09T10:03:13 1.804 INF [MODS]     Initialized code in mod 'AGF-NoEAC-TerrainLeveler' in assembly TerrainLeveler
+2026-11-09T10:03:13 1.804 INF [MODS]   Initializing mod AGF-ModSync
+2026-11-09T10:03:13 1.805 INF [MODS]     Found ModAPI in assembly ModSync, creating instance
+2026-11-09T10:03:13 1.818 INF NetPackageManager Init
+2026-11-09T10:03:13 1.838 INF [ModSync] TFP_CommandExtensions and Xample_MarkersMod are left out of the client sync.
+2026-11-09T10:03:13 1.841 INF [ModSync] Server half ready. Serving mods from C:\Pingperfect\Users\aurorat\4936206\Mods
+2026-11-09T10:03:13 1.841 INF [ModSync] Loaded.
+2026-11-09T10:03:13 1.841 INF [MODS]     Initialized code in mod 'AGF-ModSync' in assembly ModSync
+2026-11-09T10:03:13 1.841 INF [MODS]   Initializing mod AGF-SendLog2Admin
+2026-11-09T10:03:13 1.841 INF [MODS]     Found ModAPI in assembly SendLog2Admin, creating instance
+2026-11-09T10:03:13 1.846 INF [SendLog2Admin] Webhook loaded from outside Mods.
+2026-11-09T10:03:13 1.847 INF [SendLog2Admin] Dedicated relay listening on port 8765.
+2026-11-09T10:03:13 1.847 INF [SendLog2Admin] Loaded on dedicated server.
+2026-11-09T10:03:13 1.847 INF [MODS]     Initialized code in mod 'AGF-SendLog2Admin' in assembly SendLog2Admin
+2026-11-09T10:03:13 1.847 INF [MODS]   Initializing mod AGF-Tools
+2026-11-09T10:03:13 1.847 INF [MODS]     Found ModAPI in assembly AdminTools, creating instance
+2026-11-09T10:03:13 1.861 INF [AdminTools] Loaded. Debug mode lets an admin open and change player locks on storage and doors.
+2026-11-09T10:03:13 1.862 INF [MODS]     Initialized code in mod 'AGF-Tools' in assembly AdminTools
+2026-11-09T10:03:13 1.862 INF [MODS]   Initializing mod AGF-CosmeticLockIcon
+2026-11-09T10:03:13 1.862 INF [MODS]     Found ModAPI in assembly CosmeticLockIcon, creating instance
+2026-11-09T10:03:13 1.863 WRN Type:Constants, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null is missing the UnityEngine.Scripting.Preserve attribute, this will fail on consoles
+CosmeticLockIcon: game V 3.3.0 (b18); supportedRange=V3.0+; isSupported=True; itemInfoTint=iconTypeIconTintFormatter
+CosmeticLockIcon: Harmony patches registered.
+2026-11-09T10:03:13 1.983 INF [MODS]     Initialized code in mod 'AGF-CosmeticLockIcon' in assembly CosmeticLockIcon
+2026-11-09T10:03:13 1.983 INF [MODS]   Initializing mod AGF-DroneBackpackMode
+2026-11-09T10:03:13 1.983 INF [MODS]     Found ModAPI in assembly DroneBackpackMode, creating instance
+2026-11-09T10:03:13 2.088 INF [DroneBackpackMode] Initialized.
+2026-11-09T10:03:13 2.088 INF [MODS]     Initialized code in mod 'AGF-DroneBackpackMode' in assembly DroneBackpackMode
+2026-11-09T10:03:13 2.088 INF [MODS]   Initializing mod AGF-GyroFlightModes
+2026-11-09T10:03:13 2.088 INF [MODS]     Found ModAPI in assembly GyroFlightModes, creating instance
+[GyroFlightModes] Harmony patches registered.
+2026-11-09T10:03:13 2.149 INF [MODS]     Initialized code in mod 'AGF-GyroFlightModes' in assembly GyroFlightModes
+2026-11-09T10:03:13 2.149 INF [MODS]   Initializing mod AGF-PartyGroupPlus
+2026-11-09T10:03:13 2.149 INF [MODS]     Found ModAPI in assembly PartyGroupPlus, creating instance
+2026-11-09T10:03:13 2.150 WRN Type:Constants, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null is missing the UnityEngine.Scripting.Preserve attribute, this will fail on consoles
+[PartyGroupPlus] game V 3.3.0 (b18); path=3.3+
+PartyGroupPlus: Harmony registered (uncapped party, 30% XP floor, closest-7 HUD, 192 party colors).
+2026-11-09T10:03:13 2.267 INF [MODS]     Initialized code in mod 'AGF-PartyGroupPlus' in assembly PartyGroupPlus
+2026-11-09T10:03:13 2.267 INF [MODS]   Initializing mod AGF-QuartermasterCrafting
+2026-11-09T10:03:13 2.267 INF [MODS]     Found ModAPI in assembly QuartermasterCrafting, creating instance
+2026-11-09T10:03:13 2.268 WRN Type:Constants, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null is missing the UnityEngine.Scripting.Preserve attribute, this will fail on consoles
+[QuartermasterCrafting] game V 3.3.0 (b18); path=3.3+
+[QuartermasterCrafting] Loaded.
+2026-11-09T10:03:13 2.354 INF [MODS]     Initialized code in mod 'AGF-QuartermasterCrafting' in assembly QuartermasterCrafting
+2026-11-09T10:03:13 2.355 INF [MODS]   Initializing mod AGF-RepairToolsPlus
+2026-11-09T10:03:13 2.355 INF [MODS]     Found ModAPI in assembly RepairToolsPlus, creating instance
+2026-11-09T10:03:13 2.355 INF [RepairToolsPlus] Initializing Repair Tools Plus Mod...
+ERROR: Shader Game/UI/SleeperVolumeFrame shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+2026-11-09T10:03:14 2.461 INF [RepairToolsPlus] Created wireframe renderer 'Tier_Focus_Green' with shader 'Game/UI/SleeperVolumeFrame'.
+2026-11-09T10:03:14 2.462 INF [RepairToolsPlus] Created wireframe renderer 'Tier_Edge_0' with shader 'Game/UI/SleeperVolumeFrame'.
+2026-11-09T10:03:14 2.464 INF [RepairToolsPlus] Created wireframe renderer 'Tier_Fill_0' with shader 'Unlit/Transparent Colored'.
+2026-11-09T10:03:14 2.464 INF [RepairToolsPlus] Created wireframe renderer 'Tier_Edge_1' with shader 'Game/UI/SleeperVolumeFrame'.
+2026-11-09T10:03:14 2.464 INF [RepairToolsPlus] Created wireframe renderer 'Tier_Fill_1' with shader 'Unlit/Transparent Colored'.
+2026-11-09T10:03:14 2.464 INF [RepairToolsPlus] Created wireframe renderer 'Tier_Edge_2' with shader 'Game/UI/SleeperVolumeFrame'.
+2026-11-09T10:03:14 2.464 INF [RepairToolsPlus] Created wireframe renderer 'Tier_Fill_2' with shader 'Unlit/Transparent Colored'.
+2026-11-09T10:03:14 2.464 INF [RepairToolsPlus] Created wireframe renderer 'Tier_Edge_3' with shader 'Game/UI/SleeperVolumeFrame'.
+2026-11-09T10:03:14 2.464 INF [RepairToolsPlus] Created wireframe renderer 'Tier_Fill_3' with shader 'Unlit/Transparent Colored'.
+2026-11-09T10:03:14 2.464 INF [RepairToolsPlus] Created wireframe renderer 'Tier_Edge_4' with shader 'Game/UI/SleeperVolumeFrame'.
+2026-11-09T10:03:14 2.464 INF [RepairToolsPlus] Created wireframe renderer 'Tier_Fill_4' with shader 'Unlit/Transparent Colored'.
+2026-11-09T10:03:14 2.464 INF [RepairToolsPlus] Created wireframe renderer 'Tier_Edge_5' with shader 'Game/UI/SleeperVolumeFrame'.
+2026-11-09T10:03:14 2.464 INF [RepairToolsPlus] Created wireframe renderer 'Tier_Fill_5' with shader 'Unlit/Transparent Colored'.
+2026-11-09T10:03:14 2.464 INF [RepairToolsPlus] Created wireframe renderer 'Tier_Edge_6' with shader 'Game/UI/SleeperVolumeFrame'.
+2026-11-09T10:03:14 2.464 INF [RepairToolsPlus] Created wireframe renderer 'Tier_Fill_6' with shader 'Unlit/Transparent Colored'.
+2026-11-09T10:03:14 2.464 INF [RepairToolsPlus] RepairHighlightManager GameObject instantiated.
+2026-11-09T10:03:14 2.464 INF [RepairToolsPlus] Initialized successfully. Wireframe manager active.
+2026-11-09T10:03:14 2.464 INF [MODS]     Initialized code in mod 'AGF-RepairToolsPlus' in assembly RepairToolsPlus
+2026-11-09T10:03:14 2.464 INF [MODS]   Initializing mod AGF-StorageLaptop
+2026-11-09T10:03:14 2.465 INF [MODS]     Found ModAPI in assembly StorageLaptop, creating instance
+2026-11-09T10:03:14 2.466 WRN Type:Constants, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null is missing the UnityEngine.Scripting.Preserve attribute, this will fail on consoles
+[StorageLaptop] game V 3.3.0 (b18); path=3.3+
+[StorageLaptop] Loaded.
+2026-11-09T10:03:14 2.467 INF [MODS]     Initialized code in mod 'AGF-StorageLaptop' in assembly StorageLaptop
+2026-11-09T10:03:14 2.467 INF [MODS]   Initializing mod AGF-Toolbelt12Slots
+2026-11-09T10:03:14 2.467 INF [MODS]     Found ModAPI in assembly AGFToolbelt12Slots, creating instance
+2026-11-09T10:03:14 2.468 WRN Type:Constants, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null is missing the UnityEngine.Scripting.Preserve attribute, this will fail on consoles
+Toolbelt12Slots: game V 3.3.0 (b18); path=3.3+
+Toolbelt12Slots: Harmony patches registered for V 3.3.0 (b18).
+2026-11-09T10:03:14 2.599 INF [MODS]     Initialized code in mod 'AGF-Toolbelt12Slots' in assembly AGFToolbelt12Slots
+2026-11-09T10:03:14 2.599 INF [MODS]   Initializing mod AGF-AudioOptionsPlus
+2026-11-09T10:03:14 2.599 INF [MODS]     Found ModAPI in assembly AudioOptionsPlus, creating instance
+[AudioOptionsPlus] Dedicated server detected. Client-only features are disabled.
+2026-11-09T10:03:14 2.600 INF [MODS]     Initialized code in mod 'AGF-AudioOptionsPlus' in assembly AudioOptionsPlus
+2026-11-09T10:03:14 2.600 INF [MODS]   Initializing mod AGF-AutoRun
+2026-11-09T10:03:14 2.600 INF [MODS]     Found ModAPI in assembly AutoRun, creating instance
+[AutoRun] Harmony patches registered.
+2026-11-09T10:03:14 2.759 INF [MODS]     Initialized code in mod 'AGF-AutoRun' in assembly AutoRun
+2026-11-09T10:03:14 2.759 INF [MODS]   Initializing mod AGF-ConsoleOpacityMod
+2026-11-09T10:03:14 2.759 INF [MODS]     Found ModAPI in assembly ConsoleOpacityMod, creating instance
+2026-11-09T10:03:14 2.761 INF [MODS]     Initialized code in mod 'AGF-ConsoleOpacityMod' in assembly ConsoleOpacityMod
+2026-11-09T10:03:14 2.761 INF [MODS]   Initializing mod AGF-EnhancedAGF
+2026-11-09T10:03:14 2.761 INF [MODS]     Found ModAPI in assembly EnhancedAGF, creating instance
+2026-11-09T10:03:14 2.943 INF [PlayerStatController] [ScreamerAlertEnhancedBindings] Enhanced runtime Screamer mode patch installed on 2 method(s).
+2026-11-09T10:03:14 2.943 INF [PlayerStatController] EnhancedAGF Harmony patches registered.
+2026-11-09T10:03:14 2.944 INF [PlayerStatController] Connections (dedicated server): client HUD is off. Lockable Stations linked on this PC. Screamer Alert linked.
+2026-11-09T10:03:14 2.944 INF [MODS]     Initialized code in mod 'AGF-EnhancedAGF' in assembly EnhancedAGF
+2026-11-09T10:03:14 2.944 INF [MODS]   Initializing mod AGF-HideDLCCosmetics
+2026-11-09T10:03:14 2.944 INF [MODS]     Found ModAPI in assembly HideDLCCosmetics, creating instance
+[HideDLCCosmetics] Dedicated server — client-only, not loading.
+2026-11-09T10:03:14 2.944 INF [MODS]     Initialized code in mod 'AGF-HideDLCCosmetics' in assembly HideDLCCosmetics
+2026-11-09T10:03:14 2.944 INF [MODS]   Initializing mod AGF-MapPlus
+2026-11-09T10:03:14 2.944 INF [MODS]     Found ModAPI in assembly MapPlus, creating instance
+MapPlus: Harmony registered (map hover names / entered POIs).
+2026-11-09T10:03:14 2.977 INF [MODS]     Initialized code in mod 'AGF-MapPlus' in assembly MapPlus
+2026-11-09T10:03:14 2.977 INF [MODS]   Initializing mod AGF-OpenAllButton
+2026-11-09T10:03:14 2.977 INF [MODS]     Found ModAPI in assembly OpenAll, creating instance
+2026-11-09T10:03:14 2.999 INF [MODS]     Initialized code in mod 'AGF-OpenAllButton' in assembly OpenAll
+2026-11-09T10:03:14 2.999 INF [MODS]   Initializing mod AGF-SmeltTimerOption
+2026-11-09T10:03:14 2.999 INF [MODS]     Found ModAPI in assembly SmeltTimerTotal, creating instance
+2026-11-09T10:03:14 3.000 WRN Type:Constants, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null is missing the UnityEngine.Scripting.Preserve attribute, this will fail on consoles
+SmeltTimerTotal: game V 3.3.0 (b18); path=3.3+
+SmeltTimerTotal: Harmony patches registered.
+2026-11-09T10:03:14 3.004 INF [MODS]     Initialized code in mod 'AGF-SmeltTimerOption' in assembly SmeltTimerTotal
+2026-11-09T10:03:14 3.004 INF [MODS]   Initializing mod AGF-3VisualEntityTrackerAddon
+2026-11-09T10:03:14 3.004 INF [MODS]     Found ModAPI in assembly VisualEntityTrackerAddon, creating instance
+[VisualEntityTracker] Initialized.
+2026-11-09T10:03:14 3.011 INF [MODS]     Initialized code in mod 'AGF-3VisualEntityTrackerAddon' in assembly VisualEntityTrackerAddon
+2026-11-09T10:03:14 3.011 INF [MODS]   Initializing mod AGF-FuelAutoShutOff
+2026-11-09T10:03:14 3.011 INF [MODS]     Found ModAPI in assembly FuelAutoShutOff, creating instance
+2026-11-09T10:03:14 3.012 WRN Type:Constants, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null is missing the UnityEngine.Scripting.Preserve attribute, this will fail on consoles
+FuelAutoShutOff: game V 3.3.0 (b18); path=3.3+
+FuelAutoShutOff: Harmony patches registered.
+2026-11-09T10:03:14 3.029 INF [MODS]     Initialized code in mod 'AGF-FuelAutoShutOff' in assembly FuelAutoShutOff
+2026-11-09T10:03:14 3.029 INF [MODS]   Initializing mod AGF-GlobalStormTracker
+2026-11-09T10:03:14 3.029 INF [MODS]     Found ModAPI in assembly StormTracker, creating instance
+2026-11-09T10:03:14 3.060 INF [MODS]     Initialized code in mod 'AGF-GlobalStormTracker' in assembly StormTracker
+2026-11-09T10:03:14 3.061 INF [MODS]   Initializing mod AGF-HonkOpensYourDoors
+2026-11-09T10:03:14 3.061 INF [MODS]     Found ModAPI in assembly HonkOpensYourDoors, creating instance
+[HonkOpensYourDoors] Harmony patches registered.
+2026-11-09T10:03:14 3.069 INF [MODS]     Initialized code in mod 'AGF-HonkOpensYourDoors' in assembly HonkOpensYourDoors
+2026-11-09T10:03:14 3.069 INF [MODS]   Initializing mod AGF-LockableStations
+2026-11-09T10:03:14 3.069 INF [MODS]     Found ModAPI in assembly CoopTrace, creating instance
+2026-11-09T10:03:14 3.112 INF [CoopTrace] client ready -
+2026-11-09T10:03:14 3.112 INF [MODS]     Initialized code in mod 'AGF-LockableStations' in assembly CoopTrace
+2026-11-09T10:03:14 3.112 INF [MODS]     Found ModAPI in assembly LockableStations, creating instance
+2026-11-09T10:03:14 3.221 INF [MODS]     Initialized code in mod 'AGF-LockableStations' in assembly LockableStations
+2026-11-09T10:03:14 3.222 INF [MODS]   Initializing mod AGF-LootTimerHolds
+2026-11-09T10:03:14 3.222 INF [MODS]     Found ModAPI in assembly LootTimerHolds, creating instance
+2026-11-09T10:03:14 3.222 WRN Type:Constants, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null is missing the UnityEngine.Scripting.Preserve attribute, this will fail on consoles
+LootTimerHolds: game V 3.3.0 (b18); path=3.3+
+LootTimerHolds: Harmony patches registered.
+2026-11-09T10:03:14 3.235 INF [MODS]     Initialized code in mod 'AGF-LootTimerHolds' in assembly LootTimerHolds
+2026-11-09T10:03:14 3.235 INF [MODS]   Initializing mod AGF-POISwitchesUnlockDoors
+2026-11-09T10:03:14 3.235 INF [MODS]     Found ModAPI in assembly POISwitchesUnlockDoors, creating instance
+[POISwitchesUnlockDoors] Harmony patches registered.
+2026-11-09T10:03:14 3.238 INF [MODS]     Initialized code in mod 'AGF-POISwitchesUnlockDoors' in assembly POISwitchesUnlockDoors
+2026-11-09T10:03:14 3.238 INF [MODS]   Initializing mod AGF-ScreamerAlert
+2026-11-09T10:03:14 3.238 INF [MODS]     Found ModAPI in assembly ScreamerAlert, creating instance
+2026-11-09T10:03:14 3.288 INF [MODS]     Initialized code in mod 'AGF-ScreamerAlert' in assembly ScreamerAlert
+2026-11-09T10:03:14 3.288 INF [MODS]   Initializing mod AGF-SortingCart
+2026-11-09T10:03:14 3.288 INF [MODS]     Found ModAPI in assembly SortingCart, creating instance
+2026-11-09T10:03:14 3.290 WRN Type:Constants, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null is missing the UnityEngine.Scripting.Preserve attribute, this will fail on consoles
+[SortingCart] game V 3.3.0 (b18); path=3.3+
+[SortingCart] Loaded. Based on Kanaverum / Asylum Robotic Inbox. Maintained by AGF.
+2026-11-09T10:03:14 3.332 INF [MODS]     Initialized code in mod 'AGF-SortingCart' in assembly SortingCart
+2026-11-09T10:03:14 3.332 INF [MODS]   Initializing mod PathSmoothing
+2026-11-09T10:03:14 3.332 INF [MODS]     Found ModAPI in assembly PathSmoothing, creating instance
+2026-11-09T10:03:15 3.548 INF [MODS]     Initialized code in mod 'PathSmoothing' in assembly PathSmoothing
+2026-11-09T10:03:15 3.548 INF [MODS]   Initializing mod TFP_CommandExtensions
+2026-11-09T10:03:15 3.548 INF [MODS]     Found ModAPI in assembly CommandExtensions, creating instance
+2026-11-09T10:03:15 3.548 INF [MODS]     Initialized code in mod 'TFP_CommandExtensions' in assembly CommandExtensions
+2026-11-09T10:03:15 3.548 INF [MODS]   Initializing mod TFP_MarkersExample
+2026-11-09T10:03:15 3.548 INF [MODS]     Found ModAPI in assembly MarkersMod, creating instance
+2026-11-09T10:03:15 3.549 INF [MODS]     Initialized code in mod 'TFP_MarkersExample' in assembly MarkersMod
+2026-11-09T10:03:15 3.549 INF [MODS]   Initializing mod OcbLawnMowing
+2026-11-09T10:03:15 3.549 INF [MODS]     Found ModAPI in assembly LawnMowing, creating instance
+2026-11-09T10:03:15 3.549 INF OCB Harmony Patch: OcbLawnMowing
+2026-11-09T10:03:15 3.553 INF [LawnTractorV3Fix] Skipped OCB SetItemValueMods. That method is gone on 3.3.
+2026-11-09T10:03:15 3.596 INF [MODS]     Initialized code in mod 'OcbLawnMowing' in assembly LawnMowing
+2026-11-09T10:03:15 3.597 INF [MODS]   Initializing mod AGF-LawnTractorV3Fix
+2026-11-09T10:03:15 3.597 INF [MODS]     Found ModAPI in assembly LawnTractorCompanion, creating instance
+2026-11-09T10:03:15 3.597 WRN Type:Constants, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null is missing the UnityEngine.Scripting.Preserve attribute, this will fail on consoles
+2026-11-09T10:03:15 3.598 INF [LawnTractorV3Fix] game V 3.3.0 (b18); path=3.3+
+2026-11-09T10:03:15 3.691 INF [LawnTractorV3Fix] OCB config loader is active for OcbLawnMowing.
+2026-11-09T10:03:15 3.797 INF [MODS]     Initialized code in mod 'AGF-LawnTractorV3Fix' in assembly LawnTractorCompanion
+2026-11-09T10:03:15 3.797 INF [MODS] Loading done
+2026-11-09T10:03:15 3.798 INF [MODS] Loading localization from mod: AGF-NoEAC-TerrainLeveler
+2026-11-09T10:03:15 3.805 INF [MODS] Loading localization from mod: AGF-ModSync
+2026-11-09T10:03:15 3.811 INF [MODS] Loading localization from mod: AGF-SendLog2Admin
+2026-11-09T10:03:15 3.816 INF [MODS] Loading localization from mod: AGF-Tools
+2026-11-09T10:03:15 3.827 INF [MODS] Loading localization from mod: AGF-DroneBackpackMode
+2026-11-09T10:03:15 3.836 INF [MODS] Loading localization from mod: AGF-GyroFlightModes
+2026-11-09T10:03:15 3.840 INF [MODS] Loading localization from mod: AGF-PartyGroupPlus
+2026-11-09T10:03:15 3.847 INF [MODS] Loading localization from mod: AGF-QuartermasterCrafting
+2026-11-09T10:03:15 3.852 INF [MODS] Loading localization from mod: AGF-RepairToolsPlus
+2026-11-09T10:03:15 3.858 INF [MODS] Loading localization from mod: AGF-StorageLaptop
+2026-11-09T10:03:15 3.864 INF [MODS] Loading localization from mod: AGF-Toolbelt12Slots
+2026-11-09T10:03:15 3.870 INF [MODS] Loading localization from mod: AGF-AudioOptionsPlus
+2026-11-09T10:03:15 3.876 INF [MODS] Loading localization from mod: AGF-AutoRun
+2026-11-09T10:03:15 3.887 INF [MODS] Loading localization from mod: AGF-EnhancedAGF
+2026-11-09T10:03:15 3.891 INF [MODS] Loading localization from mod: AGF-HideDLCCosmetics
+2026-11-09T10:03:15 3.896 INF [MODS] Loading localization from mod: AGF-MapPlus
+2026-11-09T10:03:15 3.901 INF [MODS] Loading localization from mod: AGF-OpenAllButton
+2026-11-09T10:03:15 3.905 INF [MODS] Loading localization from mod: AGF-SmeltTimerOption
+2026-11-09T10:03:15 3.908 INF [MODS] Loading localization from mod: AGF-1HUDPlus
+2026-11-09T10:03:15 3.919 INF [MODS] Loading localization from mod: AGF-2BMCounter
+2026-11-09T10:03:15 3.923 INF [MODS] Loading localization from mod: AGF-2PurpleBook
+2026-11-09T10:03:15 3.935 INF [MODS] Loading localization from mod: AGF-2ShowStabilityOption
+2026-11-09T10:03:15 3.942 INF [MODS] Loading localization from mod: AGF-2Weekday
+2026-11-09T10:03:15 3.946 INF [MODS] Loading localization from mod: AGF-3VisualEntityTrackerAddon
+2026-11-09T10:03:15 3.957 INF [MODS] Loading localization from mod: AGF-AmmoDisassembly
+2026-11-09T10:03:15 3.981 INF [MODS] Loading localization from mod: AGF-AnimalTrackerAlwaysOn
+2026-11-09T10:03:15 3.992 INF [MODS] Loading localization from mod: AGF-AutomobilesRespawn
+2026-11-09T10:03:15 4.003 INF [MODS] Loading localization from mod: AGF-BedrollPlus
+2026-11-09T10:03:15 4.014 INF [MODS] Loading localization from mod: AGF-BreakItGetIt
+2026-11-09T10:03:15 4.020 INF [MODS] Loading localization from mod: AGF-CraftSewingKits
+2026-11-09T10:03:15 4.026 INF [MODS] Loading localization from mod: AGF-CraftStackEngBattCells
+2026-11-09T10:03:15 4.031 INF [MODS] Loading localization from mod: AGF-CraftVitamins
+2026-11-09T10:03:15 4.037 INF [MODS] Loading localization from mod: AGF-DecorationBlock
+2026-11-09T10:03:15 4.222 INF [MODS] Loading localization from mod: AGF-DoorsPlus
+2026-11-09T10:03:15 4.293 INF [MODS] Loading localization from mod: AGF-DrinkableAcid
+2026-11-09T10:03:15 4.301 INF [MODS] Loading localization from mod: AGF-DyesPlus
+2026-11-09T10:03:15 4.311 INF [MODS] Loading localization from mod: AGF-FloraHarvester
+2026-11-09T10:03:15 4.321 INF [MODS] Loading localization from mod: AGF-FuelBurnPlus
+2026-11-09T10:03:15 4.331 INF [MODS] Loading localization from mod: AGF-GlobalStormTracker
+2026-11-09T10:03:15 4.340 INF [MODS] Loading localization from mod: AGF-HonkOpensYourDoors
+2026-11-09T10:03:15 4.349 INF [MODS] Loading localization from mod: AGF-LargerStorageOption
+2026-11-09T10:03:15 4.360 INF [MODS] Loading localization from mod: AGF-LockableStations
+2026-11-09T10:03:15 4.370 INF [MODS] Loading localization from mod: AGF-LootTimerHolds
+2026-11-09T10:03:15 4.379 INF [MODS] Loading localization from mod: AGF-MasterTool
+2026-11-09T10:03:15 4.397 INF [MODS] Loading localization from mod: AGF-MiningPlus
+2026-11-09T10:03:15 4.407 INF [MODS] Loading localization from mod: AGF-Mod988
+2026-11-09T10:03:15 4.426 INF [MODS] Loading localization from mod: AGF-NoScrollBackpack
+2026-11-09T10:03:15 4.444 INF [MODS] Loading localization from mod: AGF-PickupLanternsPlus
+2026-11-09T10:03:16 4.462 INF [MODS] Loading localization from mod: AGF-POISwitchesUnlockDoors
+2026-11-09T10:03:16 4.469 INF [MODS] Loading localization from mod: AGF-RebundleBundles
+2026-11-09T10:03:16 4.481 INF [MODS] Loading localization from mod: AGF-RereadableBooks
+2026-11-09T10:03:16 4.486 INF [MODS] Loading localization from mod: AGF-RestorePowerAnyTime
+2026-11-09T10:03:16 4.495 INF [MODS] Loading localization from mod: AGF-ScrapBatts4Acid
+2026-11-09T10:03:16 4.512 INF [MODS] Loading localization from mod: AGF-ScreamerAlert
+2026-11-09T10:03:16 4.521 INF [MODS] Loading localization from mod: AGF-SimplifiedStacks
+2026-11-09T10:03:16 4.530 INF [MODS] Loading localization from mod: AGF-SmeltingPlus
+2026-11-09T10:03:16 4.541 INF [MODS] Loading localization from mod: AGF-SortingCart
+2026-11-09T10:03:16 4.557 INF [MODS] Loading localization from mod: AGF-StrongerStart
+2026-11-09T10:03:16 4.592 INF [MODS] Loading localization from mod: AGF-LawnTractorV3Fix
+2026-11-09T10:03:16 4.603 INF [MODS] Loading localization from mod: AGF-LawnTractorV3Simplified
+2026-11-09T10:03:16 4.613 INF [MODS] Loading localization from mod: AGF-HelpfulRenames
+2026-11-09T10:03:16 4.860 INF Loading permissions file at 'C:\Pingperfect\Users\aurorat\4936206\Saves/pingadmin.xml'
+2026-11-09T10:03:16 4.880 INF Loading permissions file done.
+2026-11-09T10:03:16 4.925 INF Creating TransformDebug GameObject
+WARNING: Shader Unsupported: 'Game Particles/partPyro_template_lit_B' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Game Particles/partPyro_template_lit_B shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Game Particles/partPyro_template_lit_B' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Legacy Shaders/Particles/Additive shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Game Particles/partPyro_fireShader_A' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Game Particles/partPyro_fireShader_A shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Game Particles/partPyro_fireShader_A' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+WARNING: Shader Unsupported: 'Standard' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Standard shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Standard' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+WARNING: Shader Unsupported: 'Game Particles/bloodShader_O_packed' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Game Particles/bloodShader_O_packed shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Game Particles/bloodShader_O_packed' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+WARNING: Shader Unsupported: 'Game Particles/bloodShader_T_packed' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Game Particles/bloodShader_T_packed shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Game Particles/bloodShader_T_packed' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Game Particles/bloodShader_U_packed shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Autodesk Interactive' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Autodesk Interactive shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Autodesk Interactive' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+WARNING: Shader Unsupported: 'Particles/Standard Surface' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Particles/Standard Surface shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Particles/Standard Surface' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+WARNING: Shader Unsupported: 'Game/Autodesk XFade' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Game/Autodesk XFade shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Game/Autodesk XFade' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+WARNING: Shader Unsupported: '7DTD/7DTD_Glass' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader 7DTD/7DTD_Glass shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: '7DTD/7DTD_Glass' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+WARNING: Shader Unsupported: '7DTD/7DTD_Fire' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader 7DTD/7DTD_Fire shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: '7DTD/7DTD_Fire' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+WARNING: Shader Unsupported: 'Game Particles/vomitShader_T_packed' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Game Particles/vomitShader_T_packed shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Game Particles/vomitShader_T_packed' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Legacy/AlphaSelfIllum shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+ERROR: Shader Legacy Shaders/Particles/Alpha Blended Premultiply shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+ERROR: Shader Particles/Blood_Particle shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Game Particles/Standard Surface' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Game Particles/Standard Surface shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Game Particles/Standard Surface' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Game Particles/shader_gas_lit shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Particles/Standard Unlit' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Particles/Standard Unlit shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Particles/Standard Unlit' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+WARNING: Shader Unsupported: 'Game Particles/shader_gas_customLit' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Game Particles/shader_gas_customLit shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Game Particles/shader_gas_customLit' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+WARNING: Shader Unsupported: 'Game Particles/Unlit' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Game Particles/Unlit shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Game Particles/Unlit' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Game/Transparent shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Legacy Shaders/Specular' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Legacy Shaders/Specular shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Legacy Shaders/Specular' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+WARNING: Shader Unsupported: 'Legacy Shaders/Bumped Specular' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Legacy Shaders/Bumped Specular shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Legacy Shaders/Bumped Specular' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+WARNING: Shader Unsupported: 'Game Particles/S_transLit_NLA' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Game Particles/S_transLit_NLA shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Game Particles/S_transLit_NLA' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+WARNING: Shader Unsupported: 'Game Particles/surfaceShader_particleEnhanced' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Game Particles/surfaceShader_particleEnhanced shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Game Particles/surfaceShader_particleEnhanced' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+WARNING: Shader Unsupported: 'Standard (Specular setup)' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Standard (Specular setup) shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Standard (Specular setup)' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Legacy Shaders/Particles/Alpha Blended shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Game/Autodesk' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Game/Autodesk shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Game/Autodesk' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+WARNING: Shader Unsupported: 'Game/Glass Reflex' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Game/Glass Reflex shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Game/Glass Reflex' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+2026-11-09T10:03:17 5.610 INF Reloading serveradmin.xml
+2026-11-09T10:03:17 5.610 INF Loading permissions file at 'C:\Pingperfect\Users\aurorat\4936206\Saves/pingadmin.xml'
+2026-11-09T10:03:17 5.611 INF Permissions file unchanged, skipping reloading
+WARNING: Shader Unsupported: 'Game Particles/Lit' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Game Particles/Lit shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Game Particles/Lit' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Legacy Shaders/Particles/Additive (Soft) shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Game/BasicUV_TA' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Game/BasicUV_TA shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Game/BasicUV_TA' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Shader Forge/PaintParticle shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Game Particles/shader_gas_unlit' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Game Particles/shader_gas_unlit shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Game Particles/shader_gas_unlit' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Shader Forge/7DTD_Fire_New shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Legacy Shaders/Bumped Diffuse' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Legacy Shaders/Bumped Diffuse shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Legacy Shaders/Bumped Diffuse' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Legacy Shaders/Transparent/Cutout/VertexLit shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Legacy Shaders/Transparent/Cutout/Bumped Specular' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Legacy Shaders/Transparent/Cutout/Bumped Specular shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Legacy Shaders/Transparent/Cutout/Bumped Specular' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+WARNING: Shader Unsupported: 'Legacy Shaders/Transparent/Cutout/Diffuse' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Legacy Shaders/Transparent/Cutout/Diffuse shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Legacy Shaders/Transparent/Cutout/Diffuse' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+WARNING: Shader Unsupported: 'Legacy Shaders/Transparent/Cutout/Bumped Diffuse' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Legacy Shaders/Transparent/Cutout/Bumped Diffuse shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Legacy Shaders/Transparent/Cutout/Bumped Diffuse' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+WARNING: Shader Unsupported: 'Game Particles/Liquid' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Game Particles/Liquid shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Game Particles/Liquid' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Game/Character shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Game/Dismember/CopExplosion' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Game/Dismember/CopExplosion shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Game/Dismember/CopExplosion' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Game/Dismember/Bloodcap shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Legacy Shaders/Reflective/VertexLit' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Legacy Shaders/Reflective/VertexLit shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Legacy Shaders/Reflective/VertexLit' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+WARNING: Shader Unsupported: 'Legacy Shaders/Reflective/Bumped Diffuse' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Legacy Shaders/Reflective/Bumped Diffuse shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Legacy Shaders/Reflective/Bumped Diffuse' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+WARNING: Shader Unsupported: 'Legacy Shaders/Reflective/Bumped Specular' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Legacy Shaders/Reflective/Bumped Specular shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Legacy Shaders/Reflective/Bumped Specular' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+WARNING: Shader Unsupported: 'Game Particles/sparkShader' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Game Particles/sparkShader shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Game Particles/sparkShader' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+WARNING: Shader Unsupported: 'stainedGlass' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader stainedGlass shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'stainedGlass' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+WARNING: Shader Unsupported: 'Game Particles/barrelLiquidShader_packed' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Game Particles/barrelLiquidShader_packed shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Game Particles/barrelLiquidShader_packed' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Hidden/Game/ChunkTransparent shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+2026-11-09T10:03:17 6.069 INF Loaded (local): events in 0.01
+2026-11-09T10:03:17 6.083 INF Loaded (local): rwgmixer in 0.01
+2026-11-09T10:03:17 6.088 INF Loaded (local): archetypes in 0.00
+2026-11-09T10:03:17 6.091 INF Loaded (local): loadingscreen in 0.00
+2026-11-09T10:03:17 6.101 INF Added 1336 subtitle data entries and 3 speaker colors
+2026-11-09T10:03:17 6.101 INF Loaded (local): subtitles in 0.00
+2026-11-09T10:03:17 6.104 INF Loaded (local): videos in 0.00
+2026-11-09T10:03:17 6.108 INF Loaded (local): sandbox_overrides in 0.00
+2026-11-09T10:03:17 6.108 INF WorldStaticData.Init() needed 1.136 s
+2026-11-09T10:03:17 6.110 INF Started Telnet on 41345
+2026-11-09T10:03:17 6.129 INF [PartyQuests] Initialized
+2026-11-09T10:03:17 6.130 INF Awake done in 5355 ms
+2026-11-09T10:03:17 6.192 INF [EOS] Login
+2026-11-09T10:03:17 6.434 INF [EOS] Fetching DeviceId from native platform, with delegate=True, refreshing=False
+2026-11-09T10:03:17 6.452 ERR [EOS] [LogEOSConnect - Error] DeviceId access credentials already exist for the current user profile on the local device.
+2026-11-09T10:03:18 6.656 INF [EOS] Login succeeded, PUID: 000295b0e2654fa2aba22bcadef2206a
+2026-11-09T10:03:22 11.156 INF [PermissionsManager] ResolvePermissions(_perms: [All], _canPrompt: False)
+2026-11-09T10:03:22 11.156 INF [PermissionsManager] ResolvePermissions(_perms: [All], _canPrompt: False) Fetching Title Storage Overrides...
+2026-11-09T10:03:22 11.157 INF [EOS] Created RFS Request: PlatformOverrides
+2026-11-09T10:03:22 11.221 WRN [EOS] [LogEOSTitleStorage - Warning] Deleting local invalid cache file. CacheFilename=[C:/Pingperfect/Users/aurorat/4936206/titlestorage/8a44365d5ccb43328b4df2f8ca199e43/__cache_registry_lock]
+2026-11-09T10:03:22 11.226 INF [EOS] Read (PlatformOverrides) completed: Success, received 532 bytes
+2026-11-09T10:03:22 11.227 INF [TitleStorageOverridesManager] Successfully retrieved overrides.
+2026-11-09T10:03:22 11.229 INF [PermissionsManager] ResolvePermissions(_perms: [All], _canPrompt: False) Fetched Title Storage Overrides!
+2026-11-09T10:03:22 11.230 INF NET: Starting server protocols
+2026-11-09T10:03:22 11.232 INF [NET] Disabling protocol: SteamNetworking
+2026-11-09T10:03:22 11.257 INF NET: LiteNetLib server started
+2026-11-09T10:03:22 11.259 INF StartGame
+2026-11-09T10:03:22 11.287 INF Persistent GamePrefs saved
+GamePref.AdminFileName = pingadmin.xml
+GamePref.AirDropFrequency = 3
+GamePref.AirDropMarker = True
+GamePref.AISmellMode = 3
+GamePref.AllowSpawnNearBackpack = True
+GamePref.AllowSpawnNearFriend = 1
+GamePref.AutopilotMode = 0
+GamePref.BedrollDeadZoneSize = 15
+GamePref.BedrollExpiryTime = 45
+GamePref.BiomeProgression = True
+GamePref.BlockDamageAI = 100
+GamePref.BlockDamageAIBM = 100
+GamePref.BlockDamagePlayer = 100
+GamePref.BloodMoonEnemyCount = 8
+GamePref.BloodMoonFrequency = 7
+GamePref.BloodMoonRange = 0
+GamePref.BloodMoonWarning = 8
+GamePref.BuildCreate = False
+GamePref.CameraRestrictionMode = 0
+GamePref.ConnectToServerIP = 127.0.0.1
+GamePref.ConnectToServerPort = 26900
+GamePref.CreateLevelDim = 4096
+GamePref.CreateLevelName = My Level
+GamePref.CreativeMenuEnabled = False
+GamePref.DayCount = 3
+GamePref.DayLightLength = 18
+GamePref.DayNightLength = 60
+GamePref.DeathPenalty = 1
+GamePref.DebugMenuEnabled = False
+GamePref.DebugMenuShowTasks = False
+GamePref.DebugPanelsEnabled = -
+GamePref.DebugStopEnemiesMoving = False
+GamePref.DiscordAutoJoinVoiceMode = 0
+GamePref.DiscordDisabled = False
+GamePref.DiscordDmPrivacyMode = True
+GamePref.DiscordFirstTimeInfoShown = False
+GamePref.DiscordInputVolume = 1
+GamePref.DiscordLastAccountType = 0
+GamePref.DiscordMuteDmNotifications = True
+GamePref.DiscordOutputVolume = 1
+GamePref.DiscordSelectedInputDevice = default
+GamePref.DiscordSelectedOutputDevice = default
+GamePref.DiscordVoiceModePtt = False
+GamePref.DiscordVoiceVadModeAuto = True
+GamePref.DiscordVoiceVadThreshold = -60
+GamePref.DropOnDeath = 1
+GamePref.DropOnQuit = 0
+GamePref.DynamicMeshDistance = 1000
+GamePref.DynamicMeshEnabled = True
+GamePref.DynamicMeshLandClaimBuffer = 1
+GamePref.DynamicMeshLandClaimOnly = False
+GamePref.DynamicMeshMaxItemCache = 1
+GamePref.DynamicMeshMaxRegionCache = 1
+GamePref.DynamicMeshUseImposters = False
+GamePref.DynamicSpawner = 
+GamePref.EACEnabled = False
+GamePref.EnableMapRendering = True
+GamePref.EnemyDifficulty = 0
+GamePref.EnemySpawnMode = True
+GamePref.EulaLatestVersion = 0
+GamePref.EulaVersionAccepted = -1
+GamePref.FavoriteServersList = 
+GamePref.FragLimit = 20
+GamePref.GameDifficulty = 1
+GamePref.GameGuidClient = 
+GamePref.GameMode = GameModeSurvival
+GamePref.GameName = AGF Test Server 3
+GamePref.GameNameClient = My Game
+GamePref.GameSaveStorageType = 0
+GamePref.GameVersion = V 3.3.0
+GamePref.GameWorld = New Yuoha Territory
+GamePref.GameWorldLocationType = 5
+GamePref.HideCommandExecutionLog = 0
+GamePref.IgnoreEOSSanctions = False
+GamePref.JarRefund = 60
+GamePref.JoiningOptions = True
+GamePref.LandClaimCount = 1
+GamePref.LandClaimDeadZone = 30
+GamePref.LandClaimDecayMode = 2
+GamePref.LandClaimExpiryTime = 24
+GamePref.LandClaimOfflineDelay = 0
+GamePref.LandClaimOfflineDurabilityModifier = 4
+GamePref.LandClaimOnlineDurabilityModifier = 4
+GamePref.LandClaimSize = 41
+GamePref.Language = English
+GamePref.LanguageBrowser = 
+GamePref.LastGameResetRevision = 0
+GamePref.LastLoadedPrefab = 
+GamePref.LastLoadingTipRead = -1
+GamePref.LootAbundance = 100
+GamePref.LootRespawnDays = 7
+GamePref.LootTimer = 
+GamePref.MatchLength = 10
+GamePref.MaxChunkAge = -1
+GamePref.MaxQueuedMeshLayers = 1500
+GamePref.MaxSpawnedAnimals = 32
+GamePref.MaxSpawnedZombies = 64
+GamePref.MaxUncoveredMapChunksPerPlayer = 131072
+GamePref.NoGraphicsMode = True
+GamePref.OptionsAllowController = True
+GamePref.OptionsAmbientVolumeLevel = 1
+GamePref.OptionsAudioOcclusion = False
+GamePref.OptionsAutoPartyWithFriends = True
+GamePref.OptionsBackgroundGlobalOpacity = 0.95
+GamePref.OptionsBindingsResetRevision = 0
+GamePref.OptionsChatCommunication = True
+GamePref.OptionsControllerAimAssists = True
+GamePref.OptionsControllerCursorHoverSensitivity = 0.5
+GamePref.OptionsControllerCursorSnap = True
+GamePref.OptionsControllerIconStyle = 0
+GamePref.OptionsControllerJoystickLayout = 0
+GamePref.OptionsControllerLookAcceleration = 4
+GamePref.OptionsControllerLookAxisDeadzone = 0.1
+GamePref.OptionsControllerLookInvert = False
+GamePref.OptionsControllerMoveAxisDeadzone = 0.1
+GamePref.OptionsControllerSensitivityX = 0.35
+GamePref.OptionsControllerSensitivityY = 0.25
+GamePref.OptionsControllerTriggerEffects = False
+GamePref.OptionsControllerVehicleSensitivity = 1
+GamePref.OptionsControllerVibration = True
+GamePref.OptionsControllerVibrationStrength = 2
+GamePref.OptionsControllerWeaponAiming = False
+GamePref.OptionsControllerZoomSensitivity = 0.5
+GamePref.OptionsControlsDefaultQuickAction = 0
+GamePref.OptionsControlsResetRevision = 0
+GamePref.OptionsControlsSprintLock = 1
+GamePref.OptionsCrosshairADS = True
+GamePref.OptionsCrosshairColor = 0
+GamePref.OptionsCrosshairDot3P = True
+GamePref.OptionsCrosshairEnabled = True
+GamePref.OptionsCrosshairOpacity = 1
+GamePref.OptionsCrosshairRangedEnabled = True
+GamePref.OptionsCrosshairScale = 1
+GamePref.OptionsCrosshairThickness = 0.2
+GamePref.OptionsCrossplay = True
+GamePref.OptionsDisableChunkLODs = False
+GamePref.OptionsDisableXmlEvents = False
+GamePref.OptionsDynamicMusicDailyTime = 0.45
+GamePref.OptionsDynamicMusicEnabled = True
+GamePref.OptionsFilterProfanity = False
+GamePref.OptionsForegroundGlobalOpacity = 1
+GamePref.OptionsGfx3PCameraMode = 0
+GamePref.OptionsGfxAA = 1
+GamePref.OptionsGfxAASharpness = 0
+GamePref.OptionsGfxBloom = True
+GamePref.OptionsGfxBrightness = 0.5
+GamePref.OptionsGfxCameraDistance3P = 0.25
+GamePref.OptionsGfxDefaultFirstPersonCamera = True
+GamePref.OptionsGfxDOF = False
+GamePref.OptionsGfxDynamicMinFPS = 30
+GamePref.OptionsGfxDynamicMode = 0
+GamePref.OptionsGfxDynamicScale = 1
+GamePref.OptionsGfxFOV = 65
+GamePref.OptionsGfxFOV3P = 65
+GamePref.OptionsGfxFSRPreset = 2
+GamePref.OptionsGfxGrassDistance = 1
+GamePref.OptionsGfxLimitFpsInGame = -1
+GamePref.OptionsGfxLODDistance = 0.5
+GamePref.OptionsGfxMotionBlur = 1
+GamePref.OptionsGfxMotionBlurEnabled = True
+GamePref.OptionsGfxObjQuality = 3
+GamePref.OptionsGfxOcclusion = True
+GamePref.OptionsGfxQualityPreset = 2
+GamePref.OptionsGfxReflectQuality = 1
+GamePref.OptionsGfxReflectShadows = False
+GamePref.OptionsGfxResetRevision = 0
+GamePref.OptionsGfxResolution = 0
+GamePref.OptionsGfxShadowDistance = 1
+GamePref.OptionsGfxShadowQuality = 1
+GamePref.OptionsGfxSignQuality = 2
+GamePref.OptionsGfxSSAO = True
+GamePref.OptionsGfxSSReflections = 1
+GamePref.OptionsGfxStreamMipmaps = True
+GamePref.OptionsGfxSunShafts = True
+GamePref.OptionsGfxTerrainQuality = 3
+GamePref.OptionsGfxTexFilter = 1
+GamePref.OptionsGfxTexQuality = 1
+GamePref.OptionsGfxTreeDistance = 4
+GamePref.OptionsGfxUpscalerMode = 4
+GamePref.OptionsGfxViewDistance = 6
+GamePref.OptionsGfxVsync = 1
+GamePref.OptionsGfxWaterPtlLimiter = 0.5
+GamePref.OptionsGfxWaterQuality = 1
+GamePref.OptionsHudOpacity = 1
+GamePref.OptionsHudSize = 1
+GamePref.OptionsInterfaceSensitivity = 0.5
+GamePref.OptionsIntroMovieEnabled = True
+GamePref.OptionsInvertMouse = False
+GamePref.OptionsJournalPopup = True
+GamePref.OptionsLookSensitivity = 0.5
+GamePref.OptionsMenuMusicVolumeLevel = 0.7
+GamePref.OptionsMicVolumeLevel = 0.75
+GamePref.OptionsMumblePositionalAudioSupport = False
+GamePref.OptionsMusicVolumeLevel = 0.6
+GamePref.OptionsOverallAudioVolumeLevel = 1
+GamePref.OptionsPlayChanceFrequency = 3
+GamePref.OptionsPlayChanceProbability = 0.983
+GamePref.OptionsPlayerModelTexture = Player/Male/Player_male
+GamePref.OptionsPOICulling = 1
+GamePref.OptionsPoiVolumesSkipDeleteConfirmation = False
+GamePref.OptionsQuestsAutoAccept = True
+GamePref.OptionsQuestsAutoShare = True
+GamePref.OptionsScreenBoundsValue = 1
+GamePref.OptionsSelectionBoxAlphaMultiplier = 0.4
+GamePref.OptionsShowCompass = True
+GamePref.OptionsShowConsoleButton = False
+GamePref.OptionsShowCrosshair = True
+GamePref.OptionsStabSpawnBlocksOnGround = True
+GamePref.OptionsSubtitlesEnabled = True
+GamePref.OptionsTempCelsius = False
+GamePref.OptionsUiCompassUseEnglishCardinalDirections = False
+GamePref.OptionsUiFpsScaling = 1
+GamePref.OptionsVehicleLookSensitivity = 0.5
+GamePref.OptionsVoiceChatEnabled = True
+GamePref.OptionsVoiceInputDevice = 
+GamePref.OptionsVoiceOutputDevice = 
+GamePref.OptionsVoiceVolumeLevel = 0.75
+GamePref.OptionsWeaponAiming = False
+GamePref.OptionsZoomAccel = 0.5
+GamePref.OptionsZoomSensitivity = 0.3
+GamePref.PartySharedKillRange = 10000
+GamePref.PersistentPlayerProfiles = False
+GamePref.PlayerAutologin = False
+GamePref.PlayerKillingMode = 0
+GamePref.PlayerName = Player
+GamePref.PlayerSafeZoneHours = 5
+GamePref.PlayerSafeZoneLevel = 5
+GamePref.PlaytestBiome = 3
+GamePref.QuestProgressionDailyLimit = 4
+GamePref.RebuildMap = False
+GamePref.Region = NorthAmericaEast
+GamePref.ResetUnprotectedChunks = 0
+GamePref.SandboxCode = AASGBAABBAANBBJBBKBBLCBNABPACVCBWKCACCCFCFBCXBEXFFGCFACFBKFFBEPAEUAESHETAERF
+GamePref.SandboxPreset = 
+GamePref.SaveDataLimit = -1
+GamePref.SaveDataLimitType = Unlimited
+GamePref.SelectionContextMode = 0
+GamePref.SelectionOperationMode = 0
+GamePref.ServerAdminSlots = 0
+GamePref.ServerAdminSlotsPermission = 0
+GamePref.ServerAllowCrossplay = False
+GamePref.ServerDescription = [FFFFFF]Hosted by [00FFFF]Pingperfect.com[FFFFFF] - Enjoy your stay!
+GamePref.ServerDisabledNetworkProtocols = SteamNetworking
+GamePref.ServerEACPeerToPeer = True
+GamePref.ServerEnabled = True
+GamePref.ServerIP = 
+GamePref.ServerIsPublic = True
+GamePref.ServerLoginConfirmationText = [FFFFFF]Welcome to another [00FFFF]Pingperfect.com [FFFFFF]server. Enjoy your stay!
+GamePref.ServerMatchmakingGroup = 
+GamePref.ServerMaxAllowedViewDistance = 6
+GamePref.ServerMaxPlayerCount = 10
+GamePref.ServerMaxWorldTransferSpeedKiBs = 1024
+GamePref.ServerName = AGF Server - Pingperfect.com
+GamePref.ServerPort = 41341
+GamePref.ServerReservedSlots = 0
+GamePref.ServerReservedSlotsPermission = 100
+GamePref.ServerVisibility = 2
+GamePref.ServerWebsiteURL = https://pingperfect.com/
+GamePref.ShowFriendPlayerOnMap = True
+GamePref.SkipSpawnButton = False
+GamePref.StormFreq = 100
+GamePref.TelnetEnabled = True
+GamePref.TelnetFailedLoginLimit = 5
+GamePref.TelnetFailedLoginsBlocktime = 10
+GamePref.TelnetPort = 41345
+GamePref.TerminalWindowEnabled = False
+GamePref.TwitchBloodMoonAllowed = False
+GamePref.TwitchServerPermission = 100
+GamePref.UNUSED_ControlPanelEnabled = False
+GamePref.UNUSED_ControlPanelPort = 8080
+GamePref.UNUSED_LastLoadedPrefabSize = 
+GamePref.UNUSED_NewGameSetDefaults = 
+GamePref.UNUSED_OptionsBloom = 
+GamePref.UNUSED_OptionsDOF = 
+GamePref.UNUSED_OptionsFieldOfViewNew = 
+GamePref.UNUSED_OptionsGamma = 
+GamePref.UNUSED_OptionsGfxGameplayResolutionHeight = 
+GamePref.UNUSED_OptionsGfxGameplayResolutionWidth = 
+GamePref.UNUSED_OptionsGfxUMATexQuality = 
+GamePref.UNUSED_OptionsMotionBlur = 
+GamePref.UNUSED_OptionsObjectBlur = 
+GamePref.UNUSED_OptionsPlayerModel = playerMale
+GamePref.UNUSED_OptionsReflectionBounces = 
+GamePref.UNUSED_OptionsReflectionCullList = 
+GamePref.UNUSED_OptionsReflectionFarClip = 
+GamePref.UNUSED_OptionsReflectionRefreshMode = 
+GamePref.UNUSED_OptionsReflectionShadowDistance = 
+GamePref.UNUSED_OptionsReflectionTimeSlicingMode = 
+GamePref.UNUSED_OptionsSSAO = 
+GamePref.UNUSED_OptionsStreamingMipmapsBudget = 
+GamePref.UNUSED_OptionsSunShafts = 
+GamePref.UNUSED_PlayerId = 
+GamePref.UNUSED_SaveGameFolder = 
+GamePref.UNUSED_UserDataFolder = 
+GamePref.UserWorldStorageType = 0
+GamePref.WebDashboardEnabled = True
+GamePref.WebDashboardPort = 41344
+GamePref.WebDashboardUrl = 
+GamePref.WorldGenSeed = AGF Test Server AGAIN
+GamePref.WorldGenSize = 8192
+GamePref.XPMultiplier = 100
+GamePref.ZombieBMMove = 3
+GamePref.ZombieFeralMove = 3
+GamePref.ZombieFeralSense = 0
+GamePref.ZombieMove = 0
+GamePref.ZombieMoveNight = 3
+GamePref.ZombiePlayers = True
+GameStat.AirDropFrequency = 0
+GameStat.AirDropMarker = True
+GameStat.AllowedViewDistance = 12
+GameStat.AnimalCount = 0
+GameStat.AutoParty = False
+GameStat.BedrollExpiryTime = 45
+GameStat.BiomeGSModifier = 100
+GameStat.BiomeLSModifier = 100
+GameStat.BiomeProgression = True
+GameStat.BlockDamageAI = 100
+GameStat.BlockDamageAIBM = 100
+GameStat.BlockDamagePlayer = 100
+GameStat.BloodMoonDay = 0
+GameStat.BloodMoonEnemyCount = 8
+GameStat.BloodMoonWarning = 8
+GameStat.CameraRestrictionMode = 0
+GameStat.ChunkStabilityEnabled = True
+GameStat.CurrentRoundIx = 0
+GameStat.DayLightLength = 18
+GameStat.DayLimitActive = False
+GameStat.DayLimitThisRound = 0
+GameStat.DayNightLength = 60
+GameStat.DeathPenalty = XPOnly
+GameStat.DropOnDeath = 1
+GameStat.DropOnQuit = 0
+GameStat.EnemyCount = 0
+GameStat.EnemyDifficulty = Normal
+GameStat.EnemySpawnMode = True
+GameStat.FragLimitActive = False
+GameStat.FragLimitThisRound = 0
+GameStat.GameDifficulty = 2
+GameStat.GameModeId = 0
+GameStat.GameState = 0
+GameStat.GlobalGSModifier = 100
+GameStat.GlobalLSModifier = 100
+GameStat.GlobalMessageToShow = 
+GameStat.IsCreativeMenuEnabled = False
+GameStat.IsFlyingEnabled = False
+GameStat.IsPlayerCollisionEnabled = True
+GameStat.IsPlayerDamageEnabled = True
+GameStat.IsResetMapOnRestart = False
+GameStat.IsSaveSupplyCrates = True
+GameStat.IsSpawnEnemies = True
+GameStat.IsSpawnNearOtherPlayer = False
+GameStat.IsTeleportEnabled = False
+GameStat.IsVersionCheckDone = False
+GameStat.JarRefund = 60
+GameStat.LandClaimCount = 5
+GameStat.LandClaimDeadZone = 30
+GameStat.LandClaimDecayMode = 0
+GameStat.LandClaimExpiryTime = 3
+GameStat.LandClaimOfflineDelay = 0
+GameStat.LandClaimOfflineDurabilityModifier = 32
+GameStat.LandClaimOnlineDurabilityModifier = 32
+GameStat.LandClaimSize = 41
+GameStat.LoadScene = 
+GameStat.LootAbundance = 100
+GameStat.LootRespawnDays = 7
+GameStat.LootTimer = 
+GameStat.OptionsPOICulling = 0
+GameStat.PartySharedKillRange = 100
+GameStat.PlayerKillingMode = KillStrangersOnly
+GameStat.QuestProgressionDailyLimit = 4
+GameStat.SandboxCode = 
+GameStat.SandboxPreset = 
+GameStat.ScoreDiedMultiplier = -5
+GameStat.ScorePlayerKillMultiplier = 1
+GameStat.ScoreZombieKillMultiplier = 1
+GameStat.ShowAllPlayersOnMap = False
+GameStat.ShowFriendPlayerOnMap = True
+GameStat.ShowSpawnWindow = False
+GameStat.ShowWindow = 
+GameStat.StormFreq = 0
+GameStat.TimeLimitActive = False
+GameStat.TimeLimitThisRound = 0
+GameStat.TimeOfDayIncPerSec = 20
+GameStat.TwitchBloodMoonAllowed = True
+GameStat.UNUSED_GameDifficultyBonus = 
+GameStat.UNUSED_ShowZombieCounter = 
+GameStat.XPMultiplier = 100
+GameStat.ZombieHordeMeter = False
+Sandbox Code: AASGBAABBAANBBJBBKBBLCBNABPACVCBWKCACCCFCFBCXBEXFFGCFACFBKFFBEPAEUAESHETAERF
+Sandbox Options:
+*** GENERAL ***
+Option XPMultiplier: 6/150% (default: 4/100%)
+Option DeathPenalty: 0/None (default: 1/XP Only)
+Option DropOnDeath: 0/None (default: 1/All)
+*** ENTITIES ***
+Option ShowHealthBars: 1/Yes (default: 0/No)
+Option ZombieMoveNight: 1/Jog (default: 3/Sprint)
+Option ZombieFeralMove: 1/Jog (default: 3/Sprint)
+Option ZombieBMMove: 2/Run (default: 3/Sprint)
+Option AISmellMode: 0/None (default: 3/Run)
+Option ZombieRageChance: 0/None (default: 1/15%)
+*** WORLD ***
+Option WorkstationsInTheWild: 2/10% (default: 0/None)
+Option BloodMoonFrequency: 10/10 Days (default: 7/7 Days)
+Option AirDropFrequency: 2/1-3 Days (default: 3/3 Days)
+Option AirDropRandomTime: 5/All Day (default: 0/None)
+Option StormFreq: 1/50% (default: 2/100%)
+*** RESOURCES ***
+Option LootRespawnDays: 1/5 (default: 2/7)
+*** TRADERS ***
+Option TraderHours: 5/BM Closed (default: 0/Default)
+Option TraderMaxTier: 2/2 (default: 0/Default)
+Option TraderSellPrices: 2/50% (default: 4/100%)
+Option TraderBuyPrices: 10/400% (default: 4/100%)
+Option TraderBuyLimit: 1/1 (default: 3/3)
+*** TASKS ***
+Option IntroQuestEnabled: 0/No (default: 1/Yes)
+Option BuriedQuestsEnabled: 0/No (default: 1/Yes)
+Option QuestsPerTier: 7/7 (default: 10/10)
+Option QuestProgressionDailyLimit: 0/Unlimited (default: 4/4)
+Option StarterSkillPoints: 5/5 (default: 4/4)
+2026-11-09T10:03:22 11.310 INF [PlatformApplication] restart required = False
+2026-11-09T10:03:22 11.316 INF StartAsServer
+2026-11-09T10:03:23 11.492 INF Loaded (local): events in 0.00
+2026-11-09T10:03:23 11.534 INF Loaded (local): materials in 0.01
+2026-11-09T10:03:23 11.559 INF Loaded (local): physicsbodies in 0.01
+2026-11-09T10:03:23 11.572 INF Loaded (local): painting in 0.00
+2026-11-09T10:03:23 11.688 INF Loaded (local): shapes in 0.02
+2026-11-09T10:03:28 16.635 INF Conditionals handling in blocks for Host took 87 ms
+2026-11-09T10:03:29 17.568 INF Conditionals handling in blocks for Client took 116 ms
+ERROR: Shader Legacy Shaders/Transparent/Cutout/VertexLit shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Game/SpeedTree8' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Game/SpeedTree8 shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Game/SpeedTree8' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+WARNING: Shader Unsupported: 'Nature/SpeedTree8' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Nature/SpeedTree8 shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Nature/SpeedTree8' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Game/BlockMissing shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: '7DTD/7DTD_Liquid' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader 7DTD/7DTD_Liquid shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: '7DTD/7DTD_Liquid' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+WARNING: Shader Unsupported: 'Custom/SignTextShader' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Custom/SignTextShader shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Custom/SignTextShader' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Game/SemiTransGlow shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Game Particles/Unlit' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Game Particles/Unlit shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Game Particles/Unlit' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Game/SemiTransGlow shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+The referenced script on this Behaviour (Game Object '<null>') is missing!
+WARNING: Shader Unsupported: 'GameScreenFlicker' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader GameScreenFlicker shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'GameScreenFlicker' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+The referenced script on this Behaviour (Game Object '<null>') is missing!
+The referenced script on this Behaviour (Game Object '<null>') is missing!
+The referenced script on this Behaviour (Game Object '<null>') is missing!
+The referenced script on this Behaviour (Game Object '<null>') is missing!
+WARNING: Shader Unsupported: 'Game/TorchFire' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Game/TorchFire shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Game/TorchFire' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+WARNING: Shader Unsupported: 'Game Particles/Unlit' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Game Particles/Unlit shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Game Particles/Unlit' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+WARNING: Shader Unsupported: '7DTD/TorchGlow' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader 7DTD/TorchGlow shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: '7DTD/TorchGlow' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+WARNING: Shader Unsupported: 'Game/TorchFire' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Game/TorchFire shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Game/TorchFire' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+WARNING: Shader Unsupported: '7DTD/7DTD_Cobweb' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader 7DTD/7DTD_Cobweb shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: '7DTD/7DTD_Cobweb' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+WARNING: Shader Unsupported: 'Game/EntityTintMaskSSS' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Game/EntityTintMaskSSS shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Game/EntityTintMaskSSS' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+WARNING: Shader Unsupported: 'Game/EntityTintMaskSSS' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Game/EntityTintMaskSSS shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Game/EntityTintMaskSSS' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+WARNING: Shader Unsupported: 'Game/CharacterPlayerOutfit' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Game/CharacterPlayerOutfit shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Game/CharacterPlayerOutfit' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+WARNING: Shader Unsupported: 'Game Particles/Lit' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Game Particles/Lit shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Game Particles/Lit' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+WARNING: Shader Unsupported: '7DTD/7DTD_Sign_Illuminated' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader 7DTD/7DTD_Sign_Illuminated shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: '7DTD/7DTD_Sign_Illuminated' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+WARNING: Shader Unsupported: 'Custom/SignTextShader' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Custom/SignTextShader shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Custom/SignTextShader' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+WARNING: Shader Unsupported: 'Game/SignTech/Standard' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Game/SignTech/Standard shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Game/SignTech/Standard' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+WARNING: Shader Unsupported: 'Game/SignTech/CutoutFallback' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Game/SignTech/CutoutFallback shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Game/SignTech/CutoutFallback' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+WARNING: Shader Unsupported: 'Game/SignTech/Cutout' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Game/SignTech/Cutout shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Game/SignTech/Cutout' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+WARNING: Shader Unsupported: 'Game/Cloth' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Game/Cloth shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Game/Cloth' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+WARNING: Shader Unsupported: 'Game/Cloth Sign' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Game/Cloth Sign shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Game/Cloth Sign' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+WARNING: Shader Unsupported: 'Game/Entity Tint Mask Sign' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Game/Entity Tint Mask Sign shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Game/Entity Tint Mask Sign' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+WARNING: Shader Unsupported: 'Game/SpeedTree' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Game/SpeedTree shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Game/SpeedTree' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+WARNING: Shader Unsupported: 'Game/SpeedTree Billboard' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Game/SpeedTree Billboard shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Game/SpeedTree Billboard' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+WARNING: Shader Unsupported: 'Standard' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Standard shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Standard' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+WARNING: Shader Unsupported: 'Game/EntityTintMaskSSS' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Game/EntityTintMaskSSS shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Game/EntityTintMaskSSS' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+WARNING: Shader Unsupported: 'Nature/SpeedTree Billboard' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Nature/SpeedTree Billboard shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Nature/SpeedTree Billboard' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+WARNING: Shader Unsupported: 'Nature/SpeedTree' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Nature/SpeedTree shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Nature/SpeedTree' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+WARNING: Shader Unsupported: 'Game/Autodesk XFade' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Game/Autodesk XFade shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Game/Autodesk XFade' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+WARNING: Shader Unsupported: 'Custom/TintAlphaShader' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Custom/TintAlphaShader shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Custom/TintAlphaShader' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+Unloading 6 Unused Serialized files (Serialized files now loaded: 53)
+2026-11-09T10:03:45 34.382 INF Block IDs with mapping
+2026-11-09T10:03:45 34.402 INF Block IDs total 39652, terr 31, last 39854
+2026-11-09T10:03:45 34.449 INF Loaded (local): blocks in 17.00
+Unloading 31482 unused Assets to reduce memory usage. Loaded Objects now: 191906.
+Total: 636.136700 ms (FindLiveObjects: 14.472400 ms CreateObjectMapping: 16.752200 ms MarkObjects: 590.294300 ms  DeleteObjects: 14.617300 ms)
+
+2026-11-09T10:03:46 35.270 INF Loaded (local): progression in 0.12
+WARNING: Shader Unsupported: '7DTD_Unity5/WaterInBucket' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader 7DTD_Unity5/WaterInBucket shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: '7DTD_Unity5/WaterInBucket' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+2026-11-09T10:03:47 35.867 INF Loaded (local): buffs in 0.35
+2026-11-09T10:03:47 35.883 INF Loaded (local): misc in 0.01
+2026-11-09T10:03:47 35.890 INF Loaded (local): toolbelt in 0.00
+WARNING: Shader Unsupported: '7DTD/TorchGlow' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader 7DTD/TorchGlow shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: '7DTD/TorchGlow' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+2026-11-09T10:03:48 37.370 WRN Type:ItemClassWildChicken, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null is missing the UnityEngine.Scripting.Preserve attribute, this will fail on consoles
+WARNING: Shader Unsupported: 'Game Particles/Unlit' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Game Particles/Unlit shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Game Particles/Unlit' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+2026-11-09T10:03:48 37.455 INF Loaded (local): items in 0.89
+ERROR: Shader Shader Forge/7DTD_Particle_Additive shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Game/Glass Reflex' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Game/Glass Reflex shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Game/Glass Reflex' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+2026-11-09T10:03:49 37.522 INF Item IDs with mapping
+2026-11-09T10:03:49 37.523 INF ItemIDs from Mapping
+2026-11-09T10:03:49 37.530 INF ItemClass assignLeftOverItems 67244 of 81920
+2026-11-09T10:03:49 37.674 INF Loaded (local): item_modifiers in 0.19
+2026-11-09T10:03:49 37.854 INF Loaded (local): entityclasses in 0.09
+2026-11-09T10:03:49 37.863 INF Loaded (local): qualityinfo in 0.00
+2026-11-09T10:03:49 38.025 INF Loaded (local): sounds in 0.04
+2026-11-09T10:03:49 38.226 INF Loaded (local): recipes in 0.06
+2026-11-09T10:03:49 38.272 INF Loaded (local): blockplaceholders in 0.02
+2026-11-09T10:03:49 38.407 INF Loaded (local): loot in 0.04
+2026-11-09T10:03:50 38.523 INF Loaded (local): entitygroups in 0.03
+2026-11-09T10:03:50 38.538 INF Loaded (local): utilityai in 0.00
+2026-11-09T10:03:50 38.556 INF Loaded (local): vehicles in 0.00
+2026-11-09T10:03:50 38.568 INF Loaded (local): rwgmixer in 0.00
+2026-11-09T10:03:50 38.578 INF Loaded (local): weathersurvival in 0.00
+2026-11-09T10:03:50 38.587 INF Loaded (local): archetypes in 0.00
+2026-11-09T10:03:50 38.619 INF Loaded (local): challenges in 0.02
+2026-11-09T10:03:50 38.698 INF Loaded (local): quests in 0.05
+2026-11-09T10:03:50 38.728 INF Loaded (local): traders in 0.01
+2026-11-09T10:03:50 38.751 INF Loaded (local): npc in 0.02
+2026-11-09T10:03:50 38.775 INF Loaded (local): dialogs in 0.01
+2026-11-09T10:03:50 38.810 INF Loaded (local): ui_display in 0.02
+2026-11-09T10:03:50 38.839 INF Loaded (local): nav_objects in 0.02
+2026-11-09T10:03:50 38.885 INF Loaded (local): gamestages in 0.01
+2026-11-09T10:03:50 39.279 INF Loaded (local): gameevents in 0.33
+2026-11-09T10:03:50 39.436 INF Loaded (local): twitch in 0.05
+2026-11-09T10:03:50 39.454 INF Loaded (local): twitch_events in 0.01
+2026-11-09T10:03:51 39.489 INF Loaded (local): dmscontent in 0.03
+2026-11-09T10:03:51 39.502 INF Loaded (local): XUi_Common/styles in 0.00
+2026-11-09T10:03:51 39.519 INF Loaded (local): XUi_Common/templates in 0.00
+2026-11-09T10:03:51 39.525 INF Loaded (local): XUi_InGame/styles in 0.00
+2026-11-09T10:03:51 39.554 INF Loaded (local): XUi_InGame/templates in 0.00
+2026-11-09T10:03:51 39.785 WRN XML patch for "XUi_InGame/windows.xml" from mod "AGF-LargerStorageOption" did not apply: <set xpath="/templates/item_stackAGF/rect/sprite[@name='itemtypeicon']/@sprite"  (line 18 at pos 5)
+2026-11-09T10:03:51 39.785 WRN XML patch for "XUi_InGame/windows.xml" from mod "AGF-LargerStorageOption" did not apply: <conditional  (line 16 at pos 3)
+2026-11-09T10:03:51 39.990 INF Xpath conditional on file: XUi_InGame/windows.xml
+2026-11-09T10:03:51 39.990 INF Xpath matches: 1
+2026-11-09T10:03:51 39.994 INF Match: <rect name="dayTimeTemp" pos="-250,-4" rows="1" cols="1" width="250">
+  <sprite pos="0,6" name="Background" sprite="ui_game_header_fill" color="0,0,0,210" foregroundlayer="true" height="46" width="250" type="sliced" />
+  <label depth="3" pos="40,-8" height="28" width="80" text="{daytitle}" font_size="20" justify="center" pivot="center" visible="{showtime}" />
+  <label depth="3" pos="40,-28" height="28" width="80" text="[{daycolor}]{day}, {# localization('daycount_' + day%7)}[-]" font_size="20" justify="center" pivot="center" visible="{showtime}" />
+  <label depth="3" pos="120,-8" height="28" width="80" text="{# localization('agfTime')}" font_size="20" justify="center" pivot="center" visible="{showtime}" />
+  <label depth="3" pos="120,-28" height="28" width="80" text="[DECEA3]{time}" font_size="20" justify="center" pivot="center" visible="{showtime}" />
+  <label depth="3" pos="200,-8" height="28" width="80" text="{# localization('xuifOutdoor')}" font_size="20" justify="center" pivot="center" visible="{showtime}" />
+  <label depth="2" pos="200,-28" height="28" width="80" text=" [{outsidetempcolor}]{outsidetemp}[-]" font_size="20" upper_case="true" pivot="center" justify="center" visible="{showtime}" />
+  <rect name="extraStats1" pos="0,-46" width="250" height="30" pivot="center">
+    <sprite depth="2" name="background" color="0,0,0,180" type="sliced" sprite="ui_game_header_fill" foregroundlayer="true" />
+    <sprite depth="2" name="coldIcon" pos="15,-15" width="19" height="19" pivot="center" justify="center" sprite="ui_game_symbol_cold" color="201, 201, 201" foregroundlayer="true" tooltip_key="statHypothermalResist" />
+    <label depth="15" name="coldResist" pos="45,-17" width="56" height="20" pivot="center" justify="center" text="[00ffff]{PlayerColdResist}" font_size="18" tooltip_key="statHypothermalResist" />
+    <sprite depth="2" name="tempIcon" pos="106,-15" width="19" height="19" pivot="center" justify="center" sprite="ui_game_symbol_temperature" color="201, 201, 201" foregroundlayer="true" tooltip_key="xuiBuffStatCoreTemp" />
+    <label depth="15" name="coreTemp" pos="136,-17" width="56" height="20" pivot="center" justify="center" text="[DECEA3]{PlayerCoreTemp}" font_size="18" tooltip_key="xuiBuffStatCoreTemp" />
+    <sprite depth="2" name="hotIcon" pos="197,-15" width="19" height="19" pivot="center" justify="center" sprite="ui_game_symbol_hot" color="201, 201, 201" foregroundlayer="true" tooltip_key="statHyperthermalResist" />
+    <label depth="15" name="hotResist" pos="227,-17" width="56" height="20" pivot="center" justify="center" text="[ff8000]{PlayerHeatResist}" font_size="18" tooltip_key="statHyperthermalResist" />
+  </rect>
+</rect>
+2026-11-09T10:03:51 40.002 INF Loaded (local): XUi_InGame/windows in 0.02
+2026-11-09T10:03:51 40.016 INF Loaded (local): XUi_InGame/xui in 0.00
+2026-11-09T10:03:51 40.053 INF Loaded (local): biomes in 0.02
+2026-11-09T10:03:51 40.061 INF Loaded (local): worldglobal in 0.00
+2026-11-09T10:03:51 40.088 INF Loaded (local): spawning in 0.01
+2026-11-09T10:03:51 40.095 INF Loaded (local): loadingscreen in 0.00
+2026-11-09T10:03:51 40.113 INF Added 1336 subtitle data entries and 3 speaker colors
+2026-11-09T10:03:51 40.113 INF Loaded (local): subtitles in 0.00
+2026-11-09T10:03:51 40.120 INF Loaded (local): videos in 0.00
+2026-11-09T10:03:51 40.149 INF Loaded (local): signs in 0.02
+2026-11-09T10:03:51 40.160 INF Loaded (local): sandbox_overrides in 0.00
+2026-11-09T10:03:51 40.165 INF Loading players.xml
+2026-11-09T10:03:51 40.213 INF createWorld: New Yuoha Territory, New Yuoha Territory (src: UserDataPath, DeviceLocal), AGF Test Server 3, GameModeSurvival
+2026-11-09T10:03:51 40.214 INF Occlusion: Disabled
+2026-11-09T10:03:51 40.222 INF Started thread ChunkRegeneration
+2026-11-09T10:03:51 40.222 INF Started thread ChunkCalc
+2026-11-09T10:03:51 40.222 INF Started thread ChunkMeshBake
+2026-11-09T10:03:51 40.235 INF World.Load: New Yuoha Territory New Yuoha Territory (src: UserDataPath, DeviceLocal)
+2026-11-09T10:03:51 40.253 WRN Next Airdrop: 168 14:35
+2026-11-09T10:03:51 40.253 INF BloodMoon SetDay: day 171, last day 161, freq 10, range 0
+2026-11-09T10:03:51 40.256 INF BloodMoon SetDay: day 170, last day 160, freq 10, range 0
+2026-11-09T10:03:51 40.293 INF Started thread WaterSimulationApplyChanges
+2026-11-09T10:04:02 50.757 INF Started thread GenerateChunks
+2026-11-09T10:04:02 51.191 INF Calculating world hashes took 432 ms (world size 265 MiB)
+2026-11-09T10:04:02 51.194 INF Initial ENABLE_FILE_BACKED_ARRAYS == False
+2026-11-09T10:04:02 51.309 INF GenWorldFromRaw load dtm took 550ms
+2026-11-09T10:04:02 51.321 INF Biomes image size w= 1024, h = 1024
+2026-11-09T10:04:02 51.391 INF GenWorldFromRaw biomes took 81ms
+Unloading 1 Unused Serialized files (Serialized files now loaded: 53)
+Unloading 190 unused Assets to reduce memory usage. Loaded Objects now: 192253.
+Total: 934.480700 ms (FindLiveObjects: 12.770000 ms CreateObjectMapping: 11.454100 ms MarkObjects: 909.556000 ms  DeleteObjects: 0.700000 ms)
+
+Texture with ID 2678 and with size 8192x8192 was too large for graphics device maximum supported texture size (4096x4096). Falling back to a dummy texture. Generate mip maps to provide lower size fallback.
+Texture with ID 2679 and with size 8192x8192 was too large for graphics device maximum supported texture size (4096x4096). Falling back to a dummy texture. Generate mip maps to provide lower size fallback.
+2026-11-09T10:04:05 54.062 INF GenWorldFromRaw shader control textures took 1171ms
+2026-11-09T10:04:06 54.596 INF Computed 1406 chunk groups containing a total of 28412 chunks. Largest group contains 429 chunks.
+2026-11-09T10:04:06 54.765 INF Started thread SaveChunks C:\Pingperfect\Users\aurorat\4936206\Saves\New Yuoha Territory\AGF Test Server 3\Region
+2026-11-09T10:04:06 54.785 INF GenWorldFromRaw misc took 722ms
+2026-11-09T10:04:07 55.824 INF GenWorldFromRaw splats took 1038ms
+Unloading 0 Unused Serialized files (Serialized files now loaded: 53)
+Unloading 0 unused Assets to reduce memory usage. Loaded Objects now: 192257.
+Total: 950.612000 ms (FindLiveObjects: 11.295400 ms CreateObjectMapping: 12.121800 ms MarkObjects: 927.056600 ms  DeleteObjects: 0.137500 ms)
+
+2026-11-09T10:04:09 58.144 INF [DECO] read 164850
+2026-11-09T10:04:09 58.241 INF Dynamic Music Initialized on Server
+2026-11-09T10:04:09 58.241 INF Dynamic Music Initialized on Dedi
+2026-11-09T10:04:09 58.256 INF AstarManager Init
+WARNING: Shader Unsupported: '7DTD_Unity5/Wire' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader 7DTD_Unity5/Wire shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: '7DTD_Unity5/Wire' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+WARNING: Shader Unsupported: 'Game Particles/surfaceShader_masked_Embers' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+ERROR: Shader Game Particles/surfaceShader_masked_Embers shader is not supported on this GPU (none of subshaders/fallbacks are suitable)
+WARNING: Shader Unsupported: 'Game Particles/surfaceShader_masked_Embers' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+2026-11-09T10:04:09 58.436 INF createWorld() done
+2026-11-09T10:04:09 58.439 INF Loaded player
+2026-11-09T10:04:09 58.442 INF 34068 VehicleManager read #0, id 17827, vehicleLawnTractor, (-164.9, 38.0, -696.0), chunk -11, -44
+2026-11-09T10:04:09 58.442 INF 34068 VehicleManager read #1, id 11122, vehicleBicycle, (702.6, 38.0, 205.3), chunk 43, 12
+2026-11-09T10:04:09 58.442 INF 34068 VehicleManager read #2, id 20776, vehicleMotorcycle, (1218.7, 39.8, 1408.2), chunk 76, 88
+2026-11-09T10:04:09 58.442 INF 34068 VehicleManager read #3, id 17988, vehicleLawnTractor, (-271.1, 47.0, -615.2), chunk -17, -39
+2026-11-09T10:04:09 58.442 INF 34068 VehicleManager read #4, id 12005, vehicleBicycle, (-267.3, 46.7, -615.4), chunk -17, -39
+2026-11-09T10:04:09 58.443 INF VehicleManager C:\Pingperfect\Users\aurorat\4936206\Saves/New Yuoha Territory/AGF Test Server 3/vehicles.dat, loaded 5
+2026-11-09T10:04:09 58.443 INF DroneManager C:\Pingperfect\Users\aurorat\4936206\Saves/New Yuoha Territory/AGF Test Server 3/drones.dat, loaded 0
+2026-11-09T10:04:09 58.444 INF TurretTracker C:\Pingperfect\Users\aurorat\4936206\Saves/New Yuoha Territory/AGF Test Server 3/turrets.dat, loaded 0
+2026-11-09T10:04:10 58.461 INF [EOS] Registering server
+2026-11-09T10:04:10 58.480 WRN [LANMasterServerAnnouncer] could not start LAN server search listening on port 11000 and multicast group 239.192.0.1. ErrorCode: 10048, Message: Only one usage of each socket address (protocol/network address/port) is normally permitted.
+
+2026-11-09T10:04:10 58.480 INF [PlayerInteractions] JoinedMultplayerServer
+Unloading 2 Unused Serialized files (Serialized files now loaded: 53)
+Unloading 12 unused Assets to reduce memory usage. Loaded Objects now: 194299.
+Total: 1030.571600 ms (FindLiveObjects: 11.939000 ms CreateObjectMapping: 14.258400 ms MarkObjects: 1004.221400 ms  DeleteObjects: 0.152200 ms)
+
+Setting breakpad minidump AppID = 251570
+SteamInternal_SetMinidumpSteamID:  Caching Steam ID:  76561197960265728 [API loaded no]
+2026-11-09T10:04:11 60.130 INF [Steamworks.NET] Registering auth callbacks
+2026-11-09T10:04:11 60.134 INF [Steamworks.NET] GameServer.Init successful
+2026-11-09T10:04:11 60.139 INF [Steamworks.NET] Making server public
+2026-11-09T10:04:11 60.184 INF Loading dymesh settings
+2026-11-09T10:04:11 60.185 INF Dynamic Mesh Settings
+2026-11-09T10:04:11 60.185 INF Use Imposter Values: False
+2026-11-09T10:04:11 60.185 INF Only Player Areas: False
+2026-11-09T10:04:11 60.185 INF Player Area Buffer: 1
+2026-11-09T10:04:11 60.185 INF Max View Distance: 1000
+2026-11-09T10:04:11 60.185 INF Regen all on new world: False
+2026-11-09T10:04:11 60.189 INF Dymesh: Prepping dynamic mesh. Resend Default: True
+2026-11-09T10:04:11 60.189 INF Dymesh: Mesh location: C:\Pingperfect\Users\aurorat\4936206\Saves/New Yuoha Territory/AGF Test Server 3/DynamicMeshes/
+2026-11-09T10:04:11 60.204 INF [ModSync] Checking 556 mod file(s). The first run after a mod change reads them all, which can take a few minutes on a large pack.
+2026-11-09T10:04:11 60.252 INF [ModSync] Mod set is 79.4 MB: up to 12 downloader(s) at once, 20 MB/s shared.
+2026-11-09T10:04:11 60.252 INF [ModSync] Manifest built: 550 files, 79.4 MB in 2 chunk(s), took 0.1s.
+2026-11-09T10:04:11 60.257 WRN [Web] WebDashboardUrl not set. Recommended to set it to the public URL pointing to your dashboard / reverse proxy
+2026-11-09T10:04:11 60.261 INF [Web] Serving basic webserver files from C:/Pingperfect/Users/aurorat/4936206/7DaysToDieserver_Data/../Data/Web/webroot
+2026-11-09T10:04:11 60.284 INF Started thread SSE-Processing_/sse/
+2026-11-09T10:04:11 60.423 INF [Web] OpenAPI preparation done
+2026-11-09T10:04:11 60.433 INF [Web] Started Webserver on port 41344
+2026-11-09T10:04:12 60.462 INF StartGame done
+2026-11-09T10:04:12 60.473 INF [EOS] Server registered, session: fced2ad7a89749daaa6ebfcaa8f622ee, 56 attributes
+2026-11-09T10:04:12 60.477 INF [EOS] Session address: 6*.14*.5*.13*
+2026-11-09T10:04:12 60.897 INF [Steamworks.NET] GameServer.LogOn successful, SteamID=90297072638037007, public IP=6*.14*.5*.13*
+2026-11-09T10:04:12 60.907 INF [Discord] Global lobby: 63.143.56.130_25CBFDDDAE6DBC499704F0716B604228
+2026-11-09T10:04:12 61.170 INF Dymesh: Warming dynamic mesh
+2026-11-09T10:04:12 61.170 INF Dymesh: Creating dynamic mesh manager
+2026-11-09T10:04:12 61.175 INF Dymesh: Awake
+2026-11-09T10:04:12 61.175 INF Dymesh: Mesh location: C:\Pingperfect\Users\aurorat\4936206\Saves/New Yuoha Territory/AGF Test Server 3/DynamicMeshes/
+2026-11-09T10:04:12 61.176 INF Dymesh: Loading Items: C:\Pingperfect\Users\aurorat\4936206\Saves/New Yuoha Territory/AGF Test Server 3/DynamicMeshes/
+2026-11-09T10:04:13 61.571 INF Dymesh: Loaded Items: 986
+2026-11-09T10:04:13 61.571 INF Dymesh: Loading all items took: 0.3953732 seconds.
+2026-11-09T10:04:13 61.576 INF Clearing queues.
+2026-11-09T10:04:13 61.577 INF Cleared queues.
+2026-11-09T10:04:13 61.578 INF Dynamic thread starting
+2026-11-09T10:04:13 61.582 INF Dymesh door replacement: imposterBlock
+2026-11-09T10:04:25 73.884 INF [DECO] written 164850, in 44ms
+2026-11-09T10:04:25 73.890 INF [DECO] write thread 5ms

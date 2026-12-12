@@ -1,0 +1,12 @@
+<AGFVanillaPlus-MiningPlus>
+
+
+
+	<!-- 1. A BIT MORE SAND HARVESTING. A LITTLE SAND DURING THE HARVESTING OF STONE AND GRAVEL. -->
+	<append xpath="/blocks/block[@name='terrStone']">
+		<drop event="Harvest" name="resourceCrushedSand" count="2" tag="oreWoodHarvest"/> <!--Default = 0-->
+	</append>
+
+	<set xpath="/blocks/block[@name='terrGravel']/drop[@name='resourceCrushedSand']/@count">11</set> <!--Default = 8-->
+
+</AGFVanillaPlus-MiningPlus>

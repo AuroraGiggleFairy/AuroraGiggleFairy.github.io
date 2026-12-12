@@ -20,6 +20,8 @@ public class ModAPI : IModApi
 			ModSyncCommon.OwnModFolder = Path.GetFileName(modPath.TrimEnd('\\', '/'));
 		}
 
+		ModSyncCommon.AdoptOldFiles();
+
 		try
 		{
 			new Harmony("AGF.ModSync").PatchAll(Assembly.GetExecutingAssembly());

@@ -1,0 +1,38 @@
+---
+description: When a mod goes on the exception list, or where a mod is put or kept in the Steam Mods folder. The file is game-folder-exceptions.csv.
+alwaysApply: false
+---
+
+# Game folder exceptions
+
+The file is `00_Support/Automation/workflow/game-folder-exceptions.csv`. Do not search for another list.
+
+Update and Publish read this file first for the Steam Mods folder:
+
+`C:\Program Files (x86)\Steam\steamapps\common\7 Days To Die\Mods`
+
+## Row
+
+`Match,Kind,WhenInstalled,Note`
+
+| Kind | Match |
+|---|---|
+| prefix | Folder starts with this |
+| base | Folder name without the version |
+| modinfo | ModInfo Name, such as `AGF-HelpfulRenames` |
+| modinfo-prefix | ModInfo Name starts with this |
+| scope | `SERVER`, `CLIENT`, `BOTH`, `COMPAT`, or `ADMIN` |
+| place | `pre33` |
+| below-version | A number. `1` means versions under 1 |
+| folder | An unpacked folder, such as `.Optionals-Client` |
+
+| WhenInstalled | What happens |
+|---|---|
+| remove | Not copied. Removed if it is already there |
+| refresh | Not added. Updated only when it is already there |
+
+Use the ModInfo Name for one mod. Use a prefix only when the whole group stays out.
+
+Sample: `AGF-BackpackPlus-,prefix,remove,Backpacks stay out of the Steam Mods folder`
+
+When they say remove it from the install now, delete that mod folder from the Steam Mods path in the same turn. The row keeps the next Update from copying it back.

@@ -5,6 +5,7 @@ using System.Reflection;
 using HarmonyLib;
 using UnityEngine;
 
+// Flight level assist: holds a flying vehicle's height and cruise while auto run is on.
 namespace AutoRun
 {
     internal enum FlightControlPattern
@@ -160,6 +161,7 @@ namespace AutoRun
         }
     }
 
+    // Feeds flight assist cruise input into the vehicle's movement.
     [HarmonyPatch(typeof(EntityVehicle), nameof(EntityVehicle.MoveByAttachedEntity))]
     internal static class Patch_FlightAssist_MoveByAttachedEntity
     {
@@ -1119,6 +1121,7 @@ namespace AutoRun
 
     }
 
+    // Applies the height lock and pitch control during vehicle physics steps.
     [HarmonyPatch(typeof(EntityVehicle), "PhysicsFixedUpdate")]
     internal static class Patch_EntityVehicle_PhysicsFixedUpdate
     {
@@ -1320,7 +1323,6 @@ namespace AutoRun
                     // to avoid lock fighting engine/network correction.
                     state.TargetAltitude = currentAltitude;
                     state.LockSuppressUntil = Time.time + ExternalCorrectionGraceSeconds;
-                    Debug.Log("[FlightLevelAssist] External Y correction detected; rebasing lock target for vehicle " + __instance.entityId + ".");
                 }
             }
 

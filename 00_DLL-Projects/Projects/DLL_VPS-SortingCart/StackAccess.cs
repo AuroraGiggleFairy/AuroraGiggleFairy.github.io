@@ -1,6 +1,7 @@
 using System.Reflection;
 using System.Runtime.CompilerServices;
 
+// Reads and writes item stacks across game versions.
 namespace SortingCart
 {
 	internal static class StackAccess

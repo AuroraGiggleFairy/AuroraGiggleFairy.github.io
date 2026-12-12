@@ -1,6 +1,7 @@
 using System;
 using HarmonyLib;
 
+// Audio Options Plus entry point: loads settings and applies the Harmony patches.
 namespace AudioOptionsPlus;
 
 public class ModAPI : IModApi

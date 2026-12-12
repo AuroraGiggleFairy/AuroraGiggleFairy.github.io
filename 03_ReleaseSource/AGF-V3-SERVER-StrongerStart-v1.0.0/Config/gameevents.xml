@@ -1,0 +1,1419 @@
+<AGF-StrongerStart>
+
+
+
+	<!-- 1. GAME EVENT GAME_FIRST_SPAWN. ADD SETITEMSLOTS, ADDITEMS, CALLGAMEEVENT. -->
+	<!-- Extra first-spawn gear. Vanilla boiled water, chili, bandage, and torch stay. Also 1 perk book and 3 skill magazines. -->
+	<append xpath="/gameevents/action_sequence[@name='game_first_spawn']">
+		<action class="SetItemSlots">
+			<property name="items_location" value="Equipment" />
+			<property name="items" value="backpackSmall" />
+			<property name="item_counts" value="1" />
+		</action>
+		<action class="AddItems">
+			<property name="added_items" value="gunHandgunT1Pistol,ammo9mmBulletBall,drinkJarPureMineralWater,meleeWpnBladeT1HuntingKnife,meleeToolSalvageT1Wrench" />
+			<property name="added_item_counts" value="1,227,1,1,1" />
+		</action>
+		<action class="CallGameEvent">
+			<property name="game_events" value="agfStrongerStartCan_foodCanBeef,agfStrongerStartCan_foodCanCatfood,agfStrongerStartCan_foodCanChicken,agfStrongerStartCan_foodCanChili,agfStrongerStartCan_foodCanDogfood,agfStrongerStartCan_foodCanSham,agfStrongerStartCan_foodCanLamb,agfStrongerStartCan_foodCanMiso,agfStrongerStartCan_foodCanPasta,agfStrongerStartCan_foodCanPeas,agfStrongerStartCan_foodCanSalmon,agfStrongerStartCan_foodCanSoup,agfStrongerStartCan_foodCanStock,agfStrongerStartCan_foodCanTuna,agfStrongerStartCan_foodCanPears" />
+		</action>
+		<action class="CallGameEvent">
+			<property name="game_events" value="agfStrongerStartCan_foodCanBeef,agfStrongerStartCan_foodCanCatfood,agfStrongerStartCan_foodCanChicken,agfStrongerStartCan_foodCanChili,agfStrongerStartCan_foodCanDogfood,agfStrongerStartCan_foodCanSham,agfStrongerStartCan_foodCanLamb,agfStrongerStartCan_foodCanMiso,agfStrongerStartCan_foodCanPasta,agfStrongerStartCan_foodCanPeas,agfStrongerStartCan_foodCanSalmon,agfStrongerStartCan_foodCanSoup,agfStrongerStartCan_foodCanStock,agfStrongerStartCan_foodCanTuna,agfStrongerStartCan_foodCanPears" />
+		</action>
+		<action class="CallGameEvent">
+			<property name="game_events" value="agfStrongerStartBook_bookRangersArrowRecovery,agfStrongerStartBook_bookRangersCripplingShot,agfStrongerStartBook_bookRangersKnockdown,agfStrongerStartBook_bookRangersFlamingArrows,agfStrongerStartBook_bookRangersAPAmmo,agfStrongerStartBook_bookRangersExplodingBolts,agfStrongerStartBook_bookRangersForestGuide,agfStrongerStartBook_bookSpearHunter1Damage,agfStrongerStartBook_bookSpearHunter2Maintenance,agfStrongerStartBook_bookSpearHunter3Bleed,agfStrongerStartBook_bookSpearHunter4KillMove,agfStrongerStartBook_bookSpearHunter5RapidStrike,agfStrongerStartBook_bookSpearHunter6PenetratingShaft,agfStrongerStartBook_bookSpearHunter7QuickStrike,agfStrongerStartBook_bookHuntingJournalBears,agfStrongerStartBook_bookHuntingJournalCoyotes,agfStrongerStartBook_bookHuntingJournalDeer,agfStrongerStartBook_bookHuntingJournalMountainLions,agfStrongerStartBook_bookHuntingJournalVultures,agfStrongerStartBook_bookHuntingJournalWolves,agfStrongerStartBook_bookHuntingJournalSelfDefense,agfStrongerStartBook_bookArtOfMiningLuckyStrike,agfStrongerStartBook_bookArtOfMiningDiamondTools,agfStrongerStartBook_bookArtOfMiningCoffee,agfStrongerStartBook_bookArtOfMiningBlackStrap,agfStrongerStartBook_bookArtOfMiningPallets,agfStrongerStartBook_bookArtOfMiningAvalanche,agfStrongerStartBook_bookArtOfMiningDamage,agfStrongerStartBook_bookBatterUpFoulBalls,agfStrongerStartBook_bookBatterUpBigHits,agfStrongerStartBook_bookBatterUpStealingBases,agfStrongerStartBook_bookBatterUpKnockdown,agfStrongerStartBook_bookBatterUpSlowPitch,agfStrongerStartBook_bookBatterUpMaintenance,agfStrongerStartBook_bookBatterUpMetalChain,agfStrongerStartBook_bookSledgeSagaKnockdown,agfStrongerStartBook_bookSledgeSagaDegradation,agfStrongerStartBook_bookSledgeSagaCrippledMorale,agfStrongerStartBook_bookSledgeSagaPulverizingFinishers,agfStrongerStartBook_bookSledgeSagaSavageReaper,agfStrongerStartBook_bookSledgeSagaConcussiveStrike,agfStrongerStartBook_bookSledgeSagaArmorCrusher,agfStrongerStartBook_bookBarBrawling1BasicMoves,agfStrongerStartBook_bookBarBrawling2DropABomb,agfStrongerStartBook_bookBarBrawling3KillerInstinct,agfStrongerStartBook_bookBarBrawling4FinishingMoves,agfStrongerStartBook_bookBarBrawling5AdrenalineHealing,agfStrongerStartBook_bookBarBrawling6RageMode,agfStrongerStartBook_bookBarBrawling7BoozedUp,agfStrongerStartBook_bookWasteTreasuresAcid,agfStrongerStartBook_bookWasteTreasuresCloth,agfStrongerStartBook_bookWasteTreasuresCoffins,agfStrongerStartBook_bookWasteTreasuresDoors,agfStrongerStartBook_bookWasteTreasuresHoney,agfStrongerStartBook_bookWasteTreasuresSinks,agfStrongerStartBook_bookWasteTreasuresWater,agfStrongerStartBook_bookUrbanCombatAdrenalineRush,agfStrongerStartBook_bookUrbanCombatCigar,agfStrongerStartBook_bookUrbanCombatRoomClearing,agfStrongerStartBook_bookUrbanCombatJumping,agfStrongerStartBook_bookUrbanCombatLandMines,agfStrongerStartBook_bookUrbanCombatLanding,agfStrongerStartBook_bookUrbanCombatSneaking,agfStrongerStartBook_bookNightStalkerArchery,agfStrongerStartBook_bookNightStalkerBlades,agfStrongerStartBook_bookNightStalkerSilentNight,agfStrongerStartBook_bookNightStalkerSlumberParty,agfStrongerStartBook_bookNightStalkerStealthDamage,agfStrongerStartBook_bookNightStalkerThiefAdrenaline,agfStrongerStartBook_bookNightStalkerTwilightThief,agfStrongerStartBook_bookFiremansAlmanacSpeed,agfStrongerStartBook_bookFiremansAlmanacAxes,agfStrongerStartBook_bookFiremansAlmanacEquipment,agfStrongerStartBook_bookFiremansAlmanacPrevention,agfStrongerStartBook_bookFiremansAlmanacHarvest,agfStrongerStartBook_bookFiremansAlmanacHeat,agfStrongerStartBook_bookFiremansAlmanacMolotov,agfStrongerStartBook_bookPistolPeteAPAmmo,agfStrongerStartBook_bookPistolPeteDamage,agfStrongerStartBook_bookPistolPeteHPAmmo,agfStrongerStartBook_bookPistolPeteMaintenance,agfStrongerStartBook_bookPistolPeteSteadyHand,agfStrongerStartBook_bookPistolPeteSwissKnees,agfStrongerStartBook_bookPistolPeteTakeAim,agfStrongerStartBook_bookLuckyLooterAmmunition,agfStrongerStartBook_bookLuckyLooterBooks,agfStrongerStartBook_bookLuckyLooterBrass,agfStrongerStartBook_bookLuckyLooterDukes,agfStrongerStartBook_bookLuckyLooterFood,agfStrongerStartBook_bookLuckyLooterLead,agfStrongerStartBook_bookLuckyLooterMedical,agfStrongerStartBook_bookEnforcerAPAmmo,agfStrongerStartBook_bookEnforcerApparel,agfStrongerStartBook_bookEnforcerCriminalPursuit,agfStrongerStartBook_bookEnforcerHPAmmo,agfStrongerStartBook_bookEnforcerDamage,agfStrongerStartBook_bookEnforcerIntimidation,agfStrongerStartBook_bookEnforcerPunks,agfStrongerStartBook_bookShotgunMessiahBreachingSlugs,agfStrongerStartBook_bookShotgunMessiahDamage,agfStrongerStartBook_bookShotgunMessiahLimbShot,agfStrongerStartBook_bookShotgunMessiahMaintenance,agfStrongerStartBook_bookShotgunMessiahMagazine,agfStrongerStartBook_bookShotgunMessiahPartyStarter,agfStrongerStartBook_bookShotgunMessiahSlugs,agfStrongerStartBook_bookGreatHeistAdrenalineFall,agfStrongerStartBook_bookGreatHeistGoldRush,agfStrongerStartBook_bookGreatHeistClaimed,agfStrongerStartBook_bookGreatHeistGems,agfStrongerStartBook_bookGreatHeistMotionDetection,agfStrongerStartBook_bookGreatHeistSafes,agfStrongerStartBook_bookGreatHeistSprintSneak,agfStrongerStartBook_bookSniperAPAmmo,agfStrongerStartBook_bookSniperControlledBreathing,agfStrongerStartBook_bookSniperCripplingShot,agfStrongerStartBook_bookSniperDamage,agfStrongerStartBook_bookSniperHeadShot,agfStrongerStartBook_bookSniperReload,agfStrongerStartBook_bookSniperHPAmmo,agfStrongerStartBook_bookAutoWeaponsDamage,agfStrongerStartBook_bookAutoWeaponsRagdoll,agfStrongerStartBook_bookAutoWeaponsMaintenance,agfStrongerStartBook_bookAutoWeaponsRecoil,agfStrongerStartBook_bookAutoWeaponsDrumMag,agfStrongerStartBook_bookAutoWeaponsUncontrolledBurst,agfStrongerStartBook_bookAutoWeaponsMachineGuns,agfStrongerStartBook_bookTechJunkie1Damage,agfStrongerStartBook_bookTechJunkie2Maintenance,agfStrongerStartBook_bookTechJunkie3APAmmo,agfStrongerStartBook_bookTechJunkie4Shells,agfStrongerStartBook_bookTechJunkie5Repulsor,agfStrongerStartBook_bookTechJunkie6BatonCharge,agfStrongerStartBook_bookTechJunkie7Hydraulics" />
+		</action>
+		<action class="CallGameEvent">
+			<property name="game_events" value="agfStrongerStartMag_harvestingToolsSkillMagazine,agfStrongerStartMag_repairToolsSkillMagazine,agfStrongerStartMag_salvageToolsSkillMagazine,agfStrongerStartMag_sledgehammersSkillMagazine,agfStrongerStartMag_workstationSkillMagazine,agfStrongerStartMag_bowsSkillMagazine,agfStrongerStartMag_spearsSkillMagazine,agfStrongerStartMag_bladesSkillMagazine,agfStrongerStartMag_clubsSkillMagazine,agfStrongerStartMag_handgunsSkillMagazine,agfStrongerStartMag_shotgunsSkillMagazine,agfStrongerStartMag_riflesSkillMagazine,agfStrongerStartMag_machineGunsSkillMagazine,agfStrongerStartMag_explosivesSkillMagazine,agfStrongerStartMag_armorSkillMagazine,agfStrongerStartMag_backpackSkillMagazine,agfStrongerStartMag_medicalSkillMagazine,agfStrongerStartMag_knucklesSkillMagazine,agfStrongerStartMag_foodSkillMagazine,agfStrongerStartMag_seedSkillMagazine,agfStrongerStartMag_roboticsSkillMagazine,agfStrongerStartMag_vehiclesSkillMagazine,agfStrongerStartMag_electricianSkillMagazine,agfStrongerStartMag_trapsSkillMagazine" />
+		</action>
+		<action class="CallGameEvent">
+			<property name="game_events" value="agfStrongerStartMag_harvestingToolsSkillMagazine,agfStrongerStartMag_repairToolsSkillMagazine,agfStrongerStartMag_salvageToolsSkillMagazine,agfStrongerStartMag_sledgehammersSkillMagazine,agfStrongerStartMag_workstationSkillMagazine,agfStrongerStartMag_bowsSkillMagazine,agfStrongerStartMag_spearsSkillMagazine,agfStrongerStartMag_bladesSkillMagazine,agfStrongerStartMag_clubsSkillMagazine,agfStrongerStartMag_handgunsSkillMagazine,agfStrongerStartMag_shotgunsSkillMagazine,agfStrongerStartMag_riflesSkillMagazine,agfStrongerStartMag_machineGunsSkillMagazine,agfStrongerStartMag_explosivesSkillMagazine,agfStrongerStartMag_armorSkillMagazine,agfStrongerStartMag_backpackSkillMagazine,agfStrongerStartMag_medicalSkillMagazine,agfStrongerStartMag_knucklesSkillMagazine,agfStrongerStartMag_foodSkillMagazine,agfStrongerStartMag_seedSkillMagazine,agfStrongerStartMag_roboticsSkillMagazine,agfStrongerStartMag_vehiclesSkillMagazine,agfStrongerStartMag_electricianSkillMagazine,agfStrongerStartMag_trapsSkillMagazine" />
+		</action>
+		<action class="CallGameEvent">
+			<property name="game_events" value="agfStrongerStartMag_harvestingToolsSkillMagazine,agfStrongerStartMag_repairToolsSkillMagazine,agfStrongerStartMag_salvageToolsSkillMagazine,agfStrongerStartMag_sledgehammersSkillMagazine,agfStrongerStartMag_workstationSkillMagazine,agfStrongerStartMag_bowsSkillMagazine,agfStrongerStartMag_spearsSkillMagazine,agfStrongerStartMag_bladesSkillMagazine,agfStrongerStartMag_clubsSkillMagazine,agfStrongerStartMag_handgunsSkillMagazine,agfStrongerStartMag_shotgunsSkillMagazine,agfStrongerStartMag_riflesSkillMagazine,agfStrongerStartMag_machineGunsSkillMagazine,agfStrongerStartMag_explosivesSkillMagazine,agfStrongerStartMag_armorSkillMagazine,agfStrongerStartMag_backpackSkillMagazine,agfStrongerStartMag_medicalSkillMagazine,agfStrongerStartMag_knucklesSkillMagazine,agfStrongerStartMag_foodSkillMagazine,agfStrongerStartMag_seedSkillMagazine,agfStrongerStartMag_roboticsSkillMagazine,agfStrongerStartMag_vehiclesSkillMagazine,agfStrongerStartMag_electricianSkillMagazine,agfStrongerStartMag_trapsSkillMagazine" />
+		</action>
+	</append>
+
+
+
+	<!-- 2. NEW GAME EVENTS. AGFSTRONGERSTARTCAN_FOODCANBEEF, AGFSTRONGERSTARTCAN_FOODCANCATFOOD, AGFSTRONGERSTARTCAN_FOODCANCHICKEN AND 169 MORE. -->
+	<append xpath="/gameevents">
+		<action_sequence name="agfStrongerStartCan_foodCanBeef">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="foodCanBeef" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartCan_foodCanCatfood">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="foodCanCatfood" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartCan_foodCanChicken">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="foodCanChicken" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartCan_foodCanChili">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="foodCanChili" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartCan_foodCanDogfood">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="foodCanDogfood" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartCan_foodCanSham">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="foodCanSham" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartCan_foodCanLamb">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="foodCanLamb" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartCan_foodCanMiso">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="foodCanMiso" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartCan_foodCanPasta">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="foodCanPasta" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartCan_foodCanPeas">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="foodCanPeas" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartCan_foodCanSalmon">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="foodCanSalmon" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartCan_foodCanSoup">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="foodCanSoup" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartCan_foodCanStock">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="foodCanStock" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartCan_foodCanTuna">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="foodCanTuna" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartCan_foodCanPears">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="foodCanPears" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookRangersArrowRecovery">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookRangersArrowRecovery" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookRangersCripplingShot">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookRangersCripplingShot" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookRangersKnockdown">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookRangersKnockdown" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookRangersFlamingArrows">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookRangersFlamingArrows" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookRangersAPAmmo">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookRangersAPAmmo" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookRangersExplodingBolts">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookRangersExplodingBolts" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookRangersForestGuide">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookRangersForestGuide" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookSpearHunter1Damage">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookSpearHunter1Damage" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookSpearHunter2Maintenance">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookSpearHunter2Maintenance" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookSpearHunter3Bleed">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookSpearHunter3Bleed" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookSpearHunter4KillMove">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookSpearHunter4KillMove" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookSpearHunter5RapidStrike">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookSpearHunter5RapidStrike" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookSpearHunter6PenetratingShaft">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookSpearHunter6PenetratingShaft" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookSpearHunter7QuickStrike">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookSpearHunter7QuickStrike" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookHuntingJournalBears">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookHuntingJournalBears" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookHuntingJournalCoyotes">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookHuntingJournalCoyotes" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookHuntingJournalDeer">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookHuntingJournalDeer" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookHuntingJournalMountainLions">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookHuntingJournalMountainLions" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookHuntingJournalVultures">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookHuntingJournalVultures" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookHuntingJournalWolves">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookHuntingJournalWolves" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookHuntingJournalSelfDefense">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookHuntingJournalSelfDefense" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookArtOfMiningLuckyStrike">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookArtOfMiningLuckyStrike" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookArtOfMiningDiamondTools">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookArtOfMiningDiamondTools" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookArtOfMiningCoffee">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookArtOfMiningCoffee" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookArtOfMiningBlackStrap">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookArtOfMiningBlackStrap" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookArtOfMiningPallets">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookArtOfMiningPallets" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookArtOfMiningAvalanche">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookArtOfMiningAvalanche" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookArtOfMiningDamage">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookArtOfMiningDamage" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookBatterUpFoulBalls">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookBatterUpFoulBalls" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookBatterUpBigHits">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookBatterUpBigHits" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookBatterUpStealingBases">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookBatterUpStealingBases" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookBatterUpKnockdown">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookBatterUpKnockdown" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookBatterUpSlowPitch">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookBatterUpSlowPitch" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookBatterUpMaintenance">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookBatterUpMaintenance" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookBatterUpMetalChain">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookBatterUpMetalChain" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookSledgeSagaKnockdown">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookSledgeSagaKnockdown" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookSledgeSagaDegradation">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookSledgeSagaDegradation" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookSledgeSagaCrippledMorale">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookSledgeSagaCrippledMorale" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookSledgeSagaPulverizingFinishers">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookSledgeSagaPulverizingFinishers" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookSledgeSagaSavageReaper">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookSledgeSagaSavageReaper" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookSledgeSagaConcussiveStrike">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookSledgeSagaConcussiveStrike" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookSledgeSagaArmorCrusher">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookSledgeSagaArmorCrusher" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookBarBrawling1BasicMoves">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookBarBrawling1BasicMoves" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookBarBrawling2DropABomb">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookBarBrawling2DropABomb" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookBarBrawling3KillerInstinct">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookBarBrawling3KillerInstinct" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookBarBrawling4FinishingMoves">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookBarBrawling4FinishingMoves" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookBarBrawling5AdrenalineHealing">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookBarBrawling5AdrenalineHealing" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookBarBrawling6RageMode">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookBarBrawling6RageMode" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookBarBrawling7BoozedUp">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookBarBrawling7BoozedUp" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookWasteTreasuresAcid">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookWasteTreasuresAcid" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookWasteTreasuresCloth">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookWasteTreasuresCloth" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookWasteTreasuresCoffins">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookWasteTreasuresCoffins" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookWasteTreasuresDoors">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookWasteTreasuresDoors" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookWasteTreasuresHoney">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookWasteTreasuresHoney" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookWasteTreasuresSinks">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookWasteTreasuresSinks" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookWasteTreasuresWater">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookWasteTreasuresWater" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookUrbanCombatAdrenalineRush">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookUrbanCombatAdrenalineRush" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookUrbanCombatCigar">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookUrbanCombatCigar" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookUrbanCombatRoomClearing">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookUrbanCombatRoomClearing" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookUrbanCombatJumping">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookUrbanCombatJumping" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookUrbanCombatLandMines">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookUrbanCombatLandMines" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookUrbanCombatLanding">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookUrbanCombatLanding" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookUrbanCombatSneaking">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookUrbanCombatSneaking" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookNightStalkerArchery">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookNightStalkerArchery" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookNightStalkerBlades">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookNightStalkerBlades" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookNightStalkerSilentNight">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookNightStalkerSilentNight" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookNightStalkerSlumberParty">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookNightStalkerSlumberParty" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookNightStalkerStealthDamage">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookNightStalkerStealthDamage" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookNightStalkerThiefAdrenaline">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookNightStalkerThiefAdrenaline" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookNightStalkerTwilightThief">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookNightStalkerTwilightThief" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookFiremansAlmanacSpeed">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookFiremansAlmanacSpeed" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookFiremansAlmanacAxes">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookFiremansAlmanacAxes" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookFiremansAlmanacEquipment">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookFiremansAlmanacEquipment" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookFiremansAlmanacPrevention">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookFiremansAlmanacPrevention" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookFiremansAlmanacHarvest">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookFiremansAlmanacHarvest" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookFiremansAlmanacHeat">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookFiremansAlmanacHeat" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookFiremansAlmanacMolotov">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookFiremansAlmanacMolotov" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookPistolPeteAPAmmo">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookPistolPeteAPAmmo" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookPistolPeteDamage">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookPistolPeteDamage" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookPistolPeteHPAmmo">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookPistolPeteHPAmmo" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookPistolPeteMaintenance">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookPistolPeteMaintenance" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookPistolPeteSteadyHand">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookPistolPeteSteadyHand" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookPistolPeteSwissKnees">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookPistolPeteSwissKnees" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookPistolPeteTakeAim">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookPistolPeteTakeAim" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookLuckyLooterAmmunition">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookLuckyLooterAmmunition" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookLuckyLooterBooks">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookLuckyLooterBooks" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookLuckyLooterBrass">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookLuckyLooterBrass" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookLuckyLooterDukes">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookLuckyLooterDukes" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookLuckyLooterFood">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookLuckyLooterFood" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookLuckyLooterLead">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookLuckyLooterLead" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookLuckyLooterMedical">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookLuckyLooterMedical" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookEnforcerAPAmmo">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookEnforcerAPAmmo" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookEnforcerApparel">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookEnforcerApparel" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookEnforcerCriminalPursuit">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookEnforcerCriminalPursuit" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookEnforcerHPAmmo">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookEnforcerHPAmmo" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookEnforcerDamage">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookEnforcerDamage" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookEnforcerIntimidation">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookEnforcerIntimidation" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookEnforcerPunks">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookEnforcerPunks" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookShotgunMessiahBreachingSlugs">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookShotgunMessiahBreachingSlugs" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookShotgunMessiahDamage">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookShotgunMessiahDamage" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookShotgunMessiahLimbShot">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookShotgunMessiahLimbShot" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookShotgunMessiahMaintenance">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookShotgunMessiahMaintenance" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookShotgunMessiahMagazine">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookShotgunMessiahMagazine" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookShotgunMessiahPartyStarter">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookShotgunMessiahPartyStarter" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookShotgunMessiahSlugs">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookShotgunMessiahSlugs" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookGreatHeistAdrenalineFall">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookGreatHeistAdrenalineFall" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookGreatHeistGoldRush">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookGreatHeistGoldRush" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookGreatHeistClaimed">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookGreatHeistClaimed" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookGreatHeistGems">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookGreatHeistGems" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookGreatHeistMotionDetection">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookGreatHeistMotionDetection" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookGreatHeistSafes">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookGreatHeistSafes" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookGreatHeistSprintSneak">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookGreatHeistSprintSneak" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookSniperAPAmmo">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookSniperAPAmmo" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookSniperControlledBreathing">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookSniperControlledBreathing" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookSniperCripplingShot">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookSniperCripplingShot" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookSniperDamage">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookSniperDamage" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookSniperHeadShot">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookSniperHeadShot" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookSniperReload">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookSniperReload" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookSniperHPAmmo">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookSniperHPAmmo" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookAutoWeaponsDamage">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookAutoWeaponsDamage" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookAutoWeaponsRagdoll">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookAutoWeaponsRagdoll" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookAutoWeaponsMaintenance">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookAutoWeaponsMaintenance" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookAutoWeaponsRecoil">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookAutoWeaponsRecoil" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookAutoWeaponsDrumMag">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookAutoWeaponsDrumMag" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookAutoWeaponsUncontrolledBurst">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookAutoWeaponsUncontrolledBurst" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookAutoWeaponsMachineGuns">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookAutoWeaponsMachineGuns" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookTechJunkie1Damage">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookTechJunkie1Damage" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookTechJunkie2Maintenance">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookTechJunkie2Maintenance" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookTechJunkie3APAmmo">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookTechJunkie3APAmmo" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookTechJunkie4Shells">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookTechJunkie4Shells" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookTechJunkie5Repulsor">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookTechJunkie5Repulsor" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookTechJunkie6BatonCharge">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookTechJunkie6BatonCharge" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartBook_bookTechJunkie7Hydraulics">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bookTechJunkie7Hydraulics" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartMag_harvestingToolsSkillMagazine">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="harvestingToolsSkillMagazine" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartMag_repairToolsSkillMagazine">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="repairToolsSkillMagazine" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartMag_salvageToolsSkillMagazine">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="salvageToolsSkillMagazine" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartMag_sledgehammersSkillMagazine">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="sledgehammersSkillMagazine" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartMag_workstationSkillMagazine">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="workstationSkillMagazine" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartMag_bowsSkillMagazine">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bowsSkillMagazine" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartMag_spearsSkillMagazine">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="spearsSkillMagazine" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartMag_bladesSkillMagazine">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="bladesSkillMagazine" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartMag_clubsSkillMagazine">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="clubsSkillMagazine" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartMag_handgunsSkillMagazine">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="handgunsSkillMagazine" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartMag_shotgunsSkillMagazine">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="shotgunsSkillMagazine" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartMag_riflesSkillMagazine">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="riflesSkillMagazine" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartMag_machineGunsSkillMagazine">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="machineGunsSkillMagazine" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartMag_explosivesSkillMagazine">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="explosivesSkillMagazine" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartMag_armorSkillMagazine">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="armorSkillMagazine" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartMag_backpackSkillMagazine">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="backpackSkillMagazine" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartMag_medicalSkillMagazine">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="medicalSkillMagazine" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartMag_knucklesSkillMagazine">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="knucklesSkillMagazine" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartMag_foodSkillMagazine">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="foodSkillMagazine" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartMag_seedSkillMagazine">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="seedSkillMagazine" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartMag_roboticsSkillMagazine">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="roboticsSkillMagazine" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartMag_vehiclesSkillMagazine">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="vehiclesSkillMagazine" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartMag_electricianSkillMagazine">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="electricianSkillMagazine" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+		<action_sequence name="agfStrongerStartMag_trapsSkillMagazine">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddItems">
+				<property name="added_items" value="trapsSkillMagazine" />
+				<property name="added_item_counts" value="1" />
+			</action>
+		</action_sequence>
+	</append>
+
+</AGF-StrongerStart>

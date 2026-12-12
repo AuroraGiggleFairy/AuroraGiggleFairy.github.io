@@ -1,6 +1,7 @@
 using System.Reflection;
 using System.Runtime.InteropServices;
 
+// Assembly info for the Open All Button DLL.
 [assembly: AssemblyTitle("OpenAll")]
 [assembly: AssemblyDescription("Standalone Open All action mod")]
 [assembly: AssemblyConfiguration("")]

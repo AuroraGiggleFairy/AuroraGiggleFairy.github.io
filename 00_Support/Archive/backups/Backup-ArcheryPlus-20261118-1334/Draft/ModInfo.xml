@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xml>
+    <Name value="AGF-ArcheryPlus"/>
+    <DisplayName value="AGF Archery Plus"/>
+    <Version value="0.0.2"/>
+    <Description value="Fixes loaded bolts and arrows on bows and crossbows."/>
+    <Author value="AuroraGiggleFairy (AGF)"/>
+    <Website value="https://auroragigglefairy.github.io/"/>
+    <SkipWithAntiCheat value="true"/>
+</xml>

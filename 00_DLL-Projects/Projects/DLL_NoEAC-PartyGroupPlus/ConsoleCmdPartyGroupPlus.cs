@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 
+// Party Group Plus console command: lets admins change party settings from the console.
 namespace PartyGroupPlus
 {
 	public class ConsoleCmdPartyGroupPlus : ConsoleCmdAbstract

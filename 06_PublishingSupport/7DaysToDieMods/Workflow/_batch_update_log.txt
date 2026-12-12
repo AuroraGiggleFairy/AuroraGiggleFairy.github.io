@@ -2031,3 +2031,30 @@ playwright._impl._errors.TargetClosedError: Page.wait_for_timeout: Target page, 
 
 ==== Batch Run [AUTO-PUBLISH]: 2026-10-12 10:33:22 (1 mods) ====
 [1/1] SUCCESS AGF-V3-SERVER-StayLongerPlayerBackpack (15.0s)
+
+
+==== Batch Run [AUTO-PUBLISH]: 2026-10-13 08:58:18 (1 mods) ====
+[1/1] FAILED AGF-V3-SERVER-LargerStorageOption (245.7s)
+--- Output for AGF-V3-SERVER-LargerStorageOption ---
+prep: C:\GitHub\7D2D-Mods\.venv\Scripts\python.exe C:\GitHub\7D2D-Mods\06_PublishingSupport\7DaysToDieMods\Workflow\SCRIPT-PrepListingUpload.py AGF-V3-SERVER-LargerStorageOption
+packet AGF-V3-SERVER-LargerStorageOption.md
+thumb AGF-V3-SERVER-LargerStorageOption_01.png
+gallery AGF-V3-SERVER-LargerStorageOption_01.png, AGF-V3-SERVER-LargerStorageOption_02.png, AGF-V3-SERVER-LargerStorageOption_03.png
+zip AGF-V3-SERVER-LargerStorageOption.zip
+fill.json AGF - Larger Storage Option - V3 1.2.2 Server Side Only
+upload C:\GitHub\7D2D-Mods\06_PublishingSupport\7DaysToDieMods\Workflow\_listing_upload
+  AGF-V3-SERVER-LargerStorageOption.zip	15805
+  AGF-V3-SERVER-LargerStorageOption_01.png	1831973
+  AGF-V3-SERVER-LargerStorageOption_02.png	3418512
+  AGF-V3-SERVER-LargerStorageOption_03.png	3282548
+  description.html	11821
+  fill.json	1180
+attached to Chrome via CDP http://127.0.0.1:9222
+Not logged in (timed out).
+Close Chrome, run RUN-7dtdmods-StartChromeDebug.bat, log in if needed, retry.
+
+---
+
+
+==== Batch Run [AUTO-PUBLISH]: 2026-10-13 09:12:44 (1 mods) ====
+[1/1] SUCCESS AGF-V3-SERVER-LargerStorageOption (12.5s)

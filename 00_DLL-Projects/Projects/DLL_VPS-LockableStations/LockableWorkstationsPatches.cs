@@ -1,34 +1,15 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Reflection;
 using System.Xml;
 using Audio;
 using HarmonyLib;
 using Platform;
 using UnityEngine;
 
+// Lockable Stations: lets players lock workstations, collectors, power sources and turrets.
 namespace LockableWorkstations
 {
-	internal static class MethodProbe
-	{
-		public static MethodInfo Declared(Type type, string name, Type[] parameters = null)
-		{
-			const BindingFlags flags = BindingFlags.DeclaredOnly | BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
-			if (parameters != null)
-				return type.GetMethod(name, flags, null, parameters, null);
-
-			foreach (MethodInfo method in type.GetMethods(flags))
-			{
-				if (method.Name == name)
-					return method;
-			}
-
-			return null;
-		}
-	}
-
-
 	internal sealed class LockState
 	{
 		public bool IsLocked;
@@ -56,7 +37,6 @@ namespace LockableWorkstations
 		public void SetLocked(bool _isLocked)
 		{
 			_state.IsLocked = _isLocked;
-			_tileEntity.SetModified();
 			LockableWorkstationHelpers.NotifyStateChanged(_tileEntity, _state);
 		}
 
@@ -68,7 +48,6 @@ namespace LockableWorkstations
 		public void SetOwner(PlatformUserIdentifierAbs _userIdentifier)
 		{
 			_state.OwnerId = _userIdentifier;
-			_tileEntity.SetModified();
 			LockableWorkstationHelpers.NotifyStateChanged(_tileEntity, _state);
 		}
 
@@ -124,7 +103,6 @@ namespace LockableWorkstations
 					}
 
 					LockableWorkstationHelpers.SendKeypadServerRequest(_tileEntity, "lw-setcode", hashed);
-					_tileEntity.SetModified();
 					return true;
 				}
 
@@ -136,7 +114,6 @@ namespace LockableWorkstations
 					{
 						_state.AllowedUserIds.Add(_userIdentifier);
 					}
-					_tileEntity.SetModified();
 					return true;
 				}
 
@@ -152,7 +129,6 @@ namespace LockableWorkstations
 					changed = true;
 					_state.PasswordHash = hashed;
 					_state.AllowedUserIds.Clear();
-					_tileEntity.SetModified();
 					LockableWorkstationHelpers.NotifyStateChanged(_tileEntity, _state);
 				}
 
@@ -164,7 +140,6 @@ namespace LockableWorkstations
 				if (_userIdentifier != null && !_state.AllowedUserIds.Contains(_userIdentifier))
 				{
 					_state.AllowedUserIds.Add(_userIdentifier);
-					_tileEntity.SetModified();
 					LockableWorkstationHelpers.NotifyStateChanged(_tileEntity, _state);
 				}
 
@@ -220,7 +195,6 @@ namespace LockableWorkstations
 
 			_state.PasswordHash = normalized;
 			_state.AllowedUserIds.Clear();
-			_tileEntity.SetModified();
 			LockableWorkstationHelpers.NotifyStateChanged(_tileEntity, _state);
 		}
 
@@ -232,7 +206,6 @@ namespace LockableWorkstations
 			}
 
 			_state.AllowedUserIds.Add(userIdentifier);
-			_tileEntity.SetModified();
 			LockableWorkstationHelpers.NotifyStateChanged(_tileEntity, _state);
 		}
 	}
@@ -243,8 +216,11 @@ namespace LockableWorkstations
 		private const string SaveFileName = "lockableWorkstations.dat";
 		private static readonly TimeSpan AutosaveInterval = TimeSpan.FromSeconds(5.0);
 		private static readonly Dictionary<string, LockState> RuntimeStateByPosition = new Dictionary<string, LockState>();
+		private static bool _enhancedAgfLoaded;
 		private static bool _serverPersistenceLoaded;
 		private static bool _serverPersistenceDirty;
+		private static bool _enhancedAgfKnown;
+		private static int _saveDeferDepth;
 		private static DateTime _nextAutosaveUtc = DateTime.MinValue;
 		public static bool DefaultLockedOnPlace = true;
 
@@ -280,7 +256,7 @@ namespace LockableWorkstations
 				return false;
 			}
 
-			if (!TryGetAdapter(world, clrIdx, blockPos, out _, out TileEntityLockAdapter adapter))
+			if (!TryGetAdapter(world, clrIdx, blockPos, out _, out TileEntityLockAdapter adapter, createIfMissing: false))
 				return false;
 
 			PlatformUserIdentifierAbs user = ResolveUserIdentifier(world, player != null ? player.entityId : -1);
@@ -292,7 +268,7 @@ namespace LockableWorkstations
 			return true;
 		}
 
-		public static bool TryGetAdapter(WorldBase world, int clrIdx, Vector3i blockPos, out TileEntity tileEntity, out TileEntityLockAdapter adapter)
+		public static bool TryGetAdapter(WorldBase world, int clrIdx, Vector3i blockPos, out TileEntity tileEntity, out TileEntityLockAdapter adapter, bool createIfMissing = false)
 		{
 			adapter = null;
 			tileEntity = null;
@@ -303,6 +279,7 @@ namespace LockableWorkstations
 				return false;
 			}
 
+			blockPos = ResolveParentIfChild(world, clrIdx, blockPos);
 			tileEntity = world.GetTileEntity(blockPos);
 			if (tileEntity == null)
 			{
@@ -315,12 +292,20 @@ namespace LockableWorkstations
 			}
 
 			string positionKey = ResolvePositionKey(tileEntity, blockPos);
-			LockState state = GetOrCreateState(tileEntity, positionKey, blockPos);
+			LockState state = createIfMissing
+				? GetOrCreateState(tileEntity, positionKey, blockPos)
+				: TryGetExistingState(tileEntity, positionKey, blockPos);
+			if (state == null)
+			{
+				adapter = null;
+				return false;
+			}
+
 			adapter = new TileEntityLockAdapter(tileEntity, state);
 			return true;
 		}
 
-		public static bool TryGetAdapter(WorldBase world, TileEntity tileEntity, out TileEntityLockAdapter adapter)
+		public static bool TryGetAdapter(WorldBase world, TileEntity tileEntity, out TileEntityLockAdapter adapter, bool createIfMissing = false)
 		{
 			adapter = null;
 			if (world == null || tileEntity == null || !IsSupportedTileEntity(tileEntity))
@@ -328,7 +313,26 @@ namespace LockableWorkstations
 				return false;
 			}
 
-			return TryGetAdapter(world, 0, tileEntity.ToWorldPos(), out _, out adapter);
+			return TryGetAdapter(world, 0, tileEntity.ToWorldPos(), out _, out adapter, createIfMissing);
+		}
+
+		public static string FormatUiReply(WorldBase world, Vector3i blockPos, int senderEntityId, PlatformUserIdentifierAbs senderUserId)
+		{
+			Vector3i pos = ResolveParentIfChild(world, 0, blockPos);
+			if (!TryGetAdapter(world, 0, pos, out _, out TileEntityLockAdapter adapter, createIfMissing: false))
+				return "AGF-LS-UI " + pos.x + "," + pos.y + "," + pos.z + " 0";
+
+			bool isAdmin = IsAdminEntityId(senderEntityId);
+			bool locked = adapter.IsLocked();
+			bool denied = IsAccessDenied(world, adapter, senderUserId);
+			bool canLock = CanChangeLock(world, adapter, senderUserId, isAdmin, lockNow: true);
+			bool canUnlock = CanChangeLock(world, adapter, senderUserId, isAdmin, lockNow: false);
+			string owner = adapter.GetOwner()?.CombinedString ?? "";
+			return "AGF-LS-UI " + pos.x + "," + pos.y + "," + pos.z
+				+ " 1 " + (locked ? "1" : "0") + " " + (denied ? "1" : "0")
+				+ " " + (canLock ? "1" : "0") + " " + (canUnlock ? "1" : "0")
+				+ " " + (adapter.HasPassword() ? "1" : "0")
+				+ " " + owner;
 		}
 
 		public static bool TryGetPromptLock(WorldBase world, Vector3i blockPos, out bool isLocked, out PlatformUserIdentifierAbs owner, out bool accessDenied)
@@ -340,22 +344,26 @@ namespace LockableWorkstations
 				return false;
 
 			EnsureServerPersistenceLoaded();
+			blockPos = ResolveParentIfChild(world, 0, blockPos);
 			TileEntity tileEntity = world.GetTileEntity(blockPos);
 			if (tileEntity == null || !IsSupportedTileEntity(tileEntity))
 				return false;
 
 			string positionKey = ResolvePositionKey(tileEntity, blockPos);
-			RuntimeStateByPosition.TryGetValue(positionKey, out LockState state);
-			owner = state?.OwnerId ?? GetNativeOwner(tileEntity);
-			isLocked = state != null ? state.IsLocked : DefaultLockedOnPlace;
+			LockState state = TryGetExistingState(tileEntity, positionKey, blockPos);
+			if (state == null)
+				return false;
+
+			owner = state.OwnerId ?? GetNativeOwner(tileEntity);
+			isLocked = state.IsLocked;
 			if (!isLocked)
 				return true;
 
 			PlatformUserIdentifierAbs user = PlatformManager.InternalLocalUserIdentifier;
 			bool allowed = user != null &&
 				((owner != null && owner.Equals(user)) ||
-				 (state != null && state.AllowedUserIds != null && state.AllowedUserIds.Contains(user)));
-			accessDenied = !allowed && !IsAdminUser(world, user);
+				 (state.AllowedUserIds != null && state.AllowedUserIds.Contains(user)));
+			accessDenied = !allowed;
 			return true;
 		}
 
@@ -374,8 +382,29 @@ namespace LockableWorkstations
 
 			RuntimeStateByPosition[positionKey] = CloneState(state);
 			MarkPersistenceDirty();
-			TrySaveServerStateImmediate();
+			if (_saveDeferDepth == 0)
+			{
+				TrySaveServerStateImmediate();
+			}
 			BroadcastState(tileEntity, state);
+		}
+
+		public static void BeginDeferredSave()
+		{
+			_saveDeferDepth++;
+		}
+
+		public static void EndDeferredSave()
+		{
+			if (_saveDeferDepth > 0)
+			{
+				_saveDeferDepth--;
+			}
+
+			if (_saveDeferDepth == 0 && _serverPersistenceDirty)
+			{
+				TrySaveServerStateImmediate();
+			}
 		}
 
 		public static void ApplySyncedState(int clrIdx, Vector3i blockPos, bool isLocked, string ownerCombined, string passwordHash, List<string> allowedUsersCombined)
@@ -422,17 +451,13 @@ namespace LockableWorkstations
 
 		public static bool IsAccessDenied(WorldBase world, TileEntityLockAdapter adapter, PlatformUserIdentifierAbs userId)
 		{
+			_ = world;
 			if (adapter == null)
 			{
 				return false;
 			}
 
 			if (!adapter.IsLocked())
-			{
-				return false;
-			}
-
-			if (world != null && IsAdminUser(world, userId))
 			{
 				return false;
 			}
@@ -452,14 +477,49 @@ namespace LockableWorkstations
 				return true;
 			}
 
+			return IsAllyOfOwner(world, adapter, requestUser);
+		}
+
+		public static bool IsAllyOfOwner(WorldBase world, TileEntityLockAdapter adapter, PlatformUserIdentifierAbs requestUser)
+		{
+			if (adapter == null || requestUser == null || world == null)
+			{
+				return false;
+			}
+
 			PlatformUserIdentifierAbs owner = adapter.GetOwner();
-			if (owner == null || world == null)
+			if (owner == null)
 			{
 				return false;
 			}
 
 			PersistentPlayerData ownerData = world.GetGameManager()?.GetPersistentPlayerList()?.GetPlayerData(owner);
-			return ownerData != null && requestUser != null && ownerData.IsAlly(requestUser);
+			return ownerData != null && ownerData.IsAlly(requestUser);
+		}
+
+		public static bool CanChangeLock(WorldBase world, TileEntityLockAdapter adapter, PlatformUserIdentifierAbs requestUser, bool isAdmin, bool lockNow)
+		{
+			if (adapter == null)
+			{
+				return false;
+			}
+
+			if (isAdmin)
+			{
+				return true;
+			}
+
+			if (adapter.IsOwner(requestUser))
+			{
+				return true;
+			}
+
+			if (adapter.GetOwner() == null)
+			{
+				return lockNow;
+			}
+
+			return lockNow && IsAllyOfOwner(world, adapter, requestUser);
 		}
 
 		public static bool IsAdminEntityId(int entityId)
@@ -469,25 +529,59 @@ namespace LockableWorkstations
 				return true;
 			}
 
-			ConnectionManager manager = SingletonMonoBehaviour<ConnectionManager>.Instance;
-			if (manager?.Clients == null)
+			World world = GameManager.Instance?.World;
+			if (world?.GetEntity(entityId) is EntityPlayer player && player.IsAdmin)
 			{
-				return false;
+				return true;
 			}
 
-			ClientInfo clientInfo = manager.Clients.ForEntityId(entityId);
+			ConnectionManager manager = SingletonMonoBehaviour<ConnectionManager>.Instance;
+			ClientInfo clientInfo = manager?.Clients?.ForEntityId(entityId);
 			return IsAdminClientInfo(clientInfo);
 		}
 
 		public static bool IsAdminUser(WorldBase world, PlatformUserIdentifierAbs userId)
 		{
-			_ = world;
 			if (userId == null)
 			{
 				return false;
 			}
 
+			PlatformUserIdentifierAbs localId = PlatformManager.InternalLocalUserIdentifier;
+			if (localId != null && localId.Equals(userId))
+			{
+				EntityPlayerLocal local = GameManager.Instance?.World?.GetPrimaryPlayer();
+				if (local != null && local.IsAdmin)
+				{
+					return true;
+				}
+
+				if (IsServer() && (local == null || local.IsAdmin))
+				{
+					return true;
+				}
+			}
+
+			World liveWorld = world as World ?? GameManager.Instance?.World;
 			ConnectionManager manager = SingletonMonoBehaviour<ConnectionManager>.Instance;
+			if (liveWorld?.Players?.list != null)
+			{
+				for (int i = 0; i < liveWorld.Players.list.Count; i++)
+				{
+					EntityPlayer player = liveWorld.Players.list[i];
+					if (player == null || !player.IsAdmin)
+					{
+						continue;
+					}
+
+					ClientInfo byEntity = manager?.Clients?.ForEntityId(player.entityId);
+					if (byEntity?.InternalId != null && byEntity.InternalId.Equals(userId))
+					{
+						return true;
+					}
+				}
+			}
+
 			if (manager?.Clients == null)
 			{
 				return false;
@@ -511,26 +605,49 @@ namespace LockableWorkstations
 				return false;
 			}
 
-			Type type = clientInfo.GetType();
-
-			if (TryGetBoolean(type, clientInfo, "IsAdmin", out bool isAdmin) && isAdmin)
+			try
 			{
-				return true;
+				int level = GameManager.Instance?.adminTools?.Users?.GetUserPermissionLevel(clientInfo) ?? 1000;
+				if (level == 0)
+				{
+					return true;
+				}
+			}
+			catch
+			{
 			}
 
-			if (TryGetBoolean(type, clientInfo, "isAdmin", out bool isAdminField) && isAdminField)
+			return false;
+		}
+
+		public static bool IsEnhancedAgfLoaded()
+		{
+			if (_enhancedAgfKnown)
 			{
-				return true;
+				return _enhancedAgfLoaded;
 			}
 
-			if (TryGetInt(type, clientInfo, "PermissionLevel", out int permissionLevel) && permissionLevel > 0)
+			try
 			{
-				return true;
-			}
+				List<Mod> mods = ModManager.GetLoadedMods();
+				if (mods == null)
+				{
+					return false;
+				}
 
-			if (TryGetInt(type, clientInfo, "permissionLevel", out int permissionLevelField) && permissionLevelField > 0)
+				_enhancedAgfKnown = true;
+				for (int i = 0; i < mods.Count; i++)
+				{
+					string name = mods[i]?.Name;
+					if (string.Equals(name, "AGF-EnhancedAGF", StringComparison.OrdinalIgnoreCase))
+					{
+						_enhancedAgfLoaded = true;
+						return true;
+					}
+				}
+			}
+			catch
 			{
-				return true;
 			}
 
 			return false;
@@ -568,13 +685,21 @@ namespace LockableWorkstations
 		public static PlatformUserIdentifierAbs ResolveUserIdentifier(WorldBase world, int entityId)
 		{
 			ConnectionManager manager = SingletonMonoBehaviour<ConnectionManager>.Instance;
-			if (manager != null && manager.IsServer && manager.Clients != null)
+			if (manager != null && manager.IsServer)
 			{
-				ClientInfo clientInfo = manager.Clients.ForEntityId(entityId);
+				ClientInfo clientInfo = manager.Clients?.ForEntityId(entityId);
 				if (clientInfo != null && clientInfo.InternalId != null)
 				{
 					return clientInfo.InternalId;
 				}
+
+				EntityPlayerLocal local = GameManager.Instance?.World?.GetPrimaryPlayer();
+				if (local != null && local.entityId == entityId)
+				{
+					return PlatformManager.InternalLocalUserIdentifier;
+				}
+
+				return null;
 			}
 
 			_ = world;
@@ -611,17 +736,9 @@ namespace LockableWorkstations
 			return string.Format(Localization.Get("tooltipLocked"), hotkey, blockName) + " " + Localization.Get("xuiSecuredAGF");
 		}
 
-		public static void AppendLockStateSuffix(ref string activationText, WorldBase world, int clrIdx, Vector3i blockPos)
-		{
-			_ = activationText;
-			_ = world;
-			_ = clrIdx;
-			_ = blockPos;
-		}
-
 		public static BlockActivationCommand[] BuildCommands(WorldBase world, TileEntityLockAdapter adapter, BlockActivationCommand[] existingCommands)
 		{
-			if (adapter == null)
+			if (adapter == null || IsEnhancedAgfLoaded())
 			{
 				return existingCommands;
 			}
@@ -654,9 +771,27 @@ namespace LockableWorkstations
 			return commands;
 		}
 
+		public static bool HandleActivationCommand(string commandName, WorldBase world, ref Vector3i blockPos, ref BlockValue blockValue, EntityPlayerLocal player, ref bool result)
+		{
+			RewriteToParent(world, ref blockPos, ref blockValue);
+			if (HandleLockCommand(commandName, world, 0, blockPos, player))
+			{
+				result = true;
+				return false;
+			}
+
+			if (TryDenyLockedUse(commandName, world, 0, blockPos, player, ref result))
+			{
+				return false;
+			}
+
+			return true;
+		}
+
 		public static bool HandleLockCommand(string commandName, WorldBase world, int clrIdx, Vector3i blockPos, EntityPlayerLocal player)
 		{
-			if (!TryGetAdapter(world, clrIdx, blockPos, out TileEntity tileEntity, out TileEntityLockAdapter adapter))
+			bool create = string.Equals(commandName, "lock", StringComparison.Ordinal);
+			if (!TryGetAdapter(world, clrIdx, blockPos, out TileEntity tileEntity, out TileEntityLockAdapter adapter, createIfMissing: create))
 			{
 				return false;
 			}
@@ -694,8 +829,8 @@ namespace LockableWorkstations
 				? ResolveUserIdentifier(world, player != null ? player.entityId : -1)
 				: ResolveUserIdentifier(player);
 			bool isAdmin = IsServerContext() && player != null && IsAdminEntityId(player.entityId);
-			bool canChangeLock = adapter.IsOwner(requestUser) || adapter.GetOwner() == null || isAdmin;
-			if (!canChangeLock)
+			bool lockNow = string.Equals(commandName, "lock", StringComparison.Ordinal);
+			if (!CanChangeLock(world, adapter, requestUser, isAdmin, lockNow))
 			{
 				Manager.BroadcastPlayByLocalPlayer(blockPos.ToVector3() + Vector3.one * 0.5f, "Misc/locked");
 				return true;
@@ -719,7 +854,6 @@ namespace LockableWorkstations
 				GameManager.ShowTooltip(player, "containerUnlocked");
 			}
 
-			tileEntity.SetModified();
 			return true;
 		}
 
@@ -734,13 +868,14 @@ namespace LockableWorkstations
 
 		public static Vector3i ResolveParentIfChild(WorldBase world, int clrIdx, Vector3i blockPos)
 		{
+			_ = clrIdx;
 			if (world == null)
 			{
 				return blockPos;
 			}
 
 			BlockValue block = world.GetBlock(blockPos);
-			if (!block.ischild)
+			if (!block.ischild || block.Block?.multiBlockPos == null)
 			{
 				return blockPos;
 			}
@@ -748,9 +883,24 @@ namespace LockableWorkstations
 			return block.Block.multiBlockPos.GetParentPos(blockPos, block);
 		}
 
+		public static void RewriteToParent(WorldBase world, ref Vector3i blockPos, ref BlockValue blockValue)
+		{
+			Vector3i parent = ResolveParentIfChild(world, 0, blockPos);
+			if (parent.Equals(blockPos))
+			{
+				return;
+			}
+
+			blockPos = parent;
+			if (world != null)
+			{
+				blockValue = world.GetBlock(parent);
+			}
+		}
+
 		public static void EnsureOwnerOnPlace(WorldBase world, int clrIdx, Vector3i blockPos, EntityAlive placingEntity)
 		{
-			if (!(placingEntity is EntityPlayer) || !TryGetAdapter(world, clrIdx, blockPos, out TileEntity tileEntity, out TileEntityLockAdapter adapter))
+			if (!IsServer() || !(placingEntity is EntityPlayer) || !TryGetAdapter(world, clrIdx, blockPos, out _, out TileEntityLockAdapter adapter, createIfMissing: true))
 			{
 				return;
 			}
@@ -763,12 +913,11 @@ namespace LockableWorkstations
 					adapter.SetLocked(_isLocked: true);
 				}
 			}
-			tileEntity.SetModified();
 		}
 
 		public static void EnsureStateForAddedBlock(WorldBase world, int clrIdx, Vector3i blockPos, PlatformUserIdentifierAbs addedByPlayer)
 		{
-			if (!TryGetAdapter(world, clrIdx, blockPos, out TileEntity tileEntity, out TileEntityLockAdapter adapter))
+			if (!IsServer() || addedByPlayer == null || !TryGetAdapter(world, clrIdx, blockPos, out _, out TileEntityLockAdapter adapter, createIfMissing: true))
 			{
 				return;
 			}
@@ -780,10 +929,19 @@ namespace LockableWorkstations
 				{
 					adapter.SetLocked(_isLocked: true);
 				}
-				tileEntity.SetModified();
 				MarkPersistenceDirty();
-				TrySaveServerStateImmediate();
 			}
+		}
+
+		public static void RemoveStateIfParent(WorldBase world, Vector3i blockPos)
+		{
+			Vector3i parent = ResolveParentIfChild(world, 0, blockPos);
+			if (!parent.Equals(blockPos))
+			{
+				return;
+			}
+
+			RemoveState(world?.GetTileEntity(parent));
 		}
 
 		public static void RemoveState(TileEntity tileEntity)
@@ -829,36 +987,50 @@ namespace LockableWorkstations
 			TrySaveServerStateImmediate();
 		}
 
+		private static LockState TryGetExistingState(TileEntity tileEntity, string positionKey, Vector3i? legacyPos = null)
+		{
+			if (string.IsNullOrEmpty(positionKey) && tileEntity != null)
+			{
+				positionKey = BuildPositionKey(tileEntity.ToWorldPos());
+			}
+
+			MigrateLegacyKey(positionKey, legacyPos);
+
+			if (string.IsNullOrEmpty(positionKey) || !RuntimeStateByPosition.TryGetValue(positionKey, out LockState state) || state == null)
+			{
+				return null;
+			}
+
+			if (state.OwnerId == null && tileEntity != null)
+			{
+				PlatformUserIdentifierAbs nativeOwner = GetNativeOwner(tileEntity);
+				if (nativeOwner != null)
+					state.OwnerId = nativeOwner;
+			}
+
+			return state;
+		}
+
 		private static LockState GetOrCreateState(TileEntity tileEntity, string positionKey, Vector3i? legacyPos = null)
 		{
+			LockState existing = TryGetExistingState(tileEntity, positionKey, legacyPos);
+			if (existing != null)
+			{
+				return existing;
+			}
+
 			if (string.IsNullOrEmpty(positionKey))
 			{
 				positionKey = BuildPositionKey(tileEntity.ToWorldPos());
 			}
 
-			if (legacyPos.HasValue)
+			LockState state = new LockState
 			{
-				string legacyKey = BuildPositionKey(legacyPos.Value);
-				if (!string.IsNullOrEmpty(legacyKey) && !string.Equals(legacyKey, positionKey, StringComparison.Ordinal) &&
-					!RuntimeStateByPosition.ContainsKey(positionKey) && RuntimeStateByPosition.TryGetValue(legacyKey, out LockState legacyState) && legacyState != null)
-				{
-					RuntimeStateByPosition.Remove(legacyKey);
-					RuntimeStateByPosition[positionKey] = legacyState;
-					MarkPersistenceDirty();
-					TrySaveServerStateImmediate();
-				}
-			}
+				IsLocked = false
+			};
 
-			if (!RuntimeStateByPosition.TryGetValue(positionKey, out LockState state))
-			{
-				state = new LockState
-				{
-					IsLocked = DefaultLockedOnPlace
-				};
-
-				RuntimeStateByPosition[positionKey] = state;
-				MarkPersistenceDirty();
-			}
+			RuntimeStateByPosition[positionKey] = state;
+			MarkPersistenceDirty();
 
 			if (state.OwnerId == null)
 			{
@@ -868,6 +1040,27 @@ namespace LockableWorkstations
 			}
 
 			return state;
+		}
+
+		private static void MigrateLegacyKey(string positionKey, Vector3i? legacyPos)
+		{
+			if (!legacyPos.HasValue)
+			{
+				return;
+			}
+
+			string legacyKey = BuildPositionKey(legacyPos.Value);
+			if (string.IsNullOrEmpty(legacyKey) || string.Equals(legacyKey, positionKey, StringComparison.Ordinal))
+			{
+				return;
+			}
+
+			if (!RuntimeStateByPosition.ContainsKey(positionKey) && RuntimeStateByPosition.TryGetValue(legacyKey, out LockState legacyState) && legacyState != null)
+			{
+				RuntimeStateByPosition.Remove(legacyKey);
+				RuntimeStateByPosition[positionKey] = legacyState;
+				MarkPersistenceDirty();
+			}
 		}
 
 		private static bool IsServerContext()
@@ -1260,46 +1453,6 @@ namespace LockableWorkstations
 			return PlatformUserIdentifierAbs.FromCombinedString(combined, _logErrors: false);
 		}
 
-		private static bool TryGetBoolean(Type type, object instance, string memberName, out bool value)
-		{
-			value = false;
-			PropertyInfo property = type.GetProperty(memberName, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
-			if (property != null && property.PropertyType == typeof(bool))
-			{
-				value = (bool)property.GetValue(instance, null);
-				return true;
-			}
-
-			FieldInfo field = type.GetField(memberName, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
-			if (field != null && field.FieldType == typeof(bool))
-			{
-				value = (bool)field.GetValue(instance);
-				return true;
-			}
-
-			return false;
-		}
-
-		private static bool TryGetInt(Type type, object instance, string memberName, out int value)
-		{
-			value = 0;
-			PropertyInfo property = type.GetProperty(memberName, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
-			if (property != null && property.PropertyType == typeof(int))
-			{
-				value = (int)property.GetValue(instance, null);
-				return true;
-			}
-
-			FieldInfo field = type.GetField(memberName, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
-			if (field != null && field.FieldType == typeof(int))
-			{
-				value = (int)field.GetValue(instance);
-				return true;
-			}
-
-			return false;
-		}
-
 		private static LockState CloneState(LockState source)
 		{
 			return new LockState
@@ -1312,6 +1465,7 @@ namespace LockableWorkstations
 		}
 	}
 
+	// Adds lock options to workstation interact menus.
 	[HarmonyPatch(typeof(BlockWorkstation), nameof(BlockWorkstation.GetBlockActivationCommands))]
 	public static class Patch_BlockWorkstation_GetBlockActivationCommands
 	{
@@ -1328,6 +1482,7 @@ namespace LockableWorkstations
 		}
 	}
 
+	// Adds lock options to collector interact menus.
 	[HarmonyPatch(typeof(BlockCollector), nameof(BlockCollector.GetBlockActivationCommands))]
 	public static class Patch_BlockCollector_GetBlockActivationCommands
 	{
@@ -1344,6 +1499,7 @@ namespace LockableWorkstations
 		}
 	}
 
+	// Adds lock options to power source interact menus.
 	[HarmonyPatch(typeof(BlockPowerSource), nameof(BlockPowerSource.GetBlockActivationCommands))]
 	public static class Patch_BlockPowerSource_GetBlockActivationCommands
 	{
@@ -1360,6 +1516,7 @@ namespace LockableWorkstations
 		}
 	}
 
+	// Adds lock options to launcher turret interact menus.
 	[HarmonyPatch(typeof(BlockLauncher), nameof(BlockLauncher.GetBlockActivationCommands))]
 	public static class Patch_BlockLauncher_GetBlockActivationCommands
 	{
@@ -1376,6 +1533,7 @@ namespace LockableWorkstations
 		}
 	}
 
+	// Adds lock options to ranged turret interact menus.
 	[HarmonyPatch(typeof(BlockRanged), nameof(BlockRanged.GetBlockActivationCommands))]
 	public static class Patch_BlockRanged_GetBlockActivationCommands
 	{
@@ -1392,130 +1550,81 @@ namespace LockableWorkstations
 		}
 	}
 
+	// Handles lock commands picked on a workstation.
 	[HarmonyPatch(typeof(BlockWorkstation), nameof(BlockWorkstation.OnBlockActivated), typeof(string), typeof(WorldBase), typeof(Vector3i), typeof(BlockValue), typeof(EntityPlayerLocal))]
 	public static class Patch_BlockWorkstation_OnBlockActivated_Command
 	{
-		public static bool Prefix(string _commandName, WorldBase _world, Vector3i _blockPos, EntityPlayerLocal _player, ref bool __result)
+		public static bool Prefix(string _commandName, WorldBase _world, ref Vector3i _blockPos, ref BlockValue _blockValue, EntityPlayerLocal _player, ref bool __result)
 		{
-			if (LockableWorkstationHelpers.HandleLockCommand(_commandName, _world, 0, _blockPos, _player))
-			{
-				__result = true;
-				return false;
-			}
-
-			if (LockableWorkstationHelpers.TryDenyLockedUse(_commandName, _world, 0, _blockPos, _player, ref __result))
-				return false;
-
-			return true;
+			return LockableWorkstationHelpers.HandleActivationCommand(_commandName, _world, ref _blockPos, ref _blockValue, _player, ref __result);
 		}
 	}
 
+	// Handles lock commands picked on a collector.
 	[HarmonyPatch(typeof(BlockCollector), nameof(BlockCollector.OnBlockActivated), typeof(string), typeof(WorldBase), typeof(Vector3i), typeof(BlockValue), typeof(EntityPlayerLocal))]
 	public static class Patch_BlockCollector_OnBlockActivated_Command
 	{
-		public static bool Prefix(string _commandName, WorldBase _world, Vector3i _blockPos, EntityPlayerLocal _player, ref bool __result)
+		public static bool Prefix(string _commandName, WorldBase _world, ref Vector3i _blockPos, ref BlockValue _blockValue, EntityPlayerLocal _player, ref bool __result)
 		{
-			if (LockableWorkstationHelpers.HandleLockCommand(_commandName, _world, 0, _blockPos, _player))
-			{
-				__result = true;
-				return false;
-			}
-
-			if (LockableWorkstationHelpers.TryDenyLockedUse(_commandName, _world, 0, _blockPos, _player, ref __result))
-				return false;
-
-			return true;
+			return LockableWorkstationHelpers.HandleActivationCommand(_commandName, _world, ref _blockPos, ref _blockValue, _player, ref __result);
 		}
 	}
 
-	[HarmonyPatch(typeof(Block), nameof(Block.OnBlockActivated), typeof(string), typeof(WorldBase), typeof(Vector3i), typeof(BlockValue), typeof(EntityPlayerLocal))]
-	public static class Patch_Block_OnBlockActivated_InheritedLockables
+	// Blocks opening a locked collector for players without access.
+	[HarmonyPatch(typeof(BlockCollector), nameof(BlockCollector.OnBlockActivated), typeof(WorldBase), typeof(Vector3i), typeof(BlockValue), typeof(EntityPlayerLocal))]
+	public static class Patch_BlockCollector_OnBlockActivated_Open
 	{
-		public static bool Prefix(Block __instance, string _commandName, WorldBase _world, Vector3i _blockPos, EntityPlayerLocal _player, ref bool __result)
+		public static bool Prefix(WorldBase _world, ref Vector3i _blockPos, ref BlockValue _blockValue, EntityPlayerLocal _player)
 		{
-			if (!(__instance is BlockPowerSource) && !(__instance is BlockLauncher) && !(__instance is BlockRanged))
-				return true;
-
-			Vector3i targetPos = LockableWorkstationHelpers.ResolveParentIfChild(_world, 0, _blockPos);
-			if (LockableWorkstationHelpers.HandleLockCommand(_commandName, _world, 0, targetPos, _player))
-			{
-				__result = true;
-				return false;
-			}
-
-			if (LockableWorkstationHelpers.TryDenyLockedUse(_commandName, _world, 0, targetPos, _player, ref __result))
-				return false;
-
-			return true;
+			LockableWorkstationHelpers.RewriteToParent(_world, ref _blockPos, ref _blockValue);
+			bool denied = false;
+			return !LockableWorkstationHelpers.TryDenyLockedUse("open", _world, 0, _blockPos, _player, ref denied);
 		}
 	}
 
+	// Blocks opening a locked workstation for players without access.
+	[HarmonyPatch(typeof(BlockWorkstation), nameof(BlockWorkstation.OnBlockActivated), typeof(WorldBase), typeof(Vector3i), typeof(BlockValue), typeof(EntityPlayerLocal))]
+	public static class Patch_BlockWorkstation_OnBlockActivated_Open
+	{
+		public static bool Prefix(WorldBase _world, ref Vector3i _blockPos, ref BlockValue _blockValue, EntityPlayerLocal _player)
+		{
+			LockableWorkstationHelpers.RewriteToParent(_world, ref _blockPos, ref _blockValue);
+			bool denied = false;
+			return !LockableWorkstationHelpers.TryDenyLockedUse("open", _world, 0, _blockPos, _player, ref denied);
+		}
+	}
+
+	// Handles lock commands picked on a power source.
 	[HarmonyPatch(typeof(BlockPowerSource), nameof(BlockPowerSource.OnBlockActivated), typeof(string), typeof(WorldBase), typeof(Vector3i), typeof(BlockValue), typeof(EntityPlayerLocal))]
 	public static class Patch_BlockPowerSource_OnBlockActivated_Command
 	{
-		public static bool Prepare() => MethodProbe.Declared(typeof(BlockPowerSource), "OnBlockActivated", new[] { typeof(string), typeof(WorldBase), typeof(Vector3i), typeof(BlockValue), typeof(EntityPlayerLocal) }) != null;
-
-		public static bool Prefix(string _commandName, WorldBase _world, Vector3i _blockPos, EntityPlayerLocal _player, ref bool __result)
+		public static bool Prefix(string _commandName, WorldBase _world, ref Vector3i _blockPos, ref BlockValue _blockValue, EntityPlayerLocal _player, ref bool __result)
 		{
-			Vector3i targetPos = LockableWorkstationHelpers.ResolveParentIfChild(_world, 0, _blockPos);
-
-			if (LockableWorkstationHelpers.HandleLockCommand(_commandName, _world, 0, targetPos, _player))
-			{
-				__result = true;
-				return false;
-			}
-
-			if (LockableWorkstationHelpers.TryDenyLockedUse(_commandName, _world, 0, targetPos, _player, ref __result))
-				return false;
-
-			return true;
+			return LockableWorkstationHelpers.HandleActivationCommand(_commandName, _world, ref _blockPos, ref _blockValue, _player, ref __result);
 		}
 	}
 
+	// Handles lock commands picked on a launcher turret.
 	[HarmonyPatch(typeof(BlockLauncher), nameof(BlockLauncher.OnBlockActivated), typeof(string), typeof(WorldBase), typeof(Vector3i), typeof(BlockValue), typeof(EntityPlayerLocal))]
 	public static class Patch_BlockLauncher_OnBlockActivated_Command
 	{
-		public static bool Prepare() => MethodProbe.Declared(typeof(BlockLauncher), "OnBlockActivated", new[] { typeof(string), typeof(WorldBase), typeof(Vector3i), typeof(BlockValue), typeof(EntityPlayerLocal) }) != null;
-
-		public static bool Prefix(string _commandName, WorldBase _world, Vector3i _blockPos, EntityPlayerLocal _player, ref bool __result)
+		public static bool Prefix(string _commandName, WorldBase _world, ref Vector3i _blockPos, ref BlockValue _blockValue, EntityPlayerLocal _player, ref bool __result)
 		{
-			Vector3i targetPos = LockableWorkstationHelpers.ResolveParentIfChild(_world, 0, _blockPos);
-
-			if (LockableWorkstationHelpers.HandleLockCommand(_commandName, _world, 0, targetPos, _player))
-			{
-				__result = true;
-				return false;
-			}
-
-			if (LockableWorkstationHelpers.TryDenyLockedUse(_commandName, _world, 0, targetPos, _player, ref __result))
-				return false;
-
-			return true;
+			return LockableWorkstationHelpers.HandleActivationCommand(_commandName, _world, ref _blockPos, ref _blockValue, _player, ref __result);
 		}
 	}
 
+	// Handles lock commands picked on a ranged turret.
 	[HarmonyPatch(typeof(BlockRanged), nameof(BlockRanged.OnBlockActivated), typeof(string), typeof(WorldBase), typeof(Vector3i), typeof(BlockValue), typeof(EntityPlayerLocal))]
 	public static class Patch_BlockRanged_OnBlockActivated_Command
 	{
-		public static bool Prepare() => MethodProbe.Declared(typeof(BlockRanged), "OnBlockActivated", new[] { typeof(string), typeof(WorldBase), typeof(Vector3i), typeof(BlockValue), typeof(EntityPlayerLocal) }) != null;
-
-		public static bool Prefix(string _commandName, WorldBase _world, Vector3i _blockPos, EntityPlayerLocal _player, ref bool __result)
+		public static bool Prefix(string _commandName, WorldBase _world, ref Vector3i _blockPos, ref BlockValue _blockValue, EntityPlayerLocal _player, ref bool __result)
 		{
-			Vector3i targetPos = LockableWorkstationHelpers.ResolveParentIfChild(_world, 0, _blockPos);
-
-			if (LockableWorkstationHelpers.HandleLockCommand(_commandName, _world, 0, targetPos, _player))
-			{
-				__result = true;
-				return false;
-			}
-
-			if (LockableWorkstationHelpers.TryDenyLockedUse(_commandName, _world, 0, targetPos, _player, ref __result))
-				return false;
-
-			return true;
+			return LockableWorkstationHelpers.HandleActivationCommand(_commandName, _world, ref _blockPos, ref _blockValue, _player, ref __result);
 		}
 	}
 
+	// Sets the owner when a workstation is placed.
 	[HarmonyPatch(typeof(BlockWorkstation), nameof(BlockWorkstation.PlaceBlock))]
 	public static class Patch_BlockWorkstation_PlaceBlock
 	{
@@ -1525,6 +1634,7 @@ namespace LockableWorkstations
 		}
 	}
 
+	// Sets the owner when a collector is placed.
 	[HarmonyPatch(typeof(BlockCollector), nameof(BlockCollector.PlaceBlock))]
 	public static class Patch_BlockCollector_PlaceBlock
 	{
@@ -1534,6 +1644,7 @@ namespace LockableWorkstations
 		}
 	}
 
+	// Sets up lock state when a workstation block is added.
 	[HarmonyPatch(typeof(BlockWorkstation), nameof(BlockWorkstation.OnBlockAdded))]
 	public static class Patch_BlockWorkstation_OnBlockAdded
 	{
@@ -1544,6 +1655,7 @@ namespace LockableWorkstations
 		}
 	}
 
+	// Sets up lock state when a collector block is added.
 	[HarmonyPatch(typeof(BlockCollector), nameof(BlockCollector.OnBlockAdded))]
 	public static class Patch_BlockCollector_OnBlockAdded
 	{
@@ -1554,26 +1666,29 @@ namespace LockableWorkstations
 		}
 	}
 
+	// Removes lock state when a workstation is removed.
 	[HarmonyPatch(typeof(BlockWorkstation), nameof(BlockWorkstation.OnBlockRemoved))]
 	public static class Patch_BlockWorkstation_OnBlockRemoved
 	{
 		public static void Prefix(WorldBase world, Chunk _chunk, Vector3i _blockPos)
 		{
-			TileEntity tileEntity = world.GetTileEntity(_blockPos);
-			LockableWorkstationHelpers.RemoveState(tileEntity);
+			_ = _chunk;
+			LockableWorkstationHelpers.RemoveStateIfParent(world, _blockPos);
 		}
 	}
 
+	// Removes lock state when a collector is removed.
 	[HarmonyPatch(typeof(BlockCollector), nameof(BlockCollector.OnBlockRemoved))]
 	public static class Patch_BlockCollector_OnBlockRemoved
 	{
 		public static void Prefix(WorldBase world, Chunk _chunk, Vector3i _blockPos)
 		{
-			TileEntity tileEntity = world.GetTileEntity(_blockPos);
-			LockableWorkstationHelpers.RemoveState(tileEntity);
+			_ = _chunk;
+			LockableWorkstationHelpers.RemoveStateIfParent(world, _blockPos);
 		}
 	}
 
+	// Sets the owner for other lockable blocks that use the base place code.
 	[HarmonyPatch(typeof(Block), nameof(Block.PlaceBlock))]
 	public static class Patch_Block_PlaceBlock_InheritedLockables
 	{
@@ -1586,136 +1701,86 @@ namespace LockableWorkstations
 		}
 	}
 
-	[HarmonyPatch(typeof(BlockPowerSource), nameof(BlockPowerSource.PlaceBlock))]
-	public static class Patch_BlockPowerSource_PlaceBlock
-	{
-		public static bool Prepare() => MethodProbe.Declared(typeof(BlockPowerSource), "PlaceBlock") != null;
-
-		public static void Postfix(WorldBase _world, BlockPlacement.Result _result, EntityAlive _ea)
-		{
-			LockableWorkstationHelpers.EnsureOwnerOnPlace(_world, 0, LockableWorkstationHelpers.ResolveParentIfChild(_world, 0, _result.blockPos), _ea);
-		}
-	}
-
-	[HarmonyPatch(typeof(BlockLauncher), nameof(BlockLauncher.PlaceBlock))]
-	public static class Patch_BlockLauncher_PlaceBlock
-	{
-		public static bool Prepare() => MethodProbe.Declared(typeof(BlockLauncher), "PlaceBlock") != null;
-
-		public static void Postfix(WorldBase _world, BlockPlacement.Result _result, EntityAlive _ea)
-		{
-			LockableWorkstationHelpers.EnsureOwnerOnPlace(_world, 0, LockableWorkstationHelpers.ResolveParentIfChild(_world, 0, _result.blockPos), _ea);
-		}
-	}
-
-	[HarmonyPatch(typeof(BlockRanged), nameof(BlockRanged.PlaceBlock))]
-	public static class Patch_BlockRanged_PlaceBlock
-	{
-		public static bool Prepare() => MethodProbe.Declared(typeof(BlockRanged), "PlaceBlock") != null;
-
-		public static void Postfix(WorldBase _world, BlockPlacement.Result _result, EntityAlive _ea)
-		{
-			LockableWorkstationHelpers.EnsureOwnerOnPlace(_world, 0, LockableWorkstationHelpers.ResolveParentIfChild(_world, 0, _result.blockPos), _ea);
-		}
-	}
-
-	[HarmonyPatch(typeof(Block), nameof(Block.OnBlockAdded))]
-	public static class Patch_Block_OnBlockAdded_InheritedLockables
-	{
-		public static void Postfix(Block __instance, WorldBase _world, Chunk _chunk, Vector3i _blockPos, BlockValue _blockValue, PlatformUserIdentifierAbs _addedByPlayer)
-		{
-			_ = _chunk;
-			_ = _blockValue;
-			if (!(__instance is BlockPowerSource) && !(__instance is BlockLauncher) && !(__instance is BlockRanged))
-				return;
-
-			LockableWorkstationHelpers.EnsureStateForAddedBlock(_world, 0, LockableWorkstationHelpers.ResolveParentIfChild(_world, 0, _blockPos), _addedByPlayer);
-		}
-	}
-
+	// Removes lock state for other lockable blocks that use the base remove code.
 	[HarmonyPatch(typeof(Block), nameof(Block.OnBlockRemoved))]
 	public static class Patch_Block_OnBlockRemoved_InheritedLockables
 	{
 		public static void Prefix(Block __instance, WorldBase _world, Chunk _chunk, Vector3i _blockPos)
 		{
 			_ = _chunk;
-			if (!(__instance is BlockPowerSource) && !(__instance is BlockLauncher) && !(__instance is BlockRanged))
+			if (!(__instance is BlockLauncher) && !(__instance is BlockRanged))
 				return;
 
-			Vector3i pos = LockableWorkstationHelpers.ResolveParentIfChild(_world, 0, _blockPos);
-			LockableWorkstationHelpers.RemoveState(_world.GetTileEntity(pos));
+			LockableWorkstationHelpers.RemoveStateIfParent(_world, _blockPos);
 		}
 	}
 
+	// Sets up lock state when a power source block is added.
 	[HarmonyPatch(typeof(BlockPowerSource), nameof(BlockPowerSource.OnBlockAdded))]
 	public static class Patch_BlockPowerSource_OnBlockAdded
 	{
-		public static bool Prepare() => MethodProbe.Declared(typeof(BlockPowerSource), "OnBlockAdded") != null;
-
 		public static void Postfix(WorldBase world, Chunk _chunk, Vector3i _blockPos, BlockValue _blockValue, PlatformUserIdentifierAbs _addedByPlayer)
 		{
+			_ = _chunk;
 			_ = _blockValue;
 			LockableWorkstationHelpers.EnsureStateForAddedBlock(world, 0, LockableWorkstationHelpers.ResolveParentIfChild(world, 0, _blockPos), _addedByPlayer);
 		}
 	}
 
+	// Sets up lock state when a launcher turret block is added.
 	[HarmonyPatch(typeof(BlockLauncher), nameof(BlockLauncher.OnBlockAdded))]
 	public static class Patch_BlockLauncher_OnBlockAdded
 	{
-		public static bool Prepare() => MethodProbe.Declared(typeof(BlockLauncher), "OnBlockAdded") != null;
-
 		public static void Postfix(WorldBase _world, Chunk _chunk, Vector3i _blockPos, BlockValue _blockValue, PlatformUserIdentifierAbs _addedByPlayer)
 		{
+			_ = _chunk;
 			_ = _blockValue;
 			LockableWorkstationHelpers.EnsureStateForAddedBlock(_world, 0, LockableWorkstationHelpers.ResolveParentIfChild(_world, 0, _blockPos), _addedByPlayer);
 		}
 	}
 
+	// Sets up lock state when a ranged turret block is added.
 	[HarmonyPatch(typeof(BlockRanged), nameof(BlockRanged.OnBlockAdded))]
 	public static class Patch_BlockRanged_OnBlockAdded
 	{
-		public static bool Prepare() => MethodProbe.Declared(typeof(BlockRanged), "OnBlockAdded") != null;
-
 		public static void Postfix(WorldBase _world, Chunk _chunk, Vector3i _blockPos, BlockValue _blockValue, PlatformUserIdentifierAbs _addedByPlayer)
 		{
+			_ = _chunk;
 			_ = _blockValue;
 			LockableWorkstationHelpers.EnsureStateForAddedBlock(_world, 0, LockableWorkstationHelpers.ResolveParentIfChild(_world, 0, _blockPos), _addedByPlayer);
 		}
 	}
 
+	// Removes lock state when a power source is removed.
 	[HarmonyPatch(typeof(BlockPowerSource), nameof(BlockPowerSource.OnBlockRemoved))]
 	public static class Patch_BlockPowerSource_OnBlockRemoved
 	{
-		public static bool Prepare() => MethodProbe.Declared(typeof(BlockPowerSource), "OnBlockRemoved") != null;
-
 		public static void Prefix(WorldBase world, Chunk _chunk, Vector3i _blockPos)
 		{
-			Vector3i pos = LockableWorkstationHelpers.ResolveParentIfChild(world, 0, _blockPos);
-			LockableWorkstationHelpers.RemoveState(world.GetTileEntity(pos));
+			_ = _chunk;
+			LockableWorkstationHelpers.RemoveStateIfParent(world, _blockPos);
 		}
 	}
 
-	[HarmonyPatch(typeof(BlockLauncher), nameof(BlockLauncher.OnBlockRemoved))]
-	public static class Patch_BlockLauncher_OnBlockRemoved
+	// Denies the server lock request for a locked station when the player has no access.
+	[HarmonyPatch(typeof(TileEntity), nameof(TileEntity.OnLockRequestServer), new System.Type[] { typeof(int), typeof(PooledBinaryReader), typeof(ushort) })]
+	public static class Patch_TileEntity_OnLockRequestServer
 	{
-		public static bool Prepare() => MethodProbe.Declared(typeof(BlockLauncher), "OnBlockRemoved") != null;
-
-		public static void Prefix(WorldBase _world, Chunk _chunk, Vector3i _blockPos)
+		public static bool Prefix(TileEntity __instance, int _lockingPlayerID, ref bool __result)
 		{
-			Vector3i pos = LockableWorkstationHelpers.ResolveParentIfChild(_world, 0, _blockPos);
-			LockableWorkstationHelpers.RemoveState(_world.GetTileEntity(pos));
-		}
-	}
+			if (!LockableWorkstationHelpers.IsServer())
+				return true;
 
-	[HarmonyPatch(typeof(BlockRanged), nameof(BlockRanged.OnBlockRemoved))]
-	public static class Patch_BlockRanged_OnBlockRemoved
-	{
-		public static bool Prepare() => MethodProbe.Declared(typeof(BlockRanged), "OnBlockRemoved") != null;
+			WorldBase world = GameManager.Instance?.World;
+			if (!LockableWorkstationHelpers.TryGetAdapter(world, __instance, out TileEntityLockAdapter adapter, createIfMissing: false))
+				return true;
 
-		public static void Prefix(WorldBase _world, Chunk _chunk, Vector3i _blockPos)
-		{
-			Vector3i pos = LockableWorkstationHelpers.ResolveParentIfChild(_world, 0, _blockPos);
-			LockableWorkstationHelpers.RemoveState(_world.GetTileEntity(pos));
+			PlatformUserIdentifierAbs user = LockableWorkstationHelpers.ResolveUserIdentifier(world, _lockingPlayerID);
+			if (!LockableWorkstationHelpers.IsAccessDenied(world, adapter, user))
+				return true;
+
+			__result = false;
+			return false;
 		}
 	}
 

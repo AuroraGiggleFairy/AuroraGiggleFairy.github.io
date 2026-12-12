@@ -1,0 +1,8 @@
+<AGFVanillaPlus-BetterEggChance>
+
+
+
+	<!-- 1. INCREASE CHANCE OF EGGS IN BIRDNESTS, FROM 35% EGGS TO 63% CHANCE EGGS. -->
+	<set xpath="/lootcontainers/lootgroup[@name='groupBirdNest02']/item[@name='foodEgg']/@loot_prob_template">medHigh</set> <!--Default: medLow-->
+
+</AGFVanillaPlus-BetterEggChance>

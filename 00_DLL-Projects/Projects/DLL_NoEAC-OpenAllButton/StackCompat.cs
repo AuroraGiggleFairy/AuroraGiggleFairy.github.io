@@ -1,11 +1,14 @@
 using System.Reflection;
 
+// Item stack helpers that work across game versions.
 public static class StackCompat
 {
 	private static PropertyInfo countProperty;
 	private static FieldInfo countField;
 	private static PropertyInfo valueProperty;
 	private static FieldInfo valueField;
+	private static PropertyInfo typeProperty;
+	private static FieldInfo typeField;
 	private static bool resolved;
 
 	public static int Count(ItemStack stack)
@@ -47,6 +50,23 @@ public static class StackCompat
 		Ensure();
 		object value = valueProperty != null ? valueProperty.GetValue(stack, null) : valueField?.GetValue(stack);
 		return value as ItemValue;
+	}
+
+	public static int ItemType(ItemValue itemValue)
+	{
+		if (itemValue == null)
+		{
+			return 0;
+		}
+
+		Ensure();
+		object value = typeProperty != null ? typeProperty.GetValue(itemValue, null) : typeField?.GetValue(itemValue);
+		return value is int type ? type : 0;
+	}
+
+	public static int ItemType(ItemStack stack)
+	{
+		return ItemType(Value(stack));
 	}
 
 	public static ItemStack[] Slots(object holder)
@@ -116,6 +136,12 @@ public static class StackCompat
 		if (valueProperty == null)
 		{
 			valueField = typeof(ItemStack).GetField("itemValue", flags);
+		}
+
+		typeProperty = typeof(ItemValue).GetProperty("type", flags);
+		if (typeProperty == null)
+		{
+			typeField = typeof(ItemValue).GetField("type", flags);
 		}
 	}
 }

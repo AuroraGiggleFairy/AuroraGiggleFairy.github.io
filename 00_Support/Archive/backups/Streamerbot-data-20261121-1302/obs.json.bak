@@ -1,0 +1,1 @@
+﻿{"version":1,"t":"2026-11-21T12:57:12.8750822-05:00","connections":[{"id":"4ed961cf-111d-4c3a-96ef-97f6797346bf","name":"OBS","obsVersion":1,"host":"127.0.0.1","port":4455,"autoConnect":true,"reconnectOnDisconnect":true,"password":"AzqpNHs7tE2PN6Xd","retryInterval":30,"default":true}]}

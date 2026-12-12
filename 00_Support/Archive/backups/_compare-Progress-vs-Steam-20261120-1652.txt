@@ -1,0 +1,239 @@
+COMPARE_PLAN
+Generated: 2026-11-20 16:52 America/New_York
+Mode: READ-ONLY comparison. No files were copied, changed, or deleted except this plan file.
+Source: C:\Program Files (x86)\Steam\steamapps\common\7 Days To Die - Progress\Mods
+Dest:   C:\Program Files (x86)\Steam\steamapps\common\7 Days To Die\Mods
+Start snapshot: 2026-11-20 16:50:06 America/New_York
+End snapshot:   2026-11-20 16:51:35 America/New_York
+Progress changed during check: NO
+Game running at start (16:49:43): NO
+Game running at end (16:51:35): YES
+  7DaysToDie PID 36792 started 2026-11-20 16:51:07 America/New_York
+BLOCKER: do not copy or overwrite Steam Mods while 7DaysToDie is running.
+
+PAIRING
+All Progress mods were paired by exact folder name where present. No version-renamed folder pairs were found (ModInfo Name search confirmed: missing mods have no Steam folder with the same Name).
+Steam Mods\New folder contains a stale leftover of AGF-V3-SERVER-NoScrollBackpack-v0.0.2 (October 2026 files, different sizes/hashes than Progress). That is a Steam extra, not a live pair. Leave it. A live install would go to Mods\AGF-V3-SERVER-NoScrollBackpack-v0.0.2.
+
+========================================
+A. IDENTICAL MODS (all relative paths, SHA256, and LastWriteTime match)
+========================================
+0_TFP_Harmony	Name=TFP_Harmony	files=14
+AGF-V3-ADMIN-QuickAdmin-v0.0.1	Name=AGF-QuickAdmin	files=4
+AGF-V3-CLIENT-EnhancedAGF-v5.1.1	Name=AGF-EnhancedAGF	files=6
+  Special: EnhancedAGF is fully identical, including EnhancedAGF.dll SHA256=020B15377B893DD22875EE38B7198ACC9CA3FD76ADD68A100F1AC59477C288CE mtime=2026-11-19 13:25:46 size=252416
+
+========================================
+B. MODS MISSING IN STEAM (live Mods root)
+========================================
+AGF-V3-CLIENT-ConsolePlus-v1.0.2	Name=AGF-ConsolePlus	files=5
+AGF-V3-SERVER-2HUDPlusColor-Plum-v0.0.1	Name=AGF-2HUDPlusColor-Plum	files=4
+AGF-V3-SERVER-FiveCraftSlots-v0.0.1	Name=AGF-FiveCraftSlots	files=5
+AGF-V3-SERVER-NoScrollBackpack-v0.0.2	Name=AGF-NoScrollBackpack	files=5
+zzzAGF-V3-SERVER-Backpack192-v0.0.1	Name=AGF-Backpack192	files=11
+
+========================================
+C. MODS WITH DIFFERING OR MISSING FILES
+========================================
+C1. AGF-V3-SERVER-1HUDPlus-v6.6.2	Name=AGF-1HUDPlus
+Status: present on both; 11 of 13 files identical (including ModInfo.xml and README.txt). Progress is newer on the 2 differing files (2026-11-19 15:39:32 vs Steam 2026-11-17 16:14:53).
+Differing files:
+  Config\XUi_InGame\windows.xml
+    Progress SHA256=A079EB1065EB6189C72BD340E4A14B7F61D48B29C69A5BB8B30C6C64543C5802 mtime=2026-11-19 15:39:32 size=292669
+    Steam    SHA256=562254BD7C9B2DC5C46BDAAA1C39586FD12096AD3F9AFE0B7110EA696D32A2A3 mtime=2026-11-17 16:14:53 size=282956
+    Newer=Progress
+    git diff --no-index: 1 file changed, 106 insertions, 3 deletions
+    Summary: Progress adds section 6.14.2 Backpack192 layouts (if AGF-Backpack192): with NoScrollBackpack, 16x12 of 50px cells (window 1274, column 846/806, no scroll); without NoScrollBackpack, 8x24 of 64px cells scrolling (window 1002, column 534, about 9 rows visible) and replaces item_stackAGF with item_stackAGF_noscroll cell_size=64. Crafting queue 7.2 is no longer always 5 slots at pos 11,0; it is conditional: if AGF-FiveCraftSlots then 5 cols at pos 8,0 width 378, else vanilla 4 slots centered at pos 46,0.
+  Config\XUi_InGame\templates.xml
+    Progress SHA256=732328810D906D6F253F6CB8016442C60089C860EAEE42D303D2B75F3CA6B995 mtime=2026-11-19 15:39:32 size=34401
+    Steam    SHA256=5AAA3D79A6D30C2B495E7C2A732CBA3AEA92FCA976B878E8735B279671293B88 mtime=2026-11-17 16:14:53 size=34060
+    Newer=Progress
+    git diff --no-index: 1 file changed, 2 insertions, 2 deletions
+    Summary: Section 4.1 scaled item-slot template condition changed from only mod_loaded('AGF-NoScrollBackpack') to mod_loaded('AGF-NoScrollBackpack') or mod_loaded('AGF-Backpack192'), so the 8x24 scrolling bag can use the scaled slot without NoScrollBackpack. Comment retitled "SCALED ITEM SLOT".
+
+C2. AGF-V3-ADMIN-XuiReloadPlus-v0.0.1	Name=AGF-XuiReloadPlus
+Status: present on both; ModInfo.xml and README.txt identical. DLL hashes differ. STEAM IS NEWER. Do not auto-copy Progress over Steam.
+  XuiReloadPlus.dll
+    Progress SHA256=C162DC2C446DCD8824611A21AE85BA36B3BF02F67BE69DF89B1BE43D7A097CB6 mtime=2026-11-17 17:24:21 size=24576 FileVer=1.0.0.0 ProdVer=1.0.0+785c378361992b4710fb5d31eca186e8c49e1d14
+    Steam    SHA256=0C019FE574B4FED178586E85045352AB39B368D9BC54F1AB510F6321C1EE2687 mtime=2026-11-17 17:32:35 size=24576 FileVer=1.0.0.0 ProdVer=1.0.0+785c378361992b4710fb5d31eca186e8c49e1d14
+    Newer=Steam (8 minutes later). Same ProductVersion commit, different SHA256 (likely a non-deterministic rebuild). Binary; no useful text diff.
+    ACTION: CONFLICT — leave Steam DLL in place unless Aurora asks to overwrite it.
+
+C3. Missing live mods listed in section B (all files would be new copies). See COPY_LIST.
+
+========================================
+D. MODINFO.XML / README.TXT DIFFERENCES
+========================================
+None on paired existing mods. ModInfo.xml and README.txt match for Harmony, QuickAdmin, XuiReloadPlus, EnhancedAGF, and HUDPlus.
+Missing mods would bring their own ModInfo.xml and README.txt as part of a new folder install (not an edit of an existing Steam file). Standing rule: do not edit existing ModInfo.xml or README. New-folder installs may copy those files as-is if Aurora approves the install.
+
+========================================
+E. STEAM EXTRAS (do not delete or change)
+========================================
+Steam-only files inside paired live mod folders: NONE (relative path sets match).
+
+Steam-only top-level folders (leave in place):
+.history
+0AGF-V3-CLIENT-LawnTractorPatchGuard-v1.0.1
+AGF-V3-ADMIN-Fix4DestroyBiomeBadge-v2.1.1
+AGF-V3-ADMIN-Fix4PerkPageReset-v1.0.1
+AGF-V3-ADMIN-ModSync-v0.2.1
+AGF-V3-ADMIN-SendLog2Admin-v0.0.2
+AGF-V3-BOTH-ArcheryPlus-v0.0.1
+AGF-V3-BOTH-CosmeticLockIcon-v3.1.4
+AGF-V3-BOTH-DroneBackpackMode-v0.0.2
+AGF-V3-BOTH-GyroFlightModes-v1.0.2
+AGF-V3-BOTH-PartyGroupPlus-v1.2.5
+AGF-V3-BOTH-QuartermasterCrafting-v0.0.10
+AGF-V3-BOTH-RepairToolsPlus-v0.0.3
+AGF-V3-BOTH-ShovelsPlus-v0.0.5
+AGF-V3-BOTH-StorageLaptop-v0.0.2
+AGF-V3-BOTH-Toolbelt12Slots-v2.3.1
+AGF-V3-CLIENT-AudioOptionsPlus-v2.1.1
+AGF-V3-CLIENT-AutoRun-v2.2.1
+AGF-V3-CLIENT-ConsoleOpacityMod-v1.0.2
+AGF-V3-CLIENT-HoldPickup-v0.0.1
+AGF-V3-CLIENT-MapPlus-v1.1.3
+AGF-V3-CLIENT-OpenAllButton-v2.0.2
+AGF-V3-CLIENT-SmeltTimerOption-v1.1.1
+AGF-V3-SERVER-2BMCounter-v4.0.5
+AGF-V3-SERVER-2RemoveEnteringPopUp-v2.1.2
+AGF-V3-SERVER-2ShowStabilityOption-v1.0.0
+AGF-V3-SERVER-2VisualEntityTracker-v1.2.0
+AGF-V3-SERVER-2Weekday-v3.1.4
+AGF-V3-SERVER-3VisualEntityTrackerAddon-v1.0.2
+AGF-V3-SERVER-AdminModdingSupport-v2.0.1
+AGF-V3-SERVER-AlternativeRecipes-v2.0.1
+AGF-V3-SERVER-AmmoDisassembly-v2.0.2
+AGF-V3-SERVER-AnimalTrackerAlwaysOn-v1.0.1
+AGF-V3-SERVER-ArcheryFeathersChange-v2.0.1
+AGF-V3-SERVER-AutomobilesRespawn-v4.1.3
+AGF-V3-SERVER-BackpackMin60-v1.0.0
+AGF-V3-SERVER-BedrollPlus-v2.1.2
+AGF-V3-SERVER-BetterEggChance-v3.1.2
+AGF-V3-SERVER-BMKillCounter-v0.0.1
+AGF-V3-SERVER-BreakItGetIt-v2.2.1
+AGF-V3-SERVER-CraftSewingKits-v2.1.2
+AGF-V3-SERVER-CraftStackEngBattCells-v4.0.2
+AGF-V3-SERVER-CraftVitamins-v2.1.4
+AGF-V3-SERVER-DecorationBlock-v3.0.4
+AGF-V3-SERVER-DoorsPlus-v4.0.2
+AGF-V3-SERVER-DrinkableAcid-v3.0.2
+AGF-V3-SERVER-DyesPlus-v4.1.1
+AGF-V3-SERVER-FloraHarvester-v3.0.5
+AGF-V3-SERVER-FuelAutoShutOff-v1.1.1
+AGF-V3-SERVER-FuelBurnPlus-v3.1.3
+AGF-V3-SERVER-GlobalStormTracker-v2.1.3
+AGF-V3-SERVER-HonkOpensYourDoors-v1.0.3
+AGF-V3-SERVER-LargerStorageOption-v1.2.3
+AGF-V3-SERVER-LockableStations-v1.2.3
+AGF-V3-SERVER-LootTimerHolds-v1.0.2
+AGF-V3-SERVER-MasterTool-v7.1.4
+AGF-V3-SERVER-MaxLevel500-v3.1.2
+AGF-V3-SERVER-MiningPlus-v2.0.2
+AGF-V3-SERVER-Mod988-v3.0.1
+AGF-V3-SERVER-ModSlotsPlus-v4.1.3
+AGF-V3-SERVER-PaintbrushPlus-v3.0.1
+AGF-V3-SERVER-PickupLanternsPlus-v3.1.2
+AGF-V3-SERVER-PlayerResetQuests-v3.1.2
+AGF-V3-SERVER-POISwitchesUnlockDoors-v1.0.0
+AGF-V3-SERVER-RebundleBundles-v2.1.3
+AGF-V3-SERVER-RecipeRottingFlesh-v2.0.1
+AGF-V3-SERVER-RereadableBooks-v1.0.0
+AGF-V3-SERVER-RestorePowerAnyTime-v2.1.2
+AGF-V3-SERVER-ScrapBatts4Acid-v2.1.2
+AGF-V3-SERVER-ScrapEquipmentFaster-v2.1.2
+AGF-V3-SERVER-ScreamerAlert-v2.3.5
+AGF-V3-SERVER-SmeltingPlus-v3.0.2
+AGF-V3-SERVER-SortingCart-v2.1.2
+AGF-V3-SERVER-StayLongerAnimalCorpse-v3.1.2
+AGF-V3-SERVER-StayLongerPlayerBackpack-v3.1.2
+AGF-V3-SERVER-StrongerStart-v0.0.1
+AGF-V3-SERVER-TacticalRiflePlus-v3.0.1
+AGF-V3-SERVER-VehiclePerformance-v2.1.2
+AGF-V3-SERVER-VehiclesExtraSeating-v2.1.2
+AGF-V3-SERVER-VehicleStoragePlus-v3.1.2
+AGF-V3-SERVER-ZombieCorpseLeaveQuicker-v3.1.2
+AuroraGiggleFairyDeco
+Lexcplays Mod Delivery-v1
+Manda Mod Delivery-v4
+New folder
+PathSmoothing
+temp
+ZZZ_OcbLawnTractor
+zzzAGF-V3-CLIENT-LawnTractorV3Fix-v1.0.2
+zzzAGF-V3-CLIENT-LawnTractorV3Simplified-v0.0.1
+zzzAGF-V3-SERVER-HelpfulRenames-v3.0.2
+zzzAGF-V3-SERVER-zHelpfulRenamesSSPatch-v0.0.1
+
+Steam leftover note:
+  Mods\New folder contains old copies (not live):
+    AGF-V3-SERVER-2RemoveEnteringPopUp-v2.1.2
+    AGF-V3-SERVER-BackpackMin60-v0.0.1
+    AGF-V3-SERVER-NoScrollBackpack-v0.0.2  (Oct 13 2026; templates.xml size 20300 vs Progress 16454 on Nov 19; windows.xml 56044 vs Progress 58135)
+    zzzAGF-V3-SERVER-HelpfulRenames-v3.0.2
+  Mods\temp and Mods\.history hold older archived mods. Leave all of these alone.
+
+========================================
+F. PROGRESS STABILITY
+========================================
+All 71 Progress files were hashed at 16:50:06 and again at 16:51:35 America/New_York. Every SHA256, path, mtime, and size matched. No Progress file changed during the comparison.
+
+========================================
+G. GAME PROCESS
+========================================
+At 16:49:43 America/New_York: not running.
+At 16:51:35 America/New_York: running, 7DaysToDie PID 36792, started 16:51:07 America/New_York.
+Any later copy must wait until the game is closed.
+
+========================================
+BACKUP FIRST (before any approved copy)
+========================================
+Folders that already exist on Steam and would be overwritten:
+  AGF-V3-SERVER-1HUDPlus-v6.6.2
+    Back up this folder (or at least Config\XUi_InGame\windows.xml and Config\XUi_InGame\templates.xml)
+    Suggested backup dest: C:\GitHub\7D2D-Mods\00_Support\Archive\backups\Backup-HUDPlus-Steam-before-ProgressSync-<timestamp>
+Do NOT back up / overwrite AGF-V3-ADMIN-XuiReloadPlus-v0.0.1 unless Aurora explicitly approves replacing the newer Steam DLL.
+New missing-mod folders do not need a pre-backup on Steam (they do not exist at Mods root).
+
+========================================
+COPY_LIST (Progress -> Steam), if later approved and game is closed
+Format: ACTION<TAB>REL<TAB>P_SHA256<TAB>P_MTIME<TAB>P_SIZE<TAB>S_SHA256_OR_MISSING<TAB>S_MTIME_OR_NA<TAB>S_SIZE_OR_NA<TAB>NOTE
+========================================
+UPDATE	AGF-V3-SERVER-1HUDPlus-v6.6.2\Config\XUi_InGame\windows.xml	A079EB1065EB6189C72BD340E4A14B7F61D48B29C69A5BB8B30C6C64543C5802	2026-11-19 15:39:32	292669	562254BD7C9B2DC5C46BDAAA1C39586FD12096AD3F9AFE0B7110EA696D32A2A3	2026-11-17 16:14:53	282956	Progress newer; Backpack192 layouts + conditional FiveCraftSlots queue
+UPDATE	AGF-V3-SERVER-1HUDPlus-v6.6.2\Config\XUi_InGame\templates.xml	732328810D906D6F253F6CB8016442C60089C860EAEE42D303D2B75F3CA6B995	2026-11-19 15:39:32	34401	5AAA3D79A6D30C2B495E7C2A732CBA3AEA92FCA976B878E8735B279671293B88	2026-11-17 16:14:53	34060	Progress newer; 4.1 template also loads for Backpack192
+NEW	AGF-V3-CLIENT-ConsolePlus-v1.0.2\Config\ConsolePlus.xml	9FEAA41B4C163B33AD654B86F65AB10B3DE5D4EA514E724E9E38876E9D4AF3EE	2026-11-17 17:37:39	74	MISSING	NA	NA	new folder
+NEW	AGF-V3-CLIENT-ConsolePlus-v1.0.2\Config\Localization.csv	3D7F6058B63C3929BFE070FD2A8CC0BD6C97B931F2EBD64A5B5B0D72104DEF65	2026-11-17 17:41:43	1651	MISSING	NA	NA	new folder
+NEW	AGF-V3-CLIENT-ConsolePlus-v1.0.2\ConsolePlus.dll	A7605F228DCFE71FF00EC2F9FDAE203A7964786D18D61FA08D751B2C6347DCB6	2026-11-17 17:46:46	49152	MISSING	NA	NA	new folder
+NEW	AGF-V3-CLIENT-ConsolePlus-v1.0.2\ModInfo.xml	3BCD494E3D75CF9CD38A4EC99CA6B1432FE9E79C3C34EC6D091D4C4D937DF32F	2026-11-17 14:53:11	359	MISSING	NA	NA	new folder install; not an edit of existing Steam ModInfo
+NEW	AGF-V3-CLIENT-ConsolePlus-v1.0.2\README.txt	6DA8C26D629ECED008B7AD8407601566A808193BA6E8DAA2278193DAF206C235	2026-11-17 14:59:16	10335	MISSING	NA	NA	new folder install; not an edit of existing Steam README
+NEW	AGF-V3-SERVER-2HUDPlusColor-Plum-v0.0.1\Config\Localization.csv	2EC4166105279D300BDBFEF2CB58EFEBE859668C4D13D4DD8FFA3BAFABA04220	2026-11-17 14:47:42	184	MISSING	NA	NA	new folder
+NEW	AGF-V3-SERVER-2HUDPlusColor-Plum-v0.0.1\Config\XUi_InGame\windows.xml	8CB30B47BED29F824570EFB8DBBA4A0AD10D520A8F5F89C96AA1E1935AE5B580	2026-11-17 14:38:44	213	MISSING	NA	NA	new folder
+NEW	AGF-V3-SERVER-2HUDPlusColor-Plum-v0.0.1\ModInfo.xml	C975403AD04DD8C7190D70DACB29ABE7914AA5D3E34917274F2A4213C91CE888	2026-11-17 15:04:27	319	MISSING	NA	NA	new folder install; not an edit of existing Steam ModInfo
+NEW	AGF-V3-SERVER-2HUDPlusColor-Plum-v0.0.1\README.txt	4779F98466C8638254B2459772EBDCB252F8F550F60BEE09EC8B5A514FC6A6E7	2026-11-17 15:04:27	8570	MISSING	NA	NA	new folder install; not an edit of existing Steam README
+NEW	AGF-V3-SERVER-FiveCraftSlots-v0.0.1\Config\Localization.csv	2EC4166105279D300BDBFEF2CB58EFEBE859668C4D13D4DD8FFA3BAFABA04220	2026-11-19 14:06:16	184	MISSING	NA	NA	new folder
+NEW	AGF-V3-SERVER-FiveCraftSlots-v0.0.1\Config\XUi_InGame\templates.xml	616B004A2FE660DA44E5D1914D28BC3F64B388F6B8B0C7013C85E39C331035E6	2026-11-19 14:39:01	540	MISSING	NA	NA	new folder
+NEW	AGF-V3-SERVER-FiveCraftSlots-v0.0.1\Config\XUi_InGame\windows.xml	D3B4BBD276500BC165993130054C56A277CBBDBE2EB66B0C8B4AEED3C518EFA7	2026-11-19 14:53:19	1152	MISSING	NA	NA	new folder
+NEW	AGF-V3-SERVER-FiveCraftSlots-v0.0.1\ModInfo.xml	2C0939FA543B8556F7C2EF8BFA528274EA83FA1FA8363198B1F4A79BD130F922	2026-11-19 14:08:15	373	MISSING	NA	NA	new folder install; not an edit of existing Steam ModInfo
+NEW	AGF-V3-SERVER-FiveCraftSlots-v0.0.1\README.txt	39CE08207F20E6763A11FF806116532BD644F6987306E4FE34CE48FDCF81C248	2026-11-19 14:08:15	8556	MISSING	NA	NA	new folder install; not an edit of existing Steam README
+NEW	AGF-V3-SERVER-NoScrollBackpack-v0.0.2\Config\Localization.csv	2EC4166105279D300BDBFEF2CB58EFEBE859668C4D13D4DD8FFA3BAFABA04220	2026-10-11 16:13:20	184	MISSING	NA	NA	new live folder at Mods root; do not touch Mods\New folder leftover
+NEW	AGF-V3-SERVER-NoScrollBackpack-v0.0.2\Config\XUi_InGame\templates.xml	E0954032162156CCF03062F7A254BD8DEA50C3A70106E7E9CDD5603E8A0799D3	2026-11-19 14:51:25	16454	MISSING	NA	NA	new live folder at Mods root
+NEW	AGF-V3-SERVER-NoScrollBackpack-v0.0.2\Config\XUi_InGame\windows.xml	E4FC0754D6008E93F15AF16F3D564A5B490DDB49EC34EFB1B83D40B67A478840	2026-11-19 13:56:44	58135	MISSING	NA	NA	new live folder at Mods root
+NEW	AGF-V3-SERVER-NoScrollBackpack-v0.0.2\ModInfo.xml	85130921F7FBE6FBBE9705D0B76AA21A1E6D5F7BB7AFBA7379768BAFA5BA8D7D	2026-10-13 13:29:05	316	MISSING	NA	NA	new folder install; not an edit of existing Steam ModInfo
+NEW	AGF-V3-SERVER-NoScrollBackpack-v0.0.2\README.txt	94D771EFCC6F3DF13190C4A5D8C64F8CAD2AFEF75995CE685CC1E96F6D22C5FB	2026-11-17 11:30:12	8398	MISSING	NA	NA	new folder install; not an edit of existing Steam README
+NEW	zzzAGF-V3-SERVER-Backpack192-v0.0.1\Config\buffs.xml	69663B9187DEE9AF682D87BC63310567A0705395B1FD89FDA859765DB6D0D80C	2026-11-17 17:15:58	1106	MISSING	NA	NA	new folder
+NEW	zzzAGF-V3-SERVER-Backpack192-v0.0.1\Config\entityclasses.xml	6B4C4426752774E0A54B9AFF89C19E4ADDB3E12151086AA765FA5F96E3EF6DAD	2026-11-19 17:18:07	1521	MISSING	NA	NA	new folder
+NEW	zzzAGF-V3-SERVER-Backpack192-v0.0.1\Config\item_modifiers.xml	781AD1F475413578A5E9EC44F413E8A67E07D9649116F075ED7753B6FB1BC64C	2026-11-17 17:15:58	1270	MISSING	NA	NA	new folder
+NEW	zzzAGF-V3-SERVER-Backpack192-v0.0.1\Config\items.xml	0645BEA1B20A1F940D403C8D91A9BEA5AF94FB0411A730079194CCFDAC2BC421	2026-11-19 17:18:07	2344	MISSING	NA	NA	new folder
+NEW	zzzAGF-V3-SERVER-Backpack192-v0.0.1\Config\Localization.csv	359F4E4659F1F673DC5940201DFB508CF284A423C8C2D29B1829874A756BF71B	2026-11-17 17:15:58	4985	MISSING	NA	NA	new folder
+NEW	zzzAGF-V3-SERVER-Backpack192-v0.0.1\Config\loot.xml	E31AC833DC9E5FE172E15606902C8FCEB36B97C536D4ED6A245593F376D4CC93	2026-11-17 17:27:47	321	MISSING	NA	NA	new folder
+NEW	zzzAGF-V3-SERVER-Backpack192-v0.0.1\Config\progression.xml	6699B056662FB5D9E13B3BD63C78574BB8431364859B384199EF05B36623E932	2026-11-17 17:15:58	664	MISSING	NA	NA	new folder
+NEW	zzzAGF-V3-SERVER-Backpack192-v0.0.1\Config\XUi_InGame\templates.xml	C4A48A68ED23830852CEBD4A8FE8CBB98FB3B98FDAE9F12DB042397ADD257AAC	2026-11-19 15:26:27	20513	MISSING	NA	NA	new folder
+NEW	zzzAGF-V3-SERVER-Backpack192-v0.0.1\Config\XUi_InGame\windows.xml	CCCA4F11447BA927C1099419DEBD09A184C068CE963D73EC1E83B5FB554B61F7	2026-11-19 15:26:15	91606	MISSING	NA	NA	new folder
+NEW	zzzAGF-V3-SERVER-Backpack192-v0.0.1\ModInfo.xml	35DBD9C3C94118C61FBD3DA674C87E486EB4675D5CD1BD683DB9BC1594418676	2026-11-17 17:15:58	370	MISSING	NA	NA	new folder install; not an edit of existing Steam ModInfo
+NEW	zzzAGF-V3-SERVER-Backpack192-v0.0.1\README.txt	19C10BE675E1D62D8A46E716688B3F58A97A97E21019DB2FA0B4FE51944AA74D	2026-11-17 17:27:47	9758	MISSING	NA	NA	new folder install; not an edit of existing Steam README
+SKIP_CONFLICT	AGF-V3-ADMIN-XuiReloadPlus-v0.0.1\XuiReloadPlus.dll	C162DC2C446DCD8824611A21AE85BA36B3BF02F67BE69DF89B1BE43D7A097CB6	2026-11-17 17:24:21	24576	0C019FE574B4FED178586E85045352AB39B368D9BC54F1AB510F6321C1EE2687	2026-11-17 17:32:35	24576	Steam newer; same ProdVer commit; do not overwrite unless asked
+
+COPY_COUNT_RECOMMENDED=32
+SKIP_CONFLICT_COUNT=1
+BACKUP_FOLDERS_REQUIRED=AGF-V3-SERVER-1HUDPlus-v6.6.2

@@ -1,0 +1,21 @@
+<AGF-FiveCraftSlots>
+
+
+
+	<!-- 1. FIVE CRAFTING QUEUE SLOTS. THE HUD PLUS LAYOUT LIVES IN HUD PLUS, GATED ON THIS MOD. -->
+	<conditional>
+		<if cond="mod_loaded('AGF-1HUDPlus') or mod_loaded('AGF-HUDPlus-1Main')">
+			<!-- HUD PLUS IS INSTALLED. BLANK ON PURPOSE. HUD PLUS HOLDS ITS OWN FIVE-SLOT LAYOUT, GATED ON mod_loaded('AGF-FiveCraftSlots'). -->
+		</if>
+		<else>
+			<!-- VANILLA: FIVE QUEUE SLOTS IN A HORIZONTAL ROW, CENTERED UNDER THE 397-WIDE RECIPE LIST.
+			CELL SIZE STAYS 75. GRID STAYS AT POS 3,-13. VISUAL GROUP IS 378 WIDE (5 X 75 + 3). (397 - 378) / 2 = 9.5, SET TO 10. RECT WIDTH 378 FITS FIVE CELLS (3 + 375). WINDOW HEIGHT STAYS 78, THE VANILLA ONE-ROW HEIGHT. -->
+			<set xpath="/windows/window[@name='windowCraftingQueue']/@height">78</set>
+			<set xpath="/windows/window[@name='windowCraftingQueue']/rect/@pos">10,0</set>
+			<set xpath="/windows/window[@name='windowCraftingQueue']/rect/@width">378</set>
+			<set xpath="/windows/window[@name='windowCraftingQueue']/rect/grid/@rows">1</set>
+			<set xpath="/windows/window[@name='windowCraftingQueue']/rect/grid/@cols">5</set>
+		</else>
+	</conditional>
+
+</AGF-FiveCraftSlots>

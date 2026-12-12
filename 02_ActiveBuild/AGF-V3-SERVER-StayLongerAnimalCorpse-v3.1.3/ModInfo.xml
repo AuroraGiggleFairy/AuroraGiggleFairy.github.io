@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<xml>
+  <Name value="AGF-StayLongerAnimalCorpse" />
+  <DisplayName value="AGF - Stay Longer Animal Corpse - V3.5" />
+  <Version value="3.1.3" />
+  <Description value="Animal corpses disappear after 10 minutes instead of 5." />
+  <Author value="AuroraGiggleFairy (AGF)" />
+  <Website value="https://auroragigglefairy.github.io/" />
+</xml>

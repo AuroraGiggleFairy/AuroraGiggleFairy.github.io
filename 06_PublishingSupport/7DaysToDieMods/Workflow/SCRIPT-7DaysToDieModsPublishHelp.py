@@ -7,6 +7,7 @@ Description is Import BBCode: HTML headings with span colors, plus [list]/[*].
 from __future__ import annotations
 
 import argparse
+import csv
 import datetime as dt
 import importlib.util
 import json
@@ -27,6 +28,12 @@ SLOT_PNG_RE = re.compile(r"_\d{2}\.png$", re.IGNORECASE)
 NEXUS_STEP_PATH = os.path.join(
     VS_CODE_ROOT, "00_Support", "Automation", "workflow", "06_nexus.py"
 )
+COMPAT_CSV_PATH = os.path.join(
+    VS_CODE_ROOT, "05_ReleaseData", "ReadmeSystem", "HELPER_ModCompatibility.csv"
+)
+ENGINE_STEP_PATH = os.path.join(
+    VS_CODE_ROOT, "00_Support", "Automation", "workflow", "05_pipeline_engine.py"
+)
 
 SIDE_MAP = {
     "Server-Side (EAC-Friendly)": "Server Side Only",
@@ -36,6 +43,53 @@ SIDE_MAP = {
     "Client-Side (Only)": "Client Side Only",
     "Client-Side (EAC Off)": "Client Side Only",
 }
+
+
+def is_compat_beta(value: str) -> bool:
+    """True when the helper-file BETA column is X."""
+    return str(value or "").strip().upper() == "X"
+
+
+def load_compat_beta_flags(csv_path: str = COMPAT_CSV_PATH) -> dict[str, bool]:
+    flags: dict[str, bool] = {}
+    if not os.path.isfile(csv_path):
+        return flags
+    with open(csv_path, "r", encoding="utf-8-sig", newline="") as handle:
+        for row in csv.DictReader(handle):
+            flag = is_compat_beta(row.get("BETA", ""))
+            for key in (row.get("MOD_NAME", ""), row.get("FOLDER_BASE", "")):
+                name = str(key or "").strip()
+                if name:
+                    flags[name] = flag
+    return flags
+
+
+def load_scope_info(csv_path: str = COMPAT_CSV_PATH) -> dict[str, tuple[str, str]]:
+    """Map helper MOD_NAME and FOLDER_BASE to (effective scope, MOD_TYPE_ID).
+
+    Uses effective_scope from 05_pipeline_engine.py so the rule lives in one place.
+    Returns {} (and prints a warning) if it cannot be loaded; publishing is never blocked.
+    """
+    info: dict[str, tuple[str, str]] = {}
+    if not os.path.isfile(csv_path):
+        return info
+    try:
+        spec = importlib.util.spec_from_file_location("pipeline_engine_scope", ENGINE_STEP_PATH)
+        if spec is None or spec.loader is None:
+            raise RuntimeError(f"Cannot load {ENGINE_STEP_PATH}")
+        engine = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(engine)
+        with open(csv_path, "r", encoding="utf-8-sig", newline="") as handle:
+            for row in csv.DictReader(handle):
+                value = (engine.effective_scope(row), str(row.get("MOD_TYPE_ID", "") or "").strip() or "TBD")
+                for key in (row.get("MOD_NAME", ""), row.get("FOLDER_BASE", "")):
+                    name = str(key or "").strip()
+                    if name:
+                        info[name] = value
+    except Exception as ex:
+        print(f"  [WARN] Mod category could not be read ({ex}); packets will show it as unknown.")
+        return {}
+    return info
 
 
 def load_nexus_step():
@@ -225,7 +279,21 @@ def format_7dtdmods_title(base_name: str, game_ver: str = "3") -> str:
     return f"AGF - V{game_ver} - " + " - ".join(parts)
 
 
-def build_packet(nexus, entry: dict, cfg_entry: dict, defaults: dict) -> str:
+def category_block_for(base_name: str, mod_name: str, scope_info: dict[str, tuple[str, str]] | None) -> tuple[str, bool]:
+    """Packet text for the mod category (helper file) and whether it is TBD/unknown. Never blocks."""
+    info = scope_info or {}
+    scope, type_id = info.get(base_name) or info.get(mod_name) or (("unknown", "") if not info else ("TBD", "TBD"))
+    needs_decision = scope in ("TBD", "unknown") or type_id.upper() in ("TBD", "MISSINGDATA", "0", "")
+    text = f"\nMod category (from the helper file, informational):\n\n```text\n{scope}\n```\n"
+    if needs_decision:
+        text += (
+            "\n**WARNING: category or MOD_TYPE_ID is TBD for this mod "
+            "(needs Aurora's decision). This does not block publishing.**\n"
+        )
+    return text, needs_decision
+
+
+def build_packet(nexus, entry: dict, cfg_entry: dict, defaults: dict, beta_flags: dict[str, bool] | None = None, scope_info: dict[str, tuple[str, str]] | None = None) -> str:
     folder_path = entry["folder_path"]
     base_name = entry["base_name"]
     readme = nexus.load_readme_text(folder_path)
@@ -240,16 +308,19 @@ def build_packet(nexus, entry: dict, cfg_entry: dict, defaults: dict) -> str:
         " - SERVER - ", " - CLIENT - ", " - BOTH - ", " - ADMIN - ", " - COMPAT - "
     ])
 
-    if base_name == "AGF-V3-BOTH-PartyGroupPlus" or "BETA" in mod_info.get("display_name", ""):
-        title = "BETA - AGF - Party Group Plus - V3"
-    elif raw_site_title and not is_stale_title:
+    if raw_site_title and not is_stale_title:
         title = raw_site_title
     else:
         title = nexus.format_nexus_listing_title(base_name, mod_info)
+    flags = beta_flags or {}
+    is_beta = flags.get(base_name, False) or flags.get(str(mod_info.get("name") or ""), False)
+    if is_beta and not title.upper().startswith("BETA - "):
+        title = f"BETA - {title}"
     summary = str(cfg_entry.get("summary") or mod_info.get("description", "")).strip()
     category = str(cfg_entry.get("category") or infer_category(base_name))
     game_version = str(cfg_entry.get("game_version") or defaults.get("game_version") or "V3 Mods")
     server_side = str(cfg_entry.get("server_side") or infer_side(mod_type))
+    category_block, _ = category_block_for(base_name, str(mod_info.get("name") or ""), scope_info)
     credits = str(cfg_entry.get("credits") or defaults.get("credits") or "AuroraGiggleFairy")
     owner = str(defaults.get("github_owner") or "AuroraGiggleFairy")
     repo = str(cfg_entry.get("github_repo") or base_name)
@@ -311,7 +382,7 @@ Server / client / both:
 ```text
 {server_side}
 ```
-
+{category_block}
 ---
 
 ## 4) Description
@@ -395,6 +466,8 @@ def generate_publish_help(dry_run: bool = False) -> int:
     config = load_config()
     defaults = config.get("defaults") if isinstance(config.get("defaults"), dict) else {}
     mods_cfg = config.get("mods") if isinstance(config.get("mods"), dict) else {}
+    beta_flags = load_compat_beta_flags()
+    scope_info = load_scope_info()
     entries = nexus.find_mod_entries()
     if not entries:
         print("  No mods found in 03_ReleaseSource.")
@@ -415,7 +488,10 @@ def generate_publish_help(dry_run: bool = False) -> int:
         cfg_entry = mods_cfg.get(base_name, {})
         if not isinstance(cfg_entry, dict):
             cfg_entry = {}
-        packet = build_packet(nexus, entry, cfg_entry, defaults)
+        packet = build_packet(nexus, entry, cfg_entry, defaults, beta_flags, scope_info)
+        _, tbd_category = category_block_for(base_name, "", scope_info)
+        if tbd_category:
+            print(f"  [WARN] {base_name}: category or MOD_TYPE_ID is TBD (does not block publishing)")
         path = os.path.join(PUBLISH_HELP_DIR, f"{base_name}.md")
         with open(path, "w", encoding="utf-8") as handle:
             handle.write(packet)

@@ -1,0 +1,24 @@
+{
+	"name": "AGF Level Cap 1000 - Levels Only",
+	"description": "\"AGF Level Cap 1000 - Levels Only\" increases the max level cap to 1000!!!\r\n\r\nBut why?\r\n\r\nBRAGGING RIGHTS!!!\r\n\r\n- Max level cap increased to 1000.\r\n- XP progression per level follows the vanilla pattern.\r\n- You do NOT gain additional attribute points or feat points.\r\n\r\nNote to Players:\r\n- Did you know there is an in-game way to purchase all the feats?\r\n\r\nDesign note:\r\n- This is a level-cap extension mod, not a power-scaling mod.\r\n\r\n(Last Edited 06/09/2026)",
+	"changeNote": "",
+	"author": "AuroraGiggleFairy",
+	"authorUrl": "",
+	"versionMajor": 1,
+	"versionMinor": 0,
+	"versionBuild": 0,
+	"bRequiresLoadOnStartup": false,
+	"steamPublishedFileId": "",
+	"steamTestLivePublishedFileId": "",
+	"steamWorkshopFileIds":
+	{
+		"mainClient": "3724783865",
+		"publicBetaClient": "3724784097"
+	},
+	"steamVisibility": 0,
+	"folderName": "AGF_BraggingRightsLevels",
+	"devkitRevisionNumber": 1002,
+	"devkitSnapshotId": 0,
+	"minimumVersion": "Enhanced",
+	"requestedHttpOrigins": []
+}

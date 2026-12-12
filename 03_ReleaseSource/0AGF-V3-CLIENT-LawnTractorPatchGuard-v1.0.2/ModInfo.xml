@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xml>
+	<Name value="AGF-LawnTractorPatchGuard"/>
+	<DisplayName value="AGF - Lawn Tractor Patch Guard - V3.5"/>
+	<Version value="1.0.2"/>
+	<Description value="Lets OCB Lawn Mowing (v2.5.0) load on newer 7d2d without an error."/>
+	<Author value="AuroraGiggleFairy (AGF)"/>
+	<Website value="https://auroragigglefairy.github.io/"/>
+	<SkipWithAntiCheat value="true"/>
+</xml>

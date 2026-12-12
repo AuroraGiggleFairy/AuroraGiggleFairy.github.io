@@ -2,6 +2,7 @@ using System;
 using HarmonyLib;
 using UnityEngine;
 
+// Honk Opens Your Doors entry point: applies the Harmony patches when the game starts.
 namespace HonkOpensYourDoors
 {
 	public class ModAPI : IModApi

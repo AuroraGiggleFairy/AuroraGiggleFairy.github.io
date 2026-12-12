@@ -1,40 +1,67 @@
 using System;
 using System.Collections.Generic;
 
+// List of DLC cosmetic packs and checks for which items to hide.
 public static class HideDlcCatalog
 {
 	public static readonly HideDlcPack[] Packs = new HideDlcPack[]
 	{
-		new HideDlcPack("desert", "DesertSet"),
-		new HideDlcPack("hoarder", "HoarderSet"),
-		new HideDlcPack("marauder", "MarauderSet"),
-		new HideDlcPack("butcher", "ButcherSet"),
-		new HideDlcPack("pirate", "PirateSet"),
-		new HideDlcPack("hellreaver", "HellreaverSet"),
-		new HideDlcPack("classicSurvivor", "ClassicSurvivorSet"),
-		new HideDlcPack("holidayHats", "HolidayHatsSet"),
 		new HideDlcPack("beachwear", "BeachwearSet"),
 		new HideDlcPack("bigBeak", "BigBeakSet"),
-		new HideDlcPack("workingStiff", "WorkingStiffSet")
+		new HideDlcPack("butcher", "ButcherSet"),
+		new HideDlcPack("casual", "CasualSet"),
+		new HideDlcPack("classicSurvivor", "ClassicSurvivorSet"),
+		new HideDlcPack("crimsonWarlord", "CrimsonWarlordSet"),
+		new HideDlcPack("desert", "DesertSet"),
+		new HideDlcPack("hellreaver", "HellreaverSet"),
+		new HideDlcPack("hoarder", "HoarderSet"),
+		new HideDlcPack("holidayHats", "HolidayHatsSet"),
+		new HideDlcPack("kegBreaker", "KegBreakerSet"),
+		new HideDlcPack("marauder", "MarauderSet"),
+		new HideDlcPack("monsterMasks", "MonsterMasksSet"),
+		new HideDlcPack("pirate", "PirateSet"),
+		new HideDlcPack("redRidingRogue", "RedRidingRogueSet"),
+		new HideDlcPack("samurai", "SamuraiSet"),
+		new HideDlcPack("scarletScoundrel", "ScarletScoundrelSet"),
+		new HideDlcPack("storyMasks", "StoryMasksSet"),
+		new HideDlcPack("winter", "WinterSet"),
+		new HideDlcPack("workingStiff", "WorkingStiffSet"),
+		new HideDlcPack("wraithWitch", "WraithWitchSet")
 	};
 
 	private static readonly Dictionary<ItemClass, string> PackKeyByItem = new Dictionary<ItemClass, string>();
 	private static readonly Dictionary<string, string> ArmorGroupToPack = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
 	{
-		{ "groupDesert", "desert" },
-		{ "groupHoarder", "hoarder" },
-		{ "groupMarauder", "marauder" },
+		{ "groupBeach", "beachwear" },
+		{ "groupBigbeak", "bigBeak" },
 		{ "groupButcher", "butcher" },
-		{ "groupPirate", "pirate" },
-		{ "groupHellreaver", "hellreaver" },
+		{ "groupCasual", "casual" },
 		{ "groupClassicSurvivor", "classicSurvivor" },
+		{ "groupCrimsonWarlord", "crimsonWarlord" },
+		{ "groupDesert", "desert" },
+		{ "groupHellreaver", "hellreaver" },
+		{ "groupHoarder", "hoarder" },
 		{ "groupElfHat", "holidayHats" },
 		{ "groupReindeerHat", "holidayHats" },
 		{ "groupSnowmanHat", "holidayHats" },
 		{ "groupTreeHat", "holidayHats" },
-		{ "groupBeach", "beachwear" },
-		{ "groupBigbeak", "bigBeak" },
-		{ "groupWorkingStiff", "workingStiff" }
+		{ "groupKegBreaker", "kegBreaker" },
+		{ "groupMarauder", "marauder" },
+		{ "groupMonsterMask", "monsterMasks" },
+		{ "groupVampireMask", "monsterMasks" },
+		{ "groupWerewolfMask", "monsterMasks" },
+		{ "groupZombieMask", "monsterMasks" },
+		{ "groupPirate", "pirate" },
+		{ "groupRedRidingRogue", "redRidingRogue" },
+		{ "groupSamurai", "samurai" },
+		{ "groupScarletScoundrel", "scarletScoundrel" },
+		{ "groupInspectorMask", "storyMasks" },
+		{ "groupNobleThiefMask", "storyMasks" },
+		{ "groupPennyPincherMask", "storyMasks" },
+		{ "groupTheHatterMask", "storyMasks" },
+		{ "groupWinter", "winter" },
+		{ "groupWorkingStiff", "workingStiff" },
+		{ "groupWraithWoodWitch", "wraithWitch" }
 	};
 
 	public static bool TryGetPack(string key, out HideDlcPack pack)
@@ -174,28 +201,48 @@ public static class HideDlcCatalog
 	{
 		switch (set)
 		{
-			case EntitlementSetEnum.DesertCosmetic:
-				return "desert";
-			case EntitlementSetEnum.HoarderCosmetic:
-				return "hoarder";
-			case EntitlementSetEnum.MarauderCosmetic:
-				return "marauder";
-			case EntitlementSetEnum.ButcherCosmetic:
-				return "butcher";
-			case EntitlementSetEnum.PirateCosmetic:
-				return "pirate";
-			case EntitlementSetEnum.HellreaverCosmetic:
-				return "hellreaver";
-			case EntitlementSetEnum.ClassicSurvivorCosmetic:
-				return "classicSurvivor";
-			case EntitlementSetEnum.ChristmasCosmetics:
-				return "holidayHats";
 			case EntitlementSetEnum.BeachCosmetic:
 				return "beachwear";
 			case EntitlementSetEnum.HenpocalypseCosmetic:
 				return "bigBeak";
+			case EntitlementSetEnum.ButcherCosmetic:
+				return "butcher";
+			case EntitlementSetEnum.CasualCosmetic:
+				return "casual";
+			case EntitlementSetEnum.ClassicSurvivorCosmetic:
+				return "classicSurvivor";
+			case EntitlementSetEnum.CrimsonWarlordCosmetic:
+				return "crimsonWarlord";
+			case EntitlementSetEnum.DesertCosmetic:
+				return "desert";
+			case EntitlementSetEnum.HellreaverCosmetic:
+				return "hellreaver";
+			case EntitlementSetEnum.HoarderCosmetic:
+				return "hoarder";
+			case EntitlementSetEnum.ChristmasCosmetics:
+				return "holidayHats";
+			case EntitlementSetEnum.OktoberfestCosmetic:
+				return "kegBreaker";
+			case EntitlementSetEnum.MarauderCosmetic:
+				return "marauder";
+			case EntitlementSetEnum.MonsterMaskCosmetics:
+				return "monsterMasks";
+			case EntitlementSetEnum.PirateCosmetic:
+				return "pirate";
+			case EntitlementSetEnum.RedRidingRogue:
+				return "redRidingRogue";
+			case EntitlementSetEnum.SamuraiCosmetic:
+				return "samurai";
+			case EntitlementSetEnum.ScarletScoundrel:
+				return "scarletScoundrel";
+			case EntitlementSetEnum.StoryMaskCosmetics:
+				return "storyMasks";
+			case EntitlementSetEnum.WinterCosmetic:
+				return "winter";
 			case EntitlementSetEnum.WorkingStiffCosmetic:
 				return "workingStiff";
+			case EntitlementSetEnum.WraithWoodWitch:
+				return "wraithWitch";
 			default:
 				return null;
 		}

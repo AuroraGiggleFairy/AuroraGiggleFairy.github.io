@@ -1,5 +1,6 @@
 using System.Reflection;
 
+// Reads and writes members by name across game versions.
 namespace SortingCart
 {
 	internal static class MemberAccess

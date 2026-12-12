@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.IO;
 
+// Network message that syncs a station's lock state.
 namespace LockableWorkstations
 {
 	public class NetPackageLockableWorkstationState : NetPackage
@@ -67,20 +68,6 @@ namespace LockableWorkstations
 			}
 
 			LockableWorkstationHelpers.ApplySyncedState(_clrIdx, _blockPos, _isLocked, _ownerCombined, _passwordHash, _allowedUsersCombined);
-		}
-
-		public override int GetLength()
-		{
-			int length = 4 + 12 + 1;
-			length += (_ownerCombined?.Length ?? 0) * 2 + 4;
-			length += (_passwordHash?.Length ?? 0) * 2 + 4;
-			length += 4;
-			for (int i = 0; i < _allowedUsersCombined.Count; i++)
-			{
-				length += (_allowedUsersCombined[i]?.Length ?? 0) * 2 + 4;
-			}
-
-			return length;
 		}
 	}
 }

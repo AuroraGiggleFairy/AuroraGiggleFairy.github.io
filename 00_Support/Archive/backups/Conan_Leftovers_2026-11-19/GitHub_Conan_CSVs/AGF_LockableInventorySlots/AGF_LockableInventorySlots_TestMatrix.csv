@@ -1,0 +1,11 @@
+TestID,Scenario,Setup,Action,ExpectedResult,Status
+T001,Lock empty slot,Slot 5 empty and unlocked,Lock slot 5,Slot 5 shows locked indicator,Pending
+T002,Pickup skips empty locked slot,Slot 5 empty and locked; item in world,Pick up item,Item does not auto-place into slot 5,Pending
+T003,Pickup merges into occupied locked slot,Slot 5 locked with partial stack of Stone,Pick up Stone,Stone merges into slot 5 up to stack cap,Pending
+T004,Pickup fallback when locked stack full,Slot 5 locked full stack of Stone,Pick up Stone,Stone placed in valid unlocked slot or overflow behavior,Pending
+T005,Manual place into locked slot,Slot 5 locked empty,Drag item into slot 5,Item is placed successfully,Pending
+T006,Manual remove from locked slot,Slot 5 locked occupied,Drag item out of slot 5,Item removed successfully,Pending
+T007,Quick stack ignores locked slot,Slot 5 locked occupied,Run quick stack,Slot 5 content unchanged by quick stack,Pending
+T008,Crafting pull ignores locked slot,Required ingredient only in locked slot,Start craft,Craft does not consume from locked slot,Pending
+T009,Auto-sort bypasses locked indices,Multiple locked and unlocked slots,Run sort,Locked slots stay in place while others sort,Pending
+T010,Unlock restores automation,Slot 5 previously locked now unlocked,Run pickup/sort/quick stack,Slot 5 behaves like normal slot,Pending

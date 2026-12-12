@@ -2,6 +2,7 @@ using PartyGroupPlus;
 using UnityEngine;
 using UnityEngine.Scripting;
 
+// Party Group Plus color picker controls: the color rail and overlay in the party window.
 [Preserve]
 public class XUiC_PartyGroupPlusColorRail : XUiController
 {
@@ -389,15 +390,27 @@ public class XUiC_PartyGroupPlusColorChoice : XUiController
 		{
 			button.OnPress += OnPressed;
 		}
-
-		PartyGroupPlusColorStore.Changed += OnStoreChanged;
 	}
 
 	public override void OnOpen()
 	{
 		base.OnOpen();
+		PartyGroupPlusColorStore.Changed -= OnStoreChanged;
+		PartyGroupPlusColorStore.Changed += OnStoreChanged;
 		ApplySwatchVisual();
 		RefreshBindings();
+	}
+
+	public override void OnClose()
+	{
+		PartyGroupPlusColorStore.Changed -= OnStoreChanged;
+		base.OnClose();
+	}
+
+	public override void Cleanup()
+	{
+		PartyGroupPlusColorStore.Changed -= OnStoreChanged;
+		base.Cleanup();
 	}
 
 	public void ApplySwatchVisual()
@@ -515,6 +528,12 @@ public class XUiC_PartyGroupPlusColorChoice : XUiController
 
 	void OnStoreChanged()
 	{
+		if (xui == null)
+		{
+			PartyGroupPlusColorStore.Changed -= OnStoreChanged;
+			return;
+		}
+
 		try
 		{
 			ApplySwatchVisual();

@@ -46,7 +46,7 @@ AGF_PREFIXES = ("AGF-", "zzzAGF-")
 
 SPECIAL_MAP = {
     "1hudplus": "hudplus1main",
-    "2bmcounter": "hudplusbmcounter",
+    "2bmcountdown": "hudplusbmcounter",
     "2purplebook": "hudpluspurplebook",
     "2removeenteringpopup": "hudplusremoveenteringpopup",
     "2visualentitytracker": "hudplusvisualentitytracker",

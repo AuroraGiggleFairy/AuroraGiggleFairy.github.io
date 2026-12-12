@@ -141,6 +141,14 @@ public static class VehicleFuelBindingsPatches
             return false;
         }
 
+        if (string.Equals(_bindingName, "VehicleUsesPlayerStamina", System.StringComparison.OrdinalIgnoreCase))
+        {
+            EntityPlayerLocal localPlayer = __instance?.localPlayer ?? __instance?.xui?.playerUI?.entityPlayer;
+            _value = UsesPlayerStamina(localPlayer) ? "true" : "false";
+            __result = true;
+            return false;
+        }
+
         if (__instance == null || !IsAgfVehicleBinding(_bindingName))
         {
             return true;
@@ -443,6 +451,17 @@ public static class VehicleFuelBindingsPatches
     private static bool IsFlightAssistVehicle(EntityVehicle entityVehicle)
     {
         return FlightAssistReflection.IsLikelyFlyingVehicle(entityVehicle);
+    }
+
+    public static bool IsCruiseOn(EntityPlayer player)
+    {
+        return ReadPlayerCVar(player as EntityPlayerLocal, AutoRunVehicleEnabledCVar) > 0.5f;
+    }
+
+    public static bool IsFlightAssistVehicleMounted(EntityPlayer player)
+    {
+        EntityVehicle vehicle = player == null ? null : player.AttachedToEntity as EntityVehicle;
+        return vehicle != null && FlightAssistReflection.IsLikelyFlyingVehicle(vehicle);
     }
 
     private static float ReadPlayerCVar(EntityPlayerLocal player, string cvarName)
@@ -2185,6 +2204,24 @@ public static class VehicleFuelBindingsPatches
         }
 
         return attachedVehicle.HasDriver && !vehicle.HasEnginePart();
+    }
+
+    // A bicycle has pedals and no engine. That kind of vehicle spends the player's stamina.
+    private static bool UsesPlayerStamina(EntityPlayerLocal localPlayer)
+    {
+        EntityVehicle attachedVehicle = localPlayer?.AttachedToEntity as EntityVehicle;
+        Vehicle vehicle = attachedVehicle?.GetVehicle();
+        if (vehicle == null)
+        {
+            return false;
+        }
+
+        if (vehicle.FindPart("pedals") != null)
+        {
+            return true;
+        }
+
+        return !vehicle.HasEnginePart();
     }
 
     private static void ApplyVehicleAttitudeIndicator(XUiC_HUDStatBar statBar, EntityPlayerLocal localPlayer)

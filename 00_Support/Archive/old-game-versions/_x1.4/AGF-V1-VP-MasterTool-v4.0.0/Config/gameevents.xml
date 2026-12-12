@@ -1,0 +1,15 @@
+<AGFVanillaPlus-MasterTool>
+
+<!--
+	<append xpath="/gameevents">
+		<action_sequence name="masterToolTreasureMapRecreation">
+				<action class="AddItems">
+					<property name="added_items" value="treasureMapMasterToolSchematic" />
+					<property name="added_item_counts" value="1" /> 
+				</action>	
+		</action_sequence>
+	</append>-->
+
+
+
+</AGFVanillaPlus-MasterTool>

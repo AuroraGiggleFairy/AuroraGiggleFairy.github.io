@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
+// Screamer Alert routing: sends alerts to modded and vanilla clients the right way.
 public static class ScreamerAlertHybridRouting
 {
     private const string EntityOnlyCapabilityMarker = "#entity-only#";

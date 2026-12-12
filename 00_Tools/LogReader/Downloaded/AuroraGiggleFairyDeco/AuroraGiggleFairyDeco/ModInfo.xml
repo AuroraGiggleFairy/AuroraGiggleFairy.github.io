@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xml>
+  <Name value="AuroraGiggleFairy" />
+  <DisplayName value="Aurora Giggle Fairy" />
+  <Description value="Decoration block: a tiny fairy floating in a crystal jar, glowing a faint purple and shedding magic dust. Self-contained; vanilla classes only - no SCore, XNPCCore, or Rise From The Ashes dependency." />
+  <Author value="Dayhawk" />
+  <Version value="1.0.0" />
+  <Website value="" />
+</xml>

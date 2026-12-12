@@ -1,0 +1,765 @@
+BP_PL_Chest_Vault_small <imp:Blueprint> . BlueprintGuid
+   EDITOR(8:18): "{4E6C8763-4987-0CC6-F74F-898548C63ED9}"
+   FINISHED:     null
+BP_PL_Chest_Vault_small <imp:Blueprint> . BlueprintSystemVersion
+   EDITOR(8:18): 2
+   FINISHED:     null
+BP_PL_Chest_Vault_small <imp:Blueprint> . Breakpoints
+   EDITOR(8:18): ["exp:Breakpoint_0", "exp:Breakpoint_1", "exp:Breakpoint_2"]
+   FINISHED:     null
+BP_PL_Chest_Vault_small <imp:Blueprint> . CategorySorting
+   EDITOR(8:18): ["Default", "Misc", "Rendering", "Replication", "Actor", "Game", "Collision", "Input", "Exclusive Filter", "Building", "Placeable", "Land Claim", "Container"]
+   FINISHED:     null
+BP_PL_Chest_Vault_small <imp:Blueprint> . FunctionGraphs
+   EDITOR(8:18): ["exp:UserConstructionScript", "exp:CanAccessContainer", "exp:GetCanBeDismantled", "exp:IsRecruit", "exp:GetIsLockable"]
+   FINISHED:     null
+BP_PL_Chest_Vault_small <imp:Blueprint> . GeneratedClass
+   EDITOR(8:18): "exp:BP_PL_Chest_Vault_small_C"
+   FINISHED:     null
+BP_PL_Chest_Vault_small <imp:Blueprint> . InheritableComponentHandler
+   EDITOR(8:18): "exp:InheritableComponentHandler"
+   FINISHED:     null
+BP_PL_Chest_Vault_small <imp:Blueprint> . LastEditedDocuments
+   EDITOR(8:18): [{"EditedObject": "exp:UserConstructionScript", "SavedViewOffset": {"X": 0.0, "Y": 0.0}, "SavedZoomAmount": 1.0}, {"EditedObject": "exp:EventGraph", "SavedViewOffset": {"X": -506.5000305175781, "Y": -239.0}, "SavedZoomAmount": 1.0}]
+   FINISHED:     null
+BP_PL_Chest_Vault_small <imp:Blueprint> . ParentClass
+   EDITOR(8:18): "imp:BP_PlaceableItemContainer_C"
+   FINISHED:     null
+BP_PL_Chest_Vault_small <imp:Blueprint> . SimpleConstructionScript
+   EDITOR(8:18): "exp:SimpleConstructionScript_9"
+   FINISHED:     null
+BP_PL_Chest_Vault_small <imp:Blueprint> . ThumbnailInfo
+   EDITOR(8:18): "exp:SceneThumbnailInfo_8"
+   FINISHED:     null
+BP_PL_Chest_Vault_small <imp:Blueprint> . UbergraphPages
+   EDITOR(8:18): ["exp:EventGraph"]
+   FINISHED:     null
+BP_PL_Chest_Vault_small <imp:Blueprint> . bLegacyGeneratedClassIsAuthoritative
+   EDITOR(8:18): true
+   FINISHED:     null
+BP_PL_Chest_Vault_small <imp:Blueprint> . bLegacyNeedToPurgeSkelRefs
+   EDITOR(8:18): false
+   FINISHED:     null
+BP_PL_Chest_Vault_small_C <imp:BlueprintGeneratedClass> . InheritableComponentHandler
+   EDITOR(8:18): null
+   FINISHED:     "exp:InheritableComponentHandler"
+BP_PL_Chest_Vault_small_C <imp:BlueprintGeneratedClass> . SimpleConstructionScript
+   EDITOR(8:18): null
+   FINISHED:     "exp:SimpleConstructionScript_9"
+Breakpoint_0 <imp:Breakpoint> . Node
+   EDITOR(8:18): "exp:K2Node_FunctionEntry_1"
+   FINISHED:     null
+Breakpoint_1 <imp:Breakpoint> . Node
+   EDITOR(8:18): "exp:K2Node_FunctionResult_3"
+   FINISHED:     null
+Breakpoint_2 <imp:Breakpoint> . Node
+   EDITOR(8:18): "exp:K2Node_FunctionResult_1"
+   FINISHED:     null
+CanAccessContainer <imp:EdGraph> . GraphGuid
+   EDITOR(8:18): "{9EA5F5FB-45C3-E841-813B-81A567920404}"
+   FINISHED:     null
+CanAccessContainer <imp:EdGraph> . Nodes
+   EDITOR(8:18): ["exp:K2Node_FunctionEntry_1", "exp:K2Node_CallParentFunction_0", "exp:K2Node_FunctionResult_0", "exp:K2Node_FunctionResult_1", "exp:K2Node_Knot_444", "exp:K2Node_Knot_445", "exp:K2Node_IfThenElse_0", "exp:K2Node_Knot_443", "exp:K2Node_Knot_0", "exp:K2Node_DynamicCast_1", "exp:K2Node_Knot_438", "exp
+   FINISHED:     null
+CanAccessContainer <imp:EdGraph> . Schema
+   EDITOR(8:18): "imp:EdGraphSchema_K2"
+   FINISHED:     null
+CharacterOverlapChecker_GEN_VARIABLE <imp:BoxComponent> . BoxExtent
+   EDITOR(8:18): {"X": 20.799999237060547, "Y": 20.799999237060547, "Z": 20.799999237060547}
+   FINISHED:     null
+CheckCornersBox_GEN_VARIABLE <imp:BoxComponent> . RelativeLocation
+   EDITOR(8:18): {"X": 0.0, "Y": 0.0, "Z": 253.05999755859375}
+   FINISHED:     {"X": 0.0, "Y": 0.0, "Z": 147.94000244140625}
+CheckForContactBox_GEN_VARIABLE <imp:BoxComponent> . BoxExtent
+   EDITOR(8:18): {"X": 390.0, "Y": 390.0, "Z": 15.600000381469727}
+   FINISHED:     {"X": 228.0, "Y": 228.0, "Z": 9.119999885559082}
+CheckForContactBox_GEN_VARIABLE <imp:BoxComponent> . RelativeLocation
+   EDITOR(8:18): {"X": 0.0, "Y": -0.0003662109375, "Z": 30.739999771118164}
+   FINISHED:     {"X": 0.0, "Y": -0.0003662109375, "Z": 17.969999313354492}
+CheckWaterBox_GEN_VARIABLE <imp:BoxComponent> . RelativeScale3D
+   EDITOR(8:18): {"X": 0.6499999761581421, "Y": 0.6499999761581421, "Z": 0.6499999761581421}
+   FINISHED:     null
+DefaultSceneRoot_GEN_VARIABLE <imp:SceneComponent> . bVisualizeComponent
+   EDITOR(8:18): true
+   FINISHED:     null
+EventGraph <imp:EdGraph> . GraphGuid
+   EDITOR(8:18): "{BDAFAEA5-4B27-9EE3-0AFA-2B88F17BF37B}"
+   FINISHED:     null
+EventGraph <imp:EdGraph> . Nodes
+   EDITOR(8:18): ["exp:K2Node_Event_1708", "exp:K2Node_Event_1709", "exp:K2Node_Event_1710"]
+   FINISHED:     null
+EventGraph <imp:EdGraph> . Schema
+   EDITOR(8:18): "imp:EdGraphSchema_K2"
+   FINISHED:     null
+EventGraph <imp:EdGraph> . bAllowDeletion
+   EDITOR(8:18): false
+   FINISHED:     null
+ExclusivePlacementSphere_GEN_VARIABLE <imp:SphereComponent> . SphereRadius
+   EDITOR(8:18): 20.799999237060547
+   FINISHED:     12.15999984741211
+GetCanBeDismantled <imp:EdGraph> . GraphGuid
+   EDITOR(8:18): "{18E52F7F-402E-C7FD-5F5F-1E883555587B}"
+   FINISHED:     null
+GetCanBeDismantled <imp:EdGraph> . Nodes
+   EDITOR(8:18): ["exp:K2Node_FunctionEntry_1", "exp:K2Node_FunctionResult_1", "exp:K2Node_CallParentFunction_1", "exp:K2Node_IfThenElse_32", "exp:K2Node_FunctionResult_3", "exp:K2Node_CallFunction_108", "exp:K2Node_CallFunction_110", "exp:K2Node_VariableGet_0", "exp:K2Node_CommutativeAssociativeBinaryOperator_0"]
+   FINISHED:     null
+GetCanBeDismantled <imp:EdGraph> . Schema
+   EDITOR(8:18): "imp:EdGraphSchema_K2"
+   FINISHED:     null
+GetIsLockable <imp:EdGraph> . GraphGuid
+   EDITOR(8:18): "{91EF810F-4549-4989-29AE-9DBFC444C601}"
+   FINISHED:     null
+GetIsLockable <imp:EdGraph> . Nodes
+   EDITOR(8:18): ["exp:K2Node_FunctionEntry_1", "exp:K2Node_CallParentFunction_10", "exp:K2Node_FunctionResult_7", "exp:K2Node_IfThenElse_93", "exp:K2Node_FunctionResult_8", "exp:K2Node_CallFunction_142", "exp:K2Node_CallFunction_149"]
+   FINISHED:     null
+GetIsLockable <imp:EdGraph> . Schema
+   EDITOR(8:18): "imp:EdGraphSchema_K2"
+   FINISHED:     null
+InheritableComponentHandler <imp:InheritableComponentHandler> . Records
+   EDITOR(8:18): [{"ComponentClass": "imp:StaticMeshComponent", "ComponentTemplate": "exp:StaticMesh_GEN_VARIABLE", "ComponentKey": {"OwnerClass": "imp:BP_Master_Placeables_C", "SCSVariableName": "StaticMesh", "AssociatedGuid": "{E280C540-47E3-0DBF-3DA9-4FABC8BA6B2C}"}, "CookedComponentInstancingData": {"bIsValid": 
+   FINISHED:     [{"ComponentClass": "imp:StaticMeshComponent", "ComponentTemplate": "exp:StaticMesh_GEN_VARIABLE", "ComponentKey": {"OwnerClass": "imp:BP_Master_Placeables_C", "SCSVariableName": "StaticMesh", "AssociatedGuid": "{E280C540-47E3-0DBF-3DA9-4FABC8BA6B2C}"}, "CookedComponentInstancingData": {"bIsValid": 
+IsRecruit <imp:EdGraph> . GraphGuid
+   EDITOR(8:18): "{B290862E-43D2-F17C-81DE-D29F692A802A}"
+   FINISHED:     null
+IsRecruit <imp:EdGraph> . Nodes
+   EDITOR(8:18): ["exp:K2Node_FunctionEntry_2", "exp:K2Node_FunctionResult_4", "exp:K2Node_CallFunction_0", "exp:K2Node_CallFunction_1", "exp:K2Node_MacroInstance_0", "exp:K2Node_MacroInstance_1", "exp:K2Node_EnumEquality_0", "exp:K2Node_FunctionResult_5", "exp:K2Node_Knot_706", "exp:K2Node_VariableGet_0"]
+   FINISHED:     null
+IsRecruit <imp:EdGraph> . Schema
+   EDITOR(8:18): "imp:EdGraphSchema_K2"
+   FINISHED:     null
+K2Node_CallFunction_0 <imp:K2Node_CallFunction> . FunctionReference
+   EDITOR(8:18): {"MemberParent": "imp:ConanCharacter", "MemberName": "GetGuild"}
+   FINISHED:     null
+K2Node_CallFunction_0 <imp:K2Node_CallFunction> . NodeGuid
+   EDITOR(8:18): "{D18D3DF8-45F9-A69A-6999-6C96BAC7E16E}"
+   FINISHED:     null
+K2Node_CallFunction_0 <imp:K2Node_CallFunction> . NodePosX
+   EDITOR(8:18): -320
+   FINISHED:     null
+K2Node_CallFunction_0 <imp:K2Node_CallFunction> . NodePosY
+   EDITOR(8:18): -320
+   FINISHED:     null
+K2Node_CallFunction_0 <imp:K2Node_CallFunction> . bIsPureFunc
+   EDITOR(8:18): true
+   FINISHED:     null
+K2Node_CallFunction_1 <imp:K2Node_CallFunction> . FunctionReference
+   EDITOR(8:18): {"MemberParent": "imp:Guild", "MemberName": "GetPlayerRank"}
+   FINISHED:     null
+K2Node_CallFunction_1 <imp:K2Node_CallFunction> . NodeGuid
+   EDITOR(8:18): "{BF269327-4808-7CAA-5F6B-9D99178A7D01}"
+   FINISHED:     null
+K2Node_CallFunction_1 <imp:K2Node_CallFunction> . NodePosX
+   EDITOR(8:18): 544
+   FINISHED:     null
+K2Node_CallFunction_1 <imp:K2Node_CallFunction> . NodePosY
+   EDITOR(8:18): -320
+   FINISHED:     null
+K2Node_CallFunction_1 <imp:K2Node_CallFunction> . bIsPureFunc
+   EDITOR(8:18): true
+   FINISHED:     null
+K2Node_CallFunction_108 <imp:K2Node_CallFunction> . FunctionReference
+   EDITOR(8:18): {"MemberName": "IsRecruit", "MemberGuid": "{B290862E-43D2-F17C-81DE-D29F692A802A}", "bSelfContext": true}
+   FINISHED:     null
+K2Node_CallFunction_108 <imp:K2Node_CallFunction> . NodeGuid
+   EDITOR(8:18): "{8F4E0AC0-4FC9-2960-8A69-F4B9C6F242EE}"
+   FINISHED:     null
+K2Node_CallFunction_108 <imp:K2Node_CallFunction> . NodePosX
+   EDITOR(8:18): 80
+   FINISHED:     null
+K2Node_CallFunction_108 <imp:K2Node_CallFunction> . NodePosY
+   EDITOR(8:18): -16
+   FINISHED:     null
+K2Node_CallFunction_108 <imp:K2Node_CallFunction> . bIsConstFunc
+   EDITOR(8:18): true
+   FINISHED:     null
+K2Node_CallFunction_108 <imp:K2Node_CallFunction> . bIsPureFunc
+   EDITOR(8:18): true
+   FINISHED:     null
+K2Node_CallFunction_11 <imp:K2Node_CallFunction> . FunctionReference
+   EDITOR(8:18): {"MemberParent": "imp:DreamworldBlueprints", "MemberName": "EqualEqual_UUIDUUID"}
+   FINISHED:     null
+K2Node_CallFunction_11 <imp:K2Node_CallFunction> . NodeGuid
+   EDITOR(8:18): "{F2CE8677-4096-A6DC-F1E4-B1AB524BF354}"
+   FINISHED:     null
+K2Node_CallFunction_11 <imp:K2Node_CallFunction> . NodePosX
+   EDITOR(8:18): 1200
+   FINISHED:     null
+K2Node_CallFunction_11 <imp:K2Node_CallFunction> . NodePosY
+   EDITOR(8:18): -96
+   FINISHED:     null
+K2Node_CallFunction_11 <imp:K2Node_CallFunction> . bIsPureFunc
+   EDITOR(8:18): true
+   FINISHED:     null
+K2Node_CallFunction_110 <imp:K2Node_CallFunction> . FunctionReference
+   EDITOR(8:18): {"MemberParent": "imp:KismetMathLibrary", "MemberName": "Not_PreBool"}
+   FINISHED:     null
+K2Node_CallFunction_110 <imp:K2Node_CallFunction> . NodeGuid
+   EDITOR(8:18): "{6F87A895-44D5-0B5C-DF44-208BC78A157F}"
+   FINISHED:     null
+K2Node_CallFunction_110 <imp:K2Node_CallFunction> . NodePosX
+   EDITOR(8:18): 368
+   FINISHED:     null
+K2Node_CallFunction_110 <imp:K2Node_CallFunction> . NodePosY
+   EDITOR(8:18): 48
+   FINISHED:     null
+K2Node_CallFunction_110 <imp:K2Node_CallFunction> . bIsPureFunc
+   EDITOR(8:18): true
+   FINISHED:     null
+K2Node_CallFunction_123 <imp:K2Node_CallFunction> . ErrorMsg
+   EDITOR(8:18): "Error Function  Is Recruit  can modify state and cannot be called on 'self' because it is a read-only Target in this context"
+   FINISHED:     null
+K2Node_CallFunction_123 <imp:K2Node_CallFunction> . ErrorType
+   EDITOR(8:18): 1
+   FINISHED:     null
+K2Node_CallFunction_123 <imp:K2Node_CallFunction> . FunctionReference
+   EDITOR(8:18): {"MemberName": "IsRecruit", "MemberGuid": "{B290862E-43D2-F17C-81DE-D29F692A802A}", "bSelfContext": true}
+   FINISHED:     null
+K2Node_CallFunction_123 <imp:K2Node_CallFunction> . NodeGuid
+   EDITOR(8:18): "{C64DAFA3-4CD1-3E09-7E0F-4E8A8425BCC4}"
+   FINISHED:     null
+K2Node_CallFunction_123 <imp:K2Node_CallFunction> . NodePosX
+   EDITOR(8:18): 976
+   FINISHED:     null
+K2Node_CallFunction_123 <imp:K2Node_CallFunction> . NodePosY
+   EDITOR(8:18): -272
+   FINISHED:     null
+K2Node_CallFunction_123 <imp:K2Node_CallFunction> . bIsConstFunc
+   EDITOR(8:18): true
+   FINISHED:     null
+K2Node_CallFunction_123 <imp:K2Node_CallFunction> . bIsPureFunc
+   EDITOR(8:18): true
+   FINISHED:     null
+K2Node_CallFunction_142 <imp:K2Node_CallFunction> . FunctionReference
+   EDITOR(8:18): {"MemberName": "IsRecruit", "MemberGuid": "{B290862E-43D2-F17C-81DE-D29F692A802A}", "bSelfContext": true}
+   FINISHED:     null
+K2Node_CallFunction_142 <imp:K2Node_CallFunction> . NodeGuid
+   EDITOR(8:18): "{828849C0-42C0-3E10-8514-DDA151B52586}"
+   FINISHED:     null
+K2Node_CallFunction_142 <imp:K2Node_CallFunction> . NodePosX
+   EDITOR(8:18): 512
+   FINISHED:     null
+K2Node_CallFunction_142 <imp:K2Node_CallFunction> . NodePosY
+   EDITOR(8:18): -112
+   FINISHED:     null
+K2Node_CallFunction_142 <imp:K2Node_CallFunction> . bIsConstFunc
+   EDITOR(8:18): true
+   FINISHED:     null
+K2Node_CallFunction_142 <imp:K2Node_CallFunction> . bIsPureFunc
+   EDITOR(8:18): true
+   FINISHED:     null
+K2Node_CallFunction_149 <imp:K2Node_CallFunction> . FunctionReference
+   EDITOR(8:18): {"MemberParent": "imp:KismetMathLibrary", "MemberName": "Not_PreBool"}
+   FINISHED:     null
+K2Node_CallFunction_149 <imp:K2Node_CallFunction> . NodeGuid
+   EDITOR(8:18): "{9DB0D847-42D9-86FD-054D-86A109DE3744}"
+   FINISHED:     null
+K2Node_CallFunction_149 <imp:K2Node_CallFunction> . NodePosX
+   EDITOR(8:18): 800
+   FINISHED:     null
+K2Node_CallFunction_149 <imp:K2Node_CallFunction> . NodePosY
+   EDITOR(8:18): -48
+   FINISHED:     null
+K2Node_CallFunction_149 <imp:K2Node_CallFunction> . bIsPureFunc
+   EDITOR(8:18): true
+   FINISHED:     null
+K2Node_CallFunction_9 <imp:K2Node_CallFunction> . FunctionReference
+   EDITOR(8:18): {"MemberParent": "imp:ConanCharacter", "MemberName": "GetGuildId"}
+   FINISHED:     null
+K2Node_CallFunction_9 <imp:K2Node_CallFunction> . NodeGuid
+   EDITOR(8:18): "{AD2E3F77-46A2-AE75-B11C-61BA46AC6837}"
+   FINISHED:     null
+K2Node_CallFunction_9 <imp:K2Node_CallFunction> . NodePosX
+   EDITOR(8:18): 992
+   FINISHED:     null
+K2Node_CallFunction_9 <imp:K2Node_CallFunction> . NodePosY
+   EDITOR(8:18): -160
+   FINISHED:     null
+K2Node_CallFunction_9 <imp:K2Node_CallFunction> . bIsConstFunc
+   EDITOR(8:18): true
+   FINISHED:     null
+K2Node_CallFunction_9 <imp:K2Node_CallFunction> . bIsPureFunc
+   EDITOR(8:18): true
+   FINISHED:     null
+K2Node_CallParentFunction_0 <imp:K2Node_CallParentFunction> . FunctionReference
+   EDITOR(8:18): {"MemberParent": "imp:BP_Master_Placeables_C", "MemberName": "CanAccessContainer", "MemberGuid": "{30F1AE7E-411F-5469-60A5-FB872B9703D9}"}
+   FINISHED:     null
+K2Node_CallParentFunction_0 <imp:K2Node_CallParentFunction> . NodeGuid
+   EDITOR(8:18): "{6D3A05AD-43E3-1263-BEB3-46ACC8DA7E18}"
+   FINISHED:     null
+K2Node_CallParentFunction_0 <imp:K2Node_CallParentFunction> . NodePosX
+   EDITOR(8:18): 128
+   FINISHED:     null
+K2Node_CallParentFunction_0 <imp:K2Node_CallParentFunction> . NodePosY
+   EDITOR(8:18): 112
+   FINISHED:     null
+K2Node_CallParentFunction_0 <imp:K2Node_CallParentFunction> . bIsConstFunc
+   EDITOR(8:18): true
+   FINISHED:     null
+K2Node_CallParentFunction_0 <imp:K2Node_CallParentFunction> . bIsPureFunc
+   EDITOR(8:18): true
+   FINISHED:     null
+K2Node_CallParentFunction_1 <imp:K2Node_CallParentFunction> . ErrorMsg
+   EDITOR(8:18): "Error Could not find a pin for the parameter DismantlingCharacter of GetCanBeDismantled on  Parent: Get Can be Dismantled"
+   FINISHED:     null
+K2Node_CallParentFunction_1 <imp:K2Node_CallParentFunction> . ErrorType
+   EDITOR(8:18): 1
+   FINISHED:     null
+K2Node_CallParentFunction_1 <imp:K2Node_CallParentFunction> . FunctionReference
+   EDITOR(8:18): {"MemberParent": "imp:BP_Master_Placeables_C", "MemberName": "GetCanBeDismantled"}
+   FINISHED:     null
+K2Node_CallParentFunction_1 <imp:K2Node_CallParentFunction> . NodeGuid
+   EDITOR(8:18): "{BF9A0465-4D7D-92E6-AC8B-138C478CE8CC}"
+   FINISHED:     null
+K2Node_CallParentFunction_1 <imp:K2Node_CallParentFunction> . NodePosX
+   EDITOR(8:18): -624
+   FINISHED:     null
+K2Node_CallParentFunction_10 <imp:K2Node_CallParentFunction> . ErrorMsg
+   EDITOR(8:18): "Error Could not find a pin for the parameter LockingCharacter of GetIsLockable on  Parent: Get Is Lockable"
+   FINISHED:     null
+K2Node_CallParentFunction_10 <imp:K2Node_CallParentFunction> . ErrorType
+   EDITOR(8:18): 1
+   FINISHED:     null
+K2Node_CallParentFunction_10 <imp:K2Node_CallParentFunction> . FunctionReference
+   EDITOR(8:18): {"MemberParent": "imp:BP_Master_Placeables_C", "MemberName": "GetIsLockable"}
+   FINISHED:     null
+K2Node_CallParentFunction_10 <imp:K2Node_CallParentFunction> . NodeGuid
+   EDITOR(8:18): "{7FF5FB64-4684-41F2-FBFE-7EB1AB719D71}"
+   FINISHED:     null
+K2Node_CallParentFunction_10 <imp:K2Node_CallParentFunction> . NodePosX
+   EDITOR(8:18): 192
+   FINISHED:     null
+K2Node_CallParentFunction_119 <imp:K2Node_CallParentFunction> . FunctionReference
+   EDITOR(8:18): {"MemberName": "UserConstructionScript", "MemberGuid": "{5465A044-4251-BA2D-B35F-43A7F3E0B519}", "bSelfContext": true}
+   FINISHED:     null
+K2Node_CallParentFunction_119 <imp:K2Node_CallParentFunction> . NodeGuid
+   EDITOR(8:18): "{1AF05A65-43AF-934C-0506-89A5841B2F49}"
+   FINISHED:     null
+K2Node_CallParentFunction_119 <imp:K2Node_CallParentFunction> . NodePosX
+   EDITOR(8:18): 200
+   FINISHED:     null
+K2Node_CommutativeAssociativeBinaryOperator_0 <imp:K2Node_CommutativeAssociativeBinaryOperator> . FunctionReference
+   EDITOR(8:18): {"MemberParent": "imp:KismetMathLibrary", "MemberName": "BooleanOR"}
+   FINISHED:     null
+K2Node_CommutativeAssociativeBinaryOperator_0 <imp:K2Node_CommutativeAssociativeBinaryOperator> . NodeGuid
+   EDITOR(8:18): "{B4A9C0D1-4443-543D-085A-76A67779ADEC}"
+   FINISHED:     null
+K2Node_CommutativeAssociativeBinaryOperator_0 <imp:K2Node_CommutativeAssociativeBinaryOperator> . NodePosX
+   EDITOR(8:18): 512
+   FINISHED:     null
+K2Node_CommutativeAssociativeBinaryOperator_0 <imp:K2Node_CommutativeAssociativeBinaryOperator> . NodePosY
+   EDITOR(8:18): 128
+   FINISHED:     null
+K2Node_CommutativeAssociativeBinaryOperator_0 <imp:K2Node_CommutativeAssociativeBinaryOperator> . bIsPureFunc
+   EDITOR(8:18): true
+   FINISHED:     null
+K2Node_DynamicCast_1 <imp:K2Node_DynamicCast> . ErrorMsg
+   EDITOR(8:18): "Info The execution path doesn't end with a return node.  Cast Failed"
+   FINISHED:     null
+K2Node_DynamicCast_1 <imp:K2Node_DynamicCast> . ErrorType
+   EDITOR(8:18): 4
+   FINISHED:     null
+K2Node_DynamicCast_1 <imp:K2Node_DynamicCast> . NodeGuid
+   EDITOR(8:18): "{A286263B-4A2F-FE0F-FF9B-5E9C15E49F90}"
+   FINISHED:     null
+K2Node_DynamicCast_1 <imp:K2Node_DynamicCast> . NodePosX
+   EDITOR(8:18): 624
+   FINISHED:     null
+K2Node_DynamicCast_1 <imp:K2Node_DynamicCast> . TargetType
+   EDITOR(8:18): "imp:ConanCharacter"
+   FINISHED:     null
+K2Node_EnumEquality_0 <imp:K2Node_EnumEquality> . NodeGuid
+   EDITOR(8:18): "{0EFDFC22-4EC1-D96F-01A9-14A3E74F64A6}"
+   FINISHED:     null
+K2Node_EnumEquality_0 <imp:K2Node_EnumEquality> . NodePosX
+   EDITOR(8:18): 816
+   FINISHED:     null
+K2Node_EnumEquality_0 <imp:K2Node_EnumEquality> . NodePosY
+   EDITOR(8:18): -279
+   FINISHED:     null
+K2Node_Event_1708 <imp:K2Node_Event> . EnabledState
+   EDITOR(8:18): "ENodeEnabledState::Disabled"
+   FINISHED:     null
+K2Node_Event_1708 <imp:K2Node_Event> . EventReference
+   EDITOR(8:18): {"MemberParent": "imp:Actor", "MemberName": "ReceiveBeginPlay"}
+   FINISHED:     null
+K2Node_Event_1708 <imp:K2Node_Event> . NodeComment
+   EDITOR(8:18): "This node is disabled and will not be called.\nDrag off pins to build functionality."
+   FINISHED:     null
+K2Node_Event_1708 <imp:K2Node_Event> . NodeGuid
+   EDITOR(8:18): "{3852CA04-4662-BFF4-20E8-968ED949BC57}"
+   FINISHED:     null
+K2Node_Event_1708 <imp:K2Node_Event> . bCommentBubblePinned
+   EDITOR(8:18): true
+   FINISHED:     null
+K2Node_Event_1708 <imp:K2Node_Event> . bCommentBubbleVisible
+   EDITOR(8:18): true
+   FINISHED:     null
+K2Node_Event_1708 <imp:K2Node_Event> . bOverrideFunction
+   EDITOR(8:18): true
+   FINISHED:     null
+K2Node_Event_1709 <imp:K2Node_Event> . EnabledState
+   EDITOR(8:18): "ENodeEnabledState::Disabled"
+   FINISHED:     null
+K2Node_Event_1709 <imp:K2Node_Event> . EventReference
+   EDITOR(8:18): {"MemberParent": "imp:Actor", "MemberName": "ReceiveActorBeginOverlap"}
+   FINISHED:     null
+K2Node_Event_1709 <imp:K2Node_Event> . NodeComment
+   EDITOR(8:18): "This node is disabled and will not be called.\nDrag off pins to build functionality."
+   FINISHED:     null
+K2Node_Event_1709 <imp:K2Node_Event> . NodeGuid
+   EDITOR(8:18): "{F3D94677-4822-B045-3D33-14B51F59F413}"
+   FINISHED:     null
+K2Node_Event_1709 <imp:K2Node_Event> . NodePosY
+   EDITOR(8:18): 200
+   FINISHED:     null
+K2Node_Event_1709 <imp:K2Node_Event> . bCommentBubblePinned
+   EDITOR(8:18): true
+   FINISHED:     null
+K2Node_Event_1709 <imp:K2Node_Event> . bCommentBubbleVisible
+   EDITOR(8:18): true
+   FINISHED:     null
+K2Node_Event_1709 <imp:K2Node_Event> . bOverrideFunction
+   EDITOR(8:18): true
+   FINISHED:     null
+K2Node_Event_1710 <imp:K2Node_Event> . EnabledState
+   EDITOR(8:18): "ENodeEnabledState::Disabled"
+   FINISHED:     null
+K2Node_Event_1710 <imp:K2Node_Event> . EventReference
+   EDITOR(8:18): {"MemberParent": "imp:Actor", "MemberName": "ReceiveTick"}
+   FINISHED:     null
+K2Node_Event_1710 <imp:K2Node_Event> . NodeComment
+   EDITOR(8:18): "This node is disabled and will not be called.\nDrag off pins to build functionality."
+   FINISHED:     null
+K2Node_Event_1710 <imp:K2Node_Event> . NodeGuid
+   EDITOR(8:18): "{BB72C964-40DD-BC6F-91A8-01A175F94D69}"
+   FINISHED:     null
+K2Node_Event_1710 <imp:K2Node_Event> . NodePosY
+   EDITOR(8:18): 400
+   FINISHED:     null
+K2Node_Event_1710 <imp:K2Node_Event> . bCommentBubblePinned
+   EDITOR(8:18): true
+   FINISHED:     null
+K2Node_Event_1710 <imp:K2Node_Event> . bCommentBubbleVisible
+   EDITOR(8:18): true
+   FINISHED:     null
+K2Node_Event_1710 <imp:K2Node_Event> . bOverrideFunction
+   EDITOR(8:18): true
+   FINISHED:     null
+K2Node_FunctionEntry_1 <imp:K2Node_FunctionEntry> . ErrorMsg
+   EDITOR(8:18): "Error Cannot override 'BP_Master_Placeables_C::GetIsLockable' at  Get Is Lockable  which was declared in a parent with a different signature"
+   FINISHED:     null
+K2Node_FunctionEntry_1 <imp:K2Node_FunctionEntry> . ErrorType
+   EDITOR(8:18): 1
+   FINISHED:     null
+K2Node_FunctionEntry_1 <imp:K2Node_FunctionEntry> . ExtraFlags
+   EDITOR(8:18): 1342177280
+   FINISHED:     null
+K2Node_FunctionEntry_1 <imp:K2Node_FunctionEntry> . NodeGuid
+   EDITOR(8:18): "{99C626C8-4015-12F3-BCB7-3588DEE38355}"
+   FINISHED:     null
+K2Node_FunctionEntry_1 <imp:K2Node_FunctionEntry> . NodePosX
+   EDITOR(8:18): -880
+   FINISHED:     null
+K2Node_FunctionEntry_1 <imp:K2Node_FunctionEntry> . SignatureClass
+   EDITOR(8:18): "imp:BP_Master_Placeables_C"
+   FINISHED:     null
+K2Node_FunctionEntry_1 <imp:K2Node_FunctionEntry> . SignatureName
+   EDITOR(8:18): "GetIsLockable"
+   FINISHED:     null
+K2Node_FunctionEntry_2 <imp:K2Node_FunctionEntry> . ExtraFlags
+   EDITOR(8:18): 1543634944
+   FINISHED:     null
+K2Node_FunctionEntry_2 <imp:K2Node_FunctionEntry> . NodeGuid
+   EDITOR(8:18): "{99F891C6-4455-432D-D8D1-CD813E19F395}"
+   FINISHED:     null
+K2Node_FunctionEntry_2 <imp:K2Node_FunctionEntry> . NodePosX
+   EDITOR(8:18): -560
+   FINISHED:     null
+K2Node_FunctionEntry_2 <imp:K2Node_FunctionEntry> . NodePosY
+   EDITOR(8:18): -192
+   FINISHED:     null
+K2Node_FunctionEntry_2 <imp:K2Node_FunctionEntry> . SignatureName
+   EDITOR(8:18): "IsRecruit"
+   FINISHED:     null
+K2Node_FunctionEntry_2 <imp:K2Node_FunctionEntry> . bIsEditable
+   EDITOR(8:18): true
+   FINISHED:     null
+K2Node_FunctionEntry_2056 <imp:K2Node_FunctionEntry> . NodeGuid
+   EDITOR(8:18): "{A1760D03-48B7-D860-8D54-26AE6C88315A}"
+   FINISHED:     null
+K2Node_FunctionEntry_2056 <imp:K2Node_FunctionEntry> . SignatureClass
+   EDITOR(8:18): "imp:Actor"
+   FINISHED:     null
+K2Node_FunctionEntry_2056 <imp:K2Node_FunctionEntry> . SignatureName
+   EDITOR(8:18): "UserConstructionScript"
+   FINISHED:     null
+K2Node_FunctionResult_0 <imp:K2Node_FunctionResult> . NodeGuid
+   EDITOR(8:18): "{6B999E6F-4749-1816-0C4A-80BD951B52DF}"
+   FINISHED:     null
+K2Node_FunctionResult_0 <imp:K2Node_FunctionResult> . NodePosX
+   EDITOR(8:18): 1856
+   FINISHED:     null
+K2Node_FunctionResult_0 <imp:K2Node_FunctionResult> . SignatureClass
+   EDITOR(8:18): "imp:PlaceableBase"
+   FINISHED:     null
+K2Node_FunctionResult_0 <imp:K2Node_FunctionResult> . SignatureName
+   EDITOR(8:18): "CanAccessContainer"
+   FINISHED:     null
+K2Node_FunctionResult_1 <imp:K2Node_FunctionResult> . NodeGuid
+   EDITOR(8:18): "{57F81A16-4008-239D-F555-74BBAC486B61}"
+   FINISHED:     null
+K2Node_FunctionResult_1 <imp:K2Node_FunctionResult> . NodePosX
+   EDITOR(8:18): 672
+   FINISHED:     null
+K2Node_FunctionResult_1 <imp:K2Node_FunctionResult> . NodePosY
+   EDITOR(8:18): 208
+   FINISHED:     null
+K2Node_FunctionResult_1 <imp:K2Node_FunctionResult> . SignatureClass
+   EDITOR(8:18): "imp:BP_Master_Placeables_C"
+   FINISHED:     null
+K2Node_FunctionResult_1 <imp:K2Node_FunctionResult> . SignatureName
+   EDITOR(8:18): "GetCanBeDismantled"
+   FINISHED:     null
+K2Node_FunctionResult_3 <imp:K2Node_FunctionResult> . NodeGuid
+   EDITOR(8:18): "{B7B72584-4E0E-CE54-E7ED-C5AF78632782}"
+   FINISHED:     null
+K2Node_FunctionResult_3 <imp:K2Node_FunctionResult> . NodePosY
+   EDITOR(8:18): 96
+   FINISHED:     null
+K2Node_FunctionResult_3 <imp:K2Node_FunctionResult> . SignatureClass
+   EDITOR(8:18): "imp:BP_Master_Placeables_C"
+   FINISHED:     null
+K2Node_FunctionResult_3 <imp:K2Node_FunctionResult> . SignatureName
+   EDITOR(8:18): "GetCanBeDismantled"
+   FINISHED:     null
+K2Node_FunctionResult_4 <imp:K2Node_FunctionResult> . NodeGuid
+   EDITOR(8:18): "{AB6D2694-4322-43A3-3BB0-69AB33839768}"
+   FINISHED:     null
+K2Node_FunctionResult_4 <imp:K2Node_FunctionResult> . NodePosX
+   EDITOR(8:18): 1136
+   FINISHED:     null
+K2Node_FunctionResult_4 <imp:K2Node_FunctionResult> . SignatureName
+   EDITOR(8:18): "IsRecruit"
+   FINISHED:     null
+K2Node_FunctionResult_4 <imp:K2Node_FunctionResult> . bIsEditable
+   EDITOR(8:18): true
+   FINISHED:     null
+K2Node_FunctionResult_5 <imp:K2Node_FunctionResult> . NodeGuid
+   EDITOR(8:18): "{C7BF9FE1-425B-33B0-8BD1-61A0651597FB}"
+   FINISHED:     null
+K2Node_FunctionResult_5 <imp:K2Node_FunctionResult> . NodePosX
+   EDITOR(8:18): 1136
+   FINISHED:     null
+K2Node_FunctionResult_5 <imp:K2Node_FunctionResult> . NodePosY
+   EDITOR(8:18): 160
+   FINISHED:     null
+K2Node_FunctionResult_5 <imp:K2Node_FunctionResult> . SignatureName
+   EDITOR(8:18): "IsRecruit"
+   FINISHED:     null
+K2Node_FunctionResult_5 <imp:K2Node_FunctionResult> . bIsEditable
+   EDITOR(8:18): true
+   FINISHED:     null
+K2Node_FunctionResult_7 <imp:K2Node_FunctionResult> . NodeGuid
+   EDITOR(8:18): "{D44DD821-4B61-1B4A-C2ED-B6BA5BD04886}"
+   FINISHED:     null
+K2Node_FunctionResult_7 <imp:K2Node_FunctionResult> . NodePosX
+   EDITOR(8:18): 960
+   FINISHED:     null
+K2Node_FunctionResult_7 <imp:K2Node_FunctionResult> . SignatureClass
+   EDITOR(8:18): "imp:BP_Master_Placeables_C"
+   FINISHED:     null
+K2Node_FunctionResult_7 <imp:K2Node_FunctionResult> . SignatureName
+   EDITOR(8:18): "GetIsLockable"
+   FINISHED:     null
+K2Node_FunctionResult_8 <imp:K2Node_FunctionResult> . NodeGuid
+   EDITOR(8:18): "{57930555-4AE6-A977-72C5-1595EC8A2D1A}"
+   FINISHED:     null
+K2Node_FunctionResult_8 <imp:K2Node_FunctionResult> . NodePosX
+   EDITOR(8:18): 816
+   FINISHED:     null
+K2Node_FunctionResult_8 <imp:K2Node_FunctionResult> . NodePosY
+   EDITOR(8:18): 256
+   FINISHED:     null
+K2Node_FunctionResult_8 <imp:K2Node_FunctionResult> . SignatureClass
+   EDITOR(8:18): "imp:BP_Master_Placeables_C"
+   FINISHED:     null
+K2Node_FunctionResult_8 <imp:K2Node_FunctionResult> . SignatureName
+   EDITOR(8:18): "GetIsLockable"
+   FINISHED:     null
+K2Node_IfThenElse_0 <imp:K2Node_IfThenElse> . NodeGuid
+   EDITOR(8:18): "{B7184F73-4A67-EAD4-61A1-92A6B84E8C9A}"
+   FINISHED:     null
+K2Node_IfThenElse_0 <imp:K2Node_IfThenElse> . NodePosX
+   EDITOR(8:18): 400
+   FINISHED:     null
+K2Node_IfThenElse_32 <imp:K2Node_IfThenElse> . NodeGuid
+   EDITOR(8:18): "{EE2F5EA3-43A1-A085-3BC5-84B9B189D219}"
+   FINISHED:     null
+K2Node_IfThenElse_32 <imp:K2Node_IfThenElse> . NodePosX
+   EDITOR(8:18): -256
+   FINISHED:     null
+K2Node_IfThenElse_4 <imp:K2Node_IfThenElse> . NodeGuid
+   EDITOR(8:18): "{E14DA464-4E08-8512-39CB-6491293BC0FD}"
+   FINISHED:     null
+K2Node_IfThenElse_4 <imp:K2Node_IfThenElse> . NodePosX
+   EDITOR(8:18): 1568
+   FINISHED:     null
+K2Node_IfThenElse_93 <imp:K2Node_IfThenElse> . NodeGuid
+   EDITOR(8:18): "{BFBC16AA-4FDD-63A9-402B-F1951D3703F0}"
+   FINISHED:     null
+K2Node_IfThenElse_93 <imp:K2Node_IfThenElse> . NodePosX
+   EDITOR(8:18): 528
+   FINISHED:     null
+K2Node_Knot_0 <imp:K2Node_Knot> . NodeGuid
+   EDITOR(8:18): "{584F9620-42B0-F766-5D94-59AA44CF34E3}"
+   FINISHED:     null
+K2Node_Knot_0 <imp:K2Node_Knot> . NodePosX
+   EDITOR(8:18): 960
+   FINISHED:     null
+K2Node_Knot_0 <imp:K2Node_Knot> . NodePosY
+   EDITOR(8:18): 240
+   FINISHED:     null
+K2Node_Knot_1 <imp:K2Node_Knot> . NodeGuid
+   EDITOR(8:18): "{6CB7AB1F-4189-A4A5-B59D-E0A73B5F65E9}"
+   FINISHED:     null
+K2Node_Knot_1 <imp:K2Node_Knot> . NodePosX
+   EDITOR(8:18): 928
+   FINISHED:     null
+K2Node_Knot_1 <imp:K2Node_Knot> . NodePosY
+   EDITOR(8:18): -128
+   FINISHED:     null
+K2Node_Knot_438 <imp:K2Node_Knot> . NodeGuid
+   EDITOR(8:18): "{639B9182-4C9A-1E04-7966-A5BE80F2CC91}"
+   FINISHED:     null
+K2Node_Knot_438 <imp:K2Node_Knot> . NodePosX
+   EDITOR(8:18): 528
+   FINISHED:     null
+K2Node_Knot_438 <imp:K2Node_Knot> . NodePosY
+   EDITOR(8:18): 268
+   FINISHED:     null
+K2Node_Knot_439 <imp:K2Node_Knot> . NodeGuid
+   EDITOR(8:18): "{5EF43E6C-4F8E-71E9-C084-1DAAD49C5E5F}"
+   FINISHED:     null
+K2Node_Knot_439 <imp:K2Node_Knot> . NodePosX
+   EDITOR(8:18): 528
+   FINISHED:     null
+K2Node_Knot_439 <imp:K2Node_Knot> . NodePosY
+   EDITOR(8:18): 294
+   FINISHED:     null
+K2Node_Knot_440 <imp:K2Node_Knot> . NodeGuid
+   EDITOR(8:18): "{9A21534F-40A9-7B85-9319-3BB8DBF565B5}"
+   FINISHED:     null
+K2Node_Knot_440 <imp:K2Node_Knot> . NodePosX
+   EDITOR(8:18): 528
+   FINISHED:     null
+K2Node_Knot_440 <imp:K2Node_Knot> . NodePosY
+   EDITOR(8:18): 320
+   FINISHED:     null
+K2Node_Knot_443 <imp:K2Node_Knot> . NodeGuid
+   EDITOR(8:18): "{E3425252-45E5-9EB6-E257-2EB97D8F56EF}"
+   FINISHED:     null
+K2Node_Knot_443 <imp:K2Node_Knot> . NodePosX
+   EDITOR(8:18): 640
+   FINISHED:     null
+K2Node_Knot_443 <imp:K2Node_Knot> . NodePosY
+   EDITOR(8:18): 240
+   FINISHED:     null
+K2Node_Knot_444 <imp:K2Node_Knot> . NodeGuid
+   EDITOR(8:18): "{3F9A8CE8-4F10-FECA-BBD8-76B5265B26A0}"
+   FINISHED:     null
+K2Node_Knot_444 <imp:K2Node_Knot> . NodePosX
+   EDITOR(8:18): 1600
+   FINISHED:     null
+K2Node_Knot_444 <imp:K2Node_Knot> . NodePosY
+   EDITOR(8:18): 176
+   FINISHED:     null
+K2Node_Knot_445 <imp:K2Node_Knot> . NodeGuid
+   EDITOR(8:18): "{6950FA6D-47B5-97A3-774D-67A82532E752}"
+   FINISHED:     null
+K2Node_Knot_445 <imp:K2Node_Knot> . NodePosX
+   EDITOR(8:18): 1616
+   FINISHED:     null
+K2Node_Knot_445 <imp:K2Node_Knot> . NodePosY
+   EDITOR(8:18): 192
+   FINISHED:     null
+K2Node_Knot_706 <imp:K2Node_Knot> . NodeGuid
+   EDITOR(8:18): "{94FB85B0-47D8-170C-4E60-50B24157BCED}"
+   FINISHED:     null
+K2Node_Knot_706 <imp:K2Node_Knot> . NodePosX
+   EDITOR(8:18): 832
+   FINISHED:     null
+K2Node_Knot_706 <imp:K2Node_Knot> . NodePosY
+   EDITOR(8:18): 192
+   FINISHED:     null
+K2Node_MacroInstance_0 <imp:K2Node_MacroInstance> . MacroGraphReference
+   EDITOR(8:18): {"MacroGraph": "imp:IsValid", "GraphBlueprint": "imp:StandardMacros", "GraphGuid": "{64422BCD-4307-03FF-5CAE-A8B79A32AA65}"}
+   FINISHED:     null
+K2Node_MacroInstance_0 <imp:K2Node_MacroInstance> . NodeGuid
+   EDITOR(8:18): "{8397C640-4535-9EC8-81F6-CAABA57FBA3D}"
+   FINISHED:     null
+K2Node_MacroInstance_0 <imp:K2Node_MacroInstance> . NodePosX
+   EDITOR(8:18): -192
+   FINISHED:     null
+K2Node_MacroInstance_0 <imp:K2Node_MacroInstance> . NodePosY
+   EDITOR(8:18): -192
+   FINISHED:     null
+K2Node_MacroInstance_1 <imp:K2Node_MacroInstance> . MacroGraphReference
+   EDITOR(8:18): {"MacroGraph": "imp:IsValid", "GraphBlueprint": "imp:StandardMacros", "GraphGuid": "{64422BCD-4307-03FF-5CAE-A8B79A32AA65}"}
+   FINISHED:     null
+K2Node_MacroInstance_1 <imp:K2Node_MacroInstance> . NodeGuid
+   EDITOR(8:18): "{0203C018-4950-3268-399A-13894DADC0F4}"
+   FINISHED:     null
+K2Node_MacroInstance_1 <imp:K2Node_MacroInstance> . NodePosX
+   EDITOR(8:18): 576
+   FINISHED:     null
+K2Node_MacroInstance_1 <imp:K2Node_MacroInstance> . NodePosY
+   EDITOR(8:18): -192
+   FINISHED:     null
+K2Node_VariableGet_0 <imp:K2Node_VariableGet> . NodeGuid
+   EDITOR(8:18): "{DFBE9D20-460A-17B6-AB27-98803123148A}"
+   FINISHED:     null
+K2Node_VariableGet_0 <imp:K2Node_VariableGet> . NodePosX
+   EDITOR(8:18): 48
+   FINISHED:     null
+K2Node_VariableGet_0 <imp:K2Node_VariableGet> . NodePosY
+   EDITOR(8:18): -256
+   FINISHED:     null
+K2Node_VariableGet_0 <imp:K2Node_VariableGet> . VariableReference
+   EDITOR(8:18): {"MemberParent": "imp:ConanCharacter", "MemberName": "CharacterUniqueID"}
+   FINISHED:     null
+OverlappingBuildingBlockerBoxCheck_GEN_VARIABLE <imp:BoxComponent> . BoxExtent
+   EDITOR(8:18): {"X": 390.0, "Y": 390.0, "Z": 195.0}
+   FINISHED:     {"X": 228.0, "Y": 228.0, "Z": 114.0}
+OverlappingBuildingBlockerBoxCheck_GEN_VARIABLE <imp:BoxComponent> . RelativeLocation
+   EDITOR(8:18): {"X": 0.0, "Y": 0.00012199999764561653, "Z": 207.27000427246094}
+   FINISHED:     {"X": 0.0, "Y": 0.00012199999764561653, "Z": 121.16999816894531}
+PlacementCheckBox_GEN_VARIABLE <imp:BoxComponent> . BodyInstance
+   EDITOR(8:18): "RAAAAAAAAAALAAAABwEAAAAAAABaAQAAAAAAAFwAAAAAAAAACAEAAAAAAABZAQAAAAAAAIcAAAAAAAAARQAAAAAAAABQAQAAAAAAABcBAAAAAAAAIgEAAAAAAAAnAQAAAAAAAAEAAAEBAQICAQICcAYAAAAAAADjhgFDCtcjPAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIA/AAAAAAAAAAAAAABhRQAAgD8AAAAACAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAADEQA="
+   FINISHED:     "KAAAAAAAAAALAAAAnwAAAAAAAADNAAAAAAAAAD8AAAAAAAAAoAAAAAAAAADMAAAAAAAAAGkAAAAAAAAAKQAAAAAAAADGAAAAAAAAAKYAAAAAAAAAqwAAAAAAAACwAAAAAAAAAAEAAAEBAQICAQICcAYAAAAAAADjhgFDCtcjPAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIA/AAAAAAAAAAAAAABhRQAAgD8AAAAACAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAADEQA="
+PlacementCheckBox_GEN_VARIABLE <imp:BoxComponent> . BoxExtent
+   EDITOR(8:18): {"X": 235.0, "Y": 235.0, "Z": 130.0}
+   FINISHED:     {"X": 171.0, "Y": 171.0, "Z": 76.0}
+PlacementCheckBox_GEN_VARIABLE <imp:BoxComponent> . RelativeLocation
+   EDITOR(8:18): {"X": 0.0, "Y": 1.9949951171875, "Z": 188.75999450683594}
+   FINISHED:     {"X": 0.0, "Y": 1.9949951171875, "Z": 110.3499984741211}
+SCS_Node_0 <imp:SCS_Node> . CategoryName
+   EDITOR(8:18): "Default"
+   FINISHED:     null
+SCS_Node_12 <imp:SCS_Node> . CategoryName
+   EDITOR(8:18): "Default"
+   FINISHED:     null
+StaticMesh_GEN_VARIABLE <imp:StaticMeshComponent> . BodyInstance
+   EDITOR(8:18): "RwAAAAAAAAAIAAAAHgAAAAAAAACGAAAAAAAAAL4AAAAAAAAARQAAAAAAAABQAQAAAAAAACIBAAAAAAAAJwEAAAAAAABRAQAAAAAAAAICAgICAgIBcAYAAAAAAAB6gOlCCtcjPAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIA/AAAAAAAAAAAAAABhRQAAgD8AAAAACAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAADEQA="
+   FINISHED:     "KwAAAAAAAAAIAAAAFQAAAAAAAABoAAAAAAAAAIAAAAAAAAAAKQAAAAAAAADGAAAAAAAAAKsAAAAAAAAAsAAAAAAAAADHAAAAAAAAAAICAgICAgIBcAYAAAAAAAB6gOlCCtcjPAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIA/AAAAAAAAAAAAAABhRQAAgD8AAAAACAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAADEQA="
+UserConstructionScript <imp:EdGraph> . GraphGuid
+   EDITOR(8:18): "{5465A044-4251-BA2D-B35F-43A7F3E0B519}"
+   FINISHED:     null
+UserConstructionScript <imp:EdGraph> . Nodes
+   EDITOR(8:18): ["exp:K2Node_FunctionEntry_2056", "exp:K2Node_CallParentFunction_119"]
+   FINISHED:     null
+UserConstructionScript <imp:EdGraph> . Schema
+   EDITOR(8:18): "imp:EdGraphSchema_K2"
+   FINISHED:     null
+UserConstructionScript <imp:EdGraph> . bAllowDeletion
+   EDITOR(8:18): false
+   FINISHED:     null

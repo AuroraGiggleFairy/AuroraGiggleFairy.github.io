@@ -1,6 +1,6 @@
-# zzzAGF-V3-CLIENT-LawnTractorV3Fix v1.0.1
+# zzzAGF-V3-CLIENT-LawnTractorV3Fix v1.1.0
 ### 7DaysToDieMods Details
-Generated: 2026-10-12  05:52 PM
+Generated: 2026-12-12  02:13 PM
 
 Description is for **Import**, not Edit paste.
 
@@ -22,7 +22,7 @@ AGF - Lawn Tractor Fix - V3
 ## 2) Summary
 
 ```text
-Patch makes OCB Lawn Mowing (v2.5.0) work on 7d2d v3.
+Patch makes OCB Lawn Mowing (v2.5.0) work on the latest 7d2d version.
 ```
 
 ---
@@ -47,6 +47,12 @@ Server / client / both:
 Client Side Only
 ```
 
+Mod category (from the helper file, informational):
+
+```text
+CLIENT
+```
+
 ---
 
 ## 4) Description
@@ -57,14 +63,14 @@ Client Side Only
 
 <h1><span style="color:#8DB580">AGF - V3 - CLIENT - LawnTractorV3Fix</span></h1>
 
-Patch makes OCB Lawn Mowing (v2.5.0) work on 7d2d v3.
+Patch makes OCB Lawn Mowing (v2.5.0) work on the latest 7d2d version.
 
 <span style="color:#5F5980">──────────────────────────────────────────────────────────────</span>
 
 <h2><span style="color:#8DB580">Mod Scope</span></h2>
 
 <ul>
-<li><span style="color:#DDCDFA"><strong>7d2d Version:</strong></span> 3</li>
+<li><span style="color:#DDCDFA"><strong>7d2d Version:</strong></span> 3.5</li>
 <li><span style="color:#DDCDFA"><strong>Languages Supported:</strong></span> All 13 game-supported languages.</li>
 <li><span style="color:#DDCDFA"><strong>Mod Type:</strong></span> Client-Side (EAC Off)
 <ul>
@@ -73,7 +79,7 @@ Patch makes OCB Lawn Mowing (v2.5.0) work on 7d2d v3.
 <li>Also works in singleplayer.</li>
 </ul></li>
 <li><span style="color:#DDCDFA"><strong>Safe to install on existing game:</strong></span> Yes (Safe)</li>
-<li><span style="color:#DDCDFA"><strong>Safe to remove from existing game:</strong></span> Yes (Safe)</li>
+<li><span style="color:#DDCDFA"><strong>Safe to remove from existing game:</strong></span> No (Dangerous)</li>
 <li><span style="color:#DDCDFA"><strong>Dependencies:</strong></span>
 <ul>
 <li><span style="color:#DDCDFA"><strong>MOD 1:</strong></span> 0_TFP_Harmony (built-in game mod)
@@ -86,6 +92,7 @@ Patch makes OCB Lawn Mowing (v2.5.0) work on 7d2d v3.
 <li>version 2.5.0</li>
 <li>https://www.nexusmods.com/7daystodie/mods/3312</li>
 </ul></li>
+<li><span style="color:#DDCDFA"><strong>MOD 3:</strong></span> AGF-LawnTractorPatchGuard</li>
 </ul></li>
 </ul>
 
@@ -94,9 +101,19 @@ Patch makes OCB Lawn Mowing (v2.5.0) work on 7d2d v3.
 <h2><span style="color:#8DB580">Features</span></h2>
 
 <ul>
-<li>OCB's Lawn Mowing mod is required.</li>
-<li>This is purely a patch to make that mod work for 7d2d version 3.</li>
-<li>See OCB's Lawn Mowing for details, except the tractor unlocks at Vehicles 20.</li>
+<li>OCB's Lawn Mowing mod is required, as this mod simply makes it work for the latest 7d2d version.</li>
+<li>Tractor now unlocks at Vehicles 20, next to the minibike.</li>
+<li>Added HUD icons to show when headlights and mowing are active.</li>
+</ul>
+
+<span style="color:#5F5980">──────────────────────────────────────────────────────────────</span>
+
+<h3><span style="color:#8DB580">Other Details</span></h3>
+
+<ul>
+<li>Mowing does not break vanilla invisible regrowth blocks.</li>
+<li>Compatible with AGF HUDPlus and Purple Book.</li>
+<li>Broken-down tractor wrecks can be looked at and looted properly.</li>
 </ul>
 
 <span style="color:#5F5980">──────────────────────────────────────────────────────────────</span>
@@ -249,7 +266,8 @@ Thumbnail max is 2MB. Only `_01` needs an Under2MB sibling when the original is 
 Gallery images (`_02` and later) can stay at full size.
 
 Same image on **thumbnail** and **gallery** unless `_01` is over 2MB:
-- Thumbnail + gallery: `00_Images/02_ImagesFinal/zzzAGF-V3-CLIENT-LawnTractorV3Fix_01.png`
+- Thumbnail: `00_Images/02_ImagesFinal/zzzAGF-V3-CLIENT-LawnTractorV3Fix_01_Under2MB.png`
+- Gallery: `00_Images/02_ImagesFinal/zzzAGF-V3-CLIENT-LawnTractorV3Fix_01.png`
 
 ---
 
@@ -258,13 +276,17 @@ Same image on **thumbnail** and **gallery** unless `_01` is over 2MB:
 Version:
 
 ```text
-1.0.1
+1.1.0
 ```
 
 Text field (plain text only — do not copy a code fence; that becomes a code block on the site).
 The site joins a single Enter into one line. Keep the blank line between entries:
 
-Mod name overhaul.
+Needed fixes for collectors to work as intended while protecting vanilla invisible crops.
+
+Planted crops are cut again, as originally intended.
+
+Updated for 7d2d version 3.5.
 
 ---
 
@@ -283,7 +305,7 @@ AGF - V3 - CLIENT - LawnTractorV3Fix
 Description (same as Nexus file description: summary, blank line, Mod Type):
 
 ```text
-Patch makes OCB Lawn Mowing (v2.5.0) work on 7d2d v3.
+Patch makes OCB Lawn Mowing (v2.5.0) work on the latest 7d2d version.
 
 Mod Type: Client-Side (EAC Off): EAC off is required, each player installs it on their own game, and it also works in singleplayer.
 ```
@@ -291,7 +313,7 @@ Mod Type: Client-Side (EAC Off): EAC off is required, each player installs it on
 Version of Mod:
 
 ```text
-1.0.1
+1.1.0
 ```
 
 ---

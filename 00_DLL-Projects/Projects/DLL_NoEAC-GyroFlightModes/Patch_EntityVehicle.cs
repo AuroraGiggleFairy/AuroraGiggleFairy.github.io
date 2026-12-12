@@ -1,8 +1,10 @@
 using Audio;
 using HarmonyLib;
 
+// Gyro Flight Modes vehicle patches: set up and restore each gyrocopter's flight mode.
 namespace GyroFlightModes
 {
+	// Adds the flight mode controls when a gyrocopter sets up its parts.
 	[HarmonyPatch(typeof(EntityVehicle), "SetupDevices")]
 	internal static class Patch_EntityVehicle_SetupDevices
 	{
@@ -18,6 +20,7 @@ namespace GyroFlightModes
 		}
 	}
 
+	// Restores the saved flight mode when a gyrocopter loads from a save.
 	[HarmonyPatch(typeof(EntityVehicle), nameof(EntityVehicle.Read))]
 	internal static class Patch_EntityVehicle_Read
 	{
@@ -27,6 +30,7 @@ namespace GyroFlightModes
 		}
 	}
 
+	// Restores the saved flight mode after a gyrocopter finishes spawning.
 	[HarmonyPatch(typeof(EntityVehicle), nameof(EntityVehicle.PostInit))]
 	internal static class Patch_EntityVehicle_PostInit
 	{
@@ -53,6 +57,7 @@ namespace GyroFlightModes
 		}
 	}
 
+	// Adds the flight mode switch to the gyrocopter's interact menu.
 	[HarmonyPatch(typeof(EntityVehicle), "InitLocalActivationCommands")]
 	internal static class Patch_EntityVehicle_InitLocalActivationCommands
 	{
@@ -68,6 +73,7 @@ namespace GyroFlightModes
 		}
 	}
 
+	// Switches the flight mode when the player picks it from the interact menu.
 	[HarmonyPatch(typeof(Entity), nameof(Entity.ActivateEntityCommand))]
 	internal static class Patch_Entity_ActivateEntityCommand
 	{
@@ -105,6 +111,7 @@ namespace GyroFlightModes
 		}
 	}
 
+	// Shows the flight mode switch only to players who can use the gyrocopter.
 	[HarmonyPatch(typeof(Entity), nameof(Entity.UpdateActivationCommands))]
 	internal static class Patch_Entity_UpdateActivationCommands
 	{

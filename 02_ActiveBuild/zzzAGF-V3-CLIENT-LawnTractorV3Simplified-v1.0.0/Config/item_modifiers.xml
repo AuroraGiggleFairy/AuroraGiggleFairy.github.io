@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AGF-LawnTractorV3Simplified>
+
+
+
+	<!-- 1. IF AGF-LAWNTRACTORV3FIX LOADED. CHANGE MOD MODVEHICLELAWNTRACTORGRASSCOLLECTOR UNLOCKEDBY. -->
+	<conditional>
+		<if cond="mod_loaded('AGF-LawnTractorV3Fix')">
+			<!-- One Collector: grass, bushes, wild plants. No gore. No player-crop tags. -->
+			<set xpath="/item_modifiers/item_modifier[@name='modVehicleLawnTractorGrassCollector']/property[@name='UnlockedBy']/@value">modVehicleLawnTractorGrassCollectorSchematic</set>
+			<set xpath="/item_modifiers/item_modifier[@name='modVehicleLawnTractorGrassCollector']/property[@name='MowerHarvestTags']/@value">lawnMowing,stoneMowing,wildMowing,wildMowingBonus,skipPlayerCrops</set>
+			<set xpath="/item_modifiers/item_modifier[@name='modVehicleLawnTractorGrassCollector']/property[@name='MowerHarvestTools']/@value">GrassCollector,StoneCollector,PlantCollector,CropHarvester</set>
+			<remove xpath="/item_modifiers/item_modifier[@name='modVehicleLawnTractorGrassCollector']/property[@name='UnlockForPerklivingofftheland']"/>
+			<!-- Extra attachments stay defined so old saves do not break. Hide them from Creative. -->
+			<append xpath="/item_modifiers/item_modifier[@name='modVehicleLawnTractorPlantCollector']">
+				<property name="CreativeMode" value="None"/>
+			</append>
+			<append xpath="/item_modifiers/item_modifier[@name='modVehicleLawnTractorCropsCollector']">
+				<property name="CreativeMode" value="None"/>
+			</append>
+			<append xpath="/item_modifiers/item_modifier[@name='modVehicleLawnTractorCropsProtector']">
+				<property name="CreativeMode" value="None"/>
+			</append>
+			<append xpath="/item_modifiers/item_modifier[@name='modVehicleLawnTractorCropsReseeder']">
+				<property name="CreativeMode" value="None"/>
+			</append>
+			<append xpath="/item_modifiers/item_modifier[@name='modVehicleLawnTractorGoreCollector']">
+				<property name="CreativeMode" value="None"/>
+			</append>
+		</if>
+	</conditional>
+
+</AGF-LawnTractorV3Simplified>

@@ -16,7 +16,7 @@ echo.
 if not "%EXIT_CODE%"=="0" (
     echo Generate failed.
 ) else (
-    echo Done. Send the .bat in Output\ to players. Nothing else is needed.
+    echo Done. Send the one folder in Output\ . It holds the four player files.
 )
 pause
 exit /b %EXIT_CODE%

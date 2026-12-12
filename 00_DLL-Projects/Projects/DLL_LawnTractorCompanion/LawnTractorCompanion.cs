@@ -16,6 +16,7 @@ using UnityEngine;
 using Object = UnityEngine.Object;
 using XMLData.Item;
 
+// Lawn Tractor Fix companion: makes OCB Lawn Mowing work on the current game version.
 [assembly: CompilationRelaxations(8)]
 [assembly: RuntimeCompatibility(WrapNonExceptionThrows = true)]
 [assembly: Debuggable(DebuggableAttribute.DebuggingModes.IgnoreSymbolStoreSequencePoints)]
@@ -32,6 +33,7 @@ using XMLData.Item;
 [assembly: AssemblyVersion("1.0.0.0")]
 public class LawnTractorCompanion : IModApi
 {
+	// Counts items in the bag for the lawn tractor's item checks.
 	[HarmonyPatch(typeof(XUiM_PlayerInventory))]
 	[HarmonyPatch("GetItemCountWithMods")]
 	public class PlayerInventoryGetItemCountPatch
@@ -47,6 +49,7 @@ public class LawnTractorCompanion : IModApi
 		}
 	}
 
+	// Gives the lawn tractor's tint the right property override.
 	[HarmonyPatch(typeof(ItemValue))]
 	[HarmonyPatch("GetPropertyOverride")]
 	public class ItemValueGetPropertyOverridePatch
@@ -93,6 +96,7 @@ public class LawnTractorCompanion : IModApi
 		}
 	}
 
+	// Applies mower mods when the tractor's item value is set.
 	[HarmonyPatch(typeof(Vehicle))]
 	[HarmonyPatch("SetItemValue")]
 	public class VehicleSetItemValuePatch
@@ -103,6 +107,7 @@ public class LawnTractorCompanion : IModApi
 		}
 	}
 
+	// Applies the tractor's paint colors.
 	[HarmonyPatch(typeof(VehiclePart))]
 	[HarmonyPatch("SetColors")]
 	public class VehiclePartSetColorsPatch
@@ -122,6 +127,7 @@ public class LawnTractorCompanion : IModApi
 		}
 	}
 
+	// Copies drop data for lawn tractor blocks in a way that works on the current game.
 	[HarmonyPatch(typeof(Block))]
 	[HarmonyPatch("CopyDroppedFrom")]
 	public class BlockCopyDroppedFromPatch
@@ -201,6 +207,7 @@ public class LawnTractorCompanion : IModApi
 		}
 	}
 
+	// Sets up the lawn tractor's placement preview.
 	[HarmonyPatch(typeof(Vehicle), "SetupPreview")]
 	public class VehicleSetupPreviewPatch
 	{
@@ -234,6 +241,7 @@ public class LawnTractorCompanion : IModApi
 		}
 	}
 
+	// Keeps tractor parts safe when the vehicle takes damage.
 	[HarmonyPatch(typeof(EntityVehicle))]
 	[HarmonyPatch("ApplyDamage")]
 	public class EntityVehicleApplyDamagePatch
@@ -250,6 +258,7 @@ public class LawnTractorCompanion : IModApi
 		}
 	}
 
+	// Handles lawn tractor sounds through the audio manager.
 	[HarmonyPatch(typeof(Manager), "Play")]
 	[HarmonyPatch(new Type[]
 	{
@@ -289,6 +298,7 @@ public class LawnTractorCompanion : IModApi
 	}
 
 
+	// Reads recipe unlock levels for the tractor in a way that works on the current game.
 	[HarmonyPatch(typeof(RecipeUnlockData))]
 	[HarmonyPatch("GetLevel")]
 	public class RecipeUnlockDataGetLevelPatch
@@ -431,7 +441,7 @@ public class LawnTractorCompanion : IModApi
 			}
 			catch (Exception ex)
 			{
-				Log.Error("OCB create part failed " + text + " " + ex);
+				UnityEngine.Debug.LogError("OCB create part failed " + text + " " + ex);
 				throw;
 			}
 		}
@@ -557,7 +567,7 @@ public class LawnTractorCompanion : IModApi
 		TractorCompat.Initialize();
 		if (!OcbLegacyXml.OriginalModLoaded())
 		{
-			Log.Error("[LawnTractorV3Fix] OcbLawnMowing is not loaded. This mod only patches that mod and will not run.");
+			UnityEngine.Debug.LogError("[LawnTractorV3Fix] OcbLawnMowing is not loaded. This mod only patches that mod and will not run.");
 			return;
 		}
 		Harmony harmony = new Harmony(GetType().ToString());
@@ -579,10 +589,18 @@ internal static class TractorHudStatusBindings
 	private const string MowingBinding = "ocbTractorMowingOn";
 
 	private static bool sampled;
+	private static bool lastSeated;
 	private static bool lastLights;
 	private static bool lastMowing;
-	private static int dirtyFrame = -1;
+	private static int changedFrame = -1;
+	private static int refreshThroughFrame = -1;
 
+	internal static void RequestRefresh()
+	{
+		refreshThroughFrame = Time.frameCount + 1;
+	}
+
+	// Answers the lawn tractor HUD bindings on the HUD stat bar.
 	[HarmonyPatch(typeof(XUiC_HUDStatBar), "GetBindingValueInternal")]
 	[HarmonyPrefix]
 	private static bool GetBindingValuePrefix(XUiC_HUDStatBar __instance, ref bool __result, ref string _value, string _bindingName)
@@ -598,6 +616,7 @@ internal static class TractorHudStatusBindings
 		return false;
 	}
 
+	// One refresh when you sit down, get off, or the lights or blades change.
 	[HarmonyPatch(typeof(XUiC_HUDStatBar), "hasChanged")]
 	[HarmonyPostfix]
 	private static void HasChangedPostfix(XUiC_HUDStatBar __instance, ref bool __result)
@@ -607,22 +626,29 @@ internal static class TractorHudStatusBindings
 			return;
 		}
 
-		ReadStatus(__instance, out bool lightsOn, out bool mowingOn);
-		if (!sampled || lightsOn != lastLights || mowingOn != lastMowing)
+		bool seated = ReadStatus(__instance, out bool lightsOn, out bool mowingOn);
+		if (!seated)
 		{
-			sampled = true;
-			lastLights = lightsOn;
-			lastMowing = mowingOn;
-			dirtyFrame = Time.frameCount;
+			lightsOn = false;
+			mowingOn = false;
 		}
 
-		if (Time.frameCount == dirtyFrame)
+		if (!sampled || seated != lastSeated || lightsOn != lastLights || mowingOn != lastMowing)
+		{
+			sampled = true;
+			lastSeated = seated;
+			lastLights = lightsOn;
+			lastMowing = mowingOn;
+			changedFrame = Time.frameCount;
+		}
+
+		if (Time.frameCount == changedFrame || (seated && Time.frameCount <= refreshThroughFrame))
 		{
 			__result = true;
 		}
 	}
 
-	private static void ReadStatus(XUiC_HUDStatBar statBar, out bool lightsOn, out bool mowingOn)
+	private static bool ReadStatus(XUiC_HUDStatBar statBar, out bool lightsOn, out bool mowingOn)
 	{
 		lightsOn = false;
 		mowingOn = false;
@@ -635,13 +661,13 @@ internal static class TractorHudStatusBindings
 
 		if (!LawnTractorCompanion.IsTractor(entity))
 		{
-			return;
+			return false;
 		}
 
 		Vehicle vehicle = entity.GetVehicle();
 		if (vehicle == null)
 		{
-			return;
+			return false;
 		}
 
 		if (vehicle.FindPart("headlight") is VPHeadlight headlight)
@@ -653,6 +679,8 @@ internal static class TractorHudStatusBindings
 		{
 			mowingOn = mower.IsOn;
 		}
+
+		return true;
 	}
 }
 
@@ -783,6 +811,10 @@ public class VPMower : VehiclePart
 
 	private bool ProtectGrowingPlants;
 
+	// Off by default, so the original collectors keep OCB's crop behavior.
+	// An attachment turns it on with the skipPlayerCrops harvest tag.
+	private bool SkipPlayerCrops;
+
 	private readonly List<Material> Materials = new List<Material>();
 
 	private readonly HashSet<string> HarvestTags = new HashSet<string>();
@@ -864,15 +896,17 @@ public class VPMower : VehiclePart
 	{
 		//IL_00a9: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00ae: Unknown result type (might be due to invalid IL or missing references)
+		// A mount can call this before the vehicle or the mod list is ready.
+		// Clearing first would leave the blades cutting with an empty basket.
+		if (base.vehicle == null || modifications == null)
+		{
+			return;
+		}
 		Materials.Clear();
 		HarvestTags.Clear();
 		HarvestTools.Clear();
 		NewShownModPhysics.Clear();
 		NewShownModTransforms.Clear();
-		if (base.vehicle == null)
-		{
-			return;
-		}
 		Transform meshTransform = base.vehicle.GetMeshTransform();
 		Renderer[] array = ((meshTransform != null) ? ((Component)meshTransform).GetComponentsInChildren<Renderer>(true) : null);
 		if (array != null)
@@ -1002,6 +1036,7 @@ public class VPMower : VehiclePart
 		}
 		ProtectGrowingPlants = HarvestTags.Contains("growProtector");
 		DoReseed = HarvestTags.Contains("growReseed");
+		SkipPlayerCrops = HarvestTags.Contains("skipPlayerCrops");
 	}
 
 	private void StopMower()
@@ -1099,20 +1134,24 @@ public class VPMower : VehiclePart
 
 	public override void HandleEvent(Vehicle.Event _event, float _arg)
 	{
-		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0002: Invalid comparison between Unknown and I4
-		//IL_0004: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0006: Invalid comparison between Unknown and I4
-		if ((int)_event != 1)
+		// Sitting down fires Start. Getting off fires Stop.
+		// The old checks waited for Started and Stopped, so a remount left the
+		// blades on without painting the icon color or putting the basket tags back.
+		if (_event == Vehicle.Event.Start || _event == Vehicle.Event.Started)
 		{
-			if ((int)_event == 3 && IsOn)
+			TractorCompat.ApplyMowerMods(base.vehicle, base.vehicle != null ? base.vehicle.itemValue : null);
+			if (IsOn)
 			{
-				StopMower();
+				StartMower();
 			}
+			bool lightsOn = base.vehicle != null && base.vehicle.FindPart("headlight") is VPHeadlight headlight && headlight.IsOn();
+			ToggleEmission(lightsOn);
+			TractorHudStatusBindings.RequestRefresh();
+			return;
 		}
-		else if (IsOn)
+		if ((_event == Vehicle.Event.Stop || _event == Vehicle.Event.Stopped) && IsOn)
 		{
-			StartMower();
+			StopMower();
 		}
 	}
 
@@ -1383,7 +1422,8 @@ public class VPMower : VehiclePart
 		{
 			return false;
 		}
-		if (IsPlayerPlant(block) || IsHiddenSprout(block))
+		// Hidden regrowth sprouts are always safe. Planted crops only when the attachment asks.
+		if (IsHiddenSprout(block) || (SkipPlayerCrops && IsPlayerPlant(block)))
 		{
 			return false;
 		}
@@ -1415,12 +1455,13 @@ public class VPMower : VehiclePart
 		{
 			return false;
 		}
-		// Seed, mid growth, and the player harvest stage. Wild POI harvest stays mowable.
-		if (blockName.EndsWith("3HarvestPlayer") || blockName.EndsWith("PlantPlayer"))
+		// Dead stalks stay mowable. Wild POI harvest ends in 3Harvest and stays mowable.
+		// Farm seed, growth, and the player harvest stage do not.
+		if (blockName.IndexOf("Dead", StringComparison.Ordinal) >= 0 || blockName.EndsWith("3Harvest"))
 		{
-			return true;
+			return false;
 		}
-		return IsGrowingPlant(block);
+		return true;
 	}
 
 	private bool IsHiddenSprout(BlockValue block)

@@ -5,6 +5,7 @@ using UnityEngine.Scripting;
 using AudioOptionsPlus;
 using System.Collections.Generic;
 
+// Audio Options Plus options window: the custom audio sliders and their saved values.
 [Preserve]
 public class XUiC_AudioOptions : XUiController
 {

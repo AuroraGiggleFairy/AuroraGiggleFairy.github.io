@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AGF-LawnTractorV3Simplified>
+
+
+
+	<!-- 1. IF AGF-LAWNTRACTORV3FIX LOADED. REMOVE LOOT CONTAINER LAWNTRACTOR MODVEHICLELAWNTRACTORGORECOLLECTORSCHEMATIC. -->
+	<conditional>
+		<if cond="mod_loaded('AGF-LawnTractorV3Fix')">
+			<!-- Keep the Collector schematic as the basic find. Remove the rest. -->
+			<remove xpath="/lootcontainers/lootcontainer[@name='LawnTractor']/item[@name='modVehicleLawnTractorGoreCollectorSchematic']"/>
+			<remove xpath="/lootcontainers/lootcontainer[@name='LawnTractor']/item[@name='modVehicleLawnTractorPlantCollectorSchematic']"/>
+			<remove xpath="/lootcontainers/lootcontainer[@name='LawnTractor']/item[@name='modVehicleLawnTractorCropsCollectorSchematic']"/>
+			<remove xpath="/lootcontainers/lootcontainer[@name='LawnTractor']/item[@name='modVehicleLawnTractorCropsProtectorSchematic']"/>
+			<remove xpath="/lootcontainers/lootcontainer[@name='LawnTractor']/item[@name='modVehicleLawnTractorCropsReseederSchematic']"/>
+			<remove xpath="//lootgroup[@name='vehicleModSchematics01']/item[@name='modVehicleLawnTractorGoreCollectorSchematic']"/>
+			<remove xpath="//lootgroup[@name='vehicleModSchematics01']/item[@name='modVehicleLawnTractorCropsProtectorSchematic']"/>
+			<remove xpath="//lootgroup[@name='vehicleModSchematics02']/item[@name='modVehicleLawnTractorCropsProtectorSchematic']"/>
+			<remove xpath="//lootgroup[@name='vehicleModSchematics02']/item[@name='modVehicleLawnTractorPlantCollectorSchematic']"/>
+			<remove xpath="//lootgroup[@name='vehicleModSchematics03']/item[@name='modVehicleLawnTractorCropsCollectorSchematic']"/>
+			<remove xpath="//lootgroup[@name='vehicleModSchematics03']/item[@name='modVehicleLawnTractorCropsReseederSchematic']"/>
+			<remove xpath="//lootgroup[@name='vehicleMods']/item[@name='modVehicleLawnTractorGrassCollector']"/>
+			<remove xpath="//lootgroup[@name='vehicleMods']/item[@name='modVehicleLawnTractorGoreCollector']"/>
+			<remove xpath="//lootgroup[@name='vehicleMods']/item[@name='modVehicleLawnTractorPlantCollector']"/>
+			<remove xpath="//lootgroup[@name='vehicleMods']/item[@name='modVehicleLawnTractorCropsCollector']"/>
+			<remove xpath="//lootgroup[@name='vehicleMods']/item[@name='modVehicleLawnTractorCropsProtector']"/>
+			<remove xpath="//lootgroup[@name='vehicleMods']/item[@name='modVehicleLawnTractorCropsReseeder']"/>
+		</if>
+	</conditional>
+
+</AGF-LawnTractorV3Simplified>

@@ -1,8 +1,0 @@
-<AGF-TerrainLeveler>
-	<append xpath="/recipes">
-		<recipe name="meleeToolTerrainLeveler" count="1">
-			<ingredient name="resourceWood" count="10"/>
-			<ingredient name="resourceRockSmall" count="10"/>
-		</recipe>
-	</append>
-</AGF-TerrainLeveler>

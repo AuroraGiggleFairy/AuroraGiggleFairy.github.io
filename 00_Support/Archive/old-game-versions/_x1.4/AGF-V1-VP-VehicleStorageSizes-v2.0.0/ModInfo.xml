@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xml>
+	<Name value="AGF-V1-VP-VehicleStoragePlus"/>
+	<DisplayName value="AGF Vehicle Storage Plus"/>
+	<Version value="2.0.0"/>
+	<Description value="Adds 1 row of storage to vehicles."/>
+	<Author value="AuroraGiggleFairy (AGF)"/>
+	<Website value="https://auroragigglefairy.github.io/"/>
+</xml>

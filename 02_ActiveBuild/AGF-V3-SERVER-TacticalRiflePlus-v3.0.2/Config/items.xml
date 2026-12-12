@@ -1,0 +1,10 @@
+<AGFVanillaPlus-TacticalRiflePlus>
+
+
+
+	<!-- 1. TACTICAL ASSAULT RIFLE... REMOVED 3 ROUND BURSTS AND SLIGHTLY IMPROVED MAGAZINE SIZE. -->
+	<set xpath="/items/item[@name='gunMGT2TacticalAR']/effect_group[@name='gunMGT2TacticalAR']/passive_effect[@name='BurstRoundCount']/@value">0</set> <!--Default = 3-->
+
+	<set xpath="/items/item[@name='gunMGT2TacticalAR']/effect_group[@name='gunMGT2TacticalAR']/passive_effect[@name='MagazineSize'][@value='30']/@value">36</set> <!--Default = 30-->
+
+</AGFVanillaPlus-TacticalRiflePlus>

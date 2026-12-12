@@ -454,6 +454,11 @@ internal static class AmmoBindingUtil
         return csv.Substring(0, fallbackEnd);
     }
 
+    public static int CountLoose(EntityPlayer player, string itemClassName)
+    {
+        return CountItemByName(player, itemClassName);
+    }
+
     private static int CountItemByName(EntityPlayer player, string itemClassName)
     {
         if (player == null || string.IsNullOrEmpty(itemClassName))

@@ -1,0 +1,74 @@
+<AGFVanillaPlus-AdminModdingSupport>
+
+
+
+	<!-- 1. ADMIN STUFF, QUICKER BLOCK REPLACE TOOL ACTION. -->
+
+
+
+	<!-- 2. BURSTROUNDCOUNT 0 = HOLD-TO-FIRE. DO NOT SET ROUNDSPERMINUTE HERE SO EACH ACTION KEEPS ITS OWN DELAY. -->
+
+
+
+	<!-- 3. ACTION0 STAYS NEAR VANILLA DELAY (.83). ACTION1 USES .1 FOR FASTER PLACE WHILE HELD. -->
+	<append xpath="/items/item[@name='meleeToolBlockReplaceTool']/effect_group">
+		<passive_effect name="BurstRoundCount" operation="base_set" value="0"/>
+	</append>
+
+	<set xpath="/items/item[@name='meleeToolBlockReplaceTool']/property[@class='Action1']/property[@name='Delay']/@value">.1</set>
+
+
+
+	<!-- 4. ADMIN, GIVE XP TO A PLAYER. -->
+
+
+
+	<!-- 5. XP MULTIPLIER AFFECTS THE ACTUAL XP GIVEN. -->
+	<append xpath="/items">
+		<item name="levelUp100k">
+			<property name="CustomIcon" value="schematicMaster"/>
+			<property name="CreativeMode" value="Dev"/>
+			<!-- ^^^ Only accessible via creative menu with DEV / ADMIN selected-->
+			<property name="HoldType" value="31"/>
+			<property name="Meshfile" value="@:Other/Items/Misc/bookPrefab.prefab"/>
+			<property name="DropMeshfile" value="@:Other/Items/Misc/sack_droppedPrefab.prefab"/>
+			<property name="Material" value="Mpaper"/>
+			<property name="Weight" value="5"/>
+			<property name="Stacknumber" value="50"/>
+			<property class="Action0">
+				<property name="Class" value="Eat"/>
+				<property name="Delay" value="1.0"/>
+				<property name="UseAnimation" value="false"/>
+				<property name="Sound_start" value="read_mod"/>
+				<property name="Sound_in_head" value="true"/>
+			</property>
+			<effect_group tiered="false">
+				<triggered_effect trigger="onSelfPrimaryActionEnd" action="GiveExp" exp="100000"/>
+				<!-- ^^^ XP Multiplayer affects this amount.-->
+			</effect_group>
+		</item>
+		<item name="levelUp1m">
+			<property name="CustomIcon" value="schematicMaster"/>
+			<property name="CreativeMode" value="Dev"/>
+			<!-- ^^^ Only accessible via creative menu with DEV / ADMIN selected-->
+			<property name="HoldType" value="31"/>
+			<property name="Meshfile" value="@:Other/Items/Misc/bookPrefab.prefab"/>
+			<property name="DropMeshfile" value="@:Other/Items/Misc/sack_droppedPrefab.prefab"/>
+			<property name="Material" value="Mpaper"/>
+			<property name="Weight" value="5"/>
+			<property name="Stacknumber" value="50"/>
+			<property class="Action0">
+				<property name="Class" value="Eat"/>
+				<property name="Delay" value="1.0"/>
+				<property name="UseAnimation" value="false"/>
+				<property name="Sound_start" value="read_mod"/>
+				<property name="Sound_in_head" value="true"/>
+			</property>
+			<effect_group tiered="false">
+				<triggered_effect trigger="onSelfPrimaryActionEnd" action="GiveExp" exp="1000000"/>
+				<!-- ^^^ XP Multiplayer affects this amount.-->
+			</effect_group>
+		</item>
+	</append>
+
+</AGFVanillaPlus-AdminModdingSupport>

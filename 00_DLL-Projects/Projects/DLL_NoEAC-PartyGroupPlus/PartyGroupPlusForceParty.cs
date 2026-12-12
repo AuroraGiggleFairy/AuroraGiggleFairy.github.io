@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using HarmonyLib;
 using UnityEngine;
 
+// Party Group Plus forced party: keeps players in the server party when that setting is on.
 namespace PartyGroupPlus
 {
 	internal static class PartyGroupPlusForceParty
@@ -36,6 +37,7 @@ namespace PartyGroupPlus
 
 		public static void ApplyLoaded()
 		{
+			PartyGroupPlusSettings.ReloadWorld();
 			Apply(PartyGroupPlusSettings.Mode);
 		}
 
@@ -52,7 +54,7 @@ namespace PartyGroupPlus
 				return;
 			}
 
-			if (!force && player.Party != null && player.Party != serverParty)
+			if (!force && HasRealOtherParty(player, serverParty))
 			{
 				return;
 			}
@@ -128,7 +130,7 @@ namespace PartyGroupPlus
 				SyncGameStats();
 			}
 
-			GameManager.Instance.StartCoroutine(EnrollWhenReady(entityId, PartyGroupPlusSettings.Mode == ForcePartyMode.Enforce));
+			GameManager.Instance.StartCoroutine(EnrollWhenReady(entityId, force: true));
 		}
 
 		public static void ReenrollIfEnforced(EntityPlayer player)
@@ -191,10 +193,44 @@ namespace PartyGroupPlus
 
 		private static bool IsInServerParty(EntityPlayer player)
 		{
-			Party serverParty = PartyManager.Current.GetParty(PartyGroupPlusSettings.ServerPartyId > 0
-				? PartyGroupPlusSettings.ServerPartyId
-				: 1);
+			Party serverParty = GetExistingServerParty();
 			return player?.Party != null && serverParty != null && player.Party == serverParty;
+		}
+
+		private static Party GetExistingServerParty()
+		{
+			if (!PartyManager.HasInstance)
+			{
+				return null;
+			}
+
+			int id = PartyGroupPlusSettings.ServerPartyId > 0 ? PartyGroupPlusSettings.ServerPartyId : 1;
+			return PartyManager.Current.GetParty(id);
+		}
+
+		private static bool HasRealOtherParty(EntityPlayer player, Party serverParty)
+		{
+			Party party = player?.Party;
+			if (party == null || party == serverParty)
+			{
+				return false;
+			}
+
+			if (party.MemberList == null)
+			{
+				return false;
+			}
+
+			for (int i = 0; i < party.MemberList.Count; i++)
+			{
+				EntityPlayer member = party.MemberList[i];
+				if (member != null && member != player)
+				{
+					return true;
+				}
+			}
+
+			return false;
 		}
 
 		private static EntityPlayer FindPlayer(int entityId)
@@ -247,14 +283,12 @@ namespace PartyGroupPlus
 					reenrolling = false;
 				}
 
-				if (force)
+				if (IsInServerParty(player))
 				{
-					if (IsInServerParty(player))
-					{
-						yield break;
-					}
+					yield break;
 				}
-				else if (player.Party != null)
+
+				if (!force && HasRealOtherParty(player, GetExistingServerParty()))
 				{
 					yield break;
 				}
@@ -273,6 +307,7 @@ namespace PartyGroupPlus
 		}
 	}
 
+	// Puts a player back in the server party after they leave, when forced party is on.
 	[HarmonyPatch(typeof(Party), nameof(Party.ServerHandleLeaveParty))]
 	internal static class Patch_Party_Leave_Reenroll
 	{
@@ -282,6 +317,7 @@ namespace PartyGroupPlus
 		}
 	}
 
+	// Puts a kicked player back in the server party, when forced party is on.
 	[HarmonyPatch(typeof(Party), nameof(Party.ServerHandleKickParty))]
 	internal static class Patch_Party_Kick_Reenroll
 	{
@@ -294,6 +330,7 @@ namespace PartyGroupPlus
 		}
 	}
 
+	// Joins players to the server party automatically, when forced party is on.
 	[HarmonyPatch(typeof(Party), nameof(Party.ServerHandleAutoJoinParty))]
 	internal static class Patch_Party_AutoJoin_ServerParty
 	{
@@ -306,11 +343,12 @@ namespace PartyGroupPlus
 				return true;
 			}
 
-			PartyGroupPlusForceParty.Enroll(joiningEntity, PartyGroupPlusSettings.Mode == ForcePartyMode.Enforce);
+			PartyGroupPlusForceParty.Enroll(joiningEntity, force: true);
 			return false;
 		}
 	}
 
+	// Enrolls a player in the server party when they spawn, when forced party is on.
 	[HarmonyPatch(typeof(GameManager), nameof(GameManager.PlayerSpawnedInWorld))]
 	internal static class Patch_GameManager_Spawn_Enroll
 	{

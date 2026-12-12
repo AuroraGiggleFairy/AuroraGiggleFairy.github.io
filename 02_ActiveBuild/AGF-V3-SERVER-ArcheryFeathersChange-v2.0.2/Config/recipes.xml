@@ -1,0 +1,74 @@
+<AGFVanillaPlus-ArcheryFeathersChange>
+
+
+
+	<!-- 1. ALL ARCHERY USES FEATHERS AND FEATHERS MAY BE MADE FROM PLASTIC. -->
+
+
+
+	<!-- 2. REMOVES THE PLASTIC AS INGREDIENTS FOR ADVANCED ARCHERY AMMO. -->
+	<remove xpath="/recipes/recipe[contains(@name,'Arrow')]/ingredient[@name='resourceScrapPolymers']"/>
+
+	<remove xpath="/recipes/recipe[contains(@name,'Bolt')]/ingredient[@name='resourceScrapPolymers']"/>
+
+
+
+	<!-- 3. ADDS THE FEATHER INGREDIENT FOR ADVANCED ARCHERY AMMO BOTH SINGLES AND BUNDLES. -->
+	<append xpath="/recipes/recipe[@name='ammoArrowFlaming']">
+		<ingredient name="resourceFeather" count="1"/>
+	</append>
+
+	<append xpath="/recipes/recipe[@name='ammoBundleArrowFlaming']">
+		<ingredient name="resourceFeather" count="80"/>
+	</append>
+
+	<append xpath="/recipes/recipe[@name='ammoArrowExploding']">
+		<ingredient name="resourceFeather" count="1"/>
+	</append>
+
+	<append xpath="/recipes/recipe[@name='ammoBundleArrowExploding']">
+		<ingredient name="resourceFeather" count="60"/>
+	</append>
+
+	<append xpath="/recipes/recipe[@name='ammoArrowSteelAP']">
+		<ingredient name="resourceFeather" count="1"/>
+	</append>
+
+	<append xpath="/recipes/recipe[@name='ammoBundleArrowSteelAP']">
+		<ingredient name="resourceFeather" count="80"/>
+	</append>
+
+	<append xpath="/recipes/recipe[@name='ammoCrossbowBoltFlaming']">
+		<ingredient name="resourceFeather" count="1"/>
+	</append>
+
+	<append xpath="/recipes/recipe[@name='ammoBundleCrossbowBoltFlaming']">
+		<ingredient name="resourceFeather" count="80"/>
+	</append>
+
+	<append xpath="/recipes/recipe[@name='ammoCrossbowBoltExploding']">
+		<ingredient name="resourceFeather" count="1"/>
+	</append>
+
+	<append xpath="/recipes/recipe[@name='ammoBundleCrossbowBoltExploding']">
+		<ingredient name="resourceFeather" count="60"/>
+	</append>
+
+	<append xpath="/recipes/recipe[@name='ammoCrossbowBoltSteelAP']">
+		<ingredient name="resourceFeather" count="1"/>
+	</append>
+
+	<append xpath="/recipes/recipe[@name='ammoBundleCrossbowBoltSteelAP']">
+		<ingredient name="resourceFeather" count="80"/>
+	</append>
+
+
+
+	<!-- 4. MAKE FEATHERS OUT OF PLASTIC! -->
+	<append xpath="/recipes">
+		<recipe name="resourceFeather" count="1" craft_time="1" craft_area="workbench">
+			<ingredient name="resourceScrapPolymers" count="2"/>
+		</recipe>
+	</append>
+
+</AGFVanillaPlus-ArcheryFeathersChange>

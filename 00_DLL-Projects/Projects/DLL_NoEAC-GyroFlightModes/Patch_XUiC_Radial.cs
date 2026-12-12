@@ -1,7 +1,9 @@
 using HarmonyLib;
 
+// Gyro Flight Modes radial: shows the flight mode under the selected radial entry.
 namespace GyroFlightModes
 {
+	// Updates the radial menu's sub text with the flight mode on selection.
 	[HarmonyPatch(typeof(XUiC_Radial), "SelectionEffect")]
 	internal static class Patch_XUiC_Radial_SelectionEffect
 	{

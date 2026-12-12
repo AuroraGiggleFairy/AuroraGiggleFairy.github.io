@@ -1,0 +1,31 @@
+<AGF-RepairToolsPlus>
+
+
+
+	<!-- 1. IF AGF-1HUDPLUS NOT LOADED. ADD WINDOW HUDRIGHTSTATBARS REPAIRDEPTHVANILLA, REPAIRCAPVANILLA, REPAIRVIEWVANILLA. -->
+	<conditional>
+		<if cond="mod_loaded('AGF-1HUDPlus') == false">
+			<append xpath="/windows/window[@name='HUDRightStatBars']">
+				<rect name="repairDepthVanilla" pos="-181,55" width="171" height="36" disableautobackground="true" controller="HUDStatBar" visible="{repairDepthVisible}">
+					<sprite depth="20" color="0,0,0,255" type="sliced"/>
+					<sprite depth="21" pos="3,-3" width="165" height="30" color="36,36,36,255" type="sliced"/>
+					<label depth="22" pos="127,-18" width="119" height="26" font_size="22" justify="right" pivot="right" overflow="shrinkcontent" color="[white]" text="{repairDepthText}"/>
+					<sprite depth="22" atlas="UIAtlas" sprite="{repairDepthIcon}" color="{repairDepthColor}" size="22,22" pos="141,-7" foregroundlayer="true"/>
+				</rect>
+				<rect name="repairCapVanilla" pos="-181,95" width="171" height="36" disableautobackground="true" controller="HUDStatBar" visible="{repairCapVisible}">
+					<sprite depth="20" color="0,0,0,255" type="sliced"/>
+					<sprite depth="21" pos="3,-3" width="165" height="30" color="36,36,36,255" type="sliced"/>
+					<label depth="22" pos="127,-18" width="119" height="26" font_size="22" justify="right" pivot="right" overflow="shrinkcontent" color="[white]" text="{repairCapText}"/>
+					<sprite depth="22" atlas="{repairCapAtlas}" sprite="{repairCapIcon}" size="22,22" pos="141,-7" foregroundlayer="true"/>
+				</rect>
+				<rect name="repairViewVanilla" pos="-181,135" width="171" height="36" disableautobackground="true" controller="HUDStatBar" visible="{repairViewVisible}">
+					<sprite depth="20" color="0,0,0,255" type="sliced"/>
+					<sprite depth="21" pos="3,-3" width="165" height="30" color="36,36,36,255" type="sliced"/>
+					<label depth="22" pos="127,-18" width="119" height="26" font_size="22" justify="right" pivot="right" overflow="shrinkcontent" color="[white]" text="{repairViewText}"/>
+					<sprite depth="22" atlas="UIAtlas" sprite="{repairViewIcon}" size="22,22" pos="141,-7" foregroundlayer="true"/>
+				</rect>
+			</append>
+		</if>
+	</conditional>
+
+</AGF-RepairToolsPlus>

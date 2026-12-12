@@ -2,7 +2,7 @@ from pathlib import Path
 
 REPO = Path(r"c:\GitHub\7D2D-Mods")
 GAME_CONFIG = Path(r"C:\Program Files (x86)\Steam\steamapps\common\7 Days To Die\Data\Config")
-MOD_DIR = REPO / "02_ActiveBuild" / "AGF-VP-zHelpfulRenames-v3.0.1"
+MOD_DIR = REPO / "02_ActiveBuild" / "zzzAGF-V3-SERVER-HelpfulRenames-v3.0.2"
 MOD_LOC = MOD_DIR / "Config" / "Localization.csv"
 VANILLA_LOC = GAME_CONFIG / "Localization.csv"
 ITEMS_XML = GAME_CONFIG / "items.xml"

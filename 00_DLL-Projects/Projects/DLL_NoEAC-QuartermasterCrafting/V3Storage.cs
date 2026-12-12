@@ -76,6 +76,43 @@ namespace QuartermasterCrafting
 			return GameVersion.UseV33 ? OwnedV33(storage) : OwnedV32(storage);
 		}
 
+		internal static bool IsPlayerStorage(TEFeatureStorage storage)
+		{
+			return IsPlayerOwned(storage);
+		}
+
+		internal static bool IsPlayerContainer(TEFeatureStorage storage, TileEntity tile)
+		{
+			_ = tile;
+			return IsPlayerOwned(storage);
+		}
+
+		internal static void TouchGrid(TEFeatureStorage storage)
+		{
+			if (storage == null)
+			{
+				return;
+			}
+
+			GameVersion.Initialize();
+			if (GameVersion.UseV33)
+			{
+				TouchGridV33(storage);
+			}
+		}
+
+		[MethodImpl(MethodImplOptions.NoInlining)]
+		private static void TouchGridV33(TEFeatureStorage storage)
+		{
+			ItemStackGrid grid = storage.ItemGrid;
+			if (grid == null || !grid.PlayerOwned)
+			{
+				return;
+			}
+
+			grid.Touch();
+		}
+
 		internal static ItemStack[] Items(TEFeatureStorage storage)
 		{
 			if (storage == null)
@@ -138,6 +175,54 @@ namespace QuartermasterCrafting
 			}
 
 			return GameVersion.Member(typeof(TEFeatureStorage), storage, "SlotLocks") as PackedBoolArray;
+		}
+
+		internal static ItemStack[] BagSlots(Bag bag)
+		{
+			if (bag == null)
+			{
+				return null;
+			}
+
+			GameVersion.Initialize();
+			return GameVersion.UseV33 ? BagSlotsV33(bag) : BagSlotsV32(bag);
+		}
+
+		[MethodImpl(MethodImplOptions.NoInlining)]
+		private static ItemStack[] BagSlotsV33(Bag bag)
+		{
+			return bag.ItemGrid?.items;
+		}
+
+		private static ItemStack[] BagSlotsV32(Bag bag)
+		{
+			const BindingFlags flags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
+			MethodInfo method = typeof(Bag).GetMethod("GetSlots", flags, null, Type.EmptyTypes, null);
+			return method?.Invoke(bag, null) as ItemStack[];
+		}
+
+		internal static ItemStack[] ToolbeltSlots(Inventory inventory)
+		{
+			if (inventory == null)
+			{
+				return null;
+			}
+
+			GameVersion.Initialize();
+			return GameVersion.UseV33 ? ToolbeltSlotsV33(inventory) : ToolbeltSlotsV32(inventory);
+		}
+
+		[MethodImpl(MethodImplOptions.NoInlining)]
+		private static ItemStack[] ToolbeltSlotsV33(Inventory inventory)
+		{
+			return inventory.ItemGrid?.items;
+		}
+
+		private static ItemStack[] ToolbeltSlotsV32(Inventory inventory)
+		{
+			const BindingFlags flags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
+			MethodInfo method = typeof(Inventory).GetMethod("GetSlots", flags, null, Type.EmptyTypes, null);
+			return method?.Invoke(inventory, null) as ItemStack[];
 		}
 	}
 

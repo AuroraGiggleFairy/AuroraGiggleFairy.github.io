@@ -1,0 +1,17 @@
+<AGF-7DaysToAutomate>
+	<conditional>
+		<if cond="mod_loaded('7D2A') and mod_loaded('AGF-RepairToolsPlus') and mod_loaded('AGF-1HUDPlus')">
+			<set xpath="//rect[@name='repairDepthAGF']/@pos">-181,{# 127 + (repairShapeVisible ? 40 : 0) + (HeldItemAmmoTypeCount &gt; 6 ? 3 : (HeldItemAmmoTypeCount &gt; 3 ? 2 : (HeldItemAmmoTypeCount &gt; 0 ? 1 : 0))) * 54 #}</set>
+			<set xpath="//rect[@name='repairCapAGF']/@pos">-181,{# 167 + (repairShapeVisible ? 40 : 0) + (HeldItemAmmoTypeCount &gt; 6 ? 3 : (HeldItemAmmoTypeCount &gt; 3 ? 2 : (HeldItemAmmoTypeCount &gt; 0 ? 1 : 0))) * 54 #}</set>
+			<set xpath="//rect[@name='repairViewAGF']/@pos">-181,{# 207 + (repairShapeVisible ? 40 : 0) + (HeldItemAmmoTypeCount &gt; 6 ? 3 : (HeldItemAmmoTypeCount &gt; 3 ? 2 : (HeldItemAmmoTypeCount &gt; 0 ? 1 : 0))) * 54 #}</set>
+			<append xpath="/windows/window[@name='HUDRightStatBars']">
+				<rect name="repairShapeAGF" pos="-181,{# 127 + (HeldItemAmmoTypeCount > 6 ? 3 : (HeldItemAmmoTypeCount > 3 ? 2 : (HeldItemAmmoTypeCount > 0 ? 1 : 0))) * 54 #}" width="171" height="36" disableautobackground="true" controller="HUDStatBar" visible="{repairShapeVisible}">
+					<sprite depth="1" sprite="menu_empty" color="36,36,36,255" type="sliced" fillcenter="true"/>
+					<sprite depth="2" sprite="menu_empty3px" color="0,0,0,255" type="sliced" fillcenter="false" globalopacity="false" globalopacitymod="0"/>
+					<label depth="3" pos="127,-18" width="119" height="26" font_size="22" justify="right" pivot="right" overflow="shrinkcontent" color="[white]" text="{repairShapeText}"/>
+					<sprite depth="22" atlas="UIAtlas" sprite="{repairShapeIcon}" size="22,22" pos="141,-7" foregroundlayer="true"/>
+				</rect>
+			</append>
+		</if>
+	</conditional>
+</AGF-7DaysToAutomate>

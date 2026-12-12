@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xml>
+    <Name value="AGF-HoldPickup"/>
+    <DisplayName value="AGF - Hold Pickup - V3.5"/>
+    <Version value="1.0.1"/>
+    <Description value="Instead of tapping, hold E to grab every dropped item you look at."/>
+    <Author value="AuroraGiggleFairy (AGF)"/>
+    <Website value="https://auroragigglefairy.github.io/"/>
+    <SkipWithAntiCheat value="true" />
+</xml>

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 
+// Stores which party members are marked priority, so they sort first.
 namespace PartyGroupPlus
 {
 	public static class PartyGroupPlusPriorityStore

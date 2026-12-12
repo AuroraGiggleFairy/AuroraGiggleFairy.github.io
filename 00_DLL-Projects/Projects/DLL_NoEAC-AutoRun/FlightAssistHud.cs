@@ -1,8 +1,10 @@
 using HarmonyLib;
 using UnityEngine;
 
+// Flight assist HUD: shows the flight assist mode and status on the HUD.
 namespace AutoRun
 {
+    // Flight assist HUD patches.
     [HarmonyPatch]
     internal static class FlightAssistHudBindings
     {
@@ -19,6 +21,7 @@ namespace AutoRun
         private static int lastCruiseSignature = int.MinValue;
         private static int cruiseDirtyFrame = -1;
 
+        // Answers the flight assist HUD bindings on the HUD stat bar.
         [HarmonyPatch(typeof(XUiC_HUDStatBar), "GetBindingValueInternal")]
         [HarmonyPrefix]
         private static bool HudStatBarBindingsPrefix(ref bool __result, XUiC_HUDStatBar __instance, ref string _value, string _bindingName)
@@ -39,6 +42,7 @@ namespace AutoRun
             return false;
         }
 
+        // Refreshes the HUD stat bar when the flight assist status changes.
         [HarmonyPatch(typeof(XUiC_HUDStatBar), "hasChanged")]
         [HarmonyPostfix]
         private static void HasChangedPostfix(XUiC_HUDStatBar __instance, ref bool __result)
@@ -49,7 +53,7 @@ namespace AutoRun
             }
 
             EntityPlayerLocal cruisePlayer = __instance.localPlayer ?? __instance.xui?.playerUI?.entityPlayer;
-            int cruiseSignature = AutoRunStateStore.IsAnyIndicatorActive(cruisePlayer) ? 1 : 0;
+            int cruiseSignature = StatusSignature(cruisePlayer);
             if (cruiseSignature != lastCruiseSignature)
             {
                 lastCruiseSignature = cruiseSignature;
@@ -115,6 +119,62 @@ namespace AutoRun
             }
 
             return !state.HardLockActive && !state.LockSettledOnce;
+        }
+
+        static int signatureFrame = -1;
+        static int signatureValue;
+
+        internal static int StatusSignature(EntityPlayerLocal player)
+        {
+            if (Time.frameCount == signatureFrame)
+            {
+                return signatureValue;
+            }
+
+            signatureFrame = Time.frameCount;
+            AutoRunStateStore.TryHud(player, "autorunStatusText", out string text);
+            AutoRunStateStore.TryHud(player, "autorunTurboVisible", out string turbo);
+            signatureValue = (player != null && player.AttachedToEntity is EntityVehicle ? 17 : 3)
+                ^ (text ?? string.Empty).GetHashCode()
+                ^ (turbo ?? string.Empty).GetHashCode();
+            return signatureValue;
+        }
+
+        internal static string MountedWord(EntityVehicle entityVehicle, bool cruiseOn)
+        {
+            bool flying = IsLikelyFlyingVehicle(entityVehicle);
+            FlightLevelStateStore.State state = FlightLevelStateStore.TryGet(entityVehicle);
+            bool enabled = Patch_FlightAssist_MoveByAttachedEntity.IsEnabledFor(entityVehicle);
+            bool helicopter = state != null && state.ControlPattern == FlightControlPattern.HelicopterLike;
+            bool heightHolding = state != null && state.HardLockActive;
+            bool positioning = IsPositioning(state, enabled);
+            bool hover = enabled && heightHolding && helicopter && state != null && state.Mode == LockMode.Hover && !positioning;
+            if (!flying)
+            {
+                return cruiseOn ? "Cruise" : "Manual";
+            }
+
+            if (positioning)
+            {
+                return Localization.Get("xuiFlightAssist_Positioning_Name");
+            }
+
+            if (cruiseOn && heightHolding && !helicopter)
+            {
+                return "Level Cruise";
+            }
+
+            if (cruiseOn)
+            {
+                return "Cruise";
+            }
+
+            if (hover)
+            {
+                return Localization.Get("xuiFlightAssist_Hover_Name");
+            }
+
+            return "Manual";
         }
 
         private static bool IsFlightAssistBinding(string bindingName)

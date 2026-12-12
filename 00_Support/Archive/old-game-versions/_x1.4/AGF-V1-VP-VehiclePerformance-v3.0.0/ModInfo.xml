@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xml>
+	<Name value="AGF-V1-VP-VehiclePerformance"/>
+	<DisplayName value="AGF Vehicle Performance"/>
+	<Version value="3.0.0"/>
+	<Description value="Vehicles are faster, better handling, climb mountains more easily, and gyro's can reverse better."/>
+	<Author value="AuroraGiggleFairy (AGF)"/>
+	<Website value="https://auroragigglefairy.github.io/"/>
+</xml>

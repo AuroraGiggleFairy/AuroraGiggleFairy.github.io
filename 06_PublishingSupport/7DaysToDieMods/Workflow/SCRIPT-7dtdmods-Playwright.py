@@ -78,10 +78,11 @@ def find_chrome_exe() -> Path | None:
 
 
 def chrome_user_data_dir() -> Path:
-    brave_user_data = Path(os.environ.get("LOCALAPPDATA", "")) / "BraveSoftware/Brave-Browser/User Data"
-    if brave_user_data.is_dir():
-        return brave_user_data
-    return Path(os.environ.get("LOCALAPPDATA", "")) / "Google/Chrome/User Data"
+    # Dedicated automation profile: allows Brave automation to run alongside personal Brave
+    # without closing or interrupting personal browser windows.
+    auto_profile = HERE.parent.parent / "_brave_profile"
+    auto_profile.mkdir(parents=True, exist_ok=True)
+    return auto_profile
 
 
 def run_prep(mod: str) -> dict:
@@ -168,17 +169,13 @@ def try_connect_cdp(playwright, cdp_url: str) -> BrowserSession | None:
         return None
 
 
-def start_system_chrome_debug() -> bool:
-    """Launch system Chrome with remote debugging using the real user profile."""
+def start_system_chrome_debug(minimized: bool = False) -> bool:
+    """Launch Brave with remote debugging using the dedicated automation profile."""
     exe = find_chrome_exe()
     if not exe:
-        print("Chrome.exe not found")
+        print("Brave.exe not found")
         return False
     user_data = chrome_user_data_dir()
-    if not user_data.is_dir():
-        print("Chrome user data dir not found:", user_data)
-        return False
-    # If Chrome is already running without CDP, this usually fails to bind the profile.
     cmd = [
         str(exe),
         f"--remote-debugging-port={CDP_PORT}",
@@ -188,12 +185,14 @@ def start_system_chrome_debug() -> bool:
         "--no-first-run",
         "--no-default-browser-check",
         "--disable-background-mode",
-        "--start-minimized",
-        f"{SITE}/mods",
     ]
-    print("starting Chrome with debugging:", " ".join(cmd[:3]), "...")
+    if minimized:
+        cmd.append("--start-minimized")
+    cmd.append(f"{SITE}/mods")
+
+    print("starting Brave with debugging:", " ".join(cmd[:3]), "...")
     startupinfo = None
-    if sys.platform == "win32":
+    if sys.platform == "win32" and minimized:
         startupinfo = subprocess.STARTUPINFO()
         startupinfo.dwFlags |= subprocess.STARTF_USESHOWWINDOW
         startupinfo.wShowWindow = 7  # SW_SHOWMINNOACTIVE: minimized, does not steal window focus
@@ -293,15 +292,14 @@ def cmd_login(args: argparse.Namespace) -> None:
 
 def cmd_start_chrome_debug(args: argparse.Namespace) -> None:
     if port_open():
-        print(f"Chrome CDP already listening on {CDP_PORT}")
+        print(f"Brave CDP already listening on {CDP_PORT}")
         return
-    if start_system_chrome_debug():
-        print(f"Chrome started with remote debugging on {CDP_PORT}")
-        print("Keep this Chrome window open, then run Create/Update.")
+    if start_system_chrome_debug(minimized=False):
+        print(f"Brave started with remote debugging on {CDP_PORT}")
+        print("Keep this Brave automation window open, then run Create/Update.")
         return
     raise SystemExit(
-        "Failed to start Chrome with debugging.\n"
-        "Fully quit Chrome (tray too), then run this again."
+        "Failed to start Brave automation window on port 9222."
     )
 
 
@@ -1086,7 +1084,21 @@ def click_final_publish(page) -> None:
     if not btn.is_enabled():
         raise SystemExit("Publish button stayed disabled after agree")
     btn.click()
-    page.wait_for_timeout(2500)
+    page.wait_for_timeout(1000)
+
+    # Confirmation modal handling ("Push draft live?"):
+    # On updates, 7dtdmods opens a modal dialog requiring a second "Push Live" click.
+    dialog_btn = page.locator('[data-slot="dialog-footer"] button, [role="dialog"] button, [role="alertdialog"] button').filter(
+        has_text=re.compile(r"Push Live|Publish|Confirm", re.I)
+    )
+    for _ in range(25):
+        if dialog_btn.count() > 0 and dialog_btn.last.is_visible():
+            print("  confirming modal dialog ('Push draft live?')...")
+            dialog_btn.last.click()
+            page.wait_for_timeout(2500)
+            break
+        page.wait_for_timeout(100)
+
     print("  Push Live / Publish clicked")
 
 
@@ -1265,6 +1277,7 @@ def cmd_create(args: argparse.Namespace) -> None:
         live = f"{SITE}/mods/{mod_id}"
         if getattr(args, "publish", False):
             click_final_publish(page)
+            remember_version(base, fill["version"], fill["title"])
             print()
             print("PUBLISHED - double-check live page:")
             print(" ", live)

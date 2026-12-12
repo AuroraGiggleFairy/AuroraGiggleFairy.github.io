@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AGF-LawnTractorV3Simplified>
+
+
+
+	<!-- 1. IF AGF-LAWNTRACTORV3FIX LOADED. REMOVE TRADER_ITEM_GROUP SCHEMATICSVEHICLESMODS MODVEHICLELAWNTRACTORPLANTCOLLECTORSCHEMATIC. -->
+	<conditional>
+		<if cond="mod_loaded('AGF-LawnTractorV3Fix')">
+			<!-- Collector schematic stays in schematicsVehiclesMods. Remove the extras. -->
+			<remove xpath="//trader_item_group[@name='schematicsVehiclesMods']/item[@name='modVehicleLawnTractorPlantCollectorSchematic']"/>
+			<remove xpath="//trader_item_group[@name='schematicsVehiclesMods']/item[@name='modVehicleLawnTractorCropsCollectorSchematic']"/>
+			<remove xpath="//trader_item_group[@name='schematicsVehiclesMods']/item[@name='modVehicleLawnTractorCropsProtectorSchematic']"/>
+			<remove xpath="//trader_item_group[@name='schematicsVehiclesMods']/item[@name='modVehicleLawnTractorCropsReseederSchematic']"/>
+		</if>
+	</conditional>
+
+</AGF-LawnTractorV3Simplified>

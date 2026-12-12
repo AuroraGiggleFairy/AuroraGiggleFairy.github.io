@@ -1,5 +1,6 @@
 using System.IO;
 
+// Network message where a client says it has Lockable Stations installed.
 namespace LockableWorkstations
 {
 	public class NetPackageLockableWorkstationsClientHello : NetPackage
@@ -31,19 +32,16 @@ namespace LockableWorkstations
 		{
 			_ = callbacks;
 			ConnectionManager manager = SingletonMonoBehaviour<ConnectionManager>.Instance;
-			if (manager == null || !manager.IsServer)
+			if (manager == null || !manager.IsServer || Sender == null || Sender.entityId < 0)
 			{
 				return;
 			}
 
-			LockableWorkstationHybridRouting.MarkClientCapability(_entityId, _userCombined);
+			string userCombined = Sender.InternalId?.CombinedString ?? string.Empty;
+			LockableWorkstationHybridRouting.MarkClientCapability(Sender.entityId, userCombined);
 			World serverWorld = world ?? GameManager.Instance?.World;
-			LockableWorkstationHelpers.SyncAllStatesToPlayer(serverWorld, _entityId);
+			LockableWorkstationHelpers.SyncAllStatesToPlayer(serverWorld, Sender.entityId);
 		}
 
-		public override int GetLength()
-		{
-			return 8 + (_userCombined?.Length ?? 0) * 2;
-		}
 	}
 }

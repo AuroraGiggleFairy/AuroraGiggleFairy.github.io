@@ -1,6 +1,7 @@
 using System;
 using HarmonyLib;
 
+// Toolbelt 12 Slots entry point: applies the Harmony patches when the game starts.
 namespace Toolbelt12Slots
 {
 	public class ModAPI : IModApi

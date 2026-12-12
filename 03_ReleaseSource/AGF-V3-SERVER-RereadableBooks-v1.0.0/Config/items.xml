@@ -1,0 +1,15 @@
+<AGF-RereadableBooks>
+
+
+
+	<!-- 1. SKILL BOOKS KEEP AFTER READ. MAGAZINES AND RECIPE SCHEMATICS ARE UNCHANGED. -->
+	<append xpath="/items/item[@name='bookFiremansAlmanacHeat']/property[@class='Action0']">
+		<property name="Consume" value="false"/>
+		<property name="ActionExp" value="0"/>
+		<property name="ActionExpBonusMultiplier" value="0"/>
+	</append>
+
+	<!-- Default GiveExp on each skill book is 50. Zero it so kept books cannot farm XP. -->
+	<set xpath="/items/item[starts-with(@name,'book')]/effect_group/triggered_effect[@action='GiveExp']/@exp">0</set>
+
+</AGF-RereadableBooks>

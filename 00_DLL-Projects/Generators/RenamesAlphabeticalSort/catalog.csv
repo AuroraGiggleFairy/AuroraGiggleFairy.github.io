@@ -264,9 +264,9 @@ working,Admin,modArmorAdminToughGuyShirt,Dev: Tough Guy Mod,[FF5555][Admin][-] D
 ,Ammo,ammoJunkTurretShell,Robotic Turret Shells (Ammo),"[dddd08][-][eeee02][-][FFA94D][Ammo][-] Robotic Turret, Shells"
 ,Ammo,ammoRocketFrag,Rocket Frag (Ammo),[dddd09][-][eeee01][-][FFA94D][Ammo][-] Rocket Frag
 ,Ammo,ammoRocketHE,Rocket HE (Ammo),[dddd09][-][eeee02][-][FFA94D][Ammo][-] Rocket HE
-,Ammo,ammoShotgunBreachingSlug,Shotgun Breaching Slug (Ammo),"[dddd07][-][eeee03][-][FFA94D][Ammo][-] Shotgun, Slug, Breaching"
+,Ammo,ammoShotgunBreachingSlug,Shotgun Breaching Slug (Ammo),"[dddd07][-][eeee03][-][FFA94D][Ammo][-] Shotgun, Breaching Slug"
 ,Ammo,ammoShotgunShell,Shotgun Shell (Ammo),"[dddd07][-][eeee01][-][FFA94D][Ammo][-] Shotgun, Shell"
-,Ammo,ammoShotgunSlug,Shotgun AP Slug (Ammo),"[dddd07][-][eeee02][-][FFA94D][Ammo][-] Shotgun, Slug, AP"
+,Ammo,ammoShotgunSlug,Shotgun AP Slug (Ammo),"[dddd07][-][eeee02][-][FFA94D][Ammo][-] Shotgun, AP Slug"
 ,Resource,resourceArrowHeadIron,Iron Arrowhead,[dddd00][-][eeee07][-][FFA94D][Ammo-I][-] Iron Arrowhead
 ,Resource,resourceArrowHeadSteelAP,Steel Arrowhead,[dddd00][-][eeee08][-][FFA94D][Ammo-I][-] Steel Arrowhead
 ,Resource,resourceBuckshot,Buckshot,[dddd00][-][eeee04][-][FFA94D][Ammo-I][-] Buckshot
@@ -630,9 +630,9 @@ working,Admin,modArmorAdminToughGuyShirt,Dev: Tough Guy Mod,[FF5555][Admin][-] D
 ,Parts,meleeWpnSledgeT3SteelSledgehammerParts,Steel Sledgehammer Parts,[FFA94D][Parts][-] Steel Sledgehammer
 ,Parts,meleeWpnSpearT3SteelSpearParts,Steel Spear Parts,[FFA94D][Parts][-] Steel Spear
 ,Parts,resourceArmorCraftingKit,Armor Crafting Kit,[FFA94D][Parts][-] Armor Crafting Kit
-,Resource,resourceElectricParts,Electrical Parts,[dddd04][-][eeee13][-][FFA94D][Resource][-] Electrical Parts
+,Resource,resourceElectricParts,Electrical Parts,[de0000][-][dddd04][-][eeee13][-][FFA94D][Resource][-] Electrical Parts
 ,Parts,resourceLegendaryParts,Legendary Parts,[FFA94D][Parts][-] Legendary
-,Resource,resourceMechanicalParts,Mechanical Parts,[dddd04][-][eeee12][-][FFA94D][Resource][-] Mechanical Parts
+,Resource,resourceMechanicalParts,Mechanical Parts,[de0000][-][dddd04][-][eeee12][-][FFA94D][Resource][-] Mechanical Parts
 ,Bundle,questReward4x4PartsBundle,4x4 Parts Bundle,[FFA94D][Reward][-][dddd04][-][eeee02][-] [dddd04][-][eeee02][-]4x4 Parts Bundle
 ,Bundle,questRewardAmmoCraftingBundle,Ammo Crafting Bundle,[FFA94D][Reward][-][dddd05][-][eeee01][-] [dddd05][-][eeee01][-]Ammo Crafting Bundle
 ,Bundle,questRewardAutoTurretBundle,Auto Turret Bundle,[FFA94D][Reward][-][dddd03][-][eeee08][-] [dddd03][-][eeee08][-]Auto Turret Bundle
@@ -690,7 +690,7 @@ working,Admin,modArmorAdminToughGuyShirt,Dev: Tough Guy Mod,[FF5555][Admin][-] D
 ,Bundle,questRewardT0ShotgunBundle,Pipe Shotgun Bundle,[FFA94D][Reward][-][dddd07][-][eeee09][-] [dddd07][-][eeee09][-]Pipe Shotgun Bundle
 ,Bundle,questRewardT1BookBundle,3 Book Bundle,[FFA94D][Reward][-][dddd01][-][eeee01][-] [dddd01][-][eeee01][-]3 Book Bundle
 ,Bundle,questRewardT1HandgunBundle,Pistol Bundle,[FFA94D][Reward][-][dddd08][-][eeee01][-] [dddd08][-][eeee01][-]Pistol Bundle
-,Bundle,questRewardT1MachineGunBundle,AK-47 Bundle,[FFA94D][Reward][-][dddd08][-][eeee10][-] [dddd08][-][eeee10][-]AK-47 Bundle
+,Bundle,questRewardT1MachineGunBundle,KV-47 Bundle,[FFA94D][Reward][-][dddd08][-][eeee10][-] [dddd08][-][eeee10][-]AK-47 Bundle
 ,Bundle,questRewardT1MeleeModsBundle,Melee Mods Bundle 01,[FFA94D][Reward][-][dddd09][-][eeee01][-] [dddd09][-][eeee01][-]Melee Mods Bundle 01
 ,Bundle,questRewardT1RangedModsBundle,Ranged Mods Bundle 01,[FFA94D][Reward][-][dddd09][-][eeee04][-] [dddd09][-][eeee04][-]Ranged Mods Bundle 01
 ,Bundle,questRewardT1RifleBundle,Hunting Rifle Bundle,[FFA94D][Reward][-][dddd08][-][eeee04][-] [dddd08][-][eeee04][-]Hunting Rifle Bundle
@@ -788,50 +788,50 @@ working,Admin,modArmorAdminToughGuyShirt,Dev: Tough Guy Mod,[FF5555][Admin][-] D
 ,Schematic,modVehicleReserveFuelTankSchematic,Vehicle Reserve Fuel Tank Mod Schematic,[ffcc01][-][FFA94D][Schematic][-] Vehicle Reserve Fuel Tank
 ,Schematic,modVehicleSuperChargerSchematic,Vehicle Super Charger Mod Schematic,[ffcc01][-][FFA94D][Schematic][-] Vehicle Super Charger
 ,Schematic,plantedGraceCorn1Schematic,Super Corn (Seed) Recipe,[ffcc01][-][FFA94D][Schematic][-] Super Corn
-,Ammo,ammoBundle44MagnumBulletAP,Box of AP .44 Magnum Ammo (100),"[dddd01][-][eeee03][-][FFA94D][Ammo][-] .44 Magnum, AP [DECEA3](100)[-]"
-,Ammo,ammoBundle44MagnumBulletBall,Box of .44 Magnum Ammo (100),[dddd01][-][eeee01][-][FFA94D][Ammo][-] .44 Magnum [DECEA3](100)[-]
-,Ammo,ammoBundle44MagnumBulletHP,Box of HP .44 Magnum Ammo (100),"[dddd01][-][eeee02][-][FFA94D][Ammo][-] .44 Magnum, HiPower [DECEA3](100)[-]"
-,Ammo,ammoBundle762mmBulletAP,Box of AP 7.62mm Ammo (100),"[dddd02][-][eeee03][-][FFA94D][Ammo][-] 7.62mm, AP [DECEA3](100)[-]"
-,Ammo,ammoBundle762mmBulletBall,Box of 7.62mm Ammo (100),[dddd02][-][eeee01][-][FFA94D][Ammo][-] 7.62mm [DECEA3](100)[-]
-,Ammo,ammoBundle762mmBulletHP,Box of HP 7.62mm Ammo (100),"[dddd02][-][eeee02][-][FFA94D][Ammo][-] 7.62mm, HiPower [DECEA3](100)[-]"
-,Ammo,ammoBundle9mmBulletAP,Box of AP 9mm Ammo (100),"[dddd03][-][eeee03][-][FFA94D][Ammo][-] 9mm, AP [DECEA3](100)[-]"
-,Ammo,ammoBundle9mmBulletBall,Box of 9mm Ammo (100),[dddd03][-][eeee01][-][FFA94D][Ammo][-] 9mm [DECEA3](100)[-]
-,Ammo,ammoBundle9mmBulletHP,Box of HP 9mm Ammo (100),"[dddd03][-][eeee02][-][FFA94D][Ammo][-] 9mm, HiPower [DECEA3](100)[-]"
-,Ammo,ammoBundleArrowExploding,Box of Exploding Arrows (75),"[dddd04][-][eeee05][-][FFA94D][Ammo][-] Arrow, Exploding [DECEA3](75)[-]"
-,Ammo,ammoBundleArrowFlaming,Box of Flaming Arrows (100),"[dddd04][-][eeee04][-][FFA94D][Ammo][-] Arrow, Flaming [DECEA3](100)[-]"
-,Ammo,ammoBundleArrowIron,Box of Iron Arrows (100),"[dddd04][-][eeee02][-][FFA94D][Ammo][-] Arrow, Iron [DECEA3](100)[-]"
-,Ammo,ammoBundleArrowSteelAP,Box of Steel Arrows (100),"[dddd04][-][eeee03][-][FFA94D][Ammo][-] Arrow, Steel [DECEA3](100)[-]"
-,Ammo,ammoBundleArrowStone,Box of Stone Arrows (100),"[dddd04][-][eeee01][-][FFA94D][Ammo][-] Arrow, Stone [DECEA3](100)[-]"
-,Ammo,ammoBundleCrossbowBoltExploding,Box of Exploding Crossbow Bolts (75),"[dddd05][-][eeee05][-][FFA94D][Ammo][-] Bolt, Exploding [DECEA3](75)[-]"
-,Ammo,ammoBundleCrossbowBoltFlaming,Box of Flaming Crossbow Bolts (100),"[dddd05][-][eeee04][-][FFA94D][Ammo][-] Bolt, Flaming [DECEA3](100)[-]"
-,Ammo,ammoBundleCrossbowBoltIron,Box of Iron Crossbow Bolts (100),"[dddd05][-][eeee02][-][FFA94D][Ammo][-] Bolt, Iron [DECEA3](100)[-]"
-,Ammo,ammoBundleCrossbowBoltSteelAP,Box of Steel Crossbow Bolts (100),"[dddd05][-][eeee03][-][FFA94D][Ammo][-] Bolt, Steel [DECEA3](100)[-]"
-,Ammo,ammoBundleCrossbowBoltStone,Box of Stone Crossbow Bolts (100),"[dddd05][-][eeee01][-][FFA94D][Ammo][-] Bolt, Stone [DECEA3](100)[-]"
-,Ammo,ammoBundleJunkTurretAP,Box of AP Robotic Turret Ammo (1000),"[dddd08][-][eeee03][-][FFA94D][Ammo][-] Robotic Turret, AP [DECEA3](1000)[-]"
-,Ammo,ammoBundleJunkTurretRegular,Box of Robotic Turret Ammo (1000),[dddd08][-][eeee01][-][FFA94D][Ammo][-] Robotic Turret [DECEA3](1000)[-]
-,Ammo,ammoBundleJunkTurretShell,Box of Robotic Turret Shell Ammo (1000),"[dddd08][-][eeee02][-][FFA94D][Ammo][-] Robotic Turret, Shells [DECEA3](1000)[-]"
-,Ammo,ammoBundleShotgunBreachingSlug,Box of Shotgun Breaching Slugs (100),"[dddd07][-][eeee03][-][FFA94D][Ammo][-] Shotgun, Slug, Breaching [DECEA3](100)[-]"
-,Ammo,ammoBundleShotgunShell,Box of Shotgun Shells (100),"[dddd07][-][eeee01][-][FFA94D][Ammo][-] Shotgun, Shell [DECEA3](100)[-]"
-,Ammo,ammoBundleShotgunSlug,Box of Shotgun AP Slugs (100),"[dddd07][-][eeee02][-][FFA94D][Ammo][-] Shotgun, Slug, AP [DECEA3](100)[-]"
+,Ammo,ammoBundle44MagnumBulletAP,Box of AP .44 Magnum Ammo (100),"[dddd01][-][eeee13][-][FFA94D][Ammo][-] Box of .44 Magnum, AP [DECEA3](100)[-]"
+,Ammo,ammoBundle44MagnumBulletBall,Box of .44 Magnum Ammo (100),[dddd01][-][eeee11][-][FFA94D][Ammo][-] Box of .44 Magnum [DECEA3](100)[-]
+,Ammo,ammoBundle44MagnumBulletHP,Box of HP .44 Magnum Ammo (100),"[dddd01][-][eeee12][-][FFA94D][Ammo][-] Box of .44 Magnum, HiPower [DECEA3](100)[-]"
+,Ammo,ammoBundle762mmBulletAP,Box of AP 7.62mm Ammo (100),"[dddd02][-][eeee13][-][FFA94D][Ammo][-] Box of 7.62mm, AP [DECEA3](100)[-]"
+,Ammo,ammoBundle762mmBulletBall,Box of 7.62mm Ammo (100),[dddd02][-][eeee11][-][FFA94D][Ammo][-] Box of 7.62mm [DECEA3](100)[-]
+,Ammo,ammoBundle762mmBulletHP,Box of HP 7.62mm Ammo (100),"[dddd02][-][eeee12][-][FFA94D][Ammo][-] Box of 7.62mm, HiPower [DECEA3](100)[-]"
+,Ammo,ammoBundle9mmBulletAP,Box of AP 9mm Ammo (100),"[dddd03][-][eeee13][-][FFA94D][Ammo][-] Box of 9mm, AP [DECEA3](100)[-]"
+,Ammo,ammoBundle9mmBulletBall,Box of 9mm Ammo (100),[dddd03][-][eeee11][-][FFA94D][Ammo][-] Box of 9mm [DECEA3](100)[-]
+,Ammo,ammoBundle9mmBulletHP,Box of HP 9mm Ammo (100),"[dddd03][-][eeee12][-][FFA94D][Ammo][-] Box of 9mm, HiPower [DECEA3](100)[-]"
+,Ammo,ammoBundleArrowExploding,Box of Exploding Arrows (75),"[dddd04][-][eeee15][-][FFA94D][Ammo][-] Box of Arrow, Exploding [DECEA3](75)[-]"
+,Ammo,ammoBundleArrowFlaming,Box of Flaming Arrows (100),"[dddd04][-][eeee14][-][FFA94D][Ammo][-] Box of Arrow, Flaming [DECEA3](100)[-]"
+,Ammo,ammoBundleArrowIron,Box of Iron Arrows (100),"[dddd04][-][eeee12][-][FFA94D][Ammo][-] Box of Arrow, Iron [DECEA3](100)[-]"
+,Ammo,ammoBundleArrowSteelAP,Box of Steel Arrows (100),"[dddd04][-][eeee13][-][FFA94D][Ammo][-] Box of Arrow, Steel [DECEA3](100)[-]"
+,Ammo,ammoBundleArrowStone,Box of Stone Arrows (100),"[dddd04][-][eeee11][-][FFA94D][Ammo][-] Box of Arrow, Stone [DECEA3](100)[-]"
+,Ammo,ammoBundleCrossbowBoltExploding,Box of Exploding Crossbow Bolts (75),"[dddd05][-][eeee15][-][FFA94D][Ammo][-] Box of Bolt, Exploding [DECEA3](75)[-]"
+,Ammo,ammoBundleCrossbowBoltFlaming,Box of Flaming Crossbow Bolts (100),"[dddd05][-][eeee14][-][FFA94D][Ammo][-] Box of Bolt, Flaming [DECEA3](100)[-]"
+,Ammo,ammoBundleCrossbowBoltIron,Box of Iron Crossbow Bolts (100),"[dddd05][-][eeee12][-][FFA94D][Ammo][-] Box of Bolt, Iron [DECEA3](100)[-]"
+,Ammo,ammoBundleCrossbowBoltSteelAP,Box of Steel Crossbow Bolts (100),"[dddd05][-][eeee13][-][FFA94D][Ammo][-] Box of Bolt, Steel [DECEA3](100)[-]"
+,Ammo,ammoBundleCrossbowBoltStone,Box of Stone Crossbow Bolts (100),"[dddd05][-][eeee11][-][FFA94D][Ammo][-] Box of Bolt, Stone [DECEA3](100)[-]"
+,Ammo,ammoBundleJunkTurretAP,Box of AP Robotic Turret Ammo (1000),"[dddd08][-][eeee13][-][FFA94D][Ammo][-] Box of Robotic Turret, AP [DECEA3](1000)[-]"
+,Ammo,ammoBundleJunkTurretRegular,Box of Robotic Turret Ammo (1000),[dddd08][-][eeee11][-][FFA94D][Ammo][-] Box of Robotic Turret [DECEA3](1000)[-]
+,Ammo,ammoBundleJunkTurretShell,Box of Robotic Turret Shell Ammo (1000),"[dddd08][-][eeee12][-][FFA94D][Ammo][-] Box of Robotic Turret, Shells [DECEA3](1000)[-]"
+,Ammo,ammoBundleShotgunBreachingSlug,Box of Shotgun Breaching Slugs (100),"[dddd07][-][eeee13][-][FFA94D][Ammo][-] Box of Shotgun, Breaching Slug [DECEA3](100)[-]"
+,Ammo,ammoBundleShotgunShell,Box of Shotgun Shells (100),"[dddd07][-][eeee11][-][FFA94D][Ammo][-] Box of Shotgun, Shell [DECEA3](100)[-]"
+,Ammo,ammoBundleShotgunSlug,Box of Shotgun AP Slugs (100),"[dddd07][-][eeee12][-][FFA94D][Ammo][-] Box of Shotgun, AP Slug [DECEA3](100)[-]"
 ,Bundle,ammoGasCanBundle,Stack of Gas Cans (5000),[bbbb00][-][eeee03][-] Gas Can Bundle [DECEA3](5000)[-]
-,Bundle,resourceCoalBundle,Stack of Coal (6000),[dddd02][-][eeee09][-][FFA94D][Ore][-] Coal Bundle [DECEA3](6000)[-]
+,Bundle,resourceCoalBundle,Stack of Coal (6000),[de0000][-][dddd02][-][eeee09][-][FFA94D][Ore][-] Coal Bundle [DECEA3](6000)[-]
 ,Bundle,resourceGunPowderBundle,Stack of Gunpowder (1000),[dddd00][-][eeee01][-][FFA94D][Ammo-I][-] Gunpowder Bundle [DECEA3](1000)[-]
-,Bundle,resourceLeadBundle,Stack of Lead (6000),[dddd02][-][eeee06][-][FFA94D][Ore][-] Lead Bundle [DECEA3](6000)[-]
+,Bundle,resourceLeadBundle,Stack of Lead (6000),[de0000][-][dddd02][-][eeee06][-][FFA94D][Ore][-] Lead Bundle [DECEA3](6000)[-]
 ,Bundle,resourceLockPickBundle,Stack of Lockpicks (50),[bbbb00][-][eeee02][-] Lockpick Bundle [DECEA3](50)[-]
-,Bundle,resourceOilShaleBundle,Stack of Oil Shale (6000),[dddd02][-][eeee10][-][FFA94D][Ore][-] Oil Shale Bundle [DECEA3](6000)[-]
-,Bundle,resourcePotassiumNitratePowderBundle,Stack of Nitrate Powder (6000),[dddd02][-][eeee08][-][FFA94D][Ore][-] Nitrate Powder Bundle [DECEA3](6000)[-]
-,Bundle,resourceRockSmallBundle,Stack of Small Stone (6000),[dddd02][-][eeee02][-][FFA94D][Ore][-] Small Stone Bundle [DECEA3](6000)[-]
-,Bundle,resourceScrapIronBundle,Stack of Iron (6000),[dddd02][-][eeee05][-][FFA94D][Ore][-] Iron Bundle [DECEA3](6000)[-]
-,Bundle,resourceWoodBundle,Stack of Wood (6000),[dddd01][-][eeee01][-][FFA94D][Build][-] Wood Bundle [DECEA3](6000)[-]
-,Station-C,toolBeaker,Beaker,[FFA94D][Station][-][dddd01][-][eeee03][-] Beaker [DECEA3](Campfire)[-]
-,Station-C,toolCookingGrill,Cooking Grill,[FFA94D][Station][-][dddd01][-][eeee02][-] Cooking Grill [DECEA3](Campfire)[-]
-,Station-C,toolCookingPot,Cooking Pot,[FFA94D][Station][-][dddd01][-][eeee01][-] Cooking Pot [DECEA3](Campfire)[-]
-,Station-D,toolDewFilter,Water Filter,[FFA94D][Station][-][dddd03][-][eeee03][-] Water Filter [DECEA3](Dew Collector)[-]
-,Station-D,toolDewGatherer,Gatherer,[FFA94D][Station][-][dddd03][-][eeee01][-] Gatherer [DECEA3](Dew Collector)[-]
-,Station-D,toolDewTarp,Tarp,[FFA94D][Station][-][dddd03][-][eeee02][-] Tarp [DECEA3](Dew Collector)[-]
-,Station-F,toolAnvil,Anvil,[FFA94D][Station][-][dddd02][-][eeee02][-] Anvil [DECEA3](Forge)[-]
-,Station-F,toolBellows,Advanced Bellows,[FFA94D][Station][-][dddd02][-][eeee01][-] Advanced Bellows [DECEA3](Forge)[-]
-,Station-F,toolForgeCrucible,Crucible,[FFA94D][Station][-][dddd02][-][eeee03][-] Crucible [DECEA3](Forge)[-]
+,Bundle,resourceOilShaleBundle,Stack of Oil Shale (6000),[de0000][-][dddd02][-][eeee10][-][FFA94D][Ore][-] Oil Shale Bundle [DECEA3](6000)[-]
+,Bundle,resourcePotassiumNitratePowderBundle,Stack of Nitrate Powder (6000),[de0000][-][dddd02][-][eeee08][-][FFA94D][Ore][-] Nitrate Powder Bundle [DECEA3](6000)[-]
+,Bundle,resourceRockSmallBundle,Stack of Small Stone (6000),[de0000][-][dddd02][-][eeee02][-][FFA94D][Ore][-] Small Stone Bundle [DECEA3](6000)[-]
+,Bundle,resourceScrapIronBundle,Stack of Iron (6000),[de0000][-][dddd02][-][eeee05][-][FFA94D][Ore][-] Iron Bundle [DECEA3](6000)[-]
+,Bundle,resourceWoodBundle,Stack of Wood (6000),[de0000][-][dddd01][-][eeee01][-][FFA94D][Build][-] Wood Bundle [DECEA3](6000)[-]
+,Station-C,toolBeaker,Beaker,[e00001][-][dddd01][-][eeee03][-][FFA94D][Campfire][-] Beaker
+,Station-C,toolCookingGrill,Cooking Grill,[e00001][-][dddd01][-][eeee02][-][FFA94D][Campfire][-] Cooking Grill
+,Station-C,toolCookingPot,Cooking Pot,[e00001][-][dddd01][-][eeee01][-][FFA94D][Campfire][-] Cooking Pot
+,Station-D,toolDewFilter,Water Filter,[e00001][-][dddd03][-][eeee03][-][FFA94D][Dew Collector][-] Water Filter
+,Station-D,toolDewGatherer,Gatherer,[e00001][-][dddd03][-][eeee01][-][FFA94D][Dew Collector][-] Gatherer
+,Station-D,toolDewTarp,Tarp,[e00001][-][dddd03][-][eeee02][-][FFA94D][Dew Collector][-] Tarp
+,Station-F,toolAnvil,Anvil,[e00001][-][dddd02][-][eeee02][-][FFA94D][Forge][-] Anvil
+,Station-F,toolBellows,Advanced Bellows,[e00001][-][dddd02][-][eeee01][-][FFA94D][Forge][-] Advanced Bellows
+,Station-F,toolForgeCrucible,Crucible,[e00001][-][dddd02][-][eeee03][-][FFA94D][Forge][-] Crucible
 ,Tool,meleeToolRepairT0TazasStoneAxe,Taza's Stone Axe,[bbbb01][-][eeee01][-] Taza's Stone Axe
 ,Tool,meleeToolRepairT0StoneAxe,Stone Axe,[bbbb01][-][eeee02][-] Stone Axe
 ,Tool,meleeToolShovelT0StoneShovel,Stone Shovel,[bbbb03][-][eeee01][-] Stone Shovel
@@ -890,7 +890,7 @@ working,Admin,modArmorAdminToughGuyShirt,Dev: Tough Guy Mod,[FF5555][Admin][-] D
 ,Weapon,gunRifleT2LeverActionRifle,Lever Action Rifle,[cccc11][-][eeee03][-] Lever Action Rifle
 ,Weapon,gunRifleT3SniperRifle,Sniper Rifle,[cccc11][-][eeee04][-] Sniper Rifle
 ,Weapon,gunMGT0PipeMachineGun,Pipe Machine Gun,[cccc12][-][eeee01][-] Pipe Machine Gun
-,Weapon,gunMGT1AK47,AK-47 Machine Gun,[cccc12][-][eeee02][-] AK-47 Machine Gun
+,Weapon,gunMGT1AK47,KV-47 Machine Gun,[cccc12][-][eeee02][-] AK-47 Machine Gun
 ,Weapon,gunMGT2TacticalAR,Tactical Assault Rifle,[cccc12][-][eeee03][-] Tactical Assault Rifle
 ,Weapon,gunMGT3M60,M60 Machine Gun,[cccc12][-][eeee04][-] M60 Machine Gun
 ,Weapon,gunExplosivesT3RocketLauncher,Rocket Launcher,[cccc13][-][eeee01][-] Rocket Launcher
@@ -899,9 +899,9 @@ working,Admin,modArmorAdminToughGuyShirt,Dev: Tough Guy Mod,[FF5555][Admin][-] D
 ,Weapon,gunBotT3JunkDrone,Robotic Drone,[cccc14][-][eeee03][-] Robotic Drone
 ,Bundle,foodRawMeatBundle,Raw Meat Bundle,[f00002][-][FFA94D][Food][-][fd0002][-][fe1000][-] Raw Meat Bundle [DECEA3](5)[-]
 ,Schematic,modVehicleStorageSchematic,Vehicle Storage Mod Schematic,[ffcc01][-][FFA94D][Schematic][-] Vehicle Storage
-,Station-A,toolApiarySmoker,Smoker,[FFA94D][Station][-][dddd04][-][eeee03][-] Smoker [DECEA3](Apiary)[-]
-,Station-A,toolApiaryBroodBox,Brood Box,[FFA94D][Station][-][dddd04][-][eeee02][-] Brood Box [DECEA3](Apiary)[-]
-,Station-A,toolApiaryExtractor,Honey Extractor,[FFA94D][Station][-][dddd04][-][eeee01][-] Honey Extractor [DECEA3](Apiary)[-]
+,Station-A,toolApiarySmoker,Smoker,[e00001][-][dddd04][-][eeee03][-][FFA94D][Apiary][-] Smoker
+,Station-A,toolApiaryBroodBox,Brood Box,[e00001][-][dddd04][-][eeee02][-][FFA94D][Apiary][-] Brood Box
+,Station-A,toolApiaryExtractor,Honey Extractor,[e00001][-][dddd04][-][eeee01][-][FFA94D][Apiary][-] Honey Extractor
 ,Food,foodHoneyGlazedSham,Honey Glazed Sham,[f00002][-][FFA94D][Food][-][fd0098][-][fe1000][-] Honey Glazed Sham [00de50](98)[-][FFA94D](5%)[-]
 ,Food,foodHoneyBrisket,Honey Brisket,[f00002][-][FFA94D][Food][-][fd0141][-][fe1000][-] Honey Brisket [00de50](141)[-][FFA94D](5%)[-]
 ,Drink-Special,drinkJarHoneyTea,Honey Tea,[f00001][-][FFA94D][Drink][-][ed0024][-][ee1008][-] Honey Tea [00c8ff](24)[-][00de50](8)[-][FFA94D](5%)[-]
@@ -919,91 +919,91 @@ working,Admin,modArmorAdminToughGuyShirt,Dev: Tough Guy Mod,[FF5555][Admin][-] D
 ,Clothes,clothingOutfitT2,Patchwork Long Underwear,[FFA94D][Clothing][-][aaaaab][-][aa0002][-] Patchwork Long Underwear [DECEA3](T2)[-]
 ,Clothes,clothingOutfitT3,ThermaCore Combat Layer,[FFA94D][Clothing][-][aaaaab][-][aa0003][-] ThermaCore Combat Layer [DECEA3](T3)[-]
 ,Tool,ammoGasCan,Gas Can,[bbbb00][-][eeee03][-] Gas Can
-,Resource,vehicleWheels,Wheel,[dddd06][-][eeee01][-][FFA94D][Vehicle][-] Wheel
-,Resource,smallEngine,Engine,[dddd06][-][eeee05][-][FFA94D][Vehicle][-] Engine
-,Resource,carBattery,Lead Car Battery,[dddd06][-][eeee06][-][FFA94D][Vehicle][-] Car Battery
-,Resource,vehicleBicycleChassis,Bicycle Chassis,[dddd06][-][eeee07][-][FFA94D][Vehicle][-] Bicycle Chassis
-,Resource,vehicleBicycleHandlebars,Bicycle Handlebars,[dddd06][-][eeee08][-][FFA94D][Vehicle][-] Bicycle Handlebars
-,Resource,vehicleMinibikeChassis,Minibike Chassis,[dddd06][-][eeee09][-][FFA94D][Vehicle][-] Minibike Chassis
-,Resource,vehicleMinibikeHandlebars,Minibike Handlebars,[dddd06][-][eeee10][-][FFA94D][Vehicle][-] Minibike Handlebars
-,Resource,vehicleMotorcycleChassis,Motorcycle Chassis,[dddd06][-][eeee11][-][FFA94D][Vehicle][-] Motorcycle Chassis
-,Resource,vehicleMotorcycleHandlebars,Motorcycle Handlebars,[dddd06][-][eeee12][-][FFA94D][Vehicle][-] Motorcycle Handlebars
-,Resource,vehicleTruck4x4Chassis,4x4 Truck Chassis,[dddd06][-][eeee13][-][FFA94D][Vehicle][-] 4x4 Truck Chassis
-,Resource,vehicleTruck4x4Accessories,4x4 Truck Accessories,[dddd06][-][eeee14][-][FFA94D][Vehicle][-] 4x4 Truck Accessories
-,Resource,vehicleGyroCopterChassis,Gyrocopter Chassis,[dddd06][-][eeee15][-][FFA94D][Vehicle][-] Gyrocopter Chassis
-,Resource,vehicleGyroCopterAccessories,Gyrocopter Accessories,[dddd06][-][eeee16][-][FFA94D][Vehicle][-] Gyrocopter Accessories
-,Resource,vehicleBicyclePlaceable,Bicycle,[dddd06][-][eeee17][-][FFA94D][Vehicle][-] Bicycle
-,Resource,vehicleMinibikePlaceable,Minibike,[dddd06][-][eeee18][-][FFA94D][Vehicle][-] Minibike
-,Resource,vehicleMotorcyclePlaceable,Motorcycle,[dddd06][-][eeee19][-][FFA94D][Vehicle][-] Motorcycle
-,Resource,vehicleTruck4x4Placeable,4x4 Truck,[dddd06][-][eeee20][-][FFA94D][Vehicle][-] 4x4 Truck
-,Resource,vehicleGyrocopterPlaceable,Gyrocopter,[dddd06][-][eeee21][-][FFA94D][Vehicle][-] Gyrocopter
-,Resource,solarCell,Solar Cell,[dddd07][-][eeee01][-][FFA94D][Electric][-] Solar Cell
-,Resource,generatorbank,Generator Bank,[dddd07][-][eeee02][-][FFA94D][Electric][-] Generator Bank
-,Resource,batterybank,Battery Bank,[dddd07][-][eeee03][-][FFA94D][Electric][-] Battery Bank
-,Resource,carBatteryCharge,,[dddd07][-][eeee03][-][FFA94D][Electric][-] Rechargeable Battery
-,Resource,solarbank,Solar Bank,[dddd07][-][eeee04][-][FFA94D][Electric][-] Solar Bank
-,Resource,ceilingLight01_player,Basic Light Bulb,[dddd07][-][eeee05][-][FFA94D][Electric][-] Basic Light Bulb
-,Resource,ceilingLight07_player,Fluorescent Light,[dddd07][-][eeee06][-][FFA94D][Electric][-] Fluorescent Light
-,Resource,spotlightPlayer,Spotlight,[dddd07][-][eeee07][-][FFA94D][Electric][-] Spotlight
-,Resource,switch,Switch,[dddd07][-][eeee08][-][FFA94D][Electric][-] Switch
-,Resource,electricwirerelay,Electric Wire Relay,[dddd07][-][eeee09][-][FFA94D][Electric][-] Electric Wire Relay
-,Resource,electrictimerrelay,Electric Timer Relay,[dddd07][-][eeee10][-][FFA94D][Electric][-] Electric Timer Relay
-,Resource,motionsensor,Motion Sensor,[dddd07][-][eeee11][-][FFA94D][Electric][-] Motion Sensor
-,Resource,pressureplate,Trigger Plate 1x1,[dddd07][-][eeee12][-][FFA94D][Electric][-] Trigger Plate 1x1
-,Resource,pressureplateLong,Trigger Plate 1x5,[dddd07][-][eeee13][-][FFA94D][Electric][-] Trigger Plate 1x5
-,Resource,tripwirepost,Tripwire Post,[dddd07][-][eeee14][-][FFA94D][Electric][-] Tripwire Post
-,Resource,speaker,Speaker,[dddd07][-][eeee15][-][FFA94D][Electric][-] Speaker
-,Resource,electricfencepost,Electric Fence Post,[dddd07][-][eeee16][-][FFA94D][Electric][-] Electric Fence Post
-,Resource,dartTrap,Dart Trap,[dddd07][-][eeee17][-][FFA94D][Electric][-] Dart Trap
-,Resource,bladeTrap,Blade Trap,[dddd07][-][eeee18][-][FFA94D][Electric][-] Blade Trap
-,Resource,autoTurret,SMG Auto Turret,[dddd07][-][eeee19][-][FFA94D][Electric][-] SMG Auto Turret
-,Resource,shotgunTurret,Shotgun Auto Turret,[dddd07][-][eeee20][-][FFA94D][Electric][-] Shotgun Auto Turret
-,Resource,m60Turret,M60 Auto Turret,[dddd07][-][eeee21][-][FFA94D][Electric][-] M60 Auto Turret
-,Resource,resourceAcid,Bottle of Acid,[dddd06][-][eeee02][-][FFA94D][Vehicle][-] Acid
-,Station-A,resourceBeeswax,Beeswax,[FFA94D][Station][-][dddd04][-][eeee00][-] Beeswax [DECEA3](Apiary)[-]
-,Resource,resourceBone,Bone,[dddd04][-][eeee04][-][FFA94D][Resource][-] Bone
-,Resource,resourceBrokenGlass,Broken Glass,[dddd08][-][eeee05][-][FFA94D][Smelt][-] Broken Glass
-,Resource,resourceCandleStick,Brass Candlestick,[dddd08][-][eeee01][-][FFA94D][Smelt][-] Brass Candlestick
-,Resource,resourceCement,Cement,[dddd02][-][eeee04][-][FFA94D][Ore][-] Cement
-,Station-H,resourceChickenFeed,Chicken Feed,[FFA94D][Station][-][dddd05][-][eeee00][-] Chicken Feed [DECEA3](Chicken Coop)[-]
-,Resource,resourceClayLump,Clay Soil,[dddd02][-][eeee01][-][FFA94D][Ore][-] Clay Soil
-,Resource,resourceCloth,Cloth Fragment,[dddd04][-][eeee02][-][FFA94D][Resource][-] Cloth Fragment
-,Resource,resourceCoal,Coal,[dddd02][-][eeee09][-][FFA94D][Ore][-] Coal
-,Resource,resourceCobblestones,Cobblestone Rocks,[dddd01][-][eeee02][-][FFA94D][Build][-] Cobblestone Rocks
-,Resource,resourceConcreteMix,Concrete Mix,[dddd01][-][eeee03][-][FFA94D][Build][-] Concrete Mix
-,Resource,resourceCrushedSand,Crushed Sand,[dddd02][-][eeee03][-][FFA94D][Ore][-] Crushed Sand
-,Resource,resourceDoorKnob,Brass Door Knob,[dddd08][-][eeee02][-][FFA94D][Smelt][-] Brass Door Knob
-,Resource,resourceDuctTape,Duct Tape,[dddd04][-][eeee06][-][FFA94D][Resource][-] Duct Tape
-,Resource,resourceFishingWeight,Lead Fishing Weight,[dddd08][-][eeee08][-][FFA94D][Smelt][-] Lead Fishing Weight
-,Resource,resourceForgedIron,Forged Iron,[dddd01][-][eeee04][-][FFA94D][Build][-] Forged Iron
-,Resource,resourceForgedSteel,Forged Steel,[dddd01][-][eeee05][-][FFA94D][Build][-] Forged Steel
-,Resource,resourceGlue,Glue,[dddd04][-][eeee05][-][FFA94D][Resource][-] Glue
-,Resource,resourceGoldNugget,Gold Nugget,[dddd03][-][eeee02][-][FFA94D][Gem][-] Gold Nugget
-,Resource,resourceHeadlight,Headlight,[dddd06][-][eeee04][-][FFA94D][Vehicle][-] Headlight
-,Resource,resourceLeather,Leather,[dddd04][-][eeee03][-][FFA94D][Resource][-] Leather
+,Resource,vehicleWheels,Wheel,[de0000][-][dddd06][-][eeee01][-][FFA94D][Vehicle][-] Wheel
+,Resource,smallEngine,Engine,[de0000][-][dddd06][-][eeee05][-][FFA94D][Vehicle][-] Engine
+,Resource,carBattery,Lead Car Battery,[de0000][-][dddd06][-][eeee06][-][FFA94D][Vehicle][-] Car Battery
+,Resource,vehicleBicycleChassis,Bicycle Chassis,[de0000][-][dddd06][-][eeee07][-][FFA94D][Vehicle][-] Bicycle Chassis
+,Resource,vehicleBicycleHandlebars,Bicycle Handlebars,[de0000][-][dddd06][-][eeee08][-][FFA94D][Vehicle][-] Bicycle Handlebars
+,Resource,vehicleMinibikeChassis,Minibike Chassis,[de0000][-][dddd06][-][eeee09][-][FFA94D][Vehicle][-] Minibike Chassis
+,Resource,vehicleMinibikeHandlebars,Minibike Handlebars,[de0000][-][dddd06][-][eeee10][-][FFA94D][Vehicle][-] Minibike Handlebars
+,Resource,vehicleMotorcycleChassis,Motorcycle Chassis,[de0000][-][dddd06][-][eeee11][-][FFA94D][Vehicle][-] Motorcycle Chassis
+,Resource,vehicleMotorcycleHandlebars,Motorcycle Handlebars,[de0000][-][dddd06][-][eeee12][-][FFA94D][Vehicle][-] Motorcycle Handlebars
+,Resource,vehicleTruck4x4Chassis,4x4 Truck Chassis,[de0000][-][dddd06][-][eeee13][-][FFA94D][Vehicle][-] 4x4 Truck Chassis
+,Resource,vehicleTruck4x4Accessories,4x4 Truck Accessories,[de0000][-][dddd06][-][eeee14][-][FFA94D][Vehicle][-] 4x4 Truck Accessories
+,Resource,vehicleGyroCopterChassis,Gyrocopter Chassis,[de0000][-][dddd06][-][eeee15][-][FFA94D][Vehicle][-] Gyrocopter Chassis
+,Resource,vehicleGyroCopterAccessories,Gyrocopter Accessories,[de0000][-][dddd06][-][eeee16][-][FFA94D][Vehicle][-] Gyrocopter Accessories
+,Resource,vehicleBicyclePlaceable,Bicycle,[de0000][-][dddd06][-][eeee17][-][FFA94D][Vehicle][-] Bicycle
+,Resource,vehicleMinibikePlaceable,Minibike,[de0000][-][dddd06][-][eeee18][-][FFA94D][Vehicle][-] Minibike
+,Resource,vehicleMotorcyclePlaceable,Motorcycle,[de0000][-][dddd06][-][eeee19][-][FFA94D][Vehicle][-] Motorcycle
+,Resource,vehicleTruck4x4Placeable,4x4 Truck,[de0000][-][dddd06][-][eeee20][-][FFA94D][Vehicle][-] 4x4 Truck
+,Resource,vehicleGyrocopterPlaceable,Gyrocopter,[de0000][-][dddd06][-][eeee21][-][FFA94D][Vehicle][-] Gyrocopter
+,Resource,solarCell,Solar Cell,[de0000][-][dddd07][-][eeee01][-][FFA94D][Electric][-] Solar Cell
+,Resource,generatorbank,Generator Bank,[de0000][-][dddd07][-][eeee02][-][FFA94D][Electric][-] Generator Bank
+,Resource,batterybank,Battery Bank,[de0000][-][dddd07][-][eeee03][-][FFA94D][Electric][-] Battery Bank
+,Resource,carBatteryCharge,,[de0000][-][dddd07][-][eeee03][-][FFA94D][Electric][-] Rechargeable Battery
+,Resource,solarbank,Solar Bank,[de0000][-][dddd07][-][eeee04][-][FFA94D][Electric][-] Solar Bank
+,Resource,ceilingLight01_player,Basic Light Bulb,[de0000][-][dddd07][-][eeee05][-][FFA94D][Electric][-] Basic Light Bulb
+,Resource,ceilingLight07_player,Fluorescent Light,[de0000][-][dddd07][-][eeee06][-][FFA94D][Electric][-] Fluorescent Light
+,Resource,spotlightPlayer,Spotlight,[de0000][-][dddd07][-][eeee07][-][FFA94D][Electric][-] Spotlight
+,Resource,switch,Switch,[de0000][-][dddd07][-][eeee08][-][FFA94D][Electric][-] Switch
+,Resource,electricwirerelay,Electric Wire Relay,[de0000][-][dddd07][-][eeee09][-][FFA94D][Electric][-] Electric Wire Relay
+,Resource,electrictimerrelay,Electric Timer Relay,[de0000][-][dddd07][-][eeee10][-][FFA94D][Electric][-] Electric Timer Relay
+,Resource,motionsensor,Motion Sensor,[de0000][-][dddd07][-][eeee11][-][FFA94D][Electric][-] Motion Sensor
+,Resource,pressureplate,Trigger Plate 1x1,[de0000][-][dddd07][-][eeee12][-][FFA94D][Electric][-] Trigger Plate 1x1
+,Resource,pressureplateLong,Trigger Plate 1x5,[de0000][-][dddd07][-][eeee13][-][FFA94D][Electric][-] Trigger Plate 1x5
+,Resource,tripwirepost,Tripwire Post,[de0000][-][dddd07][-][eeee14][-][FFA94D][Electric][-] Tripwire Post
+,Resource,speaker,Speaker,[de0000][-][dddd07][-][eeee15][-][FFA94D][Electric][-] Speaker
+,Resource,electricfencepost,Electric Fence Post,[de0000][-][dddd07][-][eeee16][-][FFA94D][Electric][-] Electric Fence Post
+,Resource,dartTrap,Dart Trap,[de0000][-][dddd07][-][eeee17][-][FFA94D][Electric][-] Dart Trap
+,Resource,bladeTrap,Blade Trap,[de0000][-][dddd07][-][eeee18][-][FFA94D][Electric][-] Blade Trap
+,Resource,autoTurret,SMG Auto Turret,[de0000][-][dddd07][-][eeee19][-][FFA94D][Electric][-] SMG Auto Turret
+,Resource,shotgunTurret,Shotgun Auto Turret,[de0000][-][dddd07][-][eeee20][-][FFA94D][Electric][-] Shotgun Auto Turret
+,Resource,m60Turret,M60 Auto Turret,[de0000][-][dddd07][-][eeee21][-][FFA94D][Electric][-] M60 Auto Turret
+,Resource,resourceAcid,Bottle of Acid,[de0000][-][dddd06][-][eeee02][-][FFA94D][Vehicle][-] Acid
+,Station-A,resourceBeeswax,Beeswax,[e00001][-][dddd04][-][eeee00][-][FFA94D][Apiary][-] Beeswax
+,Resource,resourceBone,Bone,[de0000][-][dddd04][-][eeee04][-][FFA94D][Resource][-] Bone
+,Resource,resourceBrokenGlass,Broken Glass,[de0000][-][dddd08][-][eeee05][-][FFA94D][Smelt][-] Broken Glass
+,Resource,resourceCandleStick,Brass Candlestick,[de0000][-][dddd08][-][eeee01][-][FFA94D][Smelt][-] Brass Candlestick
+,Resource,resourceCement,Cement,[de0000][-][dddd02][-][eeee04][-][FFA94D][Ore][-] Cement
+,Station-H,resourceChickenFeed,Chicken Feed,[e00001][-][dddd05][-][eeee00][-][FFA94D][Chicken Coop][-] Chicken Feed
+,Resource,resourceClayLump,Clay Soil,[de0000][-][dddd02][-][eeee01][-][FFA94D][Ore][-] Clay Soil
+,Resource,resourceCloth,Cloth Fragment,[de0000][-][dddd04][-][eeee02][-][FFA94D][Resource][-] Cloth Fragment
+,Resource,resourceCoal,Coal,[de0000][-][dddd02][-][eeee09][-][FFA94D][Ore][-] Coal
+,Resource,resourceCobblestones,Cobblestone Rocks,[de0000][-][dddd01][-][eeee02][-][FFA94D][Build][-] Cobblestone Rocks
+,Resource,resourceConcreteMix,Concrete Mix,[de0000][-][dddd01][-][eeee03][-][FFA94D][Build][-] Concrete Mix
+,Resource,resourceCrushedSand,Crushed Sand,[de0000][-][dddd02][-][eeee03][-][FFA94D][Ore][-] Crushed Sand
+,Resource,resourceDoorKnob,Brass Door Knob,[de0000][-][dddd08][-][eeee02][-][FFA94D][Smelt][-] Brass Door Knob
+,Resource,resourceDuctTape,Duct Tape,[de0000][-][dddd04][-][eeee06][-][FFA94D][Resource][-] Duct Tape
+,Resource,resourceFishingWeight,Lead Fishing Weight,[de0000][-][dddd08][-][eeee08][-][FFA94D][Smelt][-] Lead Fishing Weight
+,Resource,resourceForgedIron,Forged Iron,[de0000][-][dddd01][-][eeee04][-][FFA94D][Build][-] Forged Iron
+,Resource,resourceForgedSteel,Forged Steel,[de0000][-][dddd01][-][eeee05][-][FFA94D][Build][-] Forged Steel
+,Resource,resourceGlue,Glue,[de0000][-][dddd04][-][eeee05][-][FFA94D][Resource][-] Glue
+,Resource,resourceGoldNugget,Gold Nugget,[de0000][-][dddd03][-][eeee02][-][FFA94D][Gem][-] Gold Nugget
+,Resource,resourceHeadlight,Headlight,[de0000][-][dddd06][-][eeee04][-][FFA94D][Vehicle][-] Headlight
+,Resource,resourceLeather,Leather,[de0000][-][dddd04][-][eeee03][-][FFA94D][Resource][-] Leather
 ,Tool,resourceLockPick,Lockpick,[bbbb00][-][eeee02][-] Lockpick
-,Resource,resourceMetalPipe,Short Iron Pipe,[dddd04][-][eeee09][-][FFA94D][Resource][-] Short Iron Pipe
-,Resource,resourceNail,Nails,[dddd04][-][eeee10][-][FFA94D][Resource][-] Nails
-,Resource,resourceOil,Oil,[dddd06][-][eeee03][-][FFA94D][Vehicle][-] Oil
-,Resource,resourceOilShale,Oil Shale,[dddd02][-][eeee10][-][FFA94D][Ore][-] Oil Shale
+,Resource,resourceMetalPipe,Short Iron Pipe,[de0000][-][dddd04][-][eeee09][-][FFA94D][Resource][-] Short Iron Pipe
+,Resource,resourceNail,Nails,[de0000][-][dddd04][-][eeee10][-][FFA94D][Resource][-] Nails
+,Resource,resourceOil,Oil,[de0000][-][dddd06][-][eeee03][-][FFA94D][Vehicle][-] Oil
+,Resource,resourceOilShale,Oil Shale,[de0000][-][dddd02][-][eeee10][-][FFA94D][Ore][-] Oil Shale
 ,Tool,resourcePaint,Paint,[bbbb00][-][eeee04][-] Paint
-,Resource,resourcePotassiumNitratePowder,Nitrate Powder,[dddd02][-][eeee08][-][FFA94D][Ore][-] Nitrate Powder
-,Resource,resourceRadiator,Brass Radiator,[dddd08][-][eeee03][-][FFA94D][Smelt][-] Brass Radiator
-,Resource,resourceRawDiamond,Raw Diamond,[dddd03][-][eeee03][-][FFA94D][Gem][-] Raw Diamond
+,Resource,resourcePotassiumNitratePowder,Nitrate Powder,[de0000][-][dddd02][-][eeee08][-][FFA94D][Ore][-] Nitrate Powder
+,Resource,resourceRadiator,Brass Radiator,[de0000][-][dddd08][-][eeee03][-][FFA94D][Smelt][-] Brass Radiator
+,Resource,resourceRawDiamond,Raw Diamond,[de0000][-][dddd03][-][eeee03][-][FFA94D][Gem][-] Raw Diamond
 ,Tool,resourceRepairKit,Repair Kit,[bbbb00][-][eeee01][-] Repair Kit
-,Resource,resourceRockSmall,Small Stone,[dddd02][-][eeee02][-][FFA94D][Ore][-] Small Stone
-,Resource,resourceScopeLens,Lens,[dddd04][-][eeee14][-][FFA94D][Resource][-] Lens
-,Resource,resourceScrapBrass,Brass,[dddd02][-][eeee07][-][FFA94D][Ore][-] Brass
-,Bundle,resourceScrapBrassBundle,Stack of Brass (6000),[dddd02][-][eeee07][-][FFA94D][Ore][-] Brass Bundle [DECEA3](6000)[-]
-,Resource,resourceScrapIron,Iron,[dddd02][-][eeee05][-][FFA94D][Ore][-] Iron
-,Resource,resourceScrapLead,Lead,[dddd02][-][eeee06][-][FFA94D][Ore][-] Lead
-,Resource,resourceScrapPolymers,Scrap Polymers,[dddd04][-][eeee08][-][FFA94D][Resource][-] Scrap Polymers
-,Resource,resourceSewingKit,Sewing Kit,[dddd04][-][eeee07][-][FFA94D][Resource][-] Sewing Kit
-,Resource,resourceSilverNugget,Silver Nugget,[dddd03][-][eeee01][-][FFA94D][Gem][-] Silver Nugget
-,Resource,resourceSnowBall,Snowball,[dddd04][-][eeee15][-][FFA94D][Resource][-] Snowball
-,Resource,resourceSpring,Spring,[dddd04][-][eeee11][-][FFA94D][Resource][-] Spring
+,Resource,resourceRockSmall,Small Stone,[de0000][-][dddd02][-][eeee02][-][FFA94D][Ore][-] Small Stone
+,Resource,resourceScopeLens,Lens,[de0000][-][dddd04][-][eeee14][-][FFA94D][Resource][-] Lens
+,Resource,resourceScrapBrass,Brass,[de0000][-][dddd02][-][eeee07][-][FFA94D][Ore][-] Brass
+,Bundle,resourceScrapBrassBundle,Stack of Brass (6000),[de0000][-][dddd02][-][eeee07][-][FFA94D][Ore][-] Brass Bundle [DECEA3](6000)[-]
+,Resource,resourceScrapIron,Iron,[de0000][-][dddd02][-][eeee05][-][FFA94D][Ore][-] Iron
+,Resource,resourceScrapLead,Lead,[de0000][-][dddd02][-][eeee06][-][FFA94D][Ore][-] Lead
+,Resource,resourceScrapPolymers,Scrap Polymers,[de0000][-][dddd04][-][eeee08][-][FFA94D][Resource][-] Scrap Polymers
+,Resource,resourceSewingKit,Sewing Kit,[de0000][-][dddd04][-][eeee07][-][FFA94D][Resource][-] Sewing Kit
+,Resource,resourceSilverNugget,Silver Nugget,[de0000][-][dddd03][-][eeee01][-][FFA94D][Gem][-] Silver Nugget
+,Resource,resourceSnowBall,Snowball,[de0000][-][dddd04][-][eeee15][-][FFA94D][Resource][-] Snowball
+,Resource,resourceSpring,Spring,[de0000][-][dddd04][-][eeee11][-][FFA94D][Resource][-] Spring
 ,Medical,resourceTestosteroneExtract,Testosterone Extract,[f00007][-][FFA94D][Medical][-][b00013][-] Testosterone Extract [DECEA3](I)[-]
-,Resource,resourceTrophy1,Brass Trophy,[dddd08][-][eeee04][-][FFA94D][Smelt][-] Brass Trophy
-,Resource,resourceTrophy2,Lead Trophy,[dddd08][-][eeee09][-][FFA94D][Smelt][-] Lead Trophy
-,Resource,resourceWood,Wood,[dddd01][-][eeee01][-][FFA94D][Build][-] Wood
-,Resource,resourceYuccaFibers,Plant Fibers,[dddd04][-][eeee01][-][FFA94D][Resource][-] Plant Fibers
+,Resource,resourceTrophy1,Brass Trophy,[de0000][-][dddd08][-][eeee04][-][FFA94D][Smelt][-] Brass Trophy
+,Resource,resourceTrophy2,Lead Trophy,[de0000][-][dddd08][-][eeee09][-][FFA94D][Smelt][-] Lead Trophy
+,Resource,resourceWood,Wood,[de0000][-][dddd01][-][eeee01][-][FFA94D][Build][-] Wood
+,Resource,resourceYuccaFibers,Plant Fibers,[de0000][-][dddd04][-][eeee01][-][FFA94D][Resource][-] Plant Fibers

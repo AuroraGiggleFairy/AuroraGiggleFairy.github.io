@@ -1,11 +1,12 @@
 using HarmonyLib;
 
+// Shows the cosmetic lock icon on trader item entries.
 [HarmonyPatch(typeof(XUiC_TraderItemEntry), "GetBindingValueInternal")]
 public class Patch_TraderItemEntry_UI
 {
 	private static bool Prefix(ref bool __result, XUiC_TraderItemEntry __instance, ref string value, string bindingName)
 	{
-		bool isIconBinding = bindingName == "itemtypeicon" || bindingName == "altitemtypeicon";
+		bool isIconBinding = bindingName == "itemtypeicon" || bindingName == "altitemtypeicon" || bindingName == "hasitemtypeicon";
 		bool isTintBinding = bindingName == "itemtypeicontint" || bindingName == "altitemtypeiconcolor";
 		if (!isIconBinding && !isTintBinding)
 		{

@@ -14,3 +14,5 @@ c:\GitHub\7D2D-Mods\00_DLL-Projects\Projects\DLL_NoEAC-AutoRun\obj\Release\AutoR
 c:\GitHub\7D2D-Mods\00_DLL-Projects\Projects\DLL_NoEAC-AutoRun\obj\Release\AutoRun.pdb
 c:\GitHub\7D2D-Mods\00_DLL-Projects\Projects\DLL_NoEAC-AutoRun\AutoRun.dll
 c:\GitHub\7D2D-Mods\00_DLL-Projects\Projects\DLL_NoEAC-AutoRun\AutoRun.pdb
+C:\workspace-tmp\quality-fix-20261209\dll\buildout\DLL_NoEAC-AutoRun\AutoRun.dll
+C:\workspace-tmp\quality-fix-20261209\dll\buildout\DLL_NoEAC-AutoRun\AutoRun.pdb

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xml>
+	<Name value="AGF-V1-VP-RenamesForAutoSort"/>
+	<DisplayName value="AGF Renames For Auto Sort"/>
+	<Version value="1.0.0"/>
+	<Description value="Clicking Auto Sort will sort in a more organized fashion."/>
+	<Author value="AuroraGiggleFairy (AGF)"/>
+	<Website value="https://auroragigglefairy.github.io/"/>
+</xml>

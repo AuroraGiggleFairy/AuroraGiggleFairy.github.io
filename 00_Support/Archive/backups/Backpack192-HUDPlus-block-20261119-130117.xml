@@ -1,0 +1,42 @@
+<!-- Backpack192 HUDPlus + No Scroll block (16 x 12 at 50px), removed from Backpack192 windows.xml lines 15-53 on 2026-11-19. Was gated on: mod_loaded('AGF-NoScrollBackpack') and (mod_loaded('AGF-1HUDPlus') or mod_loaded('AGF-HUDPlus-1Main')). templates.xml HUDPlus branch was already empty. -->
+<AGF-Backpack192-HUDPlus-block>
+				<if cond="mod_loaded('AGF-1HUDPlus') or mod_loaded('AGF-HUDPlus-1Main')">
+
+					<!-- 1. NO SCROLL BACKPACK AND HUD PLUS ARE INSTALLED. 16 BY 12, 50PX CELLS. CONTENT 806 WIDE (16 X 50 + 6), SAME 607 HEIGHT. -->
+					<set xpath="/windows/window[@name='windowBackpack']/@width">1274</set>
+					<set xpath="/windows/window[@name='windowBackpack']/sprite[@name='columnCardEdge']/@width">846</set>
+					<set xpath="/windows/window[@name='windowBackpack']/sprite[@name='columnCard']/@width">838</set>
+
+					<!-- Header. The right side icons move 400 right. -->
+					<set xpath="/windows/window[@name='windowBackpack']/rect[@name='header']/@width">806</set>
+					<set xpath="/windows/window[@name='windowBackpack']/rect[@name='header']/label[@text='{currencyamount}']/@pos">690,-8</set>
+					<set xpath="/windows/window[@name='windowBackpack']/rect[@name='header']/sprite[@name='costIcon']/@pos">776,-10</set>
+					<set xpath="/windows/window[@name='windowBackpack']/rect[@name='header']/button[@name='btnClearInventory']/@pos">650,-22</set>
+					<conditional>
+						<if cond="mod_loaded('AGF-DroneBackpackMode')">
+							<set xpath="/windows/window[@name='windowBackpack']/rect[@name='header']/button[@name='btnAGFDroneDialog']/@pos">614,-22</set>
+						</if>
+					</conditional>
+
+					<!-- Control rows. Fills and borders are as wide as the column. Buttons, filters, and search move 200 right to stay centered. -->
+					<set xpath="/windows/window[@name='windowBackpack']/rect[@name='actions']/@width">806</set>
+					<set xpath="/windows/window[@name='windowBackpack']/rect[@name='actions']/sprite[@name='rowFill']/@width">806</set>
+					<set xpath="/windows/window[@name='windowBackpack']/rect[@name='actions']/sprite[@name='actionBorder']/@width">806</set>
+					<set xpath="/windows/window[@name='windowBackpack']/rect[@name='actions']/iconbutton[@name='btnToggleLockMode']/@pos">323,-22</set>
+					<set xpath="/windows/window[@name='windowBackpack']/rect[@name='actions']/button[@name='btnSort']/@pos">363,-22</set>
+					<set xpath="/windows/window[@name='windowBackpack']/rect[@name='actions']/button[@name='btnMoveFillAndSmart']/@pos">403,-22</set>
+					<set xpath="/windows/window[@name='windowBackpack']/rect[@name='actions']/button[@name='btnMoveAll']/@pos">443,-22</set>
+					<set xpath="/windows/window[@name='windowBackpack']/rect[@name='actions']/button[@name='btnSortingCartSort']/@pos">483,-22</set>
+					<set xpath="/windows/window[@name='windowBackpack']/rect[@name='actions']/rect[@name='categoryFiltersArea']/rect[@name='filters']/@width">806</set>
+					<set xpath="/windows/window[@name='windowBackpack']/rect[@name='actions']/rect[@name='categoryFiltersArea']/rect[@name='filters']/grid/@pos">223,-22</set>
+					<set xpath="/windows/window[@name='windowBackpack']/rect[@name='actions']/rect[@name='categoryFiltersArea']/rect[@name='textSearchArea']/@pos">248,-94</set>
+
+					<!-- Inventory. Solid fill and black border are as wide as the grid area. -->
+					<set xpath="/windows/window[@name='windowBackpack']/rect[@name='content']/@width">806</set>
+					<set xpath="/windows/window[@name='windowBackpack']/rect[@name='content']/sprite[@name='sprBackground']/@width">806</set>
+					<set xpath="/windows/window[@name='windowBackpack']/rect[@name='content']/sprite[@name='inventoryBorder']/@width">806</set>
+					<set xpath="/windows/window[@name='windowBackpack']/rect[@name='content']/grid[@name='inventory']/@cols">16</set>
+					<set xpath="/windows/window[@name='windowBackpack']/rect[@name='content']/grid[@name='inventory']/@rows">12</set>
+
+				</if>
+</AGF-Backpack192-HUDPlus-block>

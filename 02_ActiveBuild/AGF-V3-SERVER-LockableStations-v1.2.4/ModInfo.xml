@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xml>
+    <Name value="AGF-LockableStations"/>
+    <DisplayName value="AGF - Lockable Stations - V3.5"/>
+    <Version value="1.2.4"/>
+    <Description value="Players can lock interactable stations and electronics."/>
+    <Author value="AuroraGiggleFairy (AGF)"/>
+    <Website value="https://auroragigglefairy.github.io/"/>
+    <SkipWithAntiCheat value="true"/>
+</xml>

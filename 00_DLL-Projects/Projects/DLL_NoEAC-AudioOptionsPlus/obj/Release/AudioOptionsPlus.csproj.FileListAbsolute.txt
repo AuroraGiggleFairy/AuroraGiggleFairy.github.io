@@ -14,3 +14,5 @@ c:\GitHub\7D2D-Mods\00_DLL-Projects\Projects\DLL_NoEAC-AudioOptionsPlus\obj\Rele
 c:\GitHub\7D2D-Mods\00_DLL-Projects\Projects\DLL_NoEAC-AudioOptionsPlus\obj\Release\AudioOptionsPlus.pdb
 c:\GitHub\7D2D-Mods\00_DLL-Projects\Projects\DLL_NoEAC-AudioOptionsPlus\AudioOptionsPlus.dll
 c:\GitHub\7D2D-Mods\00_DLL-Projects\Projects\DLL_NoEAC-AudioOptionsPlus\AudioOptionsPlus.pdb
+C:\workspace-tmp\quality-fix-20261209\dll\buildout\DLL_NoEAC-AudioOptionsPlus\AudioOptionsPlus.dll
+C:\workspace-tmp\quality-fix-20261209\dll\buildout\DLL_NoEAC-AudioOptionsPlus\AudioOptionsPlus.pdb

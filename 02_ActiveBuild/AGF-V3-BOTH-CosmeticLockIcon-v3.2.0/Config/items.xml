@@ -1,0 +1,22 @@
+<AGF-CosmeticLockIcon>
+
+
+
+	<!-- 1. ADDED THE "SCRAP" ICON TO LOCKED COSMETIC ARMORS. THEN MADE THE ALT DISAPPEAR WITH THE 0 OPACITY. -->
+	<append xpath="/items/item[@name='armorPrimitiveMaster']">
+		<property name="ItemTypeIcon" value="scrap"/>
+	</append>
+
+	<append xpath="/items/item[@name='armorLightMaster']">
+		<property name="ItemTypeIcon" value="scrap"/>
+	</append>
+
+	<append xpath="/items/item[@name='armorMediumMaster']">
+		<property name="ItemTypeIcon" value="scrap"/>
+	</append>
+
+	<append xpath="/items/item[@name='armorHeavyMaster']">
+		<property name="ItemTypeIcon" value="scrap"/>
+	</append>
+
+</AGF-CosmeticLockIcon>

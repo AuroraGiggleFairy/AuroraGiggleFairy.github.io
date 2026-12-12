@@ -4,10 +4,10 @@
 
 Adds Bee Gone Cream to clear and prevent insect slow effects; steroids
 
-"Thanks to "Go-go, Godzilla" for the name idea.
-Thanks to "Go-go, Godzilla", B19JAY, mandy_tj, 13ubblegum_ and
+"*Thanks to "Go-go, Godzilla" for the name idea.
+*Thanks to "Go-go, Godzilla", B19JAY, mandy_tj, 13ubblegum_ and
 Asher_Gamess for brainstorming support.
-You can check out B19JAY and his crew here:
+*You can check out B19JAY and his crew here:
 https://www.twitch.tv/b19jay"
 
 NOTE: AGF Mod Guide and Changelog are further below.
@@ -18,7 +18,7 @@ MOD SCOPE
 ------------------------------------------------------------------------
 
   - Mod Version: 1.1.1
-  - 7d2d Version: 3
+  - 7d2d Version: 3.4
   - Website: https://auroragigglefairy.github.io/
   - Languages Supported: All 13 game-supported languages.
   - Mod Type: Server-Side (EAC-Friendly)

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using HarmonyLib;
 using UnityEngine;
 
+// Hide DLC Cosmetics: hides unowned DLC cosmetics from players and the wardrobe, by the player's choice.
 [HarmonyPatch(typeof(Equipment), "GetCosmeticSlot")]
 public static class Patch_Equipment_GetCosmeticSlot
 {
@@ -39,19 +40,21 @@ public static class Patch_Equipment_GetCosmeticSlot
 	}
 }
 
+// Reapplies hidden cosmetics after the player respawns.
 [HarmonyPatch(typeof(EntityPlayerLocal), "AfterPlayerRespawn")]
 public static class Patch_EntityPlayerLocal_AfterPlayerRespawn_HideDlc
 {
-	public static void Postfix()
+	public static void Postfix(RespawnType _type)
 	{
 		HideDlcRefresh.ApplyLocal();
 	}
 }
 
+// Removes hidden DLC items from the wardrobe list.
 [HarmonyPatch(typeof(XUiC_CharacterCosmeticList), "SetCosmeticList")]
 public static class Patch_CharacterCosmeticList_SetCosmeticList
 {
-	public static void Prefix(XUiC_CharacterCosmeticList __instance, ref List<ItemClass> _currentItems)
+	public static void Prefix(XUiC_CharacterCosmeticList __instance, ref List<ItemClass> _currentItems, EquipmentSlots slot)
 	{
 		if (_currentItems == null || _currentItems.Count == 0)
 		{
@@ -72,6 +75,7 @@ public static class Patch_CharacterCosmeticList_SetCosmeticList
 	}
 }
 
+// Adds the Hide DLC Cosmetics options to the general options screen.
 [HarmonyPatch(typeof(XUiC_OptionsGeneral), "Init")]
 internal static class Patch_XUiC_OptionsGeneral_Init_HideDlc
 {
@@ -199,6 +203,7 @@ internal static class Patch_XUiC_OptionsGeneral_Init_HideDlc
 	}
 }
 
+// Binds the Hide DLC Cosmetics options when the general options open.
 [HarmonyPatch(typeof(XUiC_OptionsGeneral), "OnOpen")]
 internal static class Patch_XUiC_OptionsGeneral_OnOpen_HideDlc
 {
@@ -208,6 +213,7 @@ internal static class Patch_XUiC_OptionsGeneral_OnOpen_HideDlc
 	}
 }
 
+// Saves the Hide DLC Cosmetics options with the options screen.
 [HarmonyPatch(typeof(XUiC_OptionsDialogBase), "saveChanges")]
 internal static class Patch_OptionsDialogBase_SaveChanges_HideDlc
 {
@@ -221,6 +227,7 @@ internal static class Patch_OptionsDialogBase_SaveChanges_HideDlc
 	}
 }
 
+// Discards unsaved Hide DLC Cosmetics changes.
 [HarmonyPatch(typeof(XUiC_OptionsDialogBase), "discardChanges")]
 internal static class Patch_OptionsDialogBase_DiscardChanges_HideDlc
 {
@@ -233,6 +240,7 @@ internal static class Patch_OptionsDialogBase_DiscardChanges_HideDlc
 	}
 }
 
+// Resets the Hide DLC Cosmetics options to defaults.
 [HarmonyPatch(typeof(XUiC_OptionsDialogBase), "resetToDefaults")]
 internal static class Patch_OptionsDialogBase_ResetToDefaults_HideDlc
 {
@@ -248,6 +256,7 @@ internal static class Patch_OptionsDialogBase_ResetToDefaults_HideDlc
 	}
 }
 
+// Applies pending Hide DLC Cosmetics changes while the options are open.
 [HarmonyPatch(typeof(XUiC_OptionsDialogBase), "Update")]
 internal static class Patch_OptionsDialogBase_Update_HideDlc
 {
@@ -274,6 +283,7 @@ internal static class Patch_OptionsDialogBase_Update_HideDlc
 	}
 }
 
+// Marks the options as changed when a Hide DLC Cosmetics entry changes.
 [HarmonyPatch(typeof(XUiC_OptionEntryCustom), "SelectionChanged")]
 internal static class Patch_OptionEntryCustom_SelectionChanged_HideDlc
 {

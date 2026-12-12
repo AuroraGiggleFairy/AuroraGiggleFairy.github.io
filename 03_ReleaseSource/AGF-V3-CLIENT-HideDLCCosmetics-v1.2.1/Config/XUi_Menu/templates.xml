@@ -1,0 +1,13 @@
+<AGF-HideDLCCosmetics>
+
+
+
+	<!-- 1. CHANGE /TEMPLATES/OPTIONS_COMBO_CUSTOM WIDTH. -->
+	<setattribute xpath="/templates/options_combo_custom" name="width">1150</setattribute>
+
+
+
+	<!-- 2. CHANGE /TEMPLATES/OPTIONS_COMBO_CUSTOM/OPTIONS_COMBO WIDTH. -->
+	<setattribute xpath="/templates/options_combo_custom/options_combo" name="width">${width}</setattribute>
+
+</AGF-HideDLCCosmetics>

@@ -1,0 +1,19 @@
+<AGF-LootStaysOnEmpty>
+
+
+
+	<!-- 1. REMOVE / DESTROY_ON_CLOSE. -->
+	<!-- Order of these lines matters! -->
+	<removeattribute xpath="//@destroy_on_close" />
+
+
+
+	<!-- 2. LOOT CONTAINER AIRDROP. CHANGE DESTROY_ON_CLOSE. -->
+	<setattribute xpath="/lootcontainers/lootcontainer[@name='airDrop']" name="destroy_on_close">empty</setattribute>
+
+
+
+	<!-- 3. LOOT CONTAINER BURIEDTREASURE. CHANGE DESTROY_ON_CLOSE. -->
+	<setattribute xpath="/lootcontainers/lootcontainer[@name='buriedTreasure']" name="destroy_on_close">empty</setattribute>
+
+</AGF-LootStaysOnEmpty>

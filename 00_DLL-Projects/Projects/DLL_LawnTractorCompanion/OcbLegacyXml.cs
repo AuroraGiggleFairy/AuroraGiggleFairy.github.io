@@ -160,8 +160,8 @@ internal static class OcbLegacyXml
 		}
 		catch (Exception exception)
 		{
-			Log.Error("[LawnTractorV3Fix] Failed to apply OCB include " + relativePath);
-			Log.Exception(exception);
+			UnityEngine.Debug.LogError("[LawnTractorV3Fix] Failed to apply OCB include " + relativePath);
+			UnityEngine.Debug.LogException(exception);
 			return false;
 		}
 		finally
@@ -276,13 +276,49 @@ internal static class OcbLegacyXml
 		classProperty.AddAfterSelf(features);
 
 		XElement multiBlock = block.Elements("property").FirstOrDefault(property => property.Attribute("name")?.Value == "MultiBlockDim");
-		if (multiBlock != null && !block.Elements("property").Any(property => property.Attribute("name")?.Value == "OversizedBounds"))
+		if (multiBlock != null)
 		{
 			multiBlock.Remove();
+		}
+
+		string model = block.Elements("property").FirstOrDefault(property => property.Attribute("name")?.Value == "Model")?.Attribute("value")?.Value ?? "";
+		if (!block.Elements("property").Any(property => property.Attribute("name")?.Value == "OversizedBounds")
+			&& TryGetWreckBounds(model, out string bounds))
+		{
 			features.AddAfterSelf(new XElement("property",
 				new XAttribute("name", "OversizedBounds"),
-				new XAttribute("value", "(-0.5,0,-0.5),(1.5,1.5,3.5)")));
+				new XAttribute("value", bounds)));
 		}
+
+		if (!block.Elements("property").Any(property => property.Attribute("name")?.Value == "TerrainAlignment"))
+		{
+			features.AddAfterSelf(new XElement("property",
+				new XAttribute("name", "TerrainAlignment"),
+				new XAttribute("value", "Vehicle")));
+		}
+	}
+
+	// ModelOffset stays 0,0,0.25, so a parked wreck does not slide.
+	// The box is that model's paint. The bag wreck is the long one.
+	private static bool TryGetWreckBounds(string model, out string bounds)
+	{
+		bounds = null;
+		if (model.IndexOf("LawnMowerDamaged0", StringComparison.Ordinal) >= 0)
+		{
+			bounds = "(0,0.14,-0.04),(1.15,1.12,2.77)";
+			return true;
+		}
+		if (model.IndexOf("LawnMowerDamaged1", StringComparison.Ordinal) >= 0)
+		{
+			bounds = "(0,0.14,0.33),(1.15,1.12,2.02)";
+			return true;
+		}
+		if (model.IndexOf("LawnMowerDamaged2", StringComparison.Ordinal) >= 0)
+		{
+			bounds = "(0,0.10,0.23),(1.15,1.12,1.81)";
+			return true;
+		}
+		return false;
 	}
 
 	private static void AdaptDottedProperty(XElement property)
@@ -325,7 +361,7 @@ internal static class OcbLegacyXml
 		string error = element.Attribute("error")?.Value;
 		if (!string.IsNullOrEmpty(error))
 		{
-			Log.Error("[OcbLawnMowing] " + error);
+			UnityEngine.Debug.LogError("[OcbLawnMowing] " + error);
 			return true;
 		}
 

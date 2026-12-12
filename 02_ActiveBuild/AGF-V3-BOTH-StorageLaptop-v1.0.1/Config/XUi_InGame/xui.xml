@@ -1,0 +1,13 @@
+<AGF-StorageLaptop>
+
+
+
+	<!-- 1. NEW WINDOW GROUP. STORAGELAPTOP. -->
+	<append xpath="/xui">
+		<window_group name="storageLaptop" controller="StorageLaptop.StorageLaptopWindow, StorageLaptop" open_backpack_on_open="true" close_compass_on_open="true" left_panel_valign_top="true">
+			<window name="windowStorageLaptop" />
+			<window name="windowNonPagingHeader" />
+		</window_group>
+	</append>
+
+</AGF-StorageLaptop>

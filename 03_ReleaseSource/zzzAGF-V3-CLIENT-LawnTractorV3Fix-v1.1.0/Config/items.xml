@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AGF-LawnTractorV3Fix>
+
+
+
+	<!-- 1. IF OCBLAWNMOWING LOADED. CHANGE ITEM VEHICLELAWNTRACTORPLACEABLE MESHFILE. -->
+	<conditional>
+		<if cond="mod_loaded('OcbLawnMowing')">
+			<set xpath="/items/item[@name='vehicleLawnTractorPlaceable']/property[@name='Meshfile']/@value">#@modfolder(OcbLawnMowing):Resources/LawnMowers.unity3d?LawnMowerDriveable.prefab</set>
+		</if>
+	</conditional>
+
+</AGF-LawnTractorV3Fix>

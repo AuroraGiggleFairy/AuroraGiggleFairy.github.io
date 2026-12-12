@@ -1,5 +1,6 @@
 using UnityEngine.Scripting;
 
+// Storage Laptop block: opens the laptop that lets players reach their storage.
 namespace StorageLaptop
 {
 	[Preserve]

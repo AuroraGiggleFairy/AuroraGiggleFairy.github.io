@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xml>
+    <Name value="AGF-QuickAdmin"/>
+    <DisplayName value="AGF - Quick Admin - V3.5"/>
+    <Version value="1.0.1"/>
+    <Description value="Hotkey toggles debug, creative, god mode, AI off, pause, clear weather."/>
+    <Author value="AuroraGiggleFairy (AGF)"/>
+    <Website value="https://auroragigglefairy.github.io/"/>
+    <SkipWithAntiCheat value="true"/>
+</xml>

@@ -1,0 +1,12 @@
+---
+description: Collector output fill bar or progress overlay looks missing (dew collector, apiary, chicken coop). Ask if game time is paused before looking for a UI bug.
+alwaysApply: false
+---
+
+# Collector progress
+
+Ask if game time is paused before treating a missing collector fill bar as a UI bug.
+
+Dew collector, apiary, and chicken coop output slots fill only while time is running. A paused game leaves those slots on the empty drop, with no side bar.
+
+Sample: Is time paused?

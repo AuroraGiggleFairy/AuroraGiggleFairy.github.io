@@ -1,6 +1,7 @@
 using System;
 using System.Reflection;
 
+// Checks the game version and which fields exist, so the mod works across game builds.
 public static class GameCompat
 {
 	public const int MinSupportedMajor = 3;
@@ -14,7 +15,6 @@ public static class GameCompat
 	public static int Build { get; private set; }
 	public static string DisplayString { get; private set; }
 	public static bool IsSupported { get; private set; }
-	public static bool HasLegacyItemInfoTintFormatter { get; private set; }
 	public static bool HasRenamedItemInfoTintFormatter { get; private set; }
 	public static bool HasSharedItemTypeIconHelper { get; private set; }
 
@@ -51,11 +51,6 @@ public static class GameCompat
 
 	private static string DescribeItemInfoTintLayout()
 	{
-		if (HasLegacyItemInfoTintFormatter)
-		{
-			return "altitemtypeiconcolorFormatter";
-		}
-
 		if (HasRenamedItemInfoTintFormatter)
 		{
 			return "iconTypeIconTintFormatter";
@@ -130,7 +125,6 @@ public static class GameCompat
 	private static void DetectCapabilities()
 	{
 		Type itemInfoType = Type.GetType("XUiC_ItemInfoWindow, Assembly-CSharp");
-		HasLegacyItemInfoTintFormatter = HasInstanceField(itemInfoType, "altitemtypeiconcolorFormatter");
 		HasRenamedItemInfoTintFormatter = HasInstanceField(itemInfoType, "iconTypeIconTintFormatter");
 		HasSharedItemTypeIconHelper = Type.GetType("XUiBindingHelper, Assembly-CSharp") != null;
 	}

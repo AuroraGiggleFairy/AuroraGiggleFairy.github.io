@@ -1,6 +1,7 @@
 using System;
 using HarmonyLib;
 
+// Cosmetic Lock Icon entry point: applies the Harmony patches when the game starts.
 public class ModAPI : IModApi
 {
 	public void InitMod(Mod modInstance)

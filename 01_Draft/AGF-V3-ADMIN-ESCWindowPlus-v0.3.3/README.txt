@@ -13,7 +13,7 @@ MOD SCOPE
 ------------------------------------------------------------------------
 
   - Mod Version: 0.3.3
-  - 7d2d Version: 3
+  - 7d2d Version: 3.4
   - Website: https://auroragigglefairy.github.io/
   - Languages Supported: All 13 game-supported languages.
   - Mod Type: Server-Side (EAC-Friendly)
@@ -21,7 +21,7 @@ MOD SCOPE
     - EAC can be on or off.
     - Also works in singleplayer.
   - Safe to install on existing game: Yes (Safe)
-  - Safe to remove from existing game: Unknown
+  - Safe to remove from existing game: Yes (Safe)
   - Dependencies: None, works standalone.
 
 

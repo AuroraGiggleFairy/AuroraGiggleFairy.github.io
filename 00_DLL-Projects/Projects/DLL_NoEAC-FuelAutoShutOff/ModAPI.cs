@@ -1,6 +1,7 @@
 using System;
 using HarmonyLib;
 
+// Fuel Auto Shut Off entry point: applies the Harmony patches when the game starts.
 namespace FuelAutoShutOff
 {
 	public class ModAPI : IModApi

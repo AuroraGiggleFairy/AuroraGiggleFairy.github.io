@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AGF-LawnTractorV3Simplified>
+
+
+
+	<!-- 1. IF AGF-LAWNTRACTORV3FIX LOADED. REMOVE RECIPE MODVEHICLELAWNTRACTORGRASSCOLLECTOR. -->
+	<conditional>
+		<if cond="mod_loaded('AGF-LawnTractorV3Fix')">
+			<!-- Collector. Schematic is the only unlock. Counts are the bench counts. -->
+			<remove xpath="/recipes/recipe[@name='modVehicleLawnTractorGrassCollector']"/>
+			<remove xpath="/recipes/recipe[@name='modVehicleLawnTractorPlantCollector']"/>
+			<remove xpath="/recipes/recipe[@name='modVehicleLawnTractorCropsCollector']"/>
+			<remove xpath="/recipes/recipe[@name='modVehicleLawnTractorCropsProtector']"/>
+			<remove xpath="/recipes/recipe[@name='modVehicleLawnTractorCropsReseeder']"/>
+			<remove xpath="/recipes/recipe[@name='modVehicleLawnTractorGoreCollector']"/>
+			<!-- Tractor chassis and accessories. Counts are the bench counts. -->
+			<remove xpath="/recipes/recipe[@name='vehicleLawnTractorChassis']"/>
+			<remove xpath="/recipes/recipe[@name='vehicleLawnTractorAccessories']"/>
+			<append xpath="/recipes">
+				<recipe name="modVehicleLawnTractorGrassCollector" count="1" craft_time="90" craft_area="workbench" tags="learnable,workbenchCrafting">
+					<ingredient name="modMeleeTemperedBlade" count="2"/>
+					<ingredient name="resourceCloth" count="10"/>
+					<ingredient name="resourceLeather" count="6"/>
+					<ingredient name="resourceDuctTape" count="4"/>
+					<ingredient name="resourceMetalPipe" count="2"/>
+				</recipe>
+				<recipe name="vehicleLawnTractorChassis" count="1" craft_time="120" craft_area="workbench" tags="perkGreaseMonkey,learnable,workbenchCrafting">
+					<ingredient name="resourceForgedSteel" count="12"/>
+					<ingredient name="resourceMechanicalParts" count="8"/>
+					<ingredient name="resourceDuctTape" count="6"/>
+					<ingredient name="resourceLeather" count="6"/>
+					<ingredient name="resourceScrapPolymers" count="12"/>
+				</recipe>
+				<recipe name="vehicleLawnTractorAccessories" count="1" craft_time="120" craft_area="workbench" tags="perkGreaseMonkey,learnable,workbenchCrafting">
+					<ingredient name="resourceHeadlight" count="2"/>
+					<ingredient name="resourceElectricParts" count="12"/>
+					<ingredient name="resourceMetalPipe" count="8"/>
+					<ingredient name="resourceSpring" count="4"/>
+					<ingredient name="resourceMechanicalParts" count="8"/>
+				</recipe>
+			</append>
+		</if>
+	</conditional>
+
+</AGF-LawnTractorV3Simplified>

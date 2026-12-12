@@ -1,0 +1,12 @@
+<AGFVanillaPlus-FloraHarvester>
+
+
+
+	<!-- 1. NEW RECIPE. MELEETOOLFLORAHARVESTER. -->
+	<append xpath="/recipes">
+		<recipe name="meleeToolFloraHarvester" count="1" tags="learnable">
+			<ingredient name="resourceYuccaFibers" count="250"/>
+		</recipe>
+	</append>
+
+</AGFVanillaPlus-FloraHarvester>

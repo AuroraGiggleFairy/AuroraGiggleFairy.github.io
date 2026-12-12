@@ -1,6 +1,6 @@
-# AGF-V3-SERVER-1HUDPlus v6.6.2
+# AGF-V3-SERVER-1HUDPlus v7.0.0
 ### 7DaysToDieMods Details
-Generated: 2026-10-12  05:52 PM
+Generated: 2026-12-12  02:13 PM
 
 Description is for **Import**, not Edit paste.
 
@@ -22,7 +22,7 @@ AGF - HUD Plus - V3
 ## 2) Summary
 
 ```text
-Comprehensive HUD overhaul with cleaner stats, wider compass, and menus.
+Full HUD and menu overhaul with cleaner stats, compass, and windows.
 ```
 
 ---
@@ -47,6 +47,12 @@ Server / client / both:
 Server Side Only
 ```
 
+Mod category (from the helper file, informational):
+
+```text
+SERVER
+```
+
 ---
 
 ## 4) Description
@@ -57,14 +63,14 @@ Server Side Only
 
 <h1><span style="color:#8DB580">AGF - V3 - SERVER - 1HUDPlus</span></h1>
 
-Comprehensive HUD overhaul with cleaner stats, wider compass, and menus.
+Full HUD and menu overhaul with cleaner stats, compass, and windows.
 
 <span style="color:#5F5980">──────────────────────────────────────────────────────────────</span>
 
 <h2><span style="color:#8DB580">Mod Scope</span></h2>
 
 <ul>
-<li><span style="color:#DDCDFA"><strong>7d2d Version:</strong></span> 3</li>
+<li><span style="color:#DDCDFA"><strong>7d2d Version:</strong></span> 3.5</li>
 <li><span style="color:#DDCDFA"><strong>Languages Supported:</strong></span> All 13 game-supported languages.</li>
 <li><span style="color:#DDCDFA"><strong>Mod Type:</strong></span> Server-Side (EAC-Friendly)
 <ul>
@@ -82,10 +88,11 @@ Comprehensive HUD overhaul with cleaner stats, wider compass, and menus.
 <h2><span style="color:#8DB580">Features</span></h2>
 
 <ul>
-<li>Makes the HUD and menus easier to read.</li>
-<li>Improves layout for compass, toolbelt, map, trader windows, chat, and timers.</li>
-<li>Adds quick visual hints: clearer slot markers, color hints, centered crafting slots, and always-visible date/time/location.</li>
-<li>Adds an AGF Mods button on the ESC menu with instructions for customizing installed mod features.</li>
+<li>Unified HUD and menu look with solid borders, outlined text, and opacity-friendly panels.</li>
+<li>Rebuilt player stats, compass, toolbelt, held item, vehicle, and recipe/quest trackers.</li>
+<li>Rebuilt loot, trader, map, chat, and menu windows for clarity.</li>
+<li>ESC menu button showing chat commands for other installed AGF mods.</li>
+<li>Includes 8 optional server-side color add-ons, and pairs with EnhancedAGF for extra stats and per-player customizations.</li>
 </ul>
 
 <span style="color:#5F5980">──────────────────────────────────────────────────────────────</span>
@@ -93,25 +100,38 @@ Comprehensive HUD overhaul with cleaner stats, wider compass, and menus.
 <h3><span style="color:#8DB580">Other Details</span></h3>
 
 <ul>
-<li>Displays health, stamina, food, water, level, XP, and elevation in a compact, easy-to-read format.</li>
-<li>Lockable inventory slots are clearly marked for quick identification.</li>
-<li>Compass is wider and features a visible center mark.</li>
-<li>Toolbelt is lowered for better backpack mod compatibility, with numbered slots for convenience.</li>
-<li>Chat messages are easier to read with updated backgrounds.</li>
-<li>Map details are displayed in a dedicated section beside the map, with clear labels.</li>
-<li>Crafting and burning timers are visually clearer and easier to read.</li>
-<li>Date, time, outdoor temperature, and the location display are visible on all menus.</li>
-<li>Storm visual alerts now appear below the location display, freeing space for other mods.</li>
-<li>Trader dialogue, including quest selection, is easier to read with updated backgrounds.</li>
-<li>Simple color-coding for interactive prompts (the text that appears when looking at loot, workstations, etc.) for quick recognition.</li>
-<li>Centered crafting slots.</li>
-<li>Schematics, magazines, and books are color-coded to show whether they have been read.</li>
-<li>The NoEAC-EnhancedAGF provides even more visual features if also installed.</li>
-<li>Vehicle stats display has been updated for clearer, easier at-a-glance reading.</li>
-<li>AGF visual style for Health Bars when activated.</li>
-<li>Press ESC, then AGF Mods, to open details for the AGF mods that are installed. Click AGF Mods again to hide that window.</li>
-<li>Pages for those mods show what the mod does and its chat commands.</li>
-<li>With EnhancedAGF installed and EAC off, some pages add settings buttons so those features can be changed there.</li>
+<li>Overall look:</li>
+<li>Rebuilds the HUD and menus with one consistent look: solid black borders, outlined text, and panels that follow the UI opacity slider.</li>
+<li>Left HUD:</li>
+<li>Rebuilt player stat plates for health, stamina, food, water, level, XP, and stealth.</li>
+<li>Lower, darker enemy health bar with a centered name.</li>
+<li>Shows elevation beside the stat bars.</li>
+<li>Right HUD:</li>
+<li>Rebuilt held-item display and vehicle stats cluster.</li>
+<li>Rebuilt recipe tracker and quest/challenge tracker cards.</li>
+<li>Updated ammo pickup popups with outlined counts and solid borders.</li>
+<li>Toolbelt and radial:</li>
+<li>Lowered toolbelt with numbered slots.</li>
+<li>Rebuilt hold radial menu with clearer option circles and a larger selection label.</li>
+<li>Outlined subtitle text.</li>
+<li>Compass and headers:</li>
+<li>Wider compass with a visible center mark, location line, and day, time, and outside temperature beside it.</li>
+<li>Date, time, outdoor temperature, and location stay visible across menu headers.</li>
+<li>Map:</li>
+<li>Widened map with a side panel for stats and buttons, replacing the old top toolbar.</li>
+<li>Inventory, stations, and menus:</li>
+<li>Rebuilt backpack, loot, dropped bag, trader, character, and inspect panels, with column cards across menus.</li>
+<li>Clearly marked lockable inventory slots and green icons on read books, schematics, and magazines.</li>
+<li>Centered crafting slots and white burn-time timers.</li>
+<li>Rebuilt workstation, dew collector, electrical, vehicle, drone, and quest reply windows.</li>
+<li>Chat, prompts, and pause menu:</li>
+<li>Rebuilt chat output and input on one matching panel.</li>
+<li>Outlined, color-coded interaction prompts and clearer block repair/upgrade popups.</li>
+<li>Adds a Chat Commands button on the pause (ESC) menu when any AGF mod with chat commands is installed.</li>
+<li>Works with other AGF mods:</li>
+<li>Optional HUDPlus Color sub-mods change the server-wide menu panel color.</li>
+<li>Pairs with EnhancedAGF for extra stats, per-player menu colors and opacity, backpack Inventory View, and more.</li>
+<li>Built-in layout support for 12-Slot Toolbelt, AGF backpack mods, Five Craft Slots, Smelt Timer, Smelting Plus, Weekday, and Gyro Flight Modes.</li>
 </ul>
 
 <span style="color:#5F5980">──────────────────────────────────────────────────────────────</span>
@@ -264,7 +284,8 @@ Thumbnail max is 2MB. Only `_01` needs an Under2MB sibling when the original is 
 Gallery images (`_02` and later) can stay at full size.
 
 Same image on **thumbnail** and **gallery** unless `_01` is over 2MB:
-- Thumbnail + gallery: `00_Images/02_ImagesFinal/AGF-V3-SERVER-1HUDPlus_01.png`
+- Thumbnail: `00_Images/02_ImagesFinal/AGF-V3-SERVER-1HUDPlus_01_Under2MB.png`
+- Gallery: `00_Images/02_ImagesFinal/AGF-V3-SERVER-1HUDPlus_01.png`
 
 ---
 
@@ -273,13 +294,19 @@ Same image on **thumbnail** and **gallery** unless `_01` is over 2MB:
 Version:
 
 ```text
-6.6.2
+7.0.0
 ```
 
 Text field (plain text only — do not copy a code fence; that becomes a code block on the site).
 The site joins a single Enter into one line. Keep the blank line between entries:
 
-Mod name overhaul.
+Updated for 7d2d version 3.5.
+
+Major overhaul of the HUD, stats display, and menu windows with a unified look.
+
+Added 8 optional server-side color add-ons for menu panels.
+
+Added UI support for other AGF mods where appropriate.
 
 ---
 
@@ -298,7 +325,7 @@ AGF - V3 - SERVER - 1HUDPlus
 Description (same as Nexus file description: summary, blank line, Mod Type):
 
 ```text
-Comprehensive HUD overhaul with cleaner stats, wider compass, and menus.
+Full HUD and menu overhaul with cleaner stats, compass, and windows.
 
 Mod Type: Server-Side (EAC-Friendly): Server install works for all joining players, EAC can be on or off, and it also works in singleplayer.
 ```
@@ -306,7 +333,7 @@ Mod Type: Server-Side (EAC-Friendly): Server install works for all joining playe
 Version of Mod:
 
 ```text
-6.6.2
+7.0.0
 ```
 
 ---

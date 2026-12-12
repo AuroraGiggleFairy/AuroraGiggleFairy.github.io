@@ -54,10 +54,7 @@ Ways you can support AGF.
 
 # **5. Mod List**
 
-## 7d2d Version 3.0 is here!
-> *AGF has begun working on updating mods for the new version.*
-> *This will be repopulated as she updates them.*
-> *7d2d version 2.6 Giggle Pack is available at the bottom of the page.*
+## 7d2d Version 3.5 is here!
 
 <!-- MOD_LIST_START -->
 
@@ -67,4 +64,4 @@ Ways you can support AGF.
 
 ---
 
-## When will Version 4.0 come out?
+## Version 4.0.0 Comes out soon!!!

@@ -14,7 +14,16 @@ namespace MultiLookStorage
 		TakeAll = 5,
 		Sort = 6,
 		Deposit = 7,
-		PutBack = 8
+		PutBack = 8,
+		TakeSlots = 9,
+		SetLocks = 10
+	}
+
+	public enum MultiLookMoveKind : byte
+	{
+		All = 0,
+		FillOnly = 1,
+		FillAndCreate = 2
 	}
 
 	public struct DepositStack
@@ -36,11 +45,14 @@ namespace MultiLookStorage
 		public MultiLookOp Op;
 		public Vector3i Pos;
 		public int Slot;
+		public int SourceSlot = -1;
 		public int RequestId;
 		public ItemStack Expected = ItemStack.Empty;
 		public ItemStack Offered = ItemStack.Empty;
 		public List<DepositStack> Deposit = new List<DepositStack>();
 		public List<ItemStack> PutBack = new List<ItemStack>();
+		public MultiLookMoveKind MoveKind;
+		public bool[] SlotLockBits;
 
 		public override NetPackageDirection PackageDirection => NetPackageDirection.ToServer;
 
@@ -49,11 +61,14 @@ namespace MultiLookStorage
 			Op = op;
 			Pos = pos;
 			Slot = slot;
+			SourceSlot = -1;
 			RequestId = requestId;
 			Expected = expected ?? ItemStack.Empty;
 			Offered = offered ?? ItemStack.Empty;
 			Deposit.Clear();
 			PutBack.Clear();
+			MoveKind = MultiLookMoveKind.All;
+			SlotLockBits = null;
 			return this;
 		}
 
@@ -62,6 +77,7 @@ namespace MultiLookStorage
 			Op = (MultiLookOp)reader.ReadByte();
 			Pos = StreamUtils.ReadVector3i(reader);
 			Slot = reader.ReadInt32();
+			SourceSlot = reader.ReadInt32();
 			RequestId = reader.ReadInt32();
 			Expected = ReadStack(reader);
 			Offered = ReadStack(reader);
@@ -82,6 +98,19 @@ namespace MultiLookStorage
 			{
 				PutBack.Add(ReadStack(reader));
 			}
+
+			MoveKind = (MultiLookMoveKind)reader.ReadByte();
+			int lockCount = reader.ReadInt16();
+			if (lockCount < 0)
+			{
+				lockCount = 0;
+			}
+
+			SlotLockBits = lockCount == 0 ? null : new bool[lockCount];
+			for (int i = 0; i < lockCount; i++)
+			{
+				SlotLockBits[i] = reader.ReadBoolean();
+			}
 		}
 
 		public override void write(PooledBinaryWriter writer)
@@ -91,6 +120,7 @@ namespace MultiLookStorage
 			raw.Write((byte)Op);
 			StreamUtils.Write(writer, Pos);
 			raw.Write(Slot);
+			raw.Write(SourceSlot);
 			raw.Write(RequestId);
 			WriteStack(raw, Expected);
 			WriteStack(raw, Offered);
@@ -105,6 +135,14 @@ namespace MultiLookStorage
 			for (int i = 0; i < PutBack.Count; i++)
 			{
 				WriteStack(raw, PutBack[i]);
+			}
+
+			raw.Write((byte)MoveKind);
+			int lockCount = SlotLockBits == null ? 0 : SlotLockBits.Length;
+			raw.Write((short)lockCount);
+			for (int i = 0; i < lockCount; i++)
+			{
+				raw.Write(SlotLockBits[i]);
 			}
 		}
 
@@ -122,7 +160,8 @@ namespace MultiLookStorage
 		// 3.2 NetPackage.GetLength. Not an override: 3.3 removed that method. PackageEmit adds the override on 3.2.
 		public int GetLength()
 		{
-			return 64 + Deposit.Count * 32 + PutBack.Count * 32;
+			int lockCount = SlotLockBits == null ? 0 : SlotLockBits.Length;
+			return 64 + Deposit.Count * 32 + PutBack.Count * 32 + lockCount;
 		}
 
 		public static ItemStack ReadStack(PooledBinaryReader reader)

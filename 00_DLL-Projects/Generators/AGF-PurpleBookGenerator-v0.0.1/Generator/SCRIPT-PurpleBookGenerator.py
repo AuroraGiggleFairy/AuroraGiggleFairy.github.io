@@ -3273,6 +3273,60 @@ class W:
     def render(self) -> str:
         return "\n".join(self.lines) + "\n"
 
+
+# Overview level tabs share the section's left edge. 22 wide, 18 tall, 2px stroke.
+# A six-high stack uses the row tops already in the book. The last step is
+# shorter so the bottom tab still sits inside the 120px section.
+OVERVIEW_CHIP_W = 22
+OVERVIEW_CHIP_H = 18
+OVERVIEW_CHIP_INSET = 2
+OVERVIEW_STACK_Y = (-3, -22, -42, -62, -82, -101)
+
+
+def _overview_stack_y(index: int) -> int:
+    if 0 <= index < len(OVERVIEW_STACK_Y):
+        return OVERVIEW_STACK_Y[index]
+    return -3 - index * 20
+
+
+def _emit_level_chip(w: W, x: int, y: int, text, color: str, *,
+                     chip_w: int, chip_h: int, inset: int,
+                     sprite: str, font_size: int) -> None:
+    """Border and fill are the same rect. The label pivot is the center of the inner box."""
+    inner_w = chip_w - inset * 2
+    inner_h = chip_h - inset * 2
+    cx = x + chip_w // 2
+    cy = y - chip_h // 2
+    w.leaf("sprite", depth=3, name="backgroundBorder", sprite=sprite,
+           pos=f"{x},{y}", width=chip_w, height=chip_h,
+           color="0,0,0,255", type="sliced", fillcenter="false",
+           foregroundlayer="true", globalopacitymod="0")
+    w.leaf("sprite", depth=2, name="background", sprite="menu_empty3px",
+           pos=f"{x},{y}", width=chip_w, height=chip_h,
+           color=color, type="sliced", fillcenter="true")
+    w.leaf("label", depth=4, name="checkunlock",
+           pos=f"{cx},{cy}", width=inner_w, height=inner_h,
+           pivot="center", justify="center", overflow="ShrinkContent",
+           text=str(text), color="[black]", font_size=font_size)
+
+
+def _emit_overview_chip(w: W, y: int, text, color: str, font_size: int = 15) -> None:
+    _emit_level_chip(
+        w, 0, y, text, color,
+        chip_w=OVERVIEW_CHIP_W, chip_h=OVERVIEW_CHIP_H, inset=OVERVIEW_CHIP_INSET,
+        sprite="menu_empty2px", font_size=font_size,
+    )
+
+
+def _emit_zoomed_chip(w: W, x: int, y: int, text, color: str, font_size: int = 26,
+                      chip_w: int = 50, chip_h: int = 30) -> None:
+    _emit_level_chip(
+        w, x, y, text, color,
+        chip_w=chip_w, chip_h=chip_h, inset=3,
+        sprite="menu_empty3px", font_size=font_size,
+    )
+
+
 # ---------------------------------------------------------------------------
 # Layout primitives
 # ---------------------------------------------------------------------------
@@ -3309,13 +3363,7 @@ def emit_qsection_tier6(w: W, skill: str, levels: list[int], items: list[str],
     for i, lvl in enumerate(levels):
         x = 50 * i
         w.comment(f"Q{i+1}")
-        w.leaf("sprite", depth=3, name="backgroundBorder", sprite="menu_empty3px",
-               pos=f"{x},0", width=50, height=30, color="[black]", type="sliced", fillcenter="false")
-        w.leaf("sprite", depth=2, name="background", sprite="menu_empty3px",
-               pos=f"{x},0", width=50, height=30, color=QCOLORS[i], type="sliced", fillcenter="true")
-        w.leaf("label", depth=3, name="checkunlock", pos=f"{x+25},-15", pivot="center",
-               width=50, height=30,
-               justify="center", text=str(lvl), color="[black]", font_size=26)
+        _emit_zoomed_chip(w, x, 0, lvl, QCOLORS[i])
     w.comment("Icon(s)")
     if has_multi:
         # Multi-row icon layout: each row left-aligned at 50-stride, packed.
@@ -3388,15 +3436,7 @@ def emit_qsection_nup(w: W, skill: str, levels: list[int], items: list[str], nam
     for i, lvl in enumerate(levels):
         x = start_x + i * (sub_w + gutter)
         # Chip is anchored to the top-left of the sub-cell.
-        chip_x = x
-        chip_color = QCOLORS[0]
-        w.leaf("sprite", depth=3, name="backgroundBorder", sprite="menu_empty3px",
-               pos=f"{chip_x},0", width=50, height=30, color="[black]", type="sliced", fillcenter="false")
-        w.leaf("sprite", depth=2, name="background", sprite="menu_empty3px",
-               pos=f"{chip_x},0", width=50, height=30, color=chip_color, type="sliced", fillcenter="true")
-        w.leaf("label", depth=3, name="checkunlock", pos=f"{chip_x+25},-15", pivot="center",
-               width=50, height=30,
-               justify="center", text=str(lvl), color="[black]", font_size=26)
+        _emit_zoomed_chip(w, x, 0, lvl, QCOLORS[0])
     # Icon placement
     icon_size = 50
     gap = 10
@@ -3466,14 +3506,8 @@ def emit_qsection_single(w: W, skill: str, level: int, items: list[str],
     w.leaf("filledsprite", depth=2, name="yesUnlocked", color="75,140,75,255",
             pos="0,0", width=cell_width, height=section_height, fillcenter="true",
            type="filled", fill=f"{{cvar({skill}Check{level})}}")
-    # Chip top-left, Q1 brown
-    w.leaf("sprite", depth=3, name="backgroundBorder", sprite="menu_empty3px",
-           pos="0,0", width=50, height=30, color="[black]", type="sliced", fillcenter="false")
-    w.leaf("sprite", depth=2, name="background", sprite="menu_empty3px",
-           pos="0,0", width=50, height=30, color=QCOLORS[0], type="sliced", fillcenter="true")
-    w.leaf("label", depth=3, name="checkunlock", pos="25,-15", pivot="center",
-           width=50, height=30, justify="center", text=str(level),
-           color="[black]", font_size=26)
+    # Chip top-left, Q1 brown. Left edge is the section edge.
+    _emit_zoomed_chip(w, 0, 0, level, QCOLORS[0])
     # Icons centered
     m = len(items)
     if m > 0:
@@ -3565,13 +3599,7 @@ def _emit_single_section_rect(w: W, skill: str, level: int,
     w.leaf("filledsprite", depth=2, name="yesUnlocked", color="75,140,75,255",
            pos="0,0", width=width, height=height, fillcenter="true",
            type="filled", fill=f"{{cvar({skill}Check{level})}}")
-    w.leaf("sprite", depth=3, name="backgroundBorder", sprite="menu_empty3px",
-           pos="0,0", width=50, height=30, color="[black]", type="sliced", fillcenter="false")
-    w.leaf("sprite", depth=2, name="background", sprite="menu_empty3px",
-           pos="0,0", width=50, height=30, color=QCOLORS[0], type="sliced", fillcenter="true")
-    w.leaf("label", depth=3, name="checkunlock", pos="25,-15", pivot="center",
-           width=50, height=30, justify="center", text=str(level),
-           color="[black]", font_size=26)
+    _emit_zoomed_chip(w, 0, 0, level, QCOLORS[0])
 
     if not items:
         w.close("rect")
@@ -3671,13 +3699,7 @@ def _emit_tier6_section_rect(w: W, skill: str, levels: list[int],
                globalopacity="false", pos="0,0", width=fill_w, height=height,
                fillcenter="true", type="filled", fill=f"{{cvar({skill}Check{lvl})}}")
     for i, lvl in enumerate(levels[:6]):
-        cx = 50 * i
-        w.leaf("sprite", depth=3, name="backgroundBorder", sprite="menu_empty3px",
-               pos=f"{cx},0", width=50, height=30, color="[black]", type="sliced", fillcenter="false")
-        w.leaf("sprite", depth=2, name="background", sprite="menu_empty3px",
-               pos=f"{cx},0", width=50, height=30, color=QCOLORS[i], type="sliced", fillcenter="true")
-        w.leaf("label", depth=3, name="checkunlock", pos=f"{cx+25},-15", pivot="center",
-               width=50, height=30, justify="center", text=str(lvl), color="[black]", font_size=26)
+        _emit_zoomed_chip(w, 50 * i, 0, lvl, QCOLORS[i])
     if items:
         m = len(items)
         icon_size = 50
@@ -3722,12 +3744,7 @@ def _emit_tier6_section_vertical_rect(w: W, skill: str, levels: list[int],
     span = max(1, height - chip_h)
     for i, lvl in enumerate(levels[:6]):
         cy = -int(round(i * span / 5.0))
-        w.leaf("sprite", depth=3, name="backgroundBorder", sprite="menu_empty3px",
-               pos=f"0,{cy}", width=50, height=chip_h, color="[black]", type="sliced", fillcenter="false")
-        w.leaf("sprite", depth=2, name="background", sprite="menu_empty3px",
-               pos=f"0,{cy}", width=50, height=chip_h, color=QCOLORS[i], type="sliced", fillcenter="true")
-        w.leaf("label", depth=3, name="checkunlock", pos=f"25,{cy - chip_h // 2}", pivot="center",
-               width=50, height=chip_h, justify="center", text=str(lvl), color="[black]", font_size=26)
+        _emit_zoomed_chip(w, 0, cy, lvl, QCOLORS[i], chip_h=chip_h)
 
     if items:
         m = len(items)
@@ -4017,18 +4034,7 @@ def _emit_tiered_section(w: W, sk: Skill, row: 'DisplayRow', idx: int, y: int) -
                pos="0,0", width=46, height=h, fillcenter="true", type="filled",
                fill=f"{{cvar({sk.name}Check{lvl})}}")
     for i, lvl in enumerate(row.unlock_levels[:6]):
-        by = -2 - i * 20
-        iy = -3 - i * 20
-        color = QCOLORS[i]
-        w.leaf("sprite", depth=2, name="backgroundBorder", sprite="menu_empty3px",
-               pos=f"2,{by}", width=19, height=18, color="[black]",
-               type="sliced", fillcenter="false")
-        w.leaf("sprite", depth=2, name="background", sprite="menu_empty3px",
-               pos=f"3,{iy}", width=17, height=16, color=color,
-               type="sliced", fillcenter="true")
-        w.leaf("label", depth=3, name="checkunlock", pos=f"0,{iy}",
-               width=23, height=16, justify="center", text=str(lvl),
-               color="[black]", font_size=15)
+        _emit_overview_chip(w, _overview_stack_y(i), lvl, QCOLORS[i])
     # Tiered icon column: vertical stack starting at y=-10
     for i, it in enumerate(items):
         iy = -10 - i * 25
@@ -4110,17 +4116,8 @@ def _emit_merged_singles_section(w: W, sk: Skill, row: 'DisplayRow',
             tip = TOOLTIP_OVERRIDES.get(it) or (it if it in ITEM_ICONS else (names_here[0] if names_here and names_here[0] else it))
         else:
             tip = ""
-        by = -2 - slot * pitch
         iy = -3 - slot * pitch
-        w.leaf("sprite", depth=2, name="backgroundBorder", sprite="menu_empty3px",
-               pos=f"2,{by}", width=19, height=18, color="[black]",
-               type="sliced", fillcenter="false")
-        w.leaf("sprite", depth=2, name="background", sprite="menu_empty3px",
-               pos=f"3,{iy}", width=17, height=16, color=QCOLORS[0],
-               type="sliced", fillcenter="true")
-        w.leaf("label", depth=3, name="checkunlock", pos=f"0,{iy}",
-               width=23, height=16, justify="center", text=str(lvl),
-               color="[black]", font_size=15)
+        _emit_overview_chip(w, iy, lvl, QCOLORS[0])
         if it:
             ic = resolve_item_icon(it)
             w.leaf("sprite", name="itemIcon", depth=3,
@@ -4162,16 +4159,8 @@ def _emit_nontiered_section(w: W, sk: Skill, row: 'DisplayRow',
         w.leaf("filledsprite", depth=2, name="yesUnlocked", color="75,140,75,255",
                pos="0,0", width=46, height=sec_h, fillcenter="true", type="filled",
                fill=f"{{cvar({sk.name}Check{lvl})}}")
-        # Chip pinned to top-left (consistent with all other sections)
-        w.leaf("sprite", depth=2, name="backgroundBorder", sprite="menu_empty3px",
-               pos="2,-2", width=19, height=18, color="[black]",
-               type="sliced", fillcenter="false")
-        w.leaf("sprite", depth=2, name="background", sprite="menu_empty3px",
-               pos="3,-3", width=17, height=16, color=QCOLORS[0],
-               type="sliced", fillcenter="true")
-        w.leaf("label", depth=3, name="checkunlock", pos="0,-3",
-               width=23, height=16, justify="center", text=str(lvl),
-               color="[black]", font_size=15)
+        # Chip pinned to the section's left edge.
+        _emit_overview_chip(w, -3, lvl, QCOLORS[0])
         # Right cell = x[22..46] = 24 wide, full 30 px tall.
         if n == 1:
             it = items[0]
@@ -4238,16 +4227,8 @@ def _emit_nontiered_section(w: W, sk: Skill, row: 'DisplayRow',
     w.leaf("filledsprite", depth=2, name="yesUnlocked", color="75,140,75,255",
            pos="0,0", width=46, height=sec_h, fillcenter="true", type="filled",
            fill=f"{{cvar({sk.name}Check{lvl})}}")
-    # One Q1 brown chip
-    w.leaf("sprite", depth=2, name="backgroundBorder", sprite="menu_empty3px",
-           pos="2,-2", width=19, height=18, color="[black]",
-           type="sliced", fillcenter="false")
-    w.leaf("sprite", depth=2, name="background", sprite="menu_empty3px",
-           pos="3,-3", width=17, height=16, color=QCOLORS[0],
-           type="sliced", fillcenter="true")
-    w.leaf("label", depth=3, name="checkunlock", pos="0,-3",
-           width=23, height=16, justify="center", text=str(lvl),
-           color="[black]", font_size=15)
+    # One Q1 brown chip, left edge shared with the section.
+    _emit_overview_chip(w, -3, lvl, QCOLORS[0])
     _emit_icon_grid(w, items, names)
     w.close("rect")
     return sec_h
@@ -4631,6 +4612,44 @@ def emit_craftinglist_tab(w: W, skills: list[Skill]) -> None:
     w.close("rect")  # craftinglistTab
 
 
+def _emit_purplebook_icon_border_templates() -> str:
+    """Config/XUi_Common/templates.xml for the Purple Book paging button.
+
+    Same build as HUD Plus XUi_Common/templates.xml section 2: the black ring is
+    the parent sprite and the icon face is its child, all appended inside the
+    iconbutton sprite. The iconbutton scale tween grows the whole sprite, so the
+    black ring and the book grow together on hover. Only buttons that carry
+    purplebookborder="true" show it, so nothing depends on HUD Plus.
+    """
+    shared = (
+        'width="${width}" height="${height}" pivot="${pivot}" sprite="${sprite}" '
+        'type="${type}" color="0,0,0,255" globalopacitymod="0" foregroundlayer="true"'
+    )
+    ring_offsets = ("-1,0", "1,0", "0,1", "0,-1", "-1,1", "1,1", "-1,-1", "1,-1")
+    face_color = (
+        "{% !btn_enabled ? color(${color_disabled}) : (defined('btn_selected') and btn_selected "
+        "? color(${color_selected}) : (btn_hovered ? color(${color_hovered}) : "
+        "color(${color_default}) ) ) }"
+    )
+    lines = [
+        "<AGF-2PurpleBook>",
+        "",
+        '\t<!-- PURPLE BOOK PAGING ICON BORDER. SAME BUILD AS HUD PLUS TEMPLATES 2: THE BLACK RING IS THE PARENT AND THE ICON FACE IS THE CHILD DRAWN ON TOP, ALL INSIDE THE BUTTON SPRITE SO THE HOVER SCALE GROWS BOTH. ONLY BUTTONS WITH purplebookborder="true" SHOW IT. -->',
+        '\t<setattribute xpath="/templates/iconbutton" name="purplebookborder">false</setattribute>',
+        '\t<append xpath="/templates/iconbutton/sprite">',
+        f'\t\t<sprite name="pbBlack" depth="1" pos="0,0" {shared} visible="${{purplebookborder}}">',
+    ]
+    for i, pos in enumerate(ring_offsets):
+        lines.append(f'\t\t\t<sprite name="pbRing{i}" depth="1" pos="{pos}" {shared}/>')
+    lines.append(
+        '\t\t\t<sprite name="pbFace" depth="10" pos="0,0" width="${width}" height="${height}" '
+        'pivot="${pivot}" sprite="${sprite}" type="${type}" foregroundlayer="true" '
+        f'color="{face_color}"/>'
+    )
+    lines += ["\t\t</sprite>", "\t</append>", "</AGF-2PurpleBook>"]
+    return "\n".join(lines) + "\n"
+
+
 def emit_window(
     skills: list[Skill],
     book_series: list[BookSeries] | None = None,
@@ -4650,7 +4669,8 @@ def emit_window(
            name="Schematics", sprite="ui_game_symbol_book_read",
            tooltip_key="agf0PurpleBookButtonTooltip", snap="false", gamepad_selectable="false",
             color_default="221,205,250,255", color_hovered="221,205,250,255",
-            color_selected="221,205,250,255", color_disabled="170,170,170,255")
+            color_selected="221,205,250,255", color_disabled="170,170,170,255",
+            purplebookborder="true")
     w.close("append")
     # Reposition the gamepad LB icon to make room for the new button
     w.raw('<set xpath="windows/window[@name=\'windowPagingHeader\']/gamepad_icon[@name=\'LB_Icon\']/@pos">-58,-20</set>')
@@ -4720,10 +4740,12 @@ def emit_window(
     w.close("if")
     w.close("conditional")
 
-    # Header (just a thin black bar; the page title is owned by windowPagingHeader)
+    # Header. Black bar plus the same solid 3px outline used on the other pages.
     w.open("rect", name="header")
     w.leaf("sprite", name="background", depth=2, pos="0,43", height=45,
            color="[black]", type="sliced", fillcenter="true")
+    w.leaf("sprite", name="backgroundBorder", depth=4, sprite="menu_empty3px", pos="0,43", height=45,
+           color="0,0,0,255", type="sliced", fillcenter="false", globalopacitymod="0", foregroundlayer="true")
     w.close("rect")
     # Background: filled center + black border (both must be emitted)
     w.open("rect", name="Background")
@@ -5196,22 +5218,23 @@ def _apply_compact_armor_template_to_armors_rect(armors_rect_xml: str) -> str:
                 sp.attrib.update(attrs)
 
         _set_sprite(entry1icon, "backgroundMain", {"width": "810", "height": "270"})
-        _set_sprite(entry1icon, "borderOuterTop", {"pos": "-2,2", "width": "814", "height": "4"})
-        _set_sprite(entry1icon, "borderOuterBottom", {"pos": "-2,-270", "width": "814", "height": "4"})
-        _set_sprite(entry1icon, "borderOuterLeft", {"pos": "-2,2", "width": "4", "height": "273"})
-        _set_sprite(entry1icon, "borderOuterRight", {"pos": "808,2", "width": "4", "height": "273"})
-        _set_sprite(entry1icon, "borderDividerHeader", {"pos": "0,-37", "width": "810", "height": "4"})
-        _set_sprite(entry1icon, "borderDividerSetBonus", {"pos": "0,-191", "width": "810", "height": "4"})
-        _set_sprite(entry1icon, "borderDividerColDescQ1", {"pos": "264,0", "width": "4", "height": "270"})
+        solid_line = {"sprite": "menu_empty", "type": "simple", "color": "0,0,0,255", "globalopacitymod": "0", "fillcenter": "true"}
+        _set_sprite(entry1icon, "borderOuterTop", {"pos": "-2,2", "width": "814", "height": "2", **solid_line})
+        _set_sprite(entry1icon, "borderOuterBottom", {"pos": "-2,-270", "width": "814", "height": "2", **solid_line})
+        _set_sprite(entry1icon, "borderOuterLeft", {"pos": "-2,2", "width": "2", "height": "273", **solid_line})
+        _set_sprite(entry1icon, "borderOuterRight", {"pos": "808,2", "width": "2", "height": "273", **solid_line})
+        _set_sprite(entry1icon, "borderDividerHeader", {"pos": "0,-37", "width": "810", "height": "2", **solid_line})
+        _set_sprite(entry1icon, "borderDividerSetBonus", {"pos": "0,-191", "width": "810", "height": "2", **solid_line})
+        _set_sprite(entry1icon, "borderDividerColDescQ1", {"pos": "264,0", "width": "2", "height": "270", **solid_line})
         divider_common = {
             "depth": "7",
             "foregroundlayer": "true",
             "sprite": "menu_empty",
-            "color": "[black]",
-            "globalopacity": "false",
+            "color": "0,0,0,255",
+            "globalopacitymod": "0",
             "fillcenter": "true",
-            "type": "sliced",
-            "width": "4",
+            "type": "simple",
+            "width": "2",
             "height": "270",
         }
         _set_sprite(entry1icon, "borderDividerColQ1Q2", {**divider_common, "pos": "355,0"})
@@ -5757,11 +5780,11 @@ def _apply_compact_armor_template_to_armors_rect(armors_rect_xml: str) -> str:
                         "sprite": "menu_empty",
                         "pos": "-2,2",
                         "width": str(card_w + 4),
-                        "height": "4",
-                        "color": "[black]",
-                        "globalopacity": "false",
+                        "height": "2",
+                        "color": "0,0,0,255",
+                        "globalopacitymod": "0",
                         "fillcenter": "true",
-                        "type": "sliced",
+                        "type": "simple",
                     },
                 )
             )
@@ -5775,11 +5798,11 @@ def _apply_compact_armor_template_to_armors_rect(armors_rect_xml: str) -> str:
                         "sprite": "menu_empty",
                         "pos": f"-2,-{panel_h}",
                         "width": str(card_w + 4),
-                        "height": "4",
-                        "color": "[black]",
-                        "globalopacity": "false",
+                        "height": "2",
+                        "color": "0,0,0,255",
+                        "globalopacitymod": "0",
                         "fillcenter": "true",
-                        "type": "sliced",
+                        "type": "simple",
                     },
                 )
             )
@@ -5792,12 +5815,12 @@ def _apply_compact_armor_template_to_armors_rect(armors_rect_xml: str) -> str:
                         "foregroundlayer": "true",
                         "sprite": "menu_empty",
                         "pos": "-2,2",
-                        "width": "4",
+                        "width": "2",
                         "height": str(panel_h + 3),
-                        "color": "[black]",
-                        "globalopacity": "false",
+                        "color": "0,0,0,255",
+                        "globalopacitymod": "0",
                         "fillcenter": "true",
-                        "type": "sliced",
+                        "type": "simple",
                     },
                 )
             )
@@ -5810,12 +5833,12 @@ def _apply_compact_armor_template_to_armors_rect(armors_rect_xml: str) -> str:
                         "foregroundlayer": "true",
                         "sprite": "menu_empty",
                         "pos": f"{card_w - 2},2",
-                        "width": "4",
+                        "width": "2",
                         "height": str(panel_h + 3),
-                        "color": "[black]",
-                        "globalopacity": "false",
+                        "color": "0,0,0,255",
+                        "globalopacitymod": "0",
                         "fillcenter": "true",
-                        "type": "sliced",
+                        "type": "simple",
                     },
                 )
             )
@@ -5844,10 +5867,10 @@ def _apply_compact_armor_template_to_armors_rect(armors_rect_xml: str) -> str:
                                 "pos": f"0,-{section_h - 1}",
                                 "width": str(card_w),
                                 "height": str(border_px),
-                                "color": "[black]",
-                                "globalopacity": "false",
+                                "color": "0,0,0,255",
+                                "globalopacitymod": "0",
                                 "fillcenter": "true",
-                                "type": "sliced",
+                                "type": "simple",
                             },
                         )
                     )
@@ -5861,12 +5884,12 @@ def _apply_compact_armor_template_to_armors_rect(armors_rect_xml: str) -> str:
                             "foregroundlayer": "true",
                             "sprite": "menu_empty",
                             "pos": f"{icon_col_w},0",
-                            "width": "3",
+                            "width": "2",
                             "height": str(section_h),
-                            "color": "[black]",
-                            "globalopacity": "false",
+                            "color": "0,0,0,255",
+                            "globalopacitymod": "0",
                             "fillcenter": "true",
-                            "type": "sliced",
+                            "type": "simple",
                         },
                     )
                 )
@@ -8427,15 +8450,97 @@ def _emit_crafting_recalc_start_effects(skills: list[Skill]) -> list[str]:
     return lines
 
 
+_BOOK_LEARN_PAIR = re.compile(
+    r'<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="(AGFskill[^"]+)" operation="add" value="1">'
+    r'<requirement name="ProgressionLevel" progression_name="([^"]+)" operation="GTE" value="1"\s*/>'
+    r'<requirement name="CVarCompare" cvar="(AGF[^"]+)" operation="Equals" value="0"\s*/></triggered_effect>'
+    r'<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="\3" operation="set" value="1">'
+    r'<requirement name="ProgressionLevel" progression_name="\2" operation="GTE" value="1"\s*/>'
+    r'<requirement name="CVarCompare" cvar="\3" operation="Equals" value="0"\s*/></triggered_effect>'
+    r'(?!<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="\1" operation="subtract" value="1">)'
+)
+_BOOK_COMPLETE_SET = re.compile(
+    r'(<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="(AGFperk[^"]+Complete)" operation="set" value="1">'
+    r'<requirement name="CVarCompare" cvar="(AGFskill[^"]+)" operation="Equals" value="(\d+)"\s*/>'
+    r'<requirement name="CVarCompare" cvar="\2" operation="Equals" value="0"\s*/></triggered_effect>)'
+    r'(?!<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="\2" operation="set" value="0">)'
+)
+_CRAFT_LEVEL_ONE = re.compile(
+    r'(<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="(crafting[A-Za-z]+Check)" operation="set" value="1">'
+    r'<requirement name="ProgressionLevel" progression_name="(crafting[A-Za-z]+)" operation="Equals" value="1"/>'
+    r'<requirement name="CVarCompare" cvar="\2" operation="NotEquals" value="1"/></triggered_effect>)'
+)
+
+
+def _book_unlearn_pair(skill_cvar: str, perk_name: str, flag_cvar: str) -> str:
+    """One-time undo when a learned perk is reset to 0."""
+    return (
+        f'<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="{skill_cvar}" operation="subtract" value="1">'
+        f'<requirement name="ProgressionLevel" progression_name="{perk_name}" operation="Equals" value="0" />'
+        f'<requirement name="CVarCompare" cvar="{flag_cvar}" operation="Equals" value="1" /></triggered_effect>'
+        f'<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="{flag_cvar}" operation="set" value="0">'
+        f'<requirement name="ProgressionLevel" progression_name="{perk_name}" operation="Equals" value="0" />'
+        f'<requirement name="CVarCompare" cvar="{flag_cvar}" operation="Equals" value="1" /></triggered_effect>'
+    )
+
+
+def _ensure_book_reset_rows(block: str) -> str:
+    """Add reset rows to a preserved bookProgression block. Steady rows still do not write."""
+    def _unlearn(match: re.Match[str]) -> str:
+        return match.group(0) + _book_unlearn_pair(match.group(1), match.group(2), match.group(3))
+
+    def _clear_complete(match: re.Match[str]) -> str:
+        complete_cvar, skill_cvar, full_count = match.group(2), match.group(3), match.group(4)
+        clear = (
+            f'<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="{complete_cvar}" operation="set" value="0">'
+            f'<requirement name="CVarCompare" cvar="{skill_cvar}" operation="NotEquals" value="{full_count}" />'
+            f'<requirement name="CVarCompare" cvar="{complete_cvar}" operation="Equals" value="1" /></triggered_effect>'
+        )
+        return match.group(1) + clear
+
+    block = _BOOK_LEARN_PAIR.sub(_unlearn, block)
+    return _BOOK_COMPLETE_SET.sub(_clear_complete, block)
+
+
+def _crafting_zero_row(total_cvar: str, skill_name: str) -> str:
+    return (
+        f'<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="{total_cvar}" operation="set" value="0">'
+        f'<requirement name="ProgressionLevel" progression_name="{skill_name}" operation="Equals" value="0"/>'
+        f'<requirement name="CVarCompare" cvar="{total_cvar}" operation="NotEquals" value="0"/></triggered_effect>'
+    )
+
+
+def _ensure_crafting_zero_rows(text: str) -> str:
+    """Insert a level-0 row before each crafting skill's level-1 refresh row."""
+    def _insert(match: re.Match[str]) -> str:
+        total_cvar, skill_name = match.group(2), match.group(3)
+        zero = _crafting_zero_row(total_cvar, skill_name)
+        if zero in text:
+            return match.group(0)
+        return zero + "\n\t\t" + match.group(0)
+
+    return _CRAFT_LEVEL_ONE.sub(_insert, text)
+
+
 def _emit_crafting_runtime_checker_append(skills: list[Skill]) -> list[str]:
     """Emit runtime crafting checker append for buffStatusCheck02."""
     lines: list[str] = [
         "<append xpath=\"buffs/buff[@name='buffStatusCheck02']\">",
         "\t<effect_group name=\"craftingChecker\">",
         "\t\t<!-- Crafting Progress - Runtime Delta Updates -->",
-        "\t\t<!-- Crafting Unlock Threshold Runtime Update -->",
+        "\t\t<!-- Crafting Total CVars Runtime Refresh -->",
     ]
 
+    for skill in skills:
+        total_cvar = f"{skill.name}Check"
+        lines.append("\t\t" + _crafting_zero_row(total_cvar, skill.name))
+        for level in range(1, int(skill.max_level) + 1):
+            lines.append(
+                f"\t\t<triggered_effect trigger=\"onSelfBuffUpdate\" action=\"ModifyCVar\" cvar=\"{total_cvar}\" operation=\"set\" value=\"{level}\"><requirement name=\"ProgressionLevel\" progression_name=\"{skill.name}\" operation=\"Equals\" value=\"{level}\"/><requirement name=\"CVarCompare\" cvar=\"{total_cvar}\" operation=\"NotEquals\" value=\"{level}\"/></triggered_effect>"
+            )
+
+    lines.append("")
+    lines.append("\t\t<!-- Crafting Unlock Threshold Runtime Update -->")
     for skill in skills:
         total_cvar = f"{skill.name}Check"
         for row_levels, is_windowed in _skill_threshold_row_specs(skill):
@@ -8461,15 +8566,6 @@ def _emit_crafting_runtime_checker_append(skills: list[Skill]) -> list[str]:
                     lines.append(
                         f"\t\t<triggered_effect trigger=\"onSelfBuffUpdate\" action=\"ModifyCVar\" cvar=\"{threshold_cvar}\" operation=\"set\" value=\"0\"><requirement name=\"CVarCompare\" cvar=\"{total_cvar}\" operation=\"GTE\" value=\"{next_level}\"/><requirement name=\"CVarCompare\" cvar=\"{threshold_cvar}\" operation=\"GTE\" value=\"1\"/></triggered_effect>"
                     )
-
-    lines.append("")
-    lines.append("\t\t<!-- Crafting Total CVars Runtime Refresh -->")
-    for skill in skills:
-        total_cvar = f"{skill.name}Check"
-        for level in range(1, int(skill.max_level) + 1):
-            lines.append(
-                f"\t\t<triggered_effect trigger=\"onSelfBuffUpdate\" action=\"ModifyCVar\" cvar=\"{total_cvar}\" operation=\"set\" value=\"{level}\"><requirement name=\"ProgressionLevel\" progression_name=\"{skill.name}\" operation=\"GTE\" value=\"{level}\"/></triggered_effect>"
-            )
 
     lines.extend(["\t</effect_group>", "</append>", ""])
     return lines
@@ -8517,7 +8613,7 @@ def _emit_buffs_recalculate_patch(skills: list[Skill], seed_buffs_text: str | No
     )
 
     if preserved_book_runtime_append:
-        lines.append(preserved_book_runtime_append)
+        lines.append(_ensure_book_reset_rows(preserved_book_runtime_append))
         lines.append("")
 
     lines.extend(_emit_crafting_runtime_checker_append(crafting_skills))
@@ -8548,7 +8644,7 @@ def _extract_buffs_progression_max_by_trigger(root: ET.Element, trigger_name: st
             continue
         if req.attrib.get("name") != "ProgressionLevel":
             continue
-        if req.attrib.get("operation") != "GTE":
+        if req.attrib.get("operation") not in {"GTE", "Equals"}:
             continue
 
         prog_name = (req.attrib.get("progression_name") or "").strip()
@@ -8797,6 +8893,105 @@ def _validate_localization_preservation(
     return changed
 
 # ---------------------------------------------------------------------------
+# HUDPlus look that the book uses now
+# ---------------------------------------------------------------------------
+
+def _append_hudplus_schematics_look(xml_text: str) -> str:
+    """Keep the column card, solid section borders, and armor section frames.
+
+    Armor cards are merged in as thin bars. This patch turns those bars into
+    the frames the book uses now. Section borders stay color [black] in the
+    generated window so the patch can set them solid. The header outline is
+    already on the window, so it is not appended a second time.
+    """
+    if "mod_loaded('AGF-1HUDPlus')" in xml_text:
+        return xml_text
+    close = "</AGF-PurpleBookGenerator>"
+    block = """
+    <!-- GREY COLUMN WHEN HUD PLUS IS LOADED. ONE PLATE BEHIND THE BOOK. -->
+    <conditional>
+        <if cond="mod_loaded('AGF-1HUDPlus')">
+            <prepend xpath="/windows/window[@name='Schematics']">
+                <sprite depth="-8" name="columnCardEdge" sprite="ui_game_header_fill" type="sliced" color="0,0,0,255" globalopacity="false" pos="-24,67" width="1427" height="811" />
+                <sprite depth="-7" name="columnCard" sprite="ui_game_header_fill" type="sliced" color="62,76,50,255" pos="-20,63" width="1419" height="803" />
+            </prepend>
+            <setattribute xpath="/windows/window[@name='Schematics']//sprite[@sprite='menu_empty3px' and @color='[black]' and @fillcenter='false']" name="globalopacitymod">0</setattribute>
+            <setattribute xpath="/windows/window[@name='Schematics']//sprite[@sprite='menu_empty3px' and @color='[black]' and @fillcenter='false']" name="color">0,0,0,255</setattribute>
+            <!-- OUTFIT TABLES USE THE SAME FRAME AS THE LIGHT ARMOR RATING TABLES. ONE FRAME PER CARD, NOT A SOFT BAR. -->
+            <setattribute xpath="/windows/window[@name='Schematics']//entry[sprite[@name='backgroundMain' and @width='256']]/sprite[@name='borderOuterTop']" name="pos">-1,1</setattribute>
+            <setattribute xpath="/windows/window[@name='Schematics']//entry[sprite[@name='backgroundMain' and @width='256']]/sprite[@name='borderOuterTop']" name="width">258</setattribute>
+            <setattribute xpath="/windows/window[@name='Schematics']//entry[sprite[@name='backgroundMain' and @width='256']]/sprite[@name='borderOuterTop']" name="height">156</setattribute>
+            <setattribute xpath="/windows/window[@name='Schematics']//entry[sprite[@name='backgroundMain' and @width='810']]/sprite[@name='borderOuterTop']" name="pos">-1,1</setattribute>
+            <setattribute xpath="/windows/window[@name='Schematics']//entry[sprite[@name='backgroundMain' and @width='810']]/sprite[@name='borderOuterTop']" name="width">812</setattribute>
+            <setattribute xpath="/windows/window[@name='Schematics']//entry[sprite[@name='backgroundMain' and @width='810']]/sprite[@name='borderOuterTop']" name="height">272</setattribute>
+            <setattribute xpath="/windows/window[@name='Schematics']//rect[sprite[@name='panelBackground']]/sprite[@name='borderOuterTop']" name="pos">-1,1</setattribute>
+            <setattribute xpath="/windows/window[@name='Schematics']//rect[sprite[@name='panelBackground']]/sprite[@name='borderOuterTop']" name="width">812</setattribute>
+            <setattribute xpath="/windows/window[@name='Schematics']//rect[sprite[@name='panelBackground']]/sprite[@name='borderOuterTop']" name="height">303</setattribute>
+            <setattribute xpath="/windows/window[@name='Schematics']//sprite[@name='borderOuterTop']" name="sprite">menu_empty3px</setattribute>
+            <setattribute xpath="/windows/window[@name='Schematics']//sprite[@name='borderOuterTop']" name="type">sliced</setattribute>
+            <setattribute xpath="/windows/window[@name='Schematics']//sprite[@name='borderOuterTop']" name="fillcenter">false</setattribute>
+            <setattribute xpath="/windows/window[@name='Schematics']//sprite[@name='borderOuterTop']" name="foregroundlayer">true</setattribute>
+            <setattribute xpath="/windows/window[@name='Schematics']//sprite[@name='borderOuterTop']" name="color">0,0,0,255</setattribute>
+            <setattribute xpath="/windows/window[@name='Schematics']//sprite[@name='borderOuterTop']" name="globalopacitymod">0</setattribute>
+            <setattribute xpath="/windows/window[@name='Schematics']//sprite[@name='borderOuterBottom' or @name='borderOuterLeft' or @name='borderOuterRight']" name="visible">false</setattribute>
+            <setattribute xpath="/windows/window[@name='Schematics']//sprite[@name='borderDividerHeader' or @name='borderDividerSetBonus' or @name='rowSeparator' or @name='borderDividerColDescQ1' or @name='borderDividerColQ1Q6' or @name='borderDividerColQ1Q2' or @name='borderDividerColQ2Q3' or @name='borderDividerColQ3Q4' or @name='borderDividerColQ4Q5' or @name='borderDividerColQ5Q6' or @name='dividerIconStat']" name="sprite">menu_empty3px</setattribute>
+            <setattribute xpath="/windows/window[@name='Schematics']//sprite[@name='borderDividerHeader' or @name='borderDividerSetBonus' or @name='rowSeparator' or @name='borderDividerColDescQ1' or @name='borderDividerColQ1Q6' or @name='borderDividerColQ1Q2' or @name='borderDividerColQ2Q3' or @name='borderDividerColQ3Q4' or @name='borderDividerColQ4Q5' or @name='borderDividerColQ5Q6' or @name='dividerIconStat']" name="type">sliced</setattribute>
+            <setattribute xpath="/windows/window[@name='Schematics']//sprite[@name='borderDividerHeader' or @name='borderDividerSetBonus' or @name='rowSeparator' or @name='borderDividerColDescQ1' or @name='borderDividerColQ1Q6' or @name='borderDividerColQ1Q2' or @name='borderDividerColQ2Q3' or @name='borderDividerColQ3Q4' or @name='borderDividerColQ4Q5' or @name='borderDividerColQ5Q6' or @name='dividerIconStat']" name="fillcenter">false</setattribute>
+            <setattribute xpath="/windows/window[@name='Schematics']//sprite[@name='borderDividerHeader' or @name='borderDividerSetBonus' or @name='rowSeparator' or @name='borderDividerColDescQ1' or @name='borderDividerColQ1Q6' or @name='borderDividerColQ1Q2' or @name='borderDividerColQ2Q3' or @name='borderDividerColQ3Q4' or @name='borderDividerColQ4Q5' or @name='borderDividerColQ5Q6' or @name='dividerIconStat']" name="foregroundlayer">true</setattribute>
+            <setattribute xpath="/windows/window[@name='Schematics']//sprite[@name='borderDividerHeader' or @name='borderDividerSetBonus' or @name='rowSeparator' or @name='borderDividerColDescQ1' or @name='borderDividerColQ1Q6' or @name='borderDividerColQ1Q2' or @name='borderDividerColQ2Q3' or @name='borderDividerColQ3Q4' or @name='borderDividerColQ4Q5' or @name='borderDividerColQ5Q6' or @name='dividerIconStat']" name="color">0,0,0,255</setattribute>
+            <setattribute xpath="/windows/window[@name='Schematics']//sprite[@name='borderDividerHeader' or @name='borderDividerSetBonus' or @name='rowSeparator' or @name='borderDividerColDescQ1' or @name='borderDividerColQ1Q6' or @name='borderDividerColQ1Q2' or @name='borderDividerColQ2Q3' or @name='borderDividerColQ3Q4' or @name='borderDividerColQ4Q5' or @name='borderDividerColQ5Q6' or @name='dividerIconStat']" name="globalopacitymod">0</setattribute>
+            <!-- EACH INSIDE RULE IS ONE EDGE OF A SECTION FRAME. NEIGHBOR EDGES OCCUPY THE SAME PIXELS, SO THE SEAM IS A SINGLE STROKE. -->
+            <setattribute xpath="/windows/window[@name='Schematics']//entry[sprite[@name='backgroundMain' and @width='810']]/sprite[@name='borderDividerHeader']" name="pos">-1,1</setattribute>
+            <setattribute xpath="/windows/window[@name='Schematics']//entry[sprite[@name='backgroundMain' and @width='810']]/sprite[@name='borderDividerHeader']" name="width">812</setattribute>
+            <setattribute xpath="/windows/window[@name='Schematics']//entry[sprite[@name='backgroundMain' and @width='810']]/sprite[@name='borderDividerHeader']" name="height">42</setattribute>
+            <setattribute xpath="/windows/window[@name='Schematics']//entry[sprite[@name='backgroundMain' and @width='810']]/sprite[@name='borderDividerSetBonus']" name="pos">-1,-38</setattribute>
+            <setattribute xpath="/windows/window[@name='Schematics']//entry[sprite[@name='backgroundMain' and @width='810']]/sprite[@name='borderDividerSetBonus']" name="width">812</setattribute>
+            <setattribute xpath="/windows/window[@name='Schematics']//entry[sprite[@name='backgroundMain' and @width='810']]/sprite[@name='borderDividerSetBonus']" name="height">156</setattribute>
+            <setattribute xpath="/windows/window[@name='Schematics']//entry[sprite[@name='backgroundMain' and @width='810']]/sprite[@name='borderDividerColDescQ1']" name="pos">-1,1</setattribute>
+            <setattribute xpath="/windows/window[@name='Schematics']//entry[sprite[@name='backgroundMain' and @width='810']]/sprite[@name='borderDividerColDescQ1']" name="width">268</setattribute>
+            <setattribute xpath="/windows/window[@name='Schematics']//entry[sprite[@name='backgroundMain' and @width='810']]/sprite[@name='borderDividerColDescQ1']" name="height">272</setattribute>
+            <setattribute xpath="/windows/window[@name='Schematics']//entry[sprite[@name='backgroundMain' and @width='810']]/sprite[@name='borderDividerColQ1Q2']" name="pos">264,1</setattribute>
+            <setattribute xpath="/windows/window[@name='Schematics']//entry[sprite[@name='backgroundMain' and @width='810']]/sprite[@name='borderDividerColQ1Q2']" name="width">94</setattribute>
+            <setattribute xpath="/windows/window[@name='Schematics']//entry[sprite[@name='backgroundMain' and @width='810']]/sprite[@name='borderDividerColQ1Q2']" name="height">272</setattribute>
+            <setattribute xpath="/windows/window[@name='Schematics']//entry[sprite[@name='backgroundMain' and @width='810']]/sprite[@name='borderDividerColQ2Q3']" name="pos">355,1</setattribute>
+            <setattribute xpath="/windows/window[@name='Schematics']//entry[sprite[@name='backgroundMain' and @width='810']]/sprite[@name='borderDividerColQ2Q3']" name="width">94</setattribute>
+            <setattribute xpath="/windows/window[@name='Schematics']//entry[sprite[@name='backgroundMain' and @width='810']]/sprite[@name='borderDividerColQ2Q3']" name="height">272</setattribute>
+            <setattribute xpath="/windows/window[@name='Schematics']//entry[sprite[@name='backgroundMain' and @width='810']]/sprite[@name='borderDividerColQ3Q4']" name="pos">446,1</setattribute>
+            <setattribute xpath="/windows/window[@name='Schematics']//entry[sprite[@name='backgroundMain' and @width='810']]/sprite[@name='borderDividerColQ3Q4']" name="width">94</setattribute>
+            <setattribute xpath="/windows/window[@name='Schematics']//entry[sprite[@name='backgroundMain' and @width='810']]/sprite[@name='borderDividerColQ3Q4']" name="height">272</setattribute>
+            <setattribute xpath="/windows/window[@name='Schematics']//entry[sprite[@name='backgroundMain' and @width='810']]/sprite[@name='borderDividerColQ4Q5']" name="pos">537,1</setattribute>
+            <setattribute xpath="/windows/window[@name='Schematics']//entry[sprite[@name='backgroundMain' and @width='810']]/sprite[@name='borderDividerColQ4Q5']" name="width">94</setattribute>
+            <setattribute xpath="/windows/window[@name='Schematics']//entry[sprite[@name='backgroundMain' and @width='810']]/sprite[@name='borderDividerColQ4Q5']" name="height">272</setattribute>
+            <setattribute xpath="/windows/window[@name='Schematics']//entry[sprite[@name='backgroundMain' and @width='810']]/sprite[@name='borderDividerColQ5Q6']" name="pos">628,1</setattribute>
+            <setattribute xpath="/windows/window[@name='Schematics']//entry[sprite[@name='backgroundMain' and @width='810']]/sprite[@name='borderDividerColQ5Q6']" name="width">94</setattribute>
+            <setattribute xpath="/windows/window[@name='Schematics']//entry[sprite[@name='backgroundMain' and @width='810']]/sprite[@name='borderDividerColQ5Q6']" name="height">272</setattribute>
+            <setattribute xpath="/windows/window[@name='Schematics']//entry[sprite[@name='backgroundMain' and @width='256']]/sprite[@name='borderDividerHeader']" name="pos">-1,1</setattribute>
+            <setattribute xpath="/windows/window[@name='Schematics']//entry[sprite[@name='backgroundMain' and @width='256']]/sprite[@name='borderDividerHeader']" name="width">258</setattribute>
+            <setattribute xpath="/windows/window[@name='Schematics']//entry[sprite[@name='backgroundMain' and @width='256']]/sprite[@name='borderDividerHeader']" name="height">25</setattribute>
+            <setattribute xpath="/windows/window[@name='Schematics']//entry[sprite[@name='backgroundMain' and @width='256']]/sprite[@name='borderDividerSetBonus']" name="pos">-1,-21</setattribute>
+            <setattribute xpath="/windows/window[@name='Schematics']//entry[sprite[@name='backgroundMain' and @width='256']]/sprite[@name='borderDividerSetBonus']" name="width">258</setattribute>
+            <setattribute xpath="/windows/window[@name='Schematics']//entry[sprite[@name='backgroundMain' and @width='256']]/sprite[@name='borderDividerSetBonus']" name="height">91</setattribute>
+            <setattribute xpath="/windows/window[@name='Schematics']//entry[sprite[@name='backgroundMain' and @width='256']]/sprite[@name='borderDividerColDescQ1']" name="pos">-1,1</setattribute>
+            <setattribute xpath="/windows/window[@name='Schematics']//entry[sprite[@name='backgroundMain' and @width='256']]/sprite[@name='borderDividerColDescQ1']" name="width">155</setattribute>
+            <setattribute xpath="/windows/window[@name='Schematics']//entry[sprite[@name='backgroundMain' and @width='256']]/sprite[@name='borderDividerColDescQ1']" name="height">156</setattribute>
+            <setattribute xpath="/windows/window[@name='Schematics']//entry[sprite[@name='backgroundMain' and @width='256']]/sprite[@name='borderDividerColQ1Q6']" name="pos">151,1</setattribute>
+            <setattribute xpath="/windows/window[@name='Schematics']//entry[sprite[@name='backgroundMain' and @width='256']]/sprite[@name='borderDividerColQ1Q6']" name="width">55</setattribute>
+            <setattribute xpath="/windows/window[@name='Schematics']//entry[sprite[@name='backgroundMain' and @width='256']]/sprite[@name='borderDividerColQ1Q6']" name="height">156</setattribute>
+            <setattribute xpath="/windows/window[@name='Schematics']//rect[sprite[@name='panelBackground']]//sprite[@name='rowSeparator']" name="pos">-1,1</setattribute>
+            <setattribute xpath="/windows/window[@name='Schematics']//rect[sprite[@name='panelBackground']]//sprite[@name='rowSeparator']" name="width">812</setattribute>
+            <setattribute xpath="/windows/window[@name='Schematics']//rect[sprite[@name='panelBackground']]//sprite[@name='rowSeparator']" name="height">63</setattribute>
+            <setattribute xpath="/windows/window[@name='Schematics']//rect[sprite[@name='panelBackground']]//sprite[@name='dividerIconStat']" name="pos">-1,1</setattribute>
+            <setattribute xpath="/windows/window[@name='Schematics']//rect[sprite[@name='panelBackground']]//sprite[@name='dividerIconStat']" name="width">44</setattribute>
+            <setattribute xpath="/windows/window[@name='Schematics']//rect[sprite[@name='panelBackground']]//sprite[@name='dividerIconStat']" name="height">63</setattribute>
+        </if>
+    </conditional>
+"""
+    if close in xml_text:
+        return xml_text.replace(close, block + close, 1)
+    return xml_text.rstrip() + "\n" + block
+
+
+# ---------------------------------------------------------------------------
 # Main
 # ---------------------------------------------------------------------------
 
@@ -9041,7 +9236,17 @@ def main() -> int:
         print(f"[warn] no seed buffs found for non-crafting recalc preservation: {seed_buffs_path}")
 
     xml_text = emit_window(skills)
-    existing_windows_text = out_path.read_text(encoding="utf-8") if out_path.exists() else None
+    existing_full_text = out_path.read_text(encoding="utf-8") if out_path.exists() else None
+    pre33_from_output = None
+    if existing_full_text:
+        m_pre_out = re.search(
+            r'<if cond="game_version\(\) &lt; version\(1,3,30\)">\s*(<append xpath="/windows">.*?</append>)\s*</if>',
+            existing_full_text,
+            re.DOTALL,
+        )
+        if m_pre_out:
+            pre33_from_output = m_pre_out.group(1).strip()
+    existing_windows_text = existing_full_text
     if existing_windows_text and "<conditional>" in existing_windows_text:
         # Extract the 3.3+ Schematics window to avoid nesting conditional blocks
         m_v33 = re.search(r'<if cond="game_version\(\) &gt;= version\(1,3,30\)">\s*(<append xpath="/windows">.*?</append>)\s*</if>', existing_windows_text, re.DOTALL)
@@ -9248,8 +9453,12 @@ def main() -> int:
     if not pre33_windows_path.exists():
         pre33_windows_path = WORKSPACE / "02_ActiveBuild" / "AGF-V3-SERVER-2PurpleBook-v3.2.1" / "Config" / "XUi_InGame" / "windows.xml"
     
-    pre33_append_block = None
-    if pre33_windows_path.exists():
+    # Keep the pre-3.3 window already in the output. That copy has the wider
+    # level tabs. Falling back to v3.2.1 would put the old inset tabs back.
+    pre33_append_block = pre33_from_output
+    if pre33_append_block:
+        print("[ok] kept pre-3.3 window from the current output")
+    elif pre33_windows_path.exists():
         pre_text = pre33_windows_path.read_text(encoding="utf-8")
         if '<if cond="game_version() &lt; version(1,3,30)">' in pre_text:
             m_pre = re.search(r'<if cond="game_version\(\) &lt; version\(1,3,30\)">\s*(<append xpath="/windows">.*?</append>)\s*</if>', pre_text, re.DOTALL)
@@ -9280,6 +9489,8 @@ def main() -> int:
             f"{footer_part}\n"
         )
         print("[ok] version-gated windows.xml (game_version >= 1.3.30 vs < 1.3.30)")
+
+    xml_text = _append_hudplus_schematics_look(xml_text)
 
     if args.autobackup:
         backup_path = _write_windows_backup(out_path)
@@ -9339,6 +9550,31 @@ def main() -> int:
             print(f"[ok] synced game mod xui: {game_mod_xui_path}")
         else:
             print(f"[warn] game mod xui target missing: {game_mod_xui_path}")
+
+    # XUi_Common/templates.xml puts the black ring inside the iconbutton sprite so hover scale grows it with the book.
+    icon_templates_path = out_mod_dir / "Config" / "XUi_Common" / "templates.xml"
+    icon_templates_path.parent.mkdir(parents=True, exist_ok=True)
+    icon_templates_text = _emit_purplebook_icon_border_templates()
+    icon_templates_path.write_text(icon_templates_text, encoding="utf-8")
+    print(f"[ok] wrote {icon_templates_path}  ({len(icon_templates_text):,} bytes)")
+
+    if args.sync_activebuild:
+        activebuild_templates_path = Path(args.activebuild_windows).parent.parent / "XUi_Common" / "templates.xml"
+        if activebuild_templates_path.parent.parent.exists():
+            activebuild_templates_path.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(icon_templates_path, activebuild_templates_path)
+            print(f"[ok] synced ActiveBuild icon templates: {activebuild_templates_path}")
+        else:
+            print(f"[warn] ActiveBuild icon templates target missing: {activebuild_templates_path}")
+
+    if args.sync_game_mod:
+        game_mod_templates_path = Path(args.game_mod_windows).parent.parent / "XUi_Common" / "templates.xml"
+        if game_mod_templates_path.parent.parent.exists():
+            game_mod_templates_path.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(icon_templates_path, game_mod_templates_path)
+            print(f"[ok] synced game mod icon templates: {game_mod_templates_path}")
+        else:
+            print(f"[warn] game mod icon templates target missing: {game_mod_templates_path}")
 
     # gameevents.xml triggers the runtime recalc buff on player spawn.
     gameevents_path = out_mod_dir / "Config" / "gameevents.xml"

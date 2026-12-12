@@ -30,8 +30,17 @@ namespace StormTracker
                     string biomeKey = biome.m_sBiomeName;
                     int prevState = lastStormStatePerBiome.TryGetValue(biomeKey, out int s) ? s : 0;
                     int stormState = (level > 0) ? 1 : 0;
+                    bool holdAlert = false;
                     if (stormState == 1 && prevState == 0)
                     {
+#if DTC
+                        if (!AnyPlayerInBiome(biome))
+                        {
+                            holdAlert = true;
+                        }
+                        else
+#endif
+                        {
                         // New storm in this biome
                         string biomeLocKey = null;
                         switch (biome.m_BiomeType)
@@ -70,6 +79,7 @@ namespace StormTracker
                         GameManager.Instance.ChatMessageServer(null, EChatType.Global, -1, alertMsg, null, EMessageSender.Server);
                         lastStormStartPerBiome[biomeKey] = stormStart;
                         lastStormEndPerBiome[biomeKey] = stormEnd;
+                        }
                     }
                     // Reset state to 0 if no storm is active in this biome
                     if (stormState == 0 && prevState != 0)
@@ -77,7 +87,10 @@ namespace StormTracker
                         lastStormStartPerBiome[biomeKey] = 0f;
                         lastStormEndPerBiome[biomeKey] = 0f;
                     }
-                    lastStormStatePerBiome[biomeKey] = stormState;
+                    if (!holdAlert)
+                    {
+                        lastStormStatePerBiome[biomeKey] = stormState;
+                    }
                 }
             }
 
@@ -99,5 +112,29 @@ namespace StormTracker
             int inGameMinute = (int)((inGameSeconds % 1000f) / (1000f / 60f));
             return string.Format("{0:D2}:{1:D2}", inGameHour, inGameMinute);
         }
+
+#if DTC
+        static bool AnyPlayerInBiome(BiomeDefinition biome)
+        {
+            if (biome == null || GameManager.Instance == null)
+                return false;
+            World world = GameManager.Instance.World;
+            if (world == null || world.Players == null)
+                return false;
+            List<EntityPlayer> players = world.Players.list;
+            for (int i = 0; i < players.Count; i++)
+            {
+                EntityPlayer player = players[i];
+                if (player == null || !player.IsAlive())
+                    continue;
+                BiomeDefinition standing = player.biomeStandingOn;
+                if (standing == null)
+                    standing = world.GetBiome(Utils.Fastfloor(player.position.x), Utils.Fastfloor(player.position.z));
+                if (standing != null && standing.m_Id == biome.m_Id)
+                    return true;
+            }
+            return false;
+        }
+#endif
     }
 }

@@ -1,0 +1,24 @@
+{
+  "<xxh128>": {
+    "AGF_HelpfulNames_rework-Windows.pak": "fc90193ab2d1e12f73c37b91f37b9c3b",
+    "AGF_HelpfulNames_rework-Windows.utoc": "2e8823d4ad2e67e37aed569b58730247",
+    "AGF_HelpfulNames_rework-Windows.ucas": "069cd202ef15c75780a228ed326736cf",
+    "AGF_HelpfulNames_rework-WindowsServer.pak": "8887ee9a2dbe72f0260de8c13878059e",
+    "AGF_HelpfulNames_rework-WindowsServer.utoc": "1d980e188c8446e3fc6d3f802306453c",
+    "AGF_HelpfulNames_rework-WindowsServer.ucas": "cfc40381616ebfb99c4db25c11d7cf49",
+    "AGF_HelpfulNames_rework-LinuxServer.pak": "0b04e4b59ac96cc04e43264e5dccd941",
+    "AGF_HelpfulNames_rework-LinuxServer.utoc": "42d60655605a5cd8350fddf6646edadb",
+    "AGF_HelpfulNames_rework-LinuxServer.ucas": "babca0fc7fff2c47b41ab73df53d3ce1",
+    "modinfo.json": "7fbe769b705fa2ce0ffa647bd766ab7f"
+  },
+  "AGF_HelpfulNames_rework-Windows.pak": "2bb09c8c1a2548b459c60c116e7a4faf",
+  "AGF_HelpfulNames_rework-Windows.utoc": "664426d04e387ebb9b7a6ff7e3ef9fd6",
+  "AGF_HelpfulNames_rework-Windows.ucas": "10bcd0542bc7791e974414b6d355263c",
+  "AGF_HelpfulNames_rework-WindowsServer.pak": "78a1535b6cc58249b87daa1efd1cc1a8",
+  "AGF_HelpfulNames_rework-WindowsServer.utoc": "23b523f74f3cbf393244c9c523d49b84",
+  "AGF_HelpfulNames_rework-WindowsServer.ucas": "e2bcbecd24a5e7a5ddc390dc9667cdd0",
+  "AGF_HelpfulNames_rework-LinuxServer.pak": "acc2faf364ff7cc3d1f8f22ced031b26",
+  "AGF_HelpfulNames_rework-LinuxServer.utoc": "9eda329e5e092d4f26622ebae7e8aa2b",
+  "AGF_HelpfulNames_rework-LinuxServer.ucas": "5878b3e2dee375b07bda423c0a4c0c9a",
+  "modinfo.json": "a99beca8d776f360f47afd765cf748a0"
+}

@@ -1,0 +1,21 @@
+<configs>
+  <append xpath="/blocks">
+    <!-- Vanilla ModelEntity decoration on the vanilla glass template: no custom Class, no DLL. The light, the fairy's
+         float (Animator) and the magic dust (ParticleSystem) are all inside the model prefab. -->
+    <block name="decoAuroraGiggleFairy">
+      <property name="Extends" value="decoEntityGlassMaster" param1="CustomIcon" />
+      <property name="CreativeMode" value="Player" />
+      <property name="CustomIcon" value="decoAuroraGiggleFairy" />
+      <property name="DescriptionKey" value="decoAuroraGiggleFairyDesc" />
+      <property name="Model" value="#@modfolder:Resources/AuroraGiggleFairy.unity3d?AuroraGiggleFairyBlock" />
+      <!-- 0,0.5,0: the prefab origin is the block centre (jar base sits at y=-0.5 in the prefab) -->
+      <property name="ModelOffset" value="0,0.5,0" />
+      <property name="Collide" value="sight,movement,melee,bullet,arrow,rocket" />
+      <property name="CanPickup" value="true" />
+      <property name="TakeDelay" value="2" />
+      <property name="EconomicValue" value="300" />
+      <property name="FilterTags" value="MC_building,SC_decor" />
+      <property name="SortOrder1" value="M271" />
+    </block>
+  </append>
+</configs>

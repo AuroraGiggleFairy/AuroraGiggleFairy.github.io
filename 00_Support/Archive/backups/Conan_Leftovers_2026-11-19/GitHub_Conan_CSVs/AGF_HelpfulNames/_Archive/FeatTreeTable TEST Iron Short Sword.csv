@@ -1,0 +1,2 @@
+﻿---,FeatName,Description,Rank,Icon,IconLayers,IconOverlay,GiveOnSpawn,LevelRequirement,FeatCost,Categories,PrerequisiteFeat,RewardRecipe,ShowInFeatWindow,AutoLearnDlcFeat,AlwaysHiddenInFeatWindow,CornerStoneLevel,DLCPackage,ExcludeFromFeatReset
+50495,"NSLOCTEXT("""", ""FeatTable_50495_FeatName"", ""Iron Short Sword"")",,Common,/Game/UI/Textures/Icons/Weapons/icon_gladius_iron.icon_gladius_iron,,None,FALSE,12,3,(Combat),"(4,10,51000)",-50495,TRUE,TRUE,FALSE,0,None,FALSE

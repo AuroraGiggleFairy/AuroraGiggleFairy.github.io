@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xml>
+    <Name value="AGF-DronesPlus"/>
+    <DisplayName value="AGF - Drones Plus - V3.5"/>
+    <Version value="1.0.0"/>
+    <Description value="Drone upgrades: Stay Behind Me, rename, clearer dialogue, and more."/>
+    <Author value="AuroraGiggleFairy (AGF)"/>
+    <Website value="https://auroragigglefairy.github.io/"/>
+    <SkipWithAntiCheat value="true" />
+</xml>
