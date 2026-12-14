@@ -1,0 +1,19 @@
+<!-- GoatCounter analytics for auroragigglefairy.github.io (added by _includes/head-custom.html) -->
+<!-- Page visits -->
+<script data-goatcounter="https://auroragigglefairy.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+  // Count clicks on download links (any link to a file in 04_DownloadZips).
+  (function () {
+    function trackDownload(e) {
+      if (e.type === 'auxclick' && e.button !== 1) return; // auxclick: only middle-click
+      var a = e.target && e.target.closest ? e.target.closest('a[href*="/04_DownloadZips/"]') : null;
+      if (!a || !window.goatcounter || !window.goatcounter.count) return;
+      var path = a.href.split(/[?#]/)[0];
+      var filename = decodeURIComponent(path.substring(path.lastIndexOf('/') + 1));
+      if (!filename) return;
+      window.goatcounter.count({path: 'download/' + filename, title: 'Download: ' + filename, event: true});
+    }
+    document.addEventListener('click', trackDownload, true);    // left-click
+    document.addEventListener('auxclick', trackDownload, true); // middle-click (opens new tab)
+  })();
+</script>
